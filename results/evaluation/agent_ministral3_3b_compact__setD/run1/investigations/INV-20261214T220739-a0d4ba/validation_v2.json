@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261214T220739-a0d4ba",
+ "case_id": "C103791",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP with a `conn_state=",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate (75.38 packets/sec) exceeds the benign median (11.45 packets/sec) and is within the benign 5-95% range, but the high volume of HTTP GET requests (`is_GET_mthd=1`) strongly supports a flood attempt, as per E03.shap_is_GET_mthd.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `src_ip_bytes=808` and `dst_bytes=0` as significant contributors to the flood classification, indicating minimal server response and rapid connection termination, per E03.shap_src_ip_bytes and E03.shap_dst_bytes.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where rapid HTTP GET requests overwhelm a server, per E04.ATTACK-T1499.002#p2.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The `conn_state=",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "investigation_id": "INV-20261214T092058-b171ab",
+ "case_id": "C040035",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 8,
+   "resolved": 8,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration (0.000374 seconds) is significantly below the benign median (0.2791 seconds), placing it in the 4.2th percentile of benign flows (E01.duration).",
+   "evidence_ids": [
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called high/large but evidence says 'below benign 5th percentile'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The high packet rate (24,020 packets per second) exceeds the benign 95th percentile (E01.src_pkt_rate), though this alone does not confirm malicious intent without additional context.",
+   "evidence_ids": [
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The connection state 'SF' (established and terminated) is common in benign flows, including web traffic, and does not inherently indicate brute-force activity (E05.ZEEK-CONN-STATE-SF#p1).",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the detector\u2019s SHAP analysis highlights features like `hist_resp_d` and packet/byte ratios that may suggest iterative interactions, these patterns are not exclusive to brute-force attacks and could reflect benign web activity (E03.shap_hist_resp_d, E03.shap_bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E04.ATTACK-T1110#p1",
+    "E04.ATTACK-T1110.001#p2",
+    "E03.shap_hist_resp_d",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

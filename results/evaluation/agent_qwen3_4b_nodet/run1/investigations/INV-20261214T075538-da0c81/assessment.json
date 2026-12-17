@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261214T075538-da0c81",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C096842 has service \"-\" which occurs in 98.62% of probe class flows according to E01.class_profile_service",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The connection state \"SF\" is characteristic of UDP scans as it indicates normal establishment and termination without handshake, matching probe behavior per E03.ZEEK-CONN-STATE-SF#p1",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits UDP scanning behavior as described in CAPEC-308 (UDP Scan) where the attacker sends datagrams to target ports and checks for ICMP responses, supported by E02.CAPEC-308#p1 and E02.CAPEC-308#p2",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a benign SIP service discovery in 5G O-RAN testbeds, but the high probe association (98.62%) and UDP scan characteristics make this unlikely",
+   "The low packet count (2 packets) is typical for short UDP probes rather than benign traffic"
+  ],
+  "uncertainty": "The evidence strongly supports probe classification (98.62% match), but the absence of ICMP response packets in the flow could indicate a non-interactive probe. This is highly certain (95% confidence) based on the class profile and security knowledge.",
+  "limitations": [
+   "The flow does not contain ICMP response packets, which would be expected in a full UDP scan",
+   "The destination port 3478 is a SIP port, but the service \"-\" suggests the scan is not for a specific service"
+  ],
+  "recommended_response": "Block UDP traffic to port 3478 for 5G O-RAN testbeds to prevent probe attacks",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16966,
+  "completion_tokens": 3783,
+  "seconds": 63.45,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

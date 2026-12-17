@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261215T000620-124872",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with `conn_state=\"RSTR\"`, indicating the responder sent a TCP RST (E05.ZEEK-CONN-STATE-RSTR#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (75.38 packets/sec) is significantly higher than the benign median (11.45 packets/sec) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The presence of `is_GET_mthd=1` (HTTP GET request) and `http_trans_depth=1` strongly supports flood-like traffic patterns (E01.is_GET_mthd, E01.http_trans_depth).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood) and CAPEC-469 (HTTP DoS), where high-volume HTTP requests overwhelm a target (E04.ATTACK-T1499.002#p2, E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The `ShADTar` Zeek history string (E01.hist_len) suggests a high-volume request pattern consistent with a flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499#p7",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `dst_bytes=0` (E01.dst_bytes) and `conn_state=\"RSTR\"` (E05.ZEEK-CONN-STATE-RSTR#p1) could indicate a benign timeout or a legitimate server-side termination, but the high packet rate and HTTP GET volume strongly favor a flood mechanism.",
+   "The benign percentile for `src_ip_bytes` (64.6%) and `bytes_per_src_pkt` (72.6%) does not fully contradict the flood classification, but the detector\u2019s SHAP analysis (E03.explanation) prioritizes flood features like `is_GET_mthd=1` and `conn_state_RSTR` over benign alternatives."
+  ],
+  "uncertainty": "The decision is high-confidence (detector score 0.9998), but the lack of server replies (`dst_bytes=0`) and benign byte counts for some features (e.g., `src_ip_bytes`) introduce minor ambiguity. A human review of server logs or additional context (e.g., server-side responses) would strengthen confidence in the classification.",
+  "limitations": [
+   "No direct evidence of server-side DoS effects (e.g., failed requests, timeouts) beyond the connection termination.",
+   "The detector\u2019s SHAP analysis attributes flood classification to model features, not real-world causality."
+  ],
+  "recommended_response": "Monitor for repeated high-volume HTTP GET requests on port 8080 and investigate server-side logs to confirm if the traffic caused a denial of service. If confirmed, mitigate with rate-limiting or server scaling.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15166,
+  "completion_tokens": 1395,
+  "seconds": 34.35,
+  "tool_seconds": 0.451
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

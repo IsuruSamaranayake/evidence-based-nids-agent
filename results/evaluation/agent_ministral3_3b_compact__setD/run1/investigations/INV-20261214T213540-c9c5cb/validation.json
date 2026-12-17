@@ -1,0 +1,178 @@
+{
+ "investigation_id": "INV-20261214T213540-c9c5cb",
+ "case_id": "C007799",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 16,
+   "resolved": 16,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol on DNS port 53 (E01.record, E01.benign_share_proto, E01.benign_share_service), which is frequently targeted in credential guessing attacks (E04.ATTACK-T1110#p1).",
+   "evidence_ids": [
+    "E01.record",
+    "E01.benign_share_proto",
+    "E01.benign_share_service",
+    "E04.ATTACK-T1110#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state SF (E01.record, E05.ZEEK-CONN-STATE-SF#p1) indicates normal establishment and termination, but the high packet/byte metrics (E01.src_pkt_rate = 1.098, E01.src_bytes = 378) suggest repeated, non-benign activity patterns.",
+   "evidence_ids": [
+    "E01.record",
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.src_pkt_rate",
+    "E01.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'",
+    "src_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic exhibits a responder interaction (E01.history_flags = hist_resp_d) and a packet ratio (E01.pkt_ratio_dst_src = 0.8571), which are indicative of iterative credential probing typical of brute-force attempts (E03.shap_hist_resp_d).",
+   "evidence_ids": [
+    "E01.history_flags",
+    "E01.pkt_ratio_dst_src",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The combination of UDP/DNS traffic, high packet/byte activity, and responder interaction strongly suggests credential guessing via brute-force (T1110) (E02.prediction, E04.ATTACK-T1110#p1).",
+   "evidence_ids": [
+    "E04.ATTACK-T1110#p1",
+    "E02.prediction"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The model\u2019s SHAP values (e.g., `src_pkt_rate`, `bytes_per_src_pkt`) indicate features that strongly support the classification of this traffic as bruteforce (E03.shap_src_pkt_rate, E03.shap_bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E04.ATTACK-T1110#p1",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

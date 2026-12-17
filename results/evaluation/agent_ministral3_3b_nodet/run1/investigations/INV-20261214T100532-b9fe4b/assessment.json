@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T100532-b9fe4b",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows but is more common in probe (0.1257) and flood (0.4324) classes according to class-profile evidence (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is commonly associated with STUN/ICE protocols but also appears in probe (0.0045) and flood (0.025) classes, with benign flows showing a higher occurrence (0.1256) (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed connection state 'SF' (indicating normal establishment and termination) and the low packet count (2 packets) align with a single UDP probe attempt, as documented in CAPEC-308 (UDP Scan) (E01.record, E04.ZEEK-CONN-STATE-SF#p1, E02.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count and benign percentile ranges for most features (e.g., duration, packet rates) suggest a benign STUN/ICE query, but the service type '-' and port 3478 are atypical for typical VoIP traffic and more indicative of a probe (E01.src_pkts, E01.dst_pkts, E01.class_profile_service)"
+  ],
+  "uncertainty": "The decision is uncertain due to conflicting evidence: while the connection state 'SF' and low packet count align with benign behavior, the service type '-' and port 3478 strongly resemble a probe attempt. Missing evidence includes the absence of an ICMP response (which would confirm a closed port) and no additional context about the broader network activity (E01.missed_bytes, E01.history_flags).",
+  "limitations": [
+   "Insufficient evidence for ICMP response confirmation (E01.missed_bytes = 0), which could validate or refute probe intent."
+  ],
+  "recommended_response": "Monitor the port 3478 for repeated or sustained UDP traffic and correlate with other network events to confirm probe activity. If confirmed, implement firewall rules to restrict or block UDP traffic to port 3478 unless explicitly authorized.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10757,
+  "completion_tokens": 1506,
+  "seconds": 32.63,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

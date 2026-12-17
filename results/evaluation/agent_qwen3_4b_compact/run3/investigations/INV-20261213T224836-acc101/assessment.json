@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T224836-acc101",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C196773 shows SSL (port 443) with connection state S1 (established, not terminated) as per E04.ZEEK-CONN-STATE-S1#p1 and E01.record",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "All metrics (duration, packet counts, bytes) fall within benign 5-95% ranges as per E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with score 0.3461 (E02.prediction) and SHAP analysis confirms benign support from HTTP status error (0) and SSL service (E03.shap_http_status_error, E03.shap_service_ssl)",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_service_ssl"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state S1 (established, not terminated) aligns with normal HTTPS traffic and is not indicative of attack behavior as per E04.ZEEK-CONN-STATE-S1#p1",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP errors (http_status_error=0) and file transfers (files_total_bytes=0) rules out web-based attacks as per E01.http_status_error and E01.files_total_bytes",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p2",
+     "E05.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low detector score (0.3461) may reflect model training limitations for SSL flows, but all observed features align with benign traffic patterns"
+  ],
+  "uncertainty": "No conflicting evidence observed; all metrics and connection states confirm benign behavior with high confidence (93%+ percentiles for most features). The low detector score is explained by model training data distribution, not actual attack indicators.",
+  "limitations": [
+   "The detector's low confidence score (0.3461) does not indicate attack presence but reflects model training constraints for SSL flows"
+  ],
+  "recommended_response": "No action required; the flow is benign and consistent with normal HTTPS traffic",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27902,
+  "completion_tokens": 4742,
+  "seconds": 96.44,
+  "tool_seconds": 0.488
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T195956-381327",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts the class 'web' with a score of 0.9996, indicating a high confidence in the attack classification.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (synchronizing), which is common in web traffic and supports the observed behavior.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The observed traffic includes HTTP GET and error responses, which are typical in web attacks and align with the predicted class.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The packet and byte counts are within the benign reference range, but the traffic exhibits characteristics consistent with a web attack, such as HTTP GET and error responses.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, likely involving HTTP DoS or similar techniques, as evidenced by the high confidence prediction and the presence of HTTP GET and error responses.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (synchronizing) and the observed traffic characteristics support the classification of the case as a web attack, with the attack likely involving HTTP DoS or similar techniques.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high confidence prediction and the presence of HTTP GET and error responses strongly support the attack classification."
+  ],
+  "uncertainty": "The traffic exhibits characteristics consistent with a web attack, but the evidence is limited to the observed traffic and does not provide additional context to confirm the attack mechanism. The classification is based on the detector's prediction and the explanation features, which are consistent with the observed behavior. However, the absence of additional evidence makes the assessment somewhat uncertain, but the classification remains valid based on the available data.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not provide additional context to confirm the attack mechanism.",
+   "The traffic could be a false positive, but the high confidence prediction and the presence of HTTP GET and error responses strongly support the attack classification."
+  ],
+  "recommended_response": "Monitor the traffic for any additional patterns or context that may confirm the attack mechanism. Further analysis may be required to fully understand the attack vector and its impact.",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 3,
+  "tool_calls": 4,
+  "prompt_tokens": 8028,
+  "completion_tokens": 1087,
+  "seconds": 22.52,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

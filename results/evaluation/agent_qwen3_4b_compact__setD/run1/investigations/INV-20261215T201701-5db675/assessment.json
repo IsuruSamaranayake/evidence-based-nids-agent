@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T201701-5db675",
+ "case_id": "C064660",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts a web attack with 99.96% confidence based on evidence E02.score_web and E02.prediction",
+    "evidence_ids": [
+     "E02.score_web",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "HTTP traffic with error status (1), file transfers (459 bytes), and connection state SF (normal HTTP session) aligns with web attack indicators",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches HTTP exploitation patterns (e.g., XSS attempts) as described in OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3) and CAPEC-469 HTTP DoS (E05.ZEEK-CONN-STATE-SF#p1)",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist\u2014other classes (bruteforce, flood, probe) have negligible scores (E02.score_bruteforce, E02.score_flood, E02.score_probe)"
+  ],
+  "uncertainty": "No conflicting evidence exists; connection state SF confirms normal HTTP traffic (E05.ZEEK-CONN-STATE-SF#p1), and HTTP features align with web attack profiles (E03.shap_http_status_error, E03.shap_is_GET_mthd). Confidence is high (99.96%) with no missing elements (e.g., server replies exist via HTTP status).",
+  "limitations": [
+   "No evidence of actual exploit success (e.g., server response details)"
+  ],
+  "recommended_response": "Block HTTP traffic with error status (1) and file transfers (459 bytes) to prevent XSS exploitation",
+  "case_id": "C064660"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26448,
+  "completion_tokens": 4618,
+  "seconds": 93.34,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

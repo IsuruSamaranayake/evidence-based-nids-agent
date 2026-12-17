@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261213T181451-80a0eb",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high confidence score for the 'probe' class, as indicated by the detector prediction and explanation evidence.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is 'REJ', which is consistent with probe traffic, as it often involves unauthorized access attempts.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, such as packet rates, port, and connection state, align with the expected behavior of probes.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The evidence supports the classification of the flow as a 'probe' with high confidence, as indicated by the detector prediction and explanation evidence.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as it involves unauthorized network service discovery and is characterized by a 'REJ' connection state.",
+    "evidence_ids": [
+     "E05.CAPEC-308#p2",
+     "E05.ATTACK-T1046#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The probe class is associated with network service discovery, which involves scanning ports to determine which services are running on a target, and the traffic characteristics align with this behavior.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E04.CAPEC-66#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as the connection state is 'REJ' and the traffic characteristics align with probe behavior."
+  ],
+  "uncertainty": "The evidence is sufficient to support the classification as a 'probe' with high confidence, but there is no definitive evidence to rule out other potential attack mechanisms. The traffic characteristics and connection state are consistent with probe behavior, but further analysis is needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific services being scanned or the exact nature of the probe.",
+   "The traffic characteristics are consistent with probe behavior, but there is no definitive evidence to confirm the attack mechanism."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation of the identified services and ensure proper access controls are in place to prevent unauthorized access.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16391,
+  "completion_tokens": 1072,
+  "seconds": 28.05,
+  "tool_seconds": 0.436
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

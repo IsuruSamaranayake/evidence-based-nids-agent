@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T093513-e698e0",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ (E01.record, E05.ZEEK-CONN-STATE-REJ#p1), which is extremely rare in benign flows (occurs in only 0.0004 of benign reference flows, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate (1830.0 packets per second, E01.src_pkt_rate) and low payload bytes (0 bytes per packet, E01.src_bytes) align with the model\u2019s prediction for flood (E02.prediction, E02.score_flood), but these metrics alone are not definitive for an attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_bytes",
+     "E02.prediction",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and low payload bytes could theoretically indicate a DoS flood (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1, E04.ATTACK-T1498.001#p1), but the REJ state (E01.record, E05.ZEEK-CONN-STATE-REJ#p1) suggests the connection was actively rejected rather than sustained.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The port 92 is not commonly associated with benign traffic (E01.class_profile_dst_port) and is unlikely to be a legitimate service, further reducing the likelihood of benign activity.",
+    "evidence_ids": [
+     "E06.CAPEC-300#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could be a misconfigured or misinterpreted benign flow (e.g., a test script or automated tool generating rapid, low-payload packets).",
+   "The REJ state might indicate a legitimate security measure (e.g., firewall blocking) rather than an attack."
+  ],
+  "uncertainty": "The evidence conflicts between the high packet rate (supporting flood) and the REJ state (contradicting sustained attack) creates ambiguity. The benign profile of port 92 and the model\u2019s moderate confidence in flood (score 0.6542) suggest the assessment is uncertain but leans toward benign due to the connection state and port rarity.",
+  "limitations": [
+   "Lack of persistent or repeated traffic patterns typical of probes or sustained floods.",
+   "Unavailable contextual data on the origin or destination of the connection."
+  ],
+  "recommended_response": "Monitor the port 92 traffic for further anomalies or investigate if this is part of a larger pattern of unusual activity. Consider reviewing firewall rules or network policies to ensure legitimate traffic is not being incorrectly rejected.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19879,
+  "completion_tokens": 1508,
+  "seconds": 38.13,
+  "tool_seconds": 0.629
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

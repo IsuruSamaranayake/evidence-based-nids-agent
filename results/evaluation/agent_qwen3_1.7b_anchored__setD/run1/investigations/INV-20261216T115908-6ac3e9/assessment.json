@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T115908-6ac3e9",
+ "case_id": "C077225",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior for HTTP services, with the detector identifying it as a web class with a 99.96% confidence score.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of HTTP GET requests and an error status, which are typical characteristics of a web attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector's top class is web, with a margin of 0.9993, indicating a strong confidence in the classification.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as indicated by the detector's top class prediction and the presence of HTTP GET requests with an error status.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of normal behavior for HTTP services, with the detector's confidence in the web class being extremely high.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.bytes_per_src_pkt",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the detector's confidence in the web class is extremely high, indicating a strong likelihood of an attack."
+  ],
+  "uncertainty": "The traffic shows a high level of normal behavior for HTTP services, but the detector's confidence in the web class is extremely high, making it difficult to determine if the traffic is a legitimate web request or an attack. The evidence is consistent with an attack, but there is no definitive evidence to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence is consistent with an attack, but there is no definitive evidence to confirm the exact nature of the attack.",
+   "The detector's confidence in the web class is extremely high, but the evidence is not sufficient to determine if the traffic is a legitimate web request or an attack."
+  ],
+  "recommended_response": "The traffic is classified as an attack, with the detector's top class being web. The evidence is consistent with an attack, but there is no definitive evidence to confirm the exact nature of the attack. A human review is recommended to confirm the classification and determine the exact nature of the attack.",
+  "detector_check": "consistent",
+  "case_id": "C077225"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26053,
+  "completion_tokens": 936,
+  "seconds": 32.04,
+  "tool_seconds": 1.186
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

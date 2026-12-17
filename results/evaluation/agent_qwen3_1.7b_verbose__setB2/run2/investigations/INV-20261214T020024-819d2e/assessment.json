@@ -1,0 +1,106 @@
+{
+ "investigation_id": "INV-20261214T020024-819d2e",
+ "case_id": "C174760",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as indicated by the model prediction with a score of 0.9927 and the SHAP attribution highlighting multiple features supporting this class.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which is consistent with the Zeek Conn::Info documentation, but the traffic shows unusual characteristics such as a high packet ratio and large number of bytes sent by the responder, which are typical of brute force attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in terms of protocol and service, but the packet ratio and byte ratio are significantly different from benign traffic, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic duration is within the benign 5-95% range, but the high packet ratio and large responder bytes suggest a deviation from normal traffic patterns, which is a red flag for brute force attacks.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a brute force attack, as indicated by the model prediction and SHAP attribution, which highlight specific features that are commonly associated with this type of attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, such as the high packet ratio and large responder bytes, are typical of brute force attacks and suggest that the traffic is not normal user activity but rather an attempt to gain unauthorized access to accounts.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTPS connection, but the high packet ratio and large responder bytes are not typical of normal traffic and suggest a deviation from expected patterns.",
+   "The traffic could be a legitimate HTTPS connection with a high share of benign reference flows, but the model prediction and SHAP attribution indicate that the traffic is more likely to be a brute force attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a brute force attack, but there is some uncertainty regarding the exact nature of the attack. The traffic characteristics are consistent with brute force attacks, but the exact method or target is not clear. The evidence is sufficient to conclude that the traffic is an attack, but the classification is based on the model prediction and SHAP attribution, which may not be 100% accurate.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and model predictions, and there is no direct evidence of the specific attack method or target.",
+   "The traffic characteristics are consistent with brute force attacks, but the exact method or target is not clear."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Monitor the traffic for any signs of unauthorized access attempts and take appropriate action to prevent further attacks.",
+  "case_id": "C174760"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37620,
+  "completion_tokens": 2596,
+  "seconds": 45.39,
+  "tool_seconds": 1.234
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

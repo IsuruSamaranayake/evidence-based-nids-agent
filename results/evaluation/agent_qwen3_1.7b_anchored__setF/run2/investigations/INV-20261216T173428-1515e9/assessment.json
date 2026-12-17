@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T173428-1515e9",
+ "case_id": "C203146",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9983, which is significantly above the benign threshold.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 2000) and a low number of packets sent by the responder (dst_pkts = 0), which is consistent with probe attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic has a high share of benign reference flows in terms of protocol and service, but the connection state (S0) is significantly below the benign 5-95% range, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the anomalous behavior of the connection state and packet rates.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics typical of probe attacks, including a high rate of packets sent by the originator and a low number of packets sent by the responder, which are consistent with the detector's top class prediction.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high score and the anomalous connection state strongly suggest it is a probe attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a probe attack, but the evidence is not conclusive enough to definitively determine if it is an attack or a false positive. The detector's top class prediction is strong, but the evidence is limited in scope and does not fully capture the context of the traffic. Further analysis is recommended to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the detector's analysis and does not include other potential sources of information.",
+   "The traffic is a single connection, and the evidence does not provide a full context of the traffic."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic and to ensure that the detector's top class prediction is accurate. Further analysis is needed to determine if the traffic is a probe attack or a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C203146"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24777,
+  "completion_tokens": 975,
+  "seconds": 31.42,
+  "tool_seconds": 0.658
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T190258-1930b9",
+ "case_id": "C123460",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection shows a high packet rate of 22270.0 packets per second, which is above the 95th percentile of benign flows (1182.0).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.6048, indicating a high likelihood of brute force attack attempts.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries attempt multiple password guesses to gain unauthorized access.",
+    "evidence_ids": [
+     "E03.ATTACK-T1110#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could be due to legitimate high-traffic applications, but the combination with the detector's prediction and MITRE ATT&CK alignment strongly indicates an attack."
+  ],
+  "uncertainty": "The explain_prediction tool was not executed, which is required to confirm the attack mechanism. Without this evidence, the decision cannot be made with confidence.",
+  "limitations": [
+   "The explain_prediction tool was not executed, so the exact attack vector cannot be confirmed."
+  ],
+  "recommended_response": "Monitor the connection for further activity and ensure the explain_prediction tool is executed to determine the attack vector.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 37831,
+  "completion_tokens": 6222,
+  "seconds": 132.02,
+  "tool_seconds": 0.063
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

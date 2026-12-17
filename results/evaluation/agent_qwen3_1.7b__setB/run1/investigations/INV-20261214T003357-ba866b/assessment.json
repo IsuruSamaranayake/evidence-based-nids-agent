@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T003357-ba866b",
+ "case_id": "C157561",
+ "label": "setB",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal benign characteristics, including normal connection state SF, normal packet rates, and normal packet sizes, but shows a significant deviation in the service (dns) and port (53) distribution compared to benign reference flows, indicating potential malicious intent.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high concentration of packets from the responder (dst_pkts) and a low concentration of packets from the originator (src_pkts), which is a typical characteristic of a service exhaustion attack targeting DNS services.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The SHAP feature analysis indicates that the dst_port (53) and bytes_per_src_pkt (48.67) are strongly associated with the benign class, while the src_pkt_rate (164.0) is strongly associated with the bruteforce class, suggesting a potential attack vector.",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_bytes",
+     "E06.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a service exhaustion attack targeting DNS services, as indicated by the high concentration of responder packets and the low concentration of originator packets, which is a common pattern in such attacks.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E07.ATTACK-T1499#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as benign by the Random Forest model, but the SHAP analysis indicates that the traffic is more likely to be associated with a bruteforce attack due to the high src_pkt_rate, which is a common characteristic of brute force attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E06.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the SHAP analysis and Zeek connection state indicate a potential attack vector.",
+   "The traffic could be a legitimate DNS query, but the deviation in service and port distribution is inconsistent with normal DNS traffic."
+  ],
+  "uncertainty": "The traffic shows a high concentration of responder packets and a low concentration of originator packets, which is a typical characteristic of a service exhaustion attack targeting DNS services. The SHAP analysis indicates that the traffic is more likely to be associated with a bruteforce attack due to the high src_pkt_rate. The classification by the Random Forest model is high, but the SHAP analysis indicates a potential attack vector. The evidence is sufficient to conclude that the traffic is an attack, but further analysis is needed to confirm the exact attack type and severity.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the SHAP analysis, but not to the exact attack type or severity.",
+   "The Zeek connection state is not fully detailed, but the SHAP analysis indicates a potential attack vector."
+  ],
+  "recommended_response": "Further analysis is needed to confirm the exact attack type and severity. The traffic shows a high concentration of responder packets and a low concentration of originator packets, which is a typical characteristic of a service exhaustion attack targeting DNS services. The SHAP analysis indicates that the traffic is more likely to be associated with a bruteforce attack due to the high src_pkt_rate. The classification by the Random Forest model is high, but the SHAP analysis indicates a potential attack vector. The evidence is sufficient to conclude that the traffic is an attack, but further analysis is needed to confirm the exact attack type and severity.",
+  "case_id": "C157561"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 29692,
+  "completion_tokens": 2160,
+  "seconds": 264.66,
+  "tool_seconds": 0.921
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

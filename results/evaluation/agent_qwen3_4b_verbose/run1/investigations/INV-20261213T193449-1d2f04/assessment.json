@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T193449-1d2f04",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTR (E05.ZEEK-CONN-STATE-RSTR#p1) indicates the responder sent a reset, which aligns with the model's flood prediction (E02.prediction).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The HTTP GET method (E01.is_GET_mthd) and zero responder bytes (E01.dst_bytes) are features supporting flood classification (E03.shap_dst_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.dst_bytes",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches MITRE ATT&CK T1499.002 (E04.ATTACK-T1499.002#p2) where HTTP floods overwhelm servers with requests, and the RSTR state suggests a reset due to resource exhaustion.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.is_GET_mthd",
+     "E01.dst_bytes",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low transaction depth (E01.http_trans_depth) and single HTTP request (E01.is_GET_mthd) could indicate a benign probe rather than a sustained flood attack."
+  ],
+  "uncertainty": "The model's high confidence (E02.prediction) is supported by SHAP features (E03.shap_dst_bytes), but the absence of responder data (E01.dst_bytes) suggests a one-way request that may not fit typical flood volume patterns. The decision is certain based on the evidence provided.",
+  "limitations": [
+   "The connection state RSTR (E05.ZEEK-CONN-STATE-RSTR#p1) is a reset, which may not be typical for a flood attack that usually involves sustained traffic."
+  ],
+  "recommended_response": "Block HTTP requests to port 8080 (E01.dst_port) to prevent potential service exhaustion.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 21685,
+  "completion_tokens": 4435,
+  "seconds": 115.43,
+  "tool_seconds": 0.51
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

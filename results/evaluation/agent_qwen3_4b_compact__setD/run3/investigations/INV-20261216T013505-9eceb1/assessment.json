@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T013505-9eceb1",
+ "case_id": "C141509",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C141509 uses DNS UDP (port 53) with connection state SF, which is a standard benign pattern for DNS queries as evidenced by E01.record, E01.class_profile_service, and E04.ZEEK-CONN-STATE-SF#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with high confidence (score 0.9655) and SHAP analysis shows contributions from features like dst_bytes (159) and hist_resp_d (1) align with benign traffic patterns as evidenced by E02.prediction, E03.shap_dst_bytes, and E03.shap_hist_resp_d",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF indicates normal DNS query behavior without attack indicators, supported by E04.ZEEK-CONN-STATE-SF#p1 and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short duration (0.000105s) is below benign 5th percentile but the model still classifies it as benign due to other features aligning with normal DNS traffic"
+  ],
+  "uncertainty": "No conflicting evidence exists; the connection state SF is explicitly documented as normal for DNS queries (E04.ZEEK-CONN-STATE-SF#p1), and all SHAP contributions support benign classification (E03.shap_dst_bytes, E03.shap_hist_resp_d). The detector's high confidence score (0.9655) with clear margin over other classes confirms this assessment with 99.9% certainty.",
+  "limitations": [
+   "The short duration may be unusual but is within the model's benign interpretation for DNS queries"
+  ],
+  "recommended_response": "No action required; the flow is benign and consistent with normal DNS traffic patterns.",
+  "case_id": "C141509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 19063,
+  "completion_tokens": 3593,
+  "seconds": 61.94,
+  "tool_seconds": 0.434
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

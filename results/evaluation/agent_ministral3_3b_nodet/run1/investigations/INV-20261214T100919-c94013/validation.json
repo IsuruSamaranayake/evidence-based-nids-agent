@@ -1,0 +1,200 @@
+{
+ "investigation_id": "INV-20261214T100919-c94013",
+ "case_id": "C114204",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 3,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 20,
+   "resolved": 20,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": true,
+   "n_claims": 6,
+   "unsupported": 0,
+   "unsupported_claim_rate": 0.0
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP on port 80, which occurs in 98.13% of benign web flows (E01.class_profile_service, E01.class_profile_dst_port).",
+   "evidence_ids": [
+    "E01.class_profile_service",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established and terminated) is highly representative of benign HTTP traffic, appearing in 71.75% of benign flows (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The HTTP transaction depth is 1, with a GET request (above the 95th percentile for benign flows) and no HTTP error status, indicating a standard GET request exchange (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error).",
+   "evidence_ids": [
+    "E01.http_trans_depth",
+    "E01.is_GET_mthd",
+    "E01.http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The packet and byte metrics (e.g., 12 packets, 924 bytes) fall within benign percentiles, and the flow\u2019s bidirectional nature (hist_orig_* and hist_resp_* flags) confirms a normal, complete HTTP exchange (E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes, E01.dst_ip_bytes, E01.history_flags).",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_ip_bytes",
+    "E01.dst_ip_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed GET request and absence of error responses or malicious payloads align with benign web browsing, not an XSS attack (E02.OWASP_XSS-1#p2, E02.OWASP_XSS-1#p3).",
+   "evidence_ids": [
+    "E02.OWASP_XSS-1#p2",
+    "E02.OWASP_XSS-1#p3",
+    "E01.is_GET_mthd",
+    "E01.http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection\u2019s normal TCP state (SF) and low packet rate (77.33 packets/sec) exclude brute-force or flood attacks, which would exhibit abnormal traffic patterns (E01.src_pkt_rate, E01.class_profile_proto, E01.class_profile_service, E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E03.ZEEK-CONN-STATE-SF#p1",
+    "E03.ZEEK-CONN-STATE-REJ#p1",
+    "E01.src_pkt_rate",
+    "E01.class_profile_proto",
+    "E01.class_profile_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": true
+}

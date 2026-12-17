@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T063522-cedc20",
+ "case_id": "C156680",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's prediction score of 1.0 and the SHAP attribution highlighting multiple features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which is consistent with a brute force attack, as indicated by the Zeek connection state information and the benign reference flow shares.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets sent by the responder (dst_pkts) and a low frequency of packets sent by the originator (src_pkts), which is typical of brute force attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting a FTP service, as indicated by the detector's prediction and the SHAP attribution, which highlights multiple features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   },
+   {
+    "statement": "The traffic pattern, including the high responder packet ratio and low originator packet ratio, is consistent with brute force attacks, as these patterns are commonly observed in such attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session with a high responder packet ratio, but the detector's prediction and the SHAP attribution strongly suggest it is a brute force attack."
+  ],
+  "uncertainty": "The traffic pattern is consistent with a brute force attack, but the evidence is limited to the detector's prediction and SHAP attribution, which may not provide definitive proof. The absence of other evidence, such as login attempts or password hashes, makes the conclusion uncertain but strongly supported by the available data.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and SHAP attribution, which may not provide definitive proof of an attack.",
+   "The traffic pattern is consistent with a brute force attack, but the absence of other evidence makes the conclusion uncertain."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor for unusual login attempts and adjust authentication policies to reduce the risk of unauthorized access.",
+  "case_id": "C156680"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24443,
+  "completion_tokens": 994,
+  "seconds": 31.09,
+  "tool_seconds": 0.647
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

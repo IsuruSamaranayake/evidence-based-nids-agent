@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T235128-2eae9f",
+ "case_id": "C060030",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection is a DNS query (service=\"dns\") with a short duration (0.05739s) and low packet counts (12 source packets, 10 destination packets) as observed in E01.record, E01.duration, E01.src_pkts, E01.dst_pkts",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state is \"SF\" (established) with a history length of 10 events, which is within the benign range as per E01.hist_len and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern is consistent with normal DNS resolution activity, as the connection state \"SF\" occurs in 71.75% of benign flows and the DNS service is common in benign traffic (39.94% share), supporting the benign classification from E01.class_profile_conn_state and E01.class_profile_service",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count and short duration could indicate a legitimate DNS query for a single domain resolution, which is typical for benign traffic"
+  ],
+  "uncertainty": "The required evidence for explanation (explain_prediction and retrieve_security_knowledge) was not available, as indicated by the UNAVAILABLE REQUIRED EVIDENCE section",
+  "limitations": [
+   "The detector's prediction is based on a single flow, which may not represent full context"
+  ],
+  "recommended_response": "No action required; this is a benign DNS query flow",
+  "case_id": "C060030"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 21597,
+  "completion_tokens": 4801,
+  "seconds": 99.81,
+  "tool_seconds": 0.027
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

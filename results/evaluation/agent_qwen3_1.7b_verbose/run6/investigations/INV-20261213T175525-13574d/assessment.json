@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261213T175525-13574d",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of SF (Normal establishment and termination), which is consistent with brute force attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The observed traffic includes features like `hist_resp_d` (history of responder packets) and `bytes_per_dst_pkt` (mean IP bytes per responder packet), which are typical of brute force attacks.",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The port 3478 is commonly used in brute force attacks, as confirmed by the class profile analysis.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a brute force attack as predicted by the model, supported by the Zeek connection state and feature analysis.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The attack is consistent with MITRE ATT&CK T1110.001 (Brute Force) and T1110 (Password Guessing), indicating a systematic attempt to guess passwords for unauthorized access.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, but the evidence strongly supports a brute force attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute force attack, but there is no direct evidence of the attacker's intent or the specific account being targeted. The model's confidence is high, but the absence of additional evidence (e.g., login attempts, failed attempts, or account details) makes the assessment slightly uncertain.",
+  "limitations": [
+   "The evidence does not include direct proof of the attacker's intent or the specific account being targeted.",
+   "The model's prediction is based on the observed traffic features, but there is no direct evidence of the attack's success or the attacker's knowledge of the password."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor for unusual login attempts and consider implementing account lockout policies and multi-factor authentication.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 23013,
+  "completion_tokens": 1292,
+  "seconds": 30.26,
+  "tool_seconds": 0.46
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

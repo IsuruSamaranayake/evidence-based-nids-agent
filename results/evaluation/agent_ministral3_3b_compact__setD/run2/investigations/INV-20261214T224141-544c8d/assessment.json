@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T224141-544c8d",
+ "case_id": "C148689",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1672 packets per second exceeds the benign 95th percentile (1182.0 packets/sec) by a significant margin (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000196 seconds) is below the benign 5th percentile (0.000422 seconds), indicating an abnormally brief interaction (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with port scanning techniques (CAPEC-300, CAPEC-308), where rapid, rejected connection attempts are used to probe open ports (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9933) in the `probe` class is supported by SHAP analysis, where `conn_state=REJ` and `src_pkt_rate` are key contributing features (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port (1804) is uncommon in benign flows, but no benign service is known to use it (E01.class_profile_dst_port). However, this does not negate the probe behavior, as scanning often targets arbitrary ports.",
+   "The detector\u2019s classification is robust, with negligible overlap to other attack classes (e.g., flood score = 0.0062, E02.score_flood)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the port (1804) is atypical for benign traffic. The detector\u2019s confidence (0.9933) is extremely high, but the real-world cause of the traffic remains unobserved (e.g., no payload inspection for probe-specific artifacts).",
+  "limitations": [
+   "No HTTP/TCP payload data available to confirm probe intent (e.g., SYN packets, E01.http_trans_depth = 0)."
+  ],
+  "recommended_response": "Investigate further with deeper packet inspection (e.g., SYN/ACK patterns, probe payloads) or correlate with other network segments to confirm port-scanning activity.",
+  "case_id": "C148689"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14806,
+  "completion_tokens": 1218,
+  "seconds": 32.5,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

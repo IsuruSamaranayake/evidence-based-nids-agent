@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T053528-0b99ef",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of UDP packets with a connection state of SF, which is characteristic of a flood attack as it involves a large number of simultaneous connections.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The UDP traffic is directed to port 3478, which is commonly used in flood attacks, and the packet ratio indicates a responder/originator imbalance, further supporting the flood attack hypothesis.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the MITRE ATT&CK T1498.001 (Direct Network Flood) attack mechanism, as it involves a high-volume UDP flood to consume network bandwidth and deny service.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The flood attack is further supported by the class-profile evidence, which shows a high prevalence of flood attacks in the training data, and the traffic characteristics match those of a flood attack.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E02.CAPEC-66#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate network operation, but the high volume and port-specific characteristics strongly suggest a flood attack."
+  ],
+  "uncertainty": "While the traffic characteristics and class-profile evidence strongly indicate a flood attack, the exact nature of the attack (e.g., whether it is a direct network flood or a more sophisticated variant) remains uncertain due to the lack of additional evidence such as payload content or specific attack patterns. The evidence is available, but the classification is based on the observed traffic alone, which may not fully capture the attack's complexity or intent.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include payload content or additional attack indicators.",
+   "The class-profile evidence is based on training data and may not fully capture real-world attack patterns."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Consider deploying rate-limiting or bandwidth management techniques to prevent excessive traffic on targeted ports.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13407,
+  "completion_tokens": 761,
+  "seconds": 24.88,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

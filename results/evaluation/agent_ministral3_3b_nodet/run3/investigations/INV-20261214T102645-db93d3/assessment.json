@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T102645-db93d3",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over SSL with port 443, which occurs in 0.2227 of benign reference flows (E01.benign_share_service) and 0.349 of benign training flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established but not terminated) aligns with 0.7175 of benign reference flows (E01.benign_share_conn_state) and 0.9946 of web training flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (e.g., src_pkts=12, dst_pkts=19, src_bytes=375, dst_bytes=3891) fall within benign 5-95% ranges (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek history string 'ShADadfFrTrr' indicates a mix of originator and responder events, typical for HTTPS traffic (E01.history_flags).",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic does not exhibit characteristics of an attack mechanism, such as brute-force (E01.class_profile_proto, E01.class_profile_service) or flood patterns (E01.class_profile_proto, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection\u2019s benign likelihood metrics (e.g., duration=21.88s within benign 5-95% range [0.000422, 225.4] (E01.duration)) and high share of benign reference flows for TCP/SSL (E01.benign_share_proto) suggest normal HTTPS communication.",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.benign_share_proto",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Possible web traffic (E01.class_profile_conn_state, E01.class_profile_dst_port) but no evidence of malicious activity.",
+   "The connection state SF and port 443 are more consistent with benign HTTPS traffic than with probes (E01.class_profile_conn_state, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong alignment with benign metrics, but the absence of HTTP-specific metadata (e.g., HTTP methods, status codes) (E01.http_trans_depth, E01.is_GET_mthd) could theoretically be misinterpreted if SSL inspection was incomplete. The assessment is **95% confident** in benign classification.",
+  "limitations": [
+   "No HTTP-level inspection data (e.g., request/response payloads) to confirm benign intent beyond protocol-level metrics."
+  ],
+  "recommended_response": "Monitor for repeated benign HTTPS traffic; no immediate mitigation required unless further investigation confirms anomalous behavior.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13312,
+  "completion_tokens": 1566,
+  "seconds": 34.77,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

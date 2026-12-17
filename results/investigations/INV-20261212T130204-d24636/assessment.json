@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261212T130204-d24636",
+ "case_id": "C031164",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a TCP connection state of SF, which is benign in normal traffic, but the observed features (protocol TCP, service FTP, destination port 21, and bytes sent 25) are significantly out of the benign 5-95% range for most features.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.dst_port",
+     "E01.src_bytes",
+     "E01.byte_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The flow is predicted as bruteforce with a score of 1.0, and the SHAP analysis highlights features like dst_port (21), service_ftp (1), and hist_resp_d (1) as key contributors to the bruteforce classification.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a bruteforce attack, as the connection state is benign, but the features (protocol, service, destination port, and byte ratios) are significantly out of the benign 5-95% range, indicating anomalous behavior.",
+    "evidence_ids": [
+     "E06.CAPEC-66#p1",
+     "E06.OWASP_XSS-1#p2",
+     "E01.duration",
+     "E01.dst_port",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be benign if the observed features were within the benign 5-95% range, but the data shows significant deviations from the benign reference distribution."
+  ],
+  "uncertainty": "The analysis is uncertain due to the presence of benign reference features that are within the 5-95% range, but the SHAP analysis and the predicted class strongly indicate a bruteforce attack. The connection state is benign, but the observed features deviate significantly from the benign reference, making the assessment somewhat uncertain.",
+  "limitations": [
+   "The analysis relies on the assumption that the benign reference distribution is accurate, which may not be the case for all traffic."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the nature of the traffic, especially focusing on the observed features (protocol, service, destination port, and byte ratios) that deviate from the benign reference.",
+  "case_id": "C031164"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37502,
+  "completion_tokens": 1179,
+  "seconds": 558.12,
+  "tool_seconds": 6.974
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

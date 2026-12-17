@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261213T220108-0e288c",
+ "case_id": "C153890",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C153890 is a UDP DNS query (service=\"dns\", dst_port=53) with conn_state=\"SF\" (normal DNS termination).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with a score of 0.5531, supported by SHAP contributions from DNS-specific features (service_dns=1, conn_state_SF=1).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_service_dns",
+     "E03.shap_conn_state_SF"
+    ]
+   },
+   {
+    "statement": "DNS is common in benign flows (39.94% share), and conn_state \"SF\" indicates standard DNS behavior with byte counts within expected ranges.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.record",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is a standard DNS query, consistent with normal network operations in a 5G O-RAN testbed environment.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence of attack mechanisms (e.g., high packet rates, unusual ports, or server replies) was found."
+  ],
+  "uncertainty": "All metrics fall within benign ranges; no conflicting indicators. Confidence: high (95% certainty).",
+  "limitations": [
+   "No evidence of attack mechanisms was found."
+  ],
+  "recommended_response": "Benign",
+  "case_id": "C153890"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18258,
+  "completion_tokens": 2990,
+  "seconds": 63.89,
+  "tool_seconds": 0.455
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

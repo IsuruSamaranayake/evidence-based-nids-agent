@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T022843-573ede",
+ "case_id": "C093091",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of SF, which is consistent with the behavior of a brute force attack as described in the MITRE ATT&CK T1110.001 classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts a bruteforce attack with a high confidence score (0.9663) and the SHAP attribution highlights the contribution of specific features such as packet ratios and byte counts to the classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The observed traffic has features consistent with a brute force attack, including a high packet ratio and byte counts, which are within the benign reference range but still indicate systematic password guessing.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt",
+     "E01.dst_bytes",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state SF and the observed service ssl align with the behavior described in the attack profile, further supporting the classification of this traffic as a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the detector's prediction and the MITRE ATT&CK T1110.001 classification. The attack involves systematic password guessing, which is supported by the observed features such as high packet ratios and byte counts.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTPS connection with a high packet ratio and byte counts, but the classification as a brute force attack is supported by the detector's prediction and the SHAP attribution."
+  ],
+  "uncertainty": "The evidence is sufficient to support the prediction of a brute force attack, but the exact nature of the attack (e.g., specific password guessing method) is not fully determined. The traffic features are within the benign reference range, but the attack profile indicates systematic password guessing, which is consistent with the observed features. However, the absence of specific password details makes it difficult to determine the exact attack mechanism.",
+  "limitations": [
+   "The evidence does not provide specific details about the password guessing method or the exact credentials used, making it difficult to determine the exact attack mechanism.",
+   "The traffic features are within the benign reference range, but the classification as a brute force attack is based on the detector's prediction and the SHAP attribution, which may not fully capture the real-world cause of the traffic."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor and log suspicious activities related to password guessing and consider implementing multi-factor authentication to reduce the risk of unauthorized access.",
+  "case_id": "C093091"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16560,
+  "completion_tokens": 1206,
+  "seconds": 28.16,
+  "tool_seconds": 0.647
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

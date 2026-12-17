@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T231925-009888",
+ "case_id": "C170718",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) aligns with benign HTTPS traffic, as confirmed by Zeek documentation (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The duration (67.16s), packet counts (src_pkts=22, dst_pkts=26), and byte rates (src_bytes=2671, dst_bytes=4226) fall within the benign 5-95% percentile ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "SHAP analysis highlights that high bytes-per-packet (397.5) and payload bytes (2671) strongly support benign classification (E03.shap_bytes_per_src_pkt, E03.shap_src_bytes).",
+    "evidence_ids": [
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP/SSL traffic over port 443 is consistent with legitimate HTTPS communication, as evidenced by its prevalence in benign class profiles (E01.class_profile_proto, E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP contributions and model confidence (0.9651 benign score) exclude attack-like behaviors such as authentication failures or flooding (E02.prediction, E03.explanation).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests an attack mechanism (e.g., probe, flood, or brute-force attempts).",
+   "The connection state 'SF' could theoretically be misinterpreted as a partial attack (e.g., a probe attempt that failed), but the model and SHAP analysis strongly refute this (E02.score_bruteforce, E02.score_flood)."
+  ],
+  "uncertainty": "No missing evidence conflicts the benign assessment. The model\u2019s confidence (0.9651) and SHAP contributions are robust, though the low packet rate (0.3276 packets/sec) is an outlier in benign flows (E01.src_pkt_rate). This discrepancy alone does not invalidate benign classification, but it warrants further investigation if this is part of a larger traffic pattern.",
+  "limitations": [
+   "No HTTP transaction depth or file transfer data (E01.http_trans_depth, E01.files_total_bytes) was captured, but this does not affect the TLS/SSL classification."
+  ],
+  "recommended_response": "Monitor for repeated low-rate HTTPS connections from the same source, as this may indicate a legitimate but unusual use case (e.g., a slow, scheduled HTTPS sync). No immediate mitigation is required for this single flow.",
+  "case_id": "C170718"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14484,
+  "completion_tokens": 1200,
+  "seconds": 32.18,
+  "tool_seconds": 0.454
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

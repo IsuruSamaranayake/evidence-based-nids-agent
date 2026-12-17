@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T065453-c4b5e0",
+ "case_id": "C176131",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek detection and the model's prediction score of 0.9974 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), which is a common indicator of probe attacks, as supported by Zeek's Conn::Info and the model's attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet rates and IP byte counts that are significantly below the benign 5-95% range, further supporting the probe classification.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack targeting network services, as indicated by the Zeek detection, model prediction, and anomalous traffic characteristics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by unauthorized attempts to discover network services, which aligns with the observed traffic patterns and the model's classification.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-308#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model prediction score and Zeek detection strongly support the probe classification.",
+   "The traffic could be a legitimate network service discovery attempt, but the anomalous traffic patterns and connection state rejection are inconsistent with normal service discovery."
+  ],
+  "uncertainty": "The traffic is highly likely a probe attack, but the exact nature of the attack (e.g., specific service discovery method) cannot be determined with certainty. The evidence is strong but not conclusive in all aspects, particularly regarding the exact attack vector and target service. The Zeek detection and model prediction are robust, but the traffic patterns may not fully align with known probe attack signatures, leaving some ambiguity in the classification.",
+  "limitations": [
+   "The traffic patterns may not fully align with known probe attack signatures, leaving some ambiguity in the classification.",
+   "The exact nature of the attack (e.g., specific service discovery method) cannot be determined with certainty."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate probe attacks. Monitor for anomalous traffic patterns and connection states. Consider deploying additional network security measures to prevent unauthorized service discovery attempts.",
+  "case_id": "C176131"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24047,
+  "completion_tokens": 948,
+  "seconds": 31.89,
+  "tool_seconds": 0.855
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

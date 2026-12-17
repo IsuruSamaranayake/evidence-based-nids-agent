@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T221110-1d19e8",
+ "case_id": "C165933",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E04.CAPEC-486#p1"
+    ]
+   },
+   {
+    "statement": "The connection duration of 286.2 seconds exceeds the benign 95th percentile (0.2791s) and is indicative of sustained, high-volume traffic (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The flow exhibits an extremely high number of packets (126) and payload bytes (79,000) far surpassing benign reference values (median benign: 6 packets, 84 bytes) (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The absence of responder packets (`dst_pkts = 0`) and high packet rate (`src_pkt_rate = 0.4403`) strongly suggest an asymmetric flood attempt (E01.dst_pkts, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries overwhelm targets with high-volume UDP traffic to cause DoS (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "Zeek\u2019s `conn_state=",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce or probe activity could theoretically explain the traffic, but these typically involve shorter, interactive sessions (e.g., SSH login storms or SYN scans) rather than sustained volumetric flooding (E01.class_profile_service, E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the absence of responder traffic (`dst_pkts=0`) and the detector\u2019s high confidence (0.9961) reduce uncertainty. The model\u2019s SHAP contributions (E03.shap_duration, E03.shap_src_pkts) strongly support the flood classification, though real-world causality cannot be confirmed without further investigation.",
+  "limitations": [
+   "No direct evidence of malicious intent beyond volumetric traffic; SHAP values describe model attribution, not real-world cause (E03.explanation)."
+  ],
+  "recommended_response": "Isolate the source IP, monitor for sustained volumetric traffic, and investigate potential DoS attempts on the target service (port 22).",
+  "case_id": "C165933"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15022,
+  "completion_tokens": 1363,
+  "seconds": 33.92,
+  "tool_seconds": 0.453
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

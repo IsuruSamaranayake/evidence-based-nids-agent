@@ -1,0 +1,203 @@
+{
+ "investigation_id": "INV-20261213T165212-86f19c",
+ "case_id": "C040035",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 15,
+   "resolved": 15,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high src_pkt_rate of 24020.0 packets per second, which is above the benign 95th percentile, indicating potential malicious activity.",
+   "evidence_ids": [
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (Start-Stop), which is normal for a simple connection, but the traffic characteristics align with a brute-force attack, as evidenced by the high packet rates and low byte counts.",
+   "evidence_ids": [
+    "E01.class_profile_conn_state",
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high ratio of responder packets to originator packets (pkt_ratio_dst_src = 0.7059), which is consistent with a brute-force attack where the attacker is trying to guess passwords.",
+   "evidence_ids": [
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "pkt_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic has a high byte ratio of responder bytes to originator bytes (byte_ratio_dst_src = 0.6331), which is consistent with a brute-force attack where the attacker is trying to guess passwords.",
+   "evidence_ids": [
+    "E01.byte_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "byte_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the high packet rates, low byte counts, and the connection state SF, which aligns with the mechanism of brute-force password guessing.",
+   "evidence_ids": [
+    "E07.ATTACK-T1110#p1",
+    "E07.ATTACK-T1110.001#p1",
+    "E02.score_bruteforce",
+    "E03.shap_bytes_per_dst_pkt",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic characteristics, including the high src_pkt_rate and low dst_bytes, are within the benign 5-95% range but show deviations that are consistent with a brute-force attack, indicating potential malicious activity.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.duration",
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

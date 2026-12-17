@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T221004-6d6e92",
+ "case_id": "C173044",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection duration (3.048 seconds) and packet ratio (2:1) align with high-volume network traffic indicative of a flood attack, despite benign percentile ranges for both metrics being within acceptable bounds.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `hist_resp_d` (0) and `dst_ip_bytes` (312) as significant contributors to the flood classification, suggesting a pattern of one-sided or asymmetric traffic behavior.",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state `S1` (established but not terminated) and port 443 (common in DoS attacks targeting web services) are consistent with MITRE ATT&CK T1499.001 (Service Exhaustion Flood).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E04.ATTACK-T1499.002#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high packet volume, asymmetric packet ratio, and TCP-based connection\u2014suggests a denial-of-service (DoS) attack targeting a network service (e.g., web or DNS), likely exploiting resource exhaustion.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP contributions indicate the model\u2019s confidence in flood classification stems from features like `bytes_per_dst_pkt` (52.0) and `hist_resp_d` (0), which may imply an attacker\u2019s expectation of a response or a one-sided attack attempt.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign profile for TCP traffic (`proto=",
+   "` occurs in 0.5506 of benign flows) and port 443 (common in TLS handshakes) could mask benign activity, such as a TLS negotiation or a legitimate client initiating a connection without further interaction."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting benign probabilities for TCP/S1 traffic (0.5506) and the low margin between flood (0.5371) and benign (0.4626) predictions. The absence of HTTP activity (e.g., `is_GET_mthd=0`) and the lack of a definitive responder packet (`hist_resp_h` flag) weakens the certainty of a flood classification. Further investigation into whether the traffic was one-sided or expected to elicit a response is required.",
+  "limitations": [
+   "E01.http_trans_depth",
+   "E01.is_GET_mthd"
+  ],
+  "recommended_response": "Monitor the connection closely for signs of response or termination. If no further interaction occurs, escalate to investigate potential DoS activity. Consider cross-referencing with other network sensors or logs to confirm the nature of the traffic.",
+  "case_id": "C173044"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15032,
+  "completion_tokens": 1263,
+  "seconds": 33.13,
+  "tool_seconds": 0.474
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,106 @@
+{
+ "investigation_id": "INV-20261213T163537-49b2ba",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of brute force attack, as evidenced by the model prediction score of 0.9387 for the bruteforce class, supported by SHAP feature attributions for bytes_per_dst_pkt, hist_resp_r, and pkt_ratio_dst_src.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_r",
+     "E03.shap_pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Secure Forwarding), indicating a normal establishment and termination process, but the traffic shows characteristics consistent with brute force attack patterns, such as high packet ratios and responder bytes.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.byte_ratio_dst_src",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in terms of protocol and service, but the packet ratios and responder bytes deviate significantly from the benign range, indicating potential attack behavior.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of historical events and responder packets, which aligns with brute force attack patterns where adversaries repeatedly attempt login credentials.",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the model prediction and SHAP feature attributions, which show strong support for the bruteforce class. The high packet ratios and responder bytes deviate from the benign range, indicating potential attack behavior.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in terms of protocol and service, but the packet ratios and responder bytes deviate significantly from the benign range, indicating potential attack behavior.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it shows characteristics of benign traffic, but the high model prediction score for bruteforce and SHAP feature attributions strongly support the attack hypothesis."
+  ],
+  "uncertainty": "The assessment is uncertain due to the presence of benign traffic characteristics, but the model prediction and SHAP feature attributions provide strong evidence for a brute force attack. The traffic shows high packet ratios and responder bytes, which are typical of brute force attacks, but the exact nature of the attack is unclear due to the lack of additional evidence on the specific attack method or target system.",
+  "limitations": [
+   "The traffic shows characteristics of benign traffic, but the high model prediction score for bruteforce and SHAP feature attributions strongly support the attack hypothesis.",
+   "The traffic has a high number of historical events and responder packets, which aligns with brute force attack patterns, but the exact nature of the attack is unclear due to the lack of additional evidence on the specific attack method or target system."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor for high packet ratios and responder bytes, and consider deploying additional security measures such as rate limiting and account lockout policies.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46105,
+  "completion_tokens": 2862,
+  "seconds": 49.9,
+  "tool_seconds": 0.835
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

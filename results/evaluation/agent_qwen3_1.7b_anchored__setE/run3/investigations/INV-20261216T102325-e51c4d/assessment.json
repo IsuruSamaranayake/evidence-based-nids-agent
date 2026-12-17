@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T102325-e51c4d",
+ "case_id": "C094513",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe (score 0.9969) based on the detector's top class prediction, with conflicting evidence from Zeek and OWASP reports.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (rejected), and the traffic shows a high ratio of responder packets to originator packets, which is consistent with probe attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic has a low number of packets sent by the originator and a high number of packets sent by the responder, which aligns with the characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and Zeek's connection state rejection.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet ratios and low source packet rates, which are typical characteristics of probe attacks, and these findings are supported by the Zeek history flags and the detector's classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score from the detector and the Zeek connection state rejection strongly support a probe attack."
+  ],
+  "uncertainty": "The evidence is consistent with a probe attack, but the detector's margin threshold (0.9943) indicates a high confidence in the classification. However, the absence of clear evidence of a malicious intent or additional context makes the classification slightly uncertain.",
+  "limitations": [
+   "The traffic does not show any signs of malicious intent or payload data, which could indicate a false positive.",
+   "The Zeek connection state rejection is a strong indicator, but the absence of additional evidence makes the classification slightly uncertain."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the probe attack classification and the lack of clear evidence of malicious intent or additional context.",
+  "detector_check": "conflicting",
+  "case_id": "C094513"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24969,
+  "completion_tokens": 901,
+  "seconds": 30.75,
+  "tool_seconds": 0.629
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

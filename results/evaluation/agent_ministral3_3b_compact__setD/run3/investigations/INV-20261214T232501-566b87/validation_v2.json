@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T232501-566b87",
+ "case_id": "C120509",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 0,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'RSTR' (responder sent a RST) indicates an abrupt termination, which is atypical for benign TCP HTTP flows (only 0.0237 share in benign reference flows, E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The high packet rate (192 packets per second) exceeds the benign median (11.45 packets/sec) and is within the benign 5-95% range (0.1212\u20131182.0), but the combination of rapid GET requests and low response bytes (dst_bytes=0) suggests an aggressive attack pattern.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `is_GET_mthd=1` (HTTP GET request) and `src_ip_bytes=810` as strong contributors to the flood classification, with contributions of 0.0683 and 0.0346 respectively (E03.shap_is_GET_mthd, E03.shap_src_ip_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where an adversary sends a high volume of HTTP requests to overwhelm a server\u2019s resources (E04.ATTACK-T1499.002#p2).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The abrupt connection termination (`conn_state=",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

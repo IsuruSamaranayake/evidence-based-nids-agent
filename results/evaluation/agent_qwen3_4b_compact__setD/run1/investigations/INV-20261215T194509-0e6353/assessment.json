@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T194509-0e6353",
+ "case_id": "C076452",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.8395 (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (normal establishment and termination), consistent with rapid password-guessing attempts (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The source packet rate (22,090 packets/sec) exceeds the benign 95th percentile (11.45 packets/sec), indicating rapid credential attempts (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110 (brute force) where adversaries systematically guess passwords, as evidenced by high packet rates and connection state (E04.ATTACK-T1110#p1, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence supports flood, probe, or web attacks (E02.score_flood, E02.score_probe, E02.score_web)."
+  ],
+  "uncertainty": "No conflicting evidence; all features align with bruteforce mechanisms. Confidence: high (95%+).",
+  "limitations": [
+   "No direct evidence of password guessing (e.g., HTTP credentials)."
+  ],
+  "recommended_response": "Block the source IP and monitor for further credential attempts.",
+  "case_id": "C076452"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19992,
+  "completion_tokens": 3229,
+  "seconds": 66.32,
+  "tool_seconds": 0.453
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

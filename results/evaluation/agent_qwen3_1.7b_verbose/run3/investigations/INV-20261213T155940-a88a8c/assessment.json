@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261213T155940-a88a8c",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of RSTO (Connection established, originator aborted), which is a common indicator of flood attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high confidence prediction of flood (score 0.9824) from the Random Forest model, with supporting features including duration, bytes per destination packet, and source packet rate.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E06.shap_duration",
+     "E06.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the MITRE ATT&CK T1499.001 (OS Exhaustion Flood) attack mechanism, as evidenced by the high confidence prediction and the RSTO connection state.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a flood attack, as the model's prediction is 98.24% confident, and the features supporting the flood class are within the benign reference ranges.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with unusual characteristics, but the high confidence prediction and the RSTO connection state strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is highly confident in the prediction of a flood attack, but the absence of specific attack vectors or intent makes it difficult to definitively confirm the attack's intent. The traffic could be a benign reference flow with unusual characteristics, but the high confidence prediction and the RSTO connection state strongly suggest an attack.",
+  "limitations": [
+   "The evidence is insufficient to confirm the exact nature of the attack, such as the specific service or method used.",
+   "The traffic could be a benign reference flow with unusual characteristics, but the high confidence prediction and the RSTO connection state strongly suggest an attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to further analyze the traffic and confirm the attack's intent. Monitor for signs of OS exhaustion or service exhaustion.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23387,
+  "completion_tokens": 1055,
+  "seconds": 28.81,
+  "tool_seconds": 0.819
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

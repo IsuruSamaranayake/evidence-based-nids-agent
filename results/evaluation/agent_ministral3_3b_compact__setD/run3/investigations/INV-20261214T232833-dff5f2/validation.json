@@ -1,0 +1,181 @@
+{
+ "investigation_id": "INV-20261214T232833-dff5f2",
+ "case_id": "C020984",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 15,
+   "resolved": 15,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `RSTO` (originator aborted the connection) occurs in 0.0404 of benign reference flows but is highly indicative of a DoS/flood attack, where abrupt termination may occur to evade detection or simulate a failed connection.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-RSTO#p1",
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate (`src_pkt_rate = 3692.0`) exceeds the benign 95th percentile (11.45) by a factor of ~320, suggesting an extreme volume of packets consistent with a flood attack.",
+   "evidence_ids": [
+    "E01.src_pkt_rate",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "320"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low payload bytes (`src_bytes = 0`, `dst_bytes = 0`) are below the benign 5th percentile (5.7 and 9.6, respectively), typical of raw packet floods where minimal payloads are used to maximize volume.",
+   "evidence_ids": [
+    "E01.src_bytes",
+    "E01.dst_bytes",
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_bytes: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood) and T1498.001 (Direct Network Flood), where adversaries overwhelm network services with high-volume TCP traffic to cause a denial-of-service.",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.002#p1",
+    "E04.ATTACK-T1498.001#p1",
+    "E01.class_profile_dst_port",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The abrupt connection termination (`RSTO`) and absence of HTTP activity (no `GET` methods or file transfers) suggest the flood is likely a targeted, non-HTTP-based DoS attack rather than a web-based flood.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-RSTO#p1",
+    "E04.ATTACK-T1499.001#p1",
+    "E01.http_trans_depth",
+    "E01.is_GET_mthd"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

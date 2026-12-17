@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-20261214T234000-26c031",
+ "case_id": "C049393",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.3333,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `REJ` (rejected) is highly indicative of a port-scanning probe, where the attacker sends a packet expecting a rejection response (E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 1711 packets per second is far above the benign 95th percentile (11.45 packets/sec) and aligns with the rapid, bursty nature of scanning techniques (E01.src_pkt_rate, E02.score_probe).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The absence of payload bytes (`src_bytes = 0`, `dst_bytes = 0`) suggests empty or control packets typical of SYN probes rather than data transfer (E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The port `2288` is uncommon in benign traffic (0% share of benign flows) and aligns with potential probe targets for custom or less common services (E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic strongly resembles a **port-scanning probe** (CAPEC-300#p1), where an adversary attempts to determine open ports on a target system by sending rapid, empty packets and interpreting rejection responses.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high confidence prediction (`score_probe = 0.9973`) from the Random Forest classifier (E02.prediction) is supported by SHAP feature contributions, particularly `src_pkt_rate` and `conn_state_REJ` (E03.shap_src_pkt_rate, E03.shap_conn_state_REJ).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

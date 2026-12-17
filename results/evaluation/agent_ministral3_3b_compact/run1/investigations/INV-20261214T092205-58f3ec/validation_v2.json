@@ -1,0 +1,54 @@
+{
+ "investigation_id": "INV-20261214T092205-58f3ec",
+ "case_id": "C041792",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows but also aligns with common ports like 3478 used in VoIP/STUN services, often targeted in brute-force attacks (E01.benign_share_proto, E01.class_profile_proto).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' indicates a normal establishment and termination, which could be consistent with a single failed login attempt rather than a sustained brute-force session (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The presence of responder packets (`hist_resp_d`) and payload bytes (`dst_bytes`, `bytes_per_dst_pkt`) slightly supports the model\u2019s prediction of bruteforce, as these features are more common in attack-like traffic than benign flows (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt, E03.shap_dst_pk",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP activity (no `GET` requests or file transfers) excludes web-based brute-forcing, but the low packet/byte counts (2 packets, 80 bytes total) are within benign ranges for UDP traffic (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkts: called low/small but 'within benign 5-95% range'",
+     "dst_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

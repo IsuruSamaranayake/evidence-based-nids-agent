@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T213627-8a2a9c",
+ "case_id": "C124357",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP/SSL (E01.record, E01.benign_share_proto, E01.benign_share_service) and port 443, which is common for credential-based authentication attempts (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates a normal establishment and termination, but the high packet ratio (dst_pkts/src_pkts = 1.556, E01.pkt_ratio_dst_src) and payload bytes (dst_bytes = 3891, E01.dst_bytes) suggest repeated, non-trivial interactions typical of credential guessing attempts.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "Zeek history flags (E01.history_flags) include `hist_resp_r` and `hist_resp_d`, indicating a responder-side response consistent with a server validating incoming requests, which is common in brute-force attacks.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (bruteforce) and T1110.001 (password guessing), where adversaries systematically attempt credentials via repeated HTTP/SSL requests.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights features like `pkt_ratio_dst_src` (1.556) and `dst_bytes` (3891) as strong indicators of brute-force activity, despite benign percentile values for duration and packet counts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_pkt_ratio_dst_src",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No obvious authentication failure (e.g., HTTP error codes, E01.http_status_error=0) or account lockout events could indicate a benign retry mechanism, but the high packet/byte volume and responder-side interactions make this unlikely.",
+   "The low `src_pkt_rate` (32.9% percentile, E01.src_pkt_rate) could suggest sporadic activity, but the combination of high `dst_pkts` and `dst_bytes` (E01.dst_pkts, E01.dst_bytes) is more consistent with repeated, targeted attempts rather than a single benign interaction."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong SHAP contributions and detector prediction (0.9919 for bruteforce, E02.prediction). However, the absence of explicit authentication failures (e.g., HTTP errors) and benign percentile values for duration/packet rate could theoretically allow for benign retry logic, but this is inconsistent with the high packet/byte volume and responder-side interactions observed. The assessment is **highly confident** in the attack classification.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation does not confirm the *real-world* cause of the traffic, only the model\u2019s interpretation of features (E03.explanation).",
+   "No direct evidence of credential guessing (e.g., failed login attempts or account lockouts) is present, but this is not definitive for benign retry logic."
+  ],
+  "recommended_response": "Monitor for repeated credential attempts on the same endpoint. Implement rate-limiting or account lockout policies for suspicious activity. Conduct a forensic review to correlate with other logs (e.g., authentication failures, failed login attempts).",
+  "case_id": "C124357"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15435,
+  "completion_tokens": 1508,
+  "seconds": 35.66,
+  "tool_seconds": 0.484
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

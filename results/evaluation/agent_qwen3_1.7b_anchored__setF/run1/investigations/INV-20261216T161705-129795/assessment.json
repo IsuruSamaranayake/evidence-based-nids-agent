@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T161705-129795",
+ "case_id": "C036762",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web (score 0.9995) by the detector, with a significant margin of 0.9992, indicating a strong likelihood of an attack mechanism.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests (is_GET_mthd=1) and a high HTTP status error (http_status_error=1), which are typical characteristics of an HTTP flood attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio (pkt_ratio_dst_src=0.8421) and a high number of packets sent by the originator (src_pkts=18), which are consistent with an HTTP flood attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an HTTP flood attack, as evidenced by the high score for the web class (0.9995) and the presence of high HTTP GET and status error rates.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio and a high number of packets sent by the originator, which are typical characteristics of an HTTP flood attack, and the detector's top class is web, indicating a strong likelihood of an attack mechanism.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E01.src_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high score for the web class and the presence of high HTTP GET and status error rates strongly suggest an attack mechanism."
+  ],
+  "uncertainty": "The traffic shows a high score for the web class (0.9995) and a significant margin of 0.9992, indicating a strong likelihood of an attack mechanism. However, the evidence is limited to the detector's top class, and there is no direct evidence from other classes to confirm the attack. The traffic also shows a high packet ratio and a high number of packets sent by the originator, which are typical characteristics of an HTTP flood attack, but the evidence is not fully conclusive.",
+  "limitations": [
+   "The evidence is limited to the detector's top class, and there is no direct evidence from other classes to confirm the attack mechanism.",
+   "The traffic shows a high score for the web class, but the evidence is not fully conclusive."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically an HTTP flood attack, based on the detector's top class (web) and the presence of high HTTP GET and status error rates. The traffic shows a high packet ratio and a high number of packets sent by the originator, which are typical characteristics of an HTTP flood attack. The evidence is limited to the detector's top class, and there is no direct evidence from other classes to confirm the attack mechanism. The traffic is considered a high severity attack, and further analysis is recommended to confirm the attack mechanism and ensure no false positives are present.",
+  "detector_check": "conflicting",
+  "case_id": "C036762"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26144,
+  "completion_tokens": 1115,
+  "seconds": 33.8,
+  "tool_seconds": 1.215
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

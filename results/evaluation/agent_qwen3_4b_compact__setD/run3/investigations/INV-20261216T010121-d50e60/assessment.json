@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261216T010121-d50e60",
+ "case_id": "C165171",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C165171 has an HTTP service (E01.service) with a connection state of SF (E01.conn_state), which is normal establishment and termination per Zeek documentation (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts a web class with high confidence (E02.score_web=0.9996), but the flow exhibits HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) that are typical of legitimate web interactions (E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) are consistent with normal web traffic, not an attack, as the connection state is SF (E05.ZEEK-CONN-STATE-SF#p1) indicating a legitimate HTTP session.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high confidence in web class (E02.score_web=0.9996) may be due to the flow's characteristics matching the training data for web interactions (E01.class_profile_service), but the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates a benign session."
+  ],
+  "uncertainty": "The flow exhibits HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459), which are typical of legitimate web traffic, but the detector's prediction of web class (E02.score_web=0.9996) conflicts with the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) being normal. The assessment is 80% certain that this is a benign web session, but the detector's model may have misclassified legitimate traffic as an attack due to the training data composition. The decision is insufficient_evidence because the evidence does not conclusively rule out an attack mechanism (e.g., XSS) despite the connection state being normal (E05.ZEEK-CONN-STATE-SF#p1).",
+  "limitations": [
+   "The detector's model may have misclassified legitimate web traffic as an attack (E02.score_web=0.9996) due to the training data composition."
+  ],
+  "recommended_response": "Monitor the flow for further activity and validate the HTTP error status (E01.http_status_error=1) to ensure it is a legitimate web interaction (e.g., 404 error).",
+  "case_id": "C165171"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13899,
+  "completion_tokens": 3310,
+  "seconds": 56.73,
+  "tool_seconds": 0.39
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

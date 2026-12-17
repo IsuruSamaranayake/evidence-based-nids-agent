@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T085054-9a80c6",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C096842 exhibits UDP protocol with service \"-\" and connection state \"SF\" as documented in E01.record and E01.class_profile_service",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "Connection state \"SF\" (normal establishment) aligns with UDP scan behavior per CAPEC-308 for port probing activities",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E03.CAPEC-308#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches UDP scanning patterns (CAPEC-308) targeting port 3478, which is commonly used in SIP communications and vulnerable to UDP scans",
+    "evidence_ids": [
+     "E03.CAPEC-308#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows typically use specific services (e.g., HTTP on port 80) but service \"-\" is uncommon in benign traffic (0.3083 share) per class profiles"
+  ],
+  "uncertainty": "The flow's service \"-\" is less common in benign traffic (0.3083 share) but numeric features fall within benign ranges; however, UDP scan patterns (CAPEC-308) strongly indicate probe activity with high confidence",
+  "limitations": [
+   "No explicit HTTP traffic observed (http_trans_depth=0)"
+  ],
+  "recommended_response": "Block UDP traffic to port 3478 for probe mitigation",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17105,
+  "completion_tokens": 3550,
+  "seconds": 60.43,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

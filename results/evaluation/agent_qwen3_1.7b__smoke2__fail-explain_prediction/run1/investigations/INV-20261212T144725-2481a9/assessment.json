@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261212T144725-2481a9",
+ "case_id": "C123460",
+ "label": "smoke2",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high src_pkt_rate of 22270.0 packets per second, which is above the benign 95th percentile, indicating potential brute-force attack behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), consistent with brute-force attack patterns, and the destination port 8080 is a common target for brute-force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The intrusion detector predicts 'bruteforce' with a score of 0.6048, which aligns with the observed traffic characteristics and behavior.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the high src_pkt_rate, connection state 'SF', and destination port 8080, which are all typical characteristics of brute-force attacks.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including packet and byte counts, connection duration, and historical flags, are within the benign reference range, but the high src_pkt_rate and specific connection state indicate a potential attack.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web traffic with a high packet rate, but the specific connection state and destination port, along with the detector's prediction, strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively determine whether the traffic is an attack. While the detector's prediction and traffic characteristics suggest a potential attack, the absence of detailed explanation (due to unavailable evidence) prevents a conclusive determination.",
+  "limitations": [
+   "The evidence is insufficient to make a final assessment due to the lack of detailed explanation of the prediction (required evidence: 'explain_prediction' is unavailable)."
+  ],
+  "recommended_response": "Implement a detailed network flow analysis and log review to confirm the attack's nature and scope. Consider deploying additional intrusion detection systems to monitor for potential follow-on attacks.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 14,
+  "tool_calls": 7,
+  "prompt_tokens": 59010,
+  "completion_tokens": 2289,
+  "seconds": 712.34,
+  "tool_seconds": 0.268
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

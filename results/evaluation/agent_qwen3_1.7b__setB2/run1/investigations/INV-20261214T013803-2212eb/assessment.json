@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T013803-2212eb",
+ "case_id": "C139821",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state 'SHR' (Responder sent a SYN ACK followed by a FIN, never saw a SYN from the originator), which is consistent with brute-force attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SHR#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts 'bruteforce' with a high score (0.5308) and the SHAP explanation highlights features like `hist_resp_d` and `dst_bytes` that support this class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The observed service is 'web' (443 port), which is common in brute-force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic has a low number of packets (src_pkts=1, dst_pkts=2), which is typical for brute-force attempts.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as indicated by the detector's prediction and the SHAP explanation, which highlight specific features supporting the 'bruteforce' class.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The low packet count and specific connection state (SHR) further support the attack mechanism, as these are typical characteristics of brute-force attempts.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign if the connection state and packet count were not observed, but the detector's prediction and SHAP explanation strongly indicate an attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude the traffic is an attack (brute-force), but the detector's prediction is based on model confidence, not a calibrated probability. The SHAP explanation provides strong support for the 'bruteforce' class, making the conclusion highly certain.",
+  "limitations": [
+   "The detector's prediction is based on model confidence, not a calibrated probability of attack.",
+   "The SHAP explanation highlights features that support the 'bruteforce' class, but the model's confidence is high."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor the connection state and packet count for suspicious activity.",
+  "case_id": "C139821"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31237,
+  "completion_tokens": 1613,
+  "seconds": 38.94,
+  "tool_seconds": 1.214
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

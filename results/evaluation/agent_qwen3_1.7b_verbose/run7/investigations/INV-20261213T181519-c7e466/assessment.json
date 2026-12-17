@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261213T181519-c7e466",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class (0.6542) with a strong support from the dst_port (92) and bytes_per_src_pkt (40.0) features.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (rejected), which is a typical characteristic of flood attacks, and the history flags indicate a responder, further supporting the flood classification.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting the operating system, as evidenced by the high score for the flood class and the rejection of the connection state.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.score_flood",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The flood attack is further supported by the responder's history and the high byte ratio between the responder and originator, which are typical characteristics of such attacks.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E03.shap_byte_ratio_dst_src",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score for the flood class and the responder's history strongly suggest a legitimate flood attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a flood attack, but the exact nature of the attack (e.g., whether it is a targeted OS exhaustion or a general flood) is not fully clear. The high score for the flood class and the responder's history strongly support the classification, but the absence of additional evidence about the specific attack vector makes the assessment slightly uncertain.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific target or method of the attack.",
+   "The traffic is from a single source, which may limit the ability to determine the full scope of the attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor the responder's history and byte ratio for further analysis.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23297,
+  "completion_tokens": 1032,
+  "seconds": 29.42,
+  "tool_seconds": 0.86
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

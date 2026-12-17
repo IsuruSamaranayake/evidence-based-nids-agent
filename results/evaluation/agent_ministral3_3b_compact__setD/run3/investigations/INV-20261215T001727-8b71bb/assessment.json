@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261215T001727-8b71bb",
+ "case_id": "C056431",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over DNS (port 53) with a connection state of SF, which aligns with normal DNS query/response exchanges (E01.record, E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet ratio (0.5714) and payload metrics (42 originator bytes, 0 responder bytes) are consistent with typical benign DNS traffic, despite being below the median values for benign flows (E01.pkt_ratio_dst_src, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The SHAP contributions from features like `dst_port=53`, `conn_state_SF`, and `bytes_per_src_pkt` strongly support benign classification, despite low packet counts (6 originator packets) being within benign percentile ranges (E03.shap_dst_port, E03.shap_conn_state_SF, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_conn_state_SF",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic is consistent with normal DNS query/responses, likely representing a benign information-gathering activity (e.g., resolving domain names). The absence of repeated failed connections, excessive traffic, or scanning patterns rules out attack mechanisms like brute-force or DDoS",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential alternative could be a low-volume DNS query from a legitimate service, but the high confidence score (0.9993) and alignment with benign SHAP contributions strongly refute this as an attack."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the low packet counts (6 originator packets) and low payloads (42 bytes) could theoretically be misinterpreted as benign noise if not contextualized with other benign metrics. However, the detector\u2019s high confidence and SHAP contributions mitigate this uncertainty.",
+  "limitations": [
+   "No HTTP or application-layer details were captured (E01.http_trans_depth, E01.files_total_bytes), but DNS traffic alone is sufficient for this assessment."
+  ],
+  "recommended_response": "No immediate response required. Monitor for repeated or anomalous DNS activity to confirm benign status.",
+  "case_id": "C056431"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18157,
+  "completion_tokens": 1245,
+  "seconds": 35.34,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

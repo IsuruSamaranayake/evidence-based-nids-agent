@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T223356-59aa3c",
+ "case_id": "C177910",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP protocol (E01.record) and port 80 (E01.dst_port=80), which is common for HTTP traffic but the high payload volume (E01.src_bytes=1079486881) exceeds benign thresholds by a wide margin (E01.src_bytes benign percentile 100.0).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'RSTRH' (E01.record) indicates the responder sent a SYN ACK followed by a RST, with no SYN from the originator, which is rare in benign flows (E01.benign_share_conn_state=0.0012) and aligns with a DoS attempt (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The detector's SHAP analysis (E03.explanation) highlights that low packet counts (E01.src_pkts=4) combined with abnormally high bytes_per_src_pkt (E01.bytes_per_src_pkt=40.0) below the benign 5th percentile (E01.bytes_per_src_pkt benign percentile 1.5) strongly supports the flood classification.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic characteristics\u2014extremely high payload volume and TCP state 'RSTRH'\u2014are consistent with a **Service Exhaustion Flood** (T1499.002#p1) or **Direct Network Flood** (T1498.001#p1), where adversaries overwhelm network resources or OS capabilities.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The lack of HTTP transaction depth (E01.http_trans_depth=0) and benign HTTP status codes (E01.http_status_error=0) suggest the traffic may be targeting the OS/network stack rather than a web service, reinforcing the likelihood of a DoS attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.http_trans_depth",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign probability score is negligible (E02.score_benign=0.0001), but the **RSTRH state alone** could theoretically indicate a benign timeout or misbehaving client (E05.ZEEK-CONN-STATE-RSTRH#p1). However, the combination of high payload volume and atypical traffic patterns makes this explanation",
+   "unlikely."
+  ],
+  "uncertainty": "The assessment is **highly confident** (detector score 0.9997) due to strong evidence from SHAP contributions, traffic volume anomalies, and connection state. However, the **RSTRH state** could theoretically reflect benign conditions if the connection was malformed or terminated unexpectedly. No critical gaps in evidence exist, but further context (e.g., server-side logs) would strengthen the conclusion.",
+  "limitations": [
+   "No direct evidence of adversary intent or malicious payloads (e.g., crafted packets, exploits)."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on the target service to mitigate potential DoS impacts. Monitor for repeated or escalated flood attempts and investigate server-side logs for resource exhaustion indicators.",
+  "case_id": "C177910"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11904,
+  "completion_tokens": 1621,
+  "seconds": 34.39,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

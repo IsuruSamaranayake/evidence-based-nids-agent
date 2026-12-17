@@ -1,0 +1,183 @@
+{
+ "investigation_id": "INV-20261216T132642-53ad13",
+ "case_id": "C020581",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 18,
+   "resolved": 18,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's top class prediction with a score of 0.6287, which is significantly above the benign score of 0.2728, and the model's attribution analysis highlights specific features supporting this classification",
+   "evidence_ids": [
+    "E02.score_bruteforce",
+    "E02.score_web",
+    "E02.score_flood",
+    "E02.score_probe"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.2728"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 22270.0) and a low responder packet ratio (pkt_ratio_dst_src = 0.7059), which are typical characteristics of brute force attacks targeting web services",
+   "evidence_ids": [
+    "E01.src_pkt_rate",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state is SF, which is consistent with the detector's top class prediction, and the traffic exhibits normal behavior in terms of packet sizes and durations, which are within the benign 5-95% range",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E01.duration",
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is likely a brute force attack targeting a web service, as indicated by the detector's top class prediction and the model's attribution analysis, which highlights specific features such as high src_pkt_rate and low responder packet ratio",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E02.prediction",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_bytes_per_dst_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high rate of packets sent by the originator and a low responder packet ratio, which are typical characteristics of brute force attacks targeting web services, and the Zeek connection state is SF, which is consistent with the detector's top class prediction",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E01.src_pkt_rate",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

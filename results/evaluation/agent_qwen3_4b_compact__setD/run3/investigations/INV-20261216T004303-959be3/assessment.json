@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261216T004303-959be3",
+ "case_id": "C030875",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C030875 exhibits a connection state REJ (rejected) as documented by E05.ZEEK-CONN-STATE-REJ#p1, indicating a connection attempt was rejected by the target.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The flow uses a non-standard destination port 50800 (E01.class_profile_dst_port) which aligns with probe behavior as seen in MITRE CAPEC-300 port scanning techniques.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches MITRE CAPEC-300 (port scanning) where adversaries probe open ports, with the REJ state confirming rejected attempts (E04.CAPEC-300#p1, E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ states (0.0004 share) and use standard ports (e.g., 53, 443), making this highly atypical for normal traffic."
+  ],
+  "uncertainty": "No conflicting evidence; the REJ state and non-standard port are consistent with probe attacks per MITRE CAPEC-300. Confidence: high (99.71% model score).",
+  "limitations": [
+   "The flow lacks HTTP traffic (http_trans_depth=0), which could indicate a non-HTTP probe (e.g., UDP scan)."
+  ],
+  "recommended_response": "Block port 50800 and monitor for additional scan attempts.",
+  "case_id": "C030875"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27129,
+  "completion_tokens": 5016,
+  "seconds": 82.26,
+  "tool_seconds": 0.396
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

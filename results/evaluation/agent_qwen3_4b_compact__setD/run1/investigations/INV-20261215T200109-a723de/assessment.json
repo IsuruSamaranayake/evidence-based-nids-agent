@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T200109-a723de",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ occurs in 0.0004% of benign reference flows and is a strong indicator of probe activity as per E01.class_profile_conn_state and E01.conn_state=\"REJ\" evidence.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 8583 is associated with 5G O-RAN infrastructure and aligns with probe behavior as documented in MITRE CAPEC-300 and T1046 evidence.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 port scanning behavior where the connection is rejected (REJ) after rapid probe attempts, supported by E03.shap_conn_state_REJ and E04.CAPEC-300#p1.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service field being '-' may indicate a generic connection without specific service identification, but this is consistent with probe behavior in 5G O-RAN environments."
+  ],
+  "uncertainty": "No conflicting evidence found; the REJ state and high packet rate are highly specific to probe activity as per the detector and security knowledge. Confidence level: high (99.74% model score).",
+  "limitations": [
+   "The service field '-' could be interpreted as a generic connection, but the port 8583 and REJ state strongly indicate probe activity."
+  ],
+  "recommended_response": "Block port 8583 for 5G O-RAN infrastructure and monitor for additional probe attempts.",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13304,
+  "completion_tokens": 2861,
+  "seconds": 59.3,
+  "tool_seconds": 0.433
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T091804-8c88a9",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' (E01.record, E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, which is atypical for benign traffic (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1830 packets per second (E01.src_pkt_rate) exceeds the 95th percentile of benign flows (E01.src_pkt_rate) by a significant margin.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The use of port 92 (E01.dst_port) is non-standard and aligns with common DoS attack targets (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The detector's SHAP analysis (E03.shap_dst_port, E03.shap_bytes_per_src_pkt) strongly supports the classification of this flow as a flood attack, with contributions from port 92 and low payload bytes per packet.",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern is consistent with a **Service Exhaustion Flood** (E04.ATTACK-T1499.002#p1) targeting a non-standard port (92), which is often exploited in DoS attacks to overwhelm network resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The high packet rate and rejected connection state (E01.src_pkt_rate, E05.ZEEK-CONN-STATE-REJ#p1) suggest a **Direct Network Flood** (E04.ATTACK-T1498.001#p1) aimed at exhausting the target\u2019s bandwidth or processing capacity.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet/byte counts (E01.src_pkts, E01.src_bytes) and benign median values for other metrics could theoretically suggest benign activity, but the extreme packet rate and non-standard port strongly override this."
+  ],
+  "uncertainty": "The assessment is **highly confident** (detector score 0.6542 for flood) due to the clear alignment of the traffic pattern with known flood attack characteristics. However, the absence of additional context (e.g., attacker intent or response behavior) does not introduce significant ambiguity.",
+  "limitations": [
+   "The model\u2019s SHAP explanation does not confirm the *real-world* cause of the traffic but rather the model\u2019s learned patterns. No additional metadata (e.g., IP reputation, geolocation) is available to validate the attack\u2019s legitimacy."
+  ],
+  "recommended_response": "Monitor the target port (92) for sustained or escalated traffic. Investigate whether this is part of a larger DoS campaign or a targeted probe. Consider implementing rate-limiting or traffic shaping rules to mitigate potential service exhaustion.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15019,
+  "completion_tokens": 1392,
+  "seconds": 34.22,
+  "tool_seconds": 0.647
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,191 @@
+{
+ "investigation_id": "INV-20261214T221320-1331d5",
+ "case_id": "C141509",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T221320-1331d5-T04",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    },
+    {
+     "call_id": "INV-20261214T221320-1331d5-T06",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 12,
+   "resolved": 12,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.4
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP over DNS (service=53), which occurs in 43.69% of benign reference flows (E01.benign_share_service).",
+   "evidence_ids": [
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "53",
+    "43.69%"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated), matching 71.75% of benign flows (E01.benign_share_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic exhibits minimal packet/byte counts (1 packet each side, 101\u2013159 payload bytes), well within benign 5\u201395% ranges (E01.src_pkts, E01.dst_bytes, E01.src_bytes).",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_bytes",
+    "E01.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "95%"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called low/small but evidence says 'within benign 5-95% range'",
+    "src_bytes: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The low packet/byte volume and SF state align with benign DNS queries, not attack patterns like brute-force or flooding (E01.class_profile_proto, E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E05.ZEEK-CONN-STATE-REJ#p1",
+    "E01.class_profile_proto",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis (e.g., `dst_bytes=159`, `byte_ratio_dst_src=1.438`) strongly supports benign classification (E03.shap_dst_bytes, E03.shap_byte_ratio_dst_src).",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-S1#p1",
+    "E03.shap_dst_bytes",
+    "E03.shap_byte_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

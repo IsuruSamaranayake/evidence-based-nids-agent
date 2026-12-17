@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T204052-2883c7",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol with DNS service on port 5353, which is observed in 0.4369 of benign flows and 0.021 of training flows for the benign class (E01.record, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, which occurs in 0.0862 of benign flows and 0.0471 of bruteforce flows (E01.record, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with normal DNS communication as S0 connection state and UDP protocol are common in benign DNS traffic (E01.benign_share_conn_state, E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low probability of port 5353 in training flows (0.021) may indicate a non-standard DNS port, but the connection state and protocol are consistent with benign traffic."
+  ],
+  "uncertainty": "The connection state S0 is observed in both benign and bruteforce flows, but the detector's high confidence (0.9549) and the absence of malicious indicators confirm benign activity (E02.prediction).",
+  "limitations": [
+   "No security knowledge was retrieved for the predicted class (benign) due to tool unavailability (E02.prediction)."
+  ],
+  "recommended_response": "No action required; this is a benign DNS connection.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 24593,
+  "completion_tokens": 4186,
+  "seconds": 87.61,
+  "tool_seconds": 0.055
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

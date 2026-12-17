@@ -1,0 +1,54 @@
+{
+ "investigation_id": "INV-20261213T160009-8c6c20",
+ "case_id": "C213731",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The observed traffic exhibits a high packet rate (src_pkt_rate = 150.6 pkts/s) and a responder with zero bytes sent (dst_bytes = 0), consistent with a flood attack.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is RSTR (Zeek Conn::Info: conn_state RSTR), indicating the responder sent a RST, which is a common characteristic of flood attacks.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTR'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with the MITRE ATT&CK T1499.002 (Service Exhaustion Flood) attack mechanism, where an attacker sends a large number of HTTP requests to overwhelm a web server, leading to resource depletion.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic characteristics, including the high packet rate, responder with zero bytes sent, and connection state RSTR, are consistent with the behavior of a flood attack, as predicted by the Random Forest model.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['RSTR'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

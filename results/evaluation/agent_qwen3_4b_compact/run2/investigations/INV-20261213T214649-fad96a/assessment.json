@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T214649-fad96a",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' occurs in 71.75% of benign flows but 88.29% of bruteforce flows, as per E01.class_profile_conn_state and E01.benign_share_conn_state.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with a score of 0.3972, but the next highest score is for flood at 0.3142, as per E02.score_benign and E02.score_flood.",
+    "evidence_ids": [
+     "E02.score_benign",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate (24300 packets per second) is unusual for benign traffic, as it exceeds the 95th percentile of benign flows (1182 packets per second), indicating potential for a brute force attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could be due to a legitimate high-traffic application, but the detector's low confidence in benign classification suggests it may be a false positive."
+  ],
+  "uncertainty": "The detector's prediction is not fully explained due to unavailable explain_prediction and retrieve_security_knowledge tools, making it impossible to confirm if the high packet rate is malicious or benign. Confidence is low (50%).",
+  "limitations": [
+   "The required tools for explanation were not called, so the security interpretation is speculative."
+  ],
+  "recommended_response": "Run explain_prediction and retrieve_security_knowledge for connection_state to determine the cause of the high packet rate.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 19318,
+  "completion_tokens": 4509,
+  "seconds": 89.82,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

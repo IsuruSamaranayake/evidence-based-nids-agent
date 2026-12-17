@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T212214-f6e7b3",
+ "case_id": "C095592",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as detected by the classifier with a score of 0.9996, which is significantly above the benign score of 0.0003, indicating a strong likelihood of malicious intent.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and an error status, which are typical characteristics of a web attack, as supported by the Zeek connection state and the classifier's prediction.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic has a high rate of packets sent by the originator and a significant number of bytes sent, which aligns with the behavior of a web attack, as indicated by the classifier's prediction and the SHAP attribution features.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, specifically a service exhaustion flood, as indicated by the classifier's prediction and the SHAP attribution features, which highlight the attack's characteristics such as high HTTP GET requests and error status.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E05.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic's behavior, including the high packet rate and the presence of HTTP error status, is indicative of a targeted attack aimed at overwhelming a web server, which is a common tactic in service exhaustion attacks.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499#p7",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the classifier's high score and the SHAP attribution strongly support a web attack."
+  ],
+  "uncertainty": "The evidence is consistent with a web attack, but the classifier's margin is extremely high (0.9993), indicating a very strong confidence in the prediction. However, the evidence does not provide direct proof of the attack's origin or the specific method used, making the assessment highly confident in the classification as an attack.",
+  "limitations": [
+   "The evidence does not provide direct proof of the attack's origin or the specific method used, but the classifier's high score and the SHAP attribution strongly support the classification as an attack."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a service exhaustion flood, based on the classifier's prediction and the SHAP attribution features. The evidence is consistent with this classification, and the margin is extremely high, indicating a very strong confidence in the prediction. However, the evidence does not provide direct proof of the attack's origin or the specific method used, but the classifier's high score and the SHAP attribution strongly support the classification as an attack. A human review is recommended to confirm the attack's specifics and origin if further investigation is needed.",
+  "detector_check": "conflicting",
+  "case_id": "C095592"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26038,
+  "completion_tokens": 1034,
+  "seconds": 32.68,
+  "tool_seconds": 1.191
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

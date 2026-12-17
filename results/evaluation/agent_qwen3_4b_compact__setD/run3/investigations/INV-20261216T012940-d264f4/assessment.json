@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261216T012940-d264f4",
+ "case_id": "C113348",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state S0 (no reply) observed in UDP traffic with duration 292.6 seconds and source bytes 84584 aligns with flood characteristics per E05.ZEEK-CONN-STATE-S0#p1 and E01.src_bytes.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector's flood prediction (score 0.9961) is supported by SHAP contributions from duration (292.6), source packets (128), and source IP bytes (84584) per E03.shap_duration, E03.shap_src_pkts, and E03.shap_src_ip_bytes.",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) mechanisms where high-volume UDP traffic overwhelms resources without replies, supported by E04.ATTACK-T1498.001#p1 and E04.CAPEC-486#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows typically have short durations (median 0.2791s), low source bytes (median 84), and no S0 state (E01.duration, E01.src_bytes, E05.ZEEK-CONN-STATE-S0#p1)"
+  ],
+  "uncertainty": "No conflicting evidence; all features align with flood mechanisms (S0 state, high volume, no response). Confidence: 99.9% (based on detector score and SHAP contributions).",
+  "limitations": [
+   "No direct response from target (S0 state) confirms flood behavior without additional context"
+  ],
+  "recommended_response": "Block UDP traffic to port 22 (common in flood attacks) and monitor for sustained high-volume traffic patterns.",
+  "case_id": "C113348"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13923,
+  "completion_tokens": 2730,
+  "seconds": 49.49,
+  "tool_seconds": 0.391
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

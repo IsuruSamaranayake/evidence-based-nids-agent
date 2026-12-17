@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261214T071933-4b67d4",
+ "case_id": "C039538",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of packets sent by the originator (src_pkts=2) and a significant share of benign reference flows (class_profile_proto=0.5506, class_profile_service=-, class_profile_conn_state=0.028). This suggests potential malicious activity.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (16.41 s) is significantly higher than the benign median (0.2791 s), and the traffic shows a high packet rate (src_pkt_rate=0.1218 s\u207b\u00b9), which is outside the normal range for benign traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic is classified as flood by the prediction model (score=0.6758) and supported by SHAP attribution features (duration, src_pkt_rate, and service_-), indicating a potential denial-of-service (DoS) attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic shows a high number of packets sent by the originator (src_pkts=2) and a high packet rate (src_pkt_rate=0.1218 s\u207b\u00b9), which aligns with the characteristics of a flood attack as observed in the explanation features.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack, as indicated by the prediction model (score=0.6758) and SHAP attribution features (duration, src_pkt_rate, and service_-). This suggests the traffic is being used to overwhelm a target system.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high packet rate and a significant share of benign reference flows, which may indicate that the traffic is being used to exploit a vulnerability in the target system, as seen in the class_profile_proto and class_profile_service values.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T095206-a09165",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' occurs in a share of 0.0561 of training flows for the flood class, despite being rare in benign flows (0.0004), indicating a plausible flood mechanism.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1830 packets per second exceeds the benign 95th percentile (1182.0 packets/sec), strongly suggesting a bursty, high-volume traffic pattern typical of a flood attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The low packet depth (2 packets total) and zero payload bytes align with a rapid, bursty flood attack rather than a sustained or normal service interaction.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern, characterized by an extreme packet rate and bursty nature, is consistent with a denial-of-service (DoS) flood attack targeting network resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'REJ' and low packet volume could also be indicative of a probe attack, such as a SYN flood, but the extreme packet rate and SHAP contributions strongly favor flood classification."
+  ],
+  "uncertainty": "The decision leans heavily toward flood due to the high packet rate and SHAP contributions, but the connection state 'REJ' and low packet volume could also align with a probe. Additional context on the target service or attack vector would improve certainty. The model\u2019s prediction confidence (0.6542) is high, but real-world causality remains ambiguous without deeper analysis of the attack mechanism.",
+  "limitations": [
+   "The absence of HTTP activity or authentication rules out web-based probes, but the burstiness and packet rate are more characteristic of OS/network service exhaustion floods."
+  ],
+  "recommended_response": "Monitor the target system for signs of resource exhaustion or service degradation. Investigate whether the traffic is part of a broader DoS campaign or a targeted flood attack. Consider deploying rate-limiting or traffic shaping to mitigate potential impact.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15188,
+  "completion_tokens": 1325,
+  "seconds": 33.52,
+  "tool_seconds": 0.623
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

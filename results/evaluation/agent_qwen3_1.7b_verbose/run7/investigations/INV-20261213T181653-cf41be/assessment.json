@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261213T181653-cf41be",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP protocol, destination port 5351, and a short connection duration, consistent with brute force attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, and the service is unknown, which aligns with the predicted 'bruteforce' class.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the prediction model and the lack of signs of web application vulnerabilities.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP-related features and the low probability of web class traffic supports the 'bruteforce' classification.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the model's confidence in 'bruteforce' is high.",
+   "The connection state and service being unknown may indicate a legitimate activity, but the pattern of traffic is suspicious."
+  ],
+  "uncertainty": "The evidence is sufficient to support the 'bruteforce' classification, but the lack of clear web application indicators makes it difficult to rule out other possibilities. The model's confidence in 'bruteforce' is high, but the absence of additional evidence could lead to a false positive.",
+  "limitations": [
+   "The traffic is UDP-based, which is not typical of web application attacks.",
+   "The service is unknown, which could be a red herring or a legitimate activity."
+  ],
+  "recommended_response": "Monitor the traffic for any changes or additional patterns. If the traffic continues, further analysis is needed to confirm the attack.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22824,
+  "completion_tokens": 1021,
+  "seconds": 29.57,
+  "tool_seconds": 0.483
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

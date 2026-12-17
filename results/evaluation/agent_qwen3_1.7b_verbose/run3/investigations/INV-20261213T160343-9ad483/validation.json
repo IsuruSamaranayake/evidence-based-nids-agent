@@ -1,0 +1,203 @@
+{
+ "investigation_id": "INV-20261213T160343-9ad483",
+ "case_id": "C043590",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 13,
+   "resolved": 13,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high level of service exhaustion, with the destination port 443 being frequently targeted, and the connection state is established (S1) with a high probability of being part of a flood attack.",
+   "evidence_ids": [
+    "E01.class_profile_dst_port",
+    "E01.class_profile_conn_state",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts=4) and a low rate of packets sent by the originator (src_pkts=2), which is consistent with a flood attack targeting the destination service (443).",
+   "evidence_ids": [
+    "E01.dst_pkts",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high byte ratio between the responder and originator (byte_ratio_dst_src=1.981), which is a strong indicator of a flood attack targeting the destination service (443).",
+   "evidence_ids": [
+    "E01.byte_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "byte_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic shows a high probability of being classified as a flood attack (score=0.5181) by the prediction model, which is consistent with the observed behavior of the traffic.",
+   "evidence_ids": [
+    "E02.score_flood"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack targeting the web service (443) on the destination endpoint, as evidenced by the high byte ratio, high packet rate, and high probability of being classified as a flood attack.",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E04.ATTACK-T1499.002#p1",
+    "E02.score_flood"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high level of service exhaustion, with the destination port 443 being frequently targeted, and the connection state is established (S1) with a high probability of being part of a flood attack.",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E01.class_profile_dst_port",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

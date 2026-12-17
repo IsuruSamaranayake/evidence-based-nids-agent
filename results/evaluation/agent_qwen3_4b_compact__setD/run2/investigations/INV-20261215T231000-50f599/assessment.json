@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T231000-50f599",
+ "case_id": "C215441",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.61% confidence (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "Connection state S0 (no reply) aligns with flood attacks (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "High source bytes (79,000) exceed benign 95th percentile (15,000) (E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE T1498.001 (direct network flood) and CAPEC-486 (UDP flood) where high-volume UDP traffic overwhelms bandwidth (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port 22 (SSH) is typically TCP, but UDP floods can target SSH (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence\u2014dst_pkts=0 matches S0's 'no reply' behavior (E01.dst_pkts, E05.ZEEK-CONN-STATE-S0#p1). High confidence in flood classification (99.61% score).",
+  "limitations": [
+   "Port 22 is unusual for UDP floods (typically TCP), but training data shows 15.08% share for flood (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block UDP port 22 traffic to prevent resource exhaustion.",
+  "case_id": "C215441"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18532,
+  "completion_tokens": 3142,
+  "seconds": 70.11,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

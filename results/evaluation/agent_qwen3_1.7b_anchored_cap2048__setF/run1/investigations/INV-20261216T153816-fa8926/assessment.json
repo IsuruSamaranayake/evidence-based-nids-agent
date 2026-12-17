@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261216T153816-fa8926",
+ "case_id": "C037976",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9971, which is significantly above the margin threshold of 0.995.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a strong correlation with probe attacks, as indicated by the SHAP attribution model, which highlights multiple features supporting the probe class.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d",
+     "E03.shap_duration",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as it matches the detector's top class with high confidence, and the SHAP attribution model supports this classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by a high packet ratio and specific connection states, which are consistent with the observed traffic patterns.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high detector score and SHAP attribution strongly support the probe attack classification.",
+   "The traffic could be a legitimate probe for network discovery, but the high score and specific connection states make it unlikely to be a benign activity."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the detector's top class score is significantly above the margin threshold. However, the evidence is limited to network traffic patterns and the detector's classification, which may not capture all possible attack vectors. The SHAP attribution model provides strong support for the probe class, but further analysis is needed to confirm the attack's nature and potential impact.",
+  "limitations": [
+   "The evidence is limited to network traffic patterns and the detector's classification, which may not capture all possible attack vectors.",
+   "The SHAP attribution model provides strong support for the probe class, but further analysis is needed to confirm the attack's nature and potential impact."
+  ],
+  "recommended_response": "Human review is recommended to confirm the attack's nature and potential impact, as the evidence is limited and the detector's classification is highly confident in the probe attack class.",
+  "detector_check": "conflicting",
+  "case_id": "C037976"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25522,
+  "completion_tokens": 902,
+  "seconds": 31.75,
+  "tool_seconds": 1.197
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

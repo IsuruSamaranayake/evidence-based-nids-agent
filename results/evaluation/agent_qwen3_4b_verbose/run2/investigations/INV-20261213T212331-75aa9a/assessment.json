@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T212331-75aa9a",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C161876 exhibits UDP traffic with conn_state S0 (no reply) and dst_port 5351, as evidenced by E01.record and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The model predicts bruteforce with a score of 0.5645, supported by SHAP contributions from src_ip_bytes (140), dst_port (5351), and duration (1.3e-05), as evidenced by E02.prediction and E03.shap_src_ip_bytes.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords iteratively, as evidenced by E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short duration (13 microseconds) and UDP protocol suggest a probe or flood rather than traditional password guessing, but the model's SHAP contributions indicate a high likelihood of bruteforce attempts."
+  ],
+  "uncertainty": "The connection state S0 (no reply) is consistent with UDP, which is stateless, but MITRE T1110 typically involves interactive sessions (TCP). The evidence shows a single flow with no replies, which may not fully align with password guessing mechanisms. Confidence: high (model score 0.5645 > 0.5).",
+  "limitations": [
+   "The flow duration is extremely short (13 microseconds), which is atypical for password guessing attacks that usually involve multiple interactions."
+  ],
+  "recommended_response": "Block UDP traffic to port 5351 and monitor for subsequent connection attempts to prevent potential password guessing attacks.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 21579,
+  "completion_tokens": 4259,
+  "seconds": 89.34,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "investigation_id": "INV-20261216T170532-0270d3",
+ "case_id": "C207686",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 15,
+   "resolved": 15,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 4,
+   "unsupported_claim_rate": 0.8
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high score for the flood class (0.9994) as predicted by the detector, with the detector's top class being flood, indicating a potential attack.",
+   "evidence_ids": [
+    "E02.prediction"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the responder sending a large number of packets (4) and a large number of bytes (1294445792) in a short duration, which is consistent with a flood attack.",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.dst_pkts",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state is RSTRH, indicating a responder sent a SYN ACK followed by a RST, which is a typical behavior in a flood attack.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-RSTRH#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack, as evidenced by the high score for the flood class and the responder's behavior, which is a common characteristic of such attacks.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-RSTRH#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E02.prediction",
+    "E01.duration",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the responder sending a large number of packets and bytes, which is consistent with a flood attack.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-RSTRH#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E01.duration",
+    "E01.dst_pkts",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

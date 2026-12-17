@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261216T195648-83648e",
+ "case_id": "C097695",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal HTTP behavior with a high probability of being classified as web (score 0.9996) by the detector, despite the benign reference flows having a much lower probability (score 0.0003).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio (0.75) from responder to originator, with a significant number of packets sent (7 src, 6 dst), and a high payload size (142 src bytes, 686 dst bytes), all within the normal 5-95% range of benign traffic.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic includes a high HTTP status error (1) and a high file transfer (1), which are strong indicators of a web attack, as these features are strongly associated with the web class in the detector's model.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is likely a web attack due to the high probability assigned to the web class (score 0.9996) by the detector, despite the benign reference flows having a much lower probability (score 0.0003).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The high HTTP status error and file transfer features strongly support the classification of this traffic as a web attack, as these are common indicators of web-based attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with a high probability of being classified as web due to the high packet ratio and high payload size, but this is not supported by the evidence.",
+   "The traffic could be a web attack with a high probability of being classified as web due to the high HTTP status error and file transfer features, but this is supported by the evidence."
+  ],
+  "uncertainty": "The evidence is consistent with the detector's classification of the traffic as a web attack, but there is no direct evidence to confirm whether the traffic is a web attack or a benign reference flow. The high probability of the web class (0.9996) and the high HTTP status error and file transfer features strongly support the classification as a web attack, but the evidence is not conclusive.",
+  "limitations": [
+   "The evidence does not provide direct evidence of the attack mechanism, only the classification probability and features.",
+   "The evidence does not provide direct evidence of the attack vector or the specific type of web attack."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a web attack, based on the high probability assigned to the web class by the detector. The evidence is consistent with this classification, and there is no direct evidence to confirm whether the traffic is a web attack or a benign reference flow. Further analysis is recommended to confirm the attack mechanism and vector.",
+  "detector_check": "consistent",
+  "case_id": "C097695"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25487,
+  "completion_tokens": 1121,
+  "seconds": 33.18,
+  "tool_seconds": 1.194
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

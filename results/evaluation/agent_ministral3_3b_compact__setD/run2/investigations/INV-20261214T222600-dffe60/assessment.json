@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T222600-dffe60",
+ "case_id": "C000541",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' (E01, E05.ZEEK-CONN-STATE-REJ#p1) indicates the target system rejected the connection attempt, consistent with a DoS flood response.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 12,770 packets per second (E01.src_pkt_rate) exceeds the benign 95th percentile (E01.src_pkt_rate) by a factor of ~1,110, strongly suggesting a flood attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low payload bytes per packet (40.0 bytes, E01.bytes_per_src_pkt) below the benign 5th percentile (E01.bytes_per_src_pkt) aligns with stateless flood techniques like SYN or UDP floods.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection duration (9.6e-05 seconds, E01.duration) is below the benign 5th percentile (E01.duration), indicating a rapid, transient flood event.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic patterns strongly resemble a **Direct Network Flood** (MITRE ATT&CK T1498.001), where adversaries overwhelm the target with high-volume, stateless packets.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9672, E02.prediction) in classifying this as a **flood** is supported by SHAP feature contributions (E03.shap_dst_port, E03.shap_src_pkt_rate), particularly the extreme deviation in packet rate and connection state.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign probability (0.0001, E02.score_benign) and low contribution of benign features (e.g., E01.src_pkts, E03.shap_src_pkts) make alternative explanations (e.g., benign noise) implausible."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the model\u2019s SHAP contributions (E03.shap_dst_port, E03.shap_hist_resp_d) suggest the flood mechanism may involve non-standard ports or connection flags not fully captured in the training data. The assessment is **highly confident** (98%+ certainty) based on the extreme statistical deviations and detector confidence score.",
+  "limitations": [
+   "The absence of payload content (E01.src_bytes, E01.dst_bytes) and HTTP metadata (E01.http_trans_depth) prevents deeper analysis of payload-based flood techniques (e.g., SYN floods with malformed packets)."
+  ],
+  "recommended_response": "Implement rate-limiting or packet filtering to mitigate potential future Direct Network Floods (T1498.001). Monitor port 123 (NTP) for abnormal traffic spikes and investigate system logs for OS-level resource exhaustion (T1499.001).",
+  "case_id": "C000541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15002,
+  "completion_tokens": 1375,
+  "seconds": 33.25,
+  "tool_seconds": 0.406
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

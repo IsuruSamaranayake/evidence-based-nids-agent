@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T104139-167b01",
+ "case_id": "C214350",
+ "label": "diagnostic",
+ "config": "agent_ministral3_3b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' indicates a single, established TCP connection typical of a failed login attempt or a short credential-guessing session.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low payload bytes (23/76) and short duration (3.47 seconds) suggest rapid, possibly repeated interactions, though not sufficient to confirm a full brute-force campaign.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The service 'ftp' on port 21 is rare in benign flows (0% share) and aligns with common brute-force targets, though this alone does not confirm malicious intent.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic could represent a single failed FTP login attempt, which is a common precursor to brute-force attacks (MITRE ATT&CK T1110).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s prediction of 'bruteforce' (score 1.0) likely relies on the assumption of repeated authentication failures, which are not explicitly observed in this single connection.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could also represent a benign FTP session (e.g., file transfer initiation) or a legitimate credential check, especially given the benign percentile ranges for duration and packet counts.",
+   "The detector\u2019s mechanism for classifying brute-force may not account for single, isolated failed attempts, leading to over-prediction."
+  ],
+  "uncertainty": "The evidence is borderline and conflicts with the detector\u2019s assumption of repeated credential guessing. Missing required evidence (e.g., authentication failure logs, repeated connection attempts) prevents a definitive classification. The assessment is **low confidence** due to reliance on a single connection and the detector\u2019s potential oversimplification of brute-force detection criteria.",
+  "limitations": [
+   "UNAVAILABLE REQUIRED EVIDENCE: explain_prediction"
+  ],
+  "recommended_response": "Conduct further investigation to confirm if this is part of a larger brute-force campaign or a benign activity. Review authentication logs for repeated failed attempts or additional connections from the same source.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 22612,
+  "completion_tokens": 1594,
+  "seconds": 40.3,
+  "tool_seconds": 0.038
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

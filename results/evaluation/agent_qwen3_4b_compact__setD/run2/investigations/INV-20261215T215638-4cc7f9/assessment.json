@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T215638-4cc7f9",
+ "case_id": "C147785",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection with a RST packet, which occurs in 4% of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 81.57% confidence (E02.score_flood), but the traffic volume (10 source packets, 6 destination packets) is within benign ranges (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The RSTO state (E05.ZEEK-CONN-STATE-RSTO#p1) is consistent with normal connection termination, not a flood attack (E04.ATTACK-T1499.001#p1), as the low packet count (E01.src_pkts, E01.dst_pkts) contradicts typical flood behavior.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) may indicate a normal termination event rather than an attack, as the traffic volume is low and within benign thresholds (E01.src_pkts, E01.dst_pkts)."
+  ],
+  "uncertainty": "The detector's flood prediction (E02.score_flood) conflicts with the low traffic volume (E01.src_pkts, E01.dst_pkts) and benign reference data (E01.benign_share_conn_state). The RSTO state is rare in benign flows (4%) but the traffic volume is not high enough to indicate a flood attack. The assessment is 70% certain that this is a false positive due to the detector's sensitivity to RSTO states in benign traffic.",
+  "limitations": [
+   "The detector's high confidence score (E02.score_flood) does not account for the low traffic volume (E01.src_pkts, E01.dst_pkts) which is typical for benign flows.",
+   "The SHAP analysis (E03.shap_bytes_per_src_pkt) shows opposing features that reduce the likelihood of a flood attack."
+  ],
+  "recommended_response": "Monitor for similar connections with higher traffic volume to validate flood behavior; do not block this connection as it is likely benign.",
+  "case_id": "C147785"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26421,
+  "completion_tokens": 5258,
+  "seconds": 110.44,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

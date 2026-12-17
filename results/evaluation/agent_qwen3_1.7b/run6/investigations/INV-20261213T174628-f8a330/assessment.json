@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261213T174628-f8a330",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a 'REJ' connection state, which is consistent with port scanning (MITRE CAPEC-300) and is supported by the observed features.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The flow is classified as a 'probe' with a high confidence score (0.9971) from the prediction model, indicating potential attack behavior.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The observed features, including high packet rates, IP byte statistics, and HTTP transaction depth, align with typical characteristics of a probe attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The 'REJ' connection state and high confidence score suggest a potential attack, despite the benign reference flow shares.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the high confidence score from the prediction model and the 'REJ' connection state, which is associated with port scanning (MITRE CAPEC-300).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.CAPEC-308#p2",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The probe class explanation is supported by the observed features, including high packet rates and IP byte statistics, which are typical of probe attacks.",
+    "evidence_ids": [
+     "E05.CAPEC-308#p2",
+     "E05.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The 'REJ' connection state could be a false positive, but the high confidence score and observed features strongly support a probe attack."
+  ],
+  "uncertainty": "The high confidence score from the prediction model and the observed features strongly support a probe attack, but the 'REJ' connection state could be a false positive. The evidence is sufficient to conclude that the flow is an attack, specifically a port scan, due to the high confidence score and the observed features.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data points that could confirm the attack definitively."
+  ],
+  "recommended_response": "Monitor the traffic for any further signs of attack and consider implementing additional security measures to mitigate potential risks.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16397,
+  "completion_tokens": 1094,
+  "seconds": 27.43,
+  "tool_seconds": 0.421
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

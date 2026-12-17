@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T222213-36be16",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTR (E05.ZEEK-CONN-STATE-RSTR#p1) indicates a single HTTP request was reset by the responder, with only 8 source packets and 0 destination bytes (E01.src_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E01.src_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The HTTP GET method (E01.is_GET_mthd) and low traffic volume (E01.duration, E01.src_pkts) are consistent with a single failed connection attempt, not a volumetric flood attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern matches a *single HTTP request* that was reset (e.g., due to timeout or invalid payload), not a flood attack. The MITRE ATT&CK T1499.002 (E04.ATTACK-T1499.002#p2) describes HTTP floods requiring *high-volume traffic*, which is absent here.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high flood score (E02.score_flood) is a false positive due to the reset (RSTR) and HTTP method, but the low packet count (8) and 0 destination bytes rule out flood behavior."
+  ],
+  "uncertainty": "The detector's flood prediction (E02.prediction) is inconsistent with the traffic volume (E01.src_pkts) and reset state (E05.ZEEK-CONN-STATE-RSTR#p1). This is **highly certain** to be benign based on the evidence.",
+  "limitations": [
+   "The SHAP explanation (E03.shap_conn_state_RSTR) shows small contributions from flood-related features, but the low traffic volume (E01.src_pkts) confirms this is not a flood."
+  ],
+  "recommended_response": "No action required; this is a benign connection reset.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27956,
+  "completion_tokens": 5416,
+  "seconds": 124.77,
+  "tool_seconds": 0.456
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

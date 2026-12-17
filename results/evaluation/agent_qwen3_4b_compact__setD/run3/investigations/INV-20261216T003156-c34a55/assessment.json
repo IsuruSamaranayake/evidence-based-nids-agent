@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T003156-c34a55",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ (connection attempt rejected) as documented by Zeek (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 89.36% confidence (E02.prediction), supported by high SHAP contributions from conn_state_REJ (0.1038), short duration (0.00011s), and high source packet rate (1802.0 packets/sec).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE CAPEC-300 (Port Scanning) where probes scan ports and receive rejection responses (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state REJ is extremely rare in benign flows (0.0004 share) but common in probe attacks (E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "No conflicting evidence; all features align with probe behavior (port scanning). Confidence: 95% (based on SHAP contributions and CAPEC-300 alignment).",
+  "limitations": [
+   "No direct evidence of successful port scanning (e.g., open ports) in this flow."
+  ],
+  "recommended_response": "Block port 1 (dst_port=1) and monitor for further probe activity.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26448,
+  "completion_tokens": 5171,
+  "seconds": 83.84,
+  "tool_seconds": 0.389
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

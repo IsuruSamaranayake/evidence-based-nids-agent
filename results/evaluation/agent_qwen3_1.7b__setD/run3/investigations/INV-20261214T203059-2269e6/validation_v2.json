@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T203059-2269e6",
+ "case_id": "C084587",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The Zeek connection record shows a responder sent a SYN ACK followed by a RST (conn_state=RSTRH), indicating a potential flood attack, as this is a common signature of such attacks.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTRH'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The destination port 80 (HTTP) is commonly used in flood attacks, and the high byte count for the destination (1285789028) is above the benign 95th percentile, further supporting the flood class prediction.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection duration (4.136 s) is above the benign median, and the packet and byte counts are within the benign 5-95% range, but the destination byte count is significantly above the benign 95th percentile, indicating potential malicious activity.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with a flood attack mechanism, as the connection state (RSTRH) and destination port (80) are typical indicators of such attacks, and the high byte count for the destination suggests a large volume of traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['RSTRH'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic characteristics, including the high destination byte count and the responder's connection state, support the classification of this traffic as a flood attack, which is a type of denial-of-service (DoS) attack targeting network services.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

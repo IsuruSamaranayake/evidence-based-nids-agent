@@ -1,0 +1,137 @@
+{
+ "investigation_id": "INV-20261215T215224-c91376",
+ "case_id": "C185737",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261215T215224-c91376-T01",
+     "tool": "inspect_traffic",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 10,
+   "resolved": 10,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.6667
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "0.07"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The detector predicts flood with score 0.53 (E03.score_flood), but the flow has only 2 source packets and 10 responder packets with zero payload bytes (E02.src_pkts, E02.dst_pkts, E02.src_bytes, E02.dst_bytes).",
+   "evidence_ids": [
+    "E03.score_flood",
+    "E02.src_pkts",
+    "E02.dst_pkts",
+    "E02.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "Connection state S1 (established, not terminated) contradicts flood attack behavior which typically terminates connections (E06.ZEEK-CONN-STATE-S1#p1).",
+   "evidence_ids": [
+    "E06.ZEEK-CONN-STATE-S1#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The low traffic volume (2 source packets, 10 responder packets) aligns with benign flows (E02.src_pkts, E02.dst_pkts), and zero payload bytes are common in benign reference (E02.src_bytes, E02.dst_bytes).",
+   "evidence_ids": [
+    "E05.ATTACK-T1499.001#p1",
+    "E05.ATTACK-T1499.002#p1",
+    "E02.src_pkts",
+    "E02.dst_pkts",
+    "E02.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "src_bytes: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

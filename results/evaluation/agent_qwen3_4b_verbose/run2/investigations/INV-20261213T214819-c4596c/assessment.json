@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T214819-c4596c",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection has a very short duration (0.000358 seconds) below the 5th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator packet rate is extremely high (24300 packets per second) exceeding the 95th percentile of benign flows (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate may indicate a denial-of-service attack, but the model predicts benign with a score of 0.3972 (E02.prediction).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.src_pkt_rate",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short duration and high packet rate could be due to a legitimate high-traffic application, but the model's low confidence in benign classification suggests uncertainty."
+  ],
+  "uncertainty": "The model predicts benign with low confidence (0.3972), but the high packet rate is outside benign ranges. No security knowledge was retrieved for the connection state or predicted class, so the decision is insufficient evidence (E02.prediction, E01.src_pkt_rate).",
+  "limitations": [
+   "No security knowledge retrieved for the predicted class or connection state (E02.prediction, E01.src_pkt_rate)"
+  ],
+  "recommended_response": "Further investigation into the high packet rate and short duration is needed to determine if this is a legitimate high-traffic application or an attack.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 22247,
+  "completion_tokens": 4050,
+  "seconds": 84.99,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

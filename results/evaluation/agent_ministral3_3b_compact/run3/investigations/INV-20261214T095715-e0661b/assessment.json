@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T095715-e0661b",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated) and benign protocol share (0.5506) align with typical legitimate traffic patterns, per E01.benign_share_proto and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "Despite benign packet/byte metrics (e.g., src_pkts=33, src_bytes=289) within the 5-95% benign range, the **extremely high packet rate (24300.0 packets/sec)** exceeds the benign 95th percentile (11.45 packets/sec), per E01.src_pkt_rate.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The short duration (0.000358s) and rapid burst of packets suggest a potential **Direct Network Flood (T1498.001)** or **Service Exhaustion Flood (T1499.002)**, per E01.duration and E04.ATTACK-T1499.002#p1/E04.ATTACK-T1498.001#p1.",
+    "evidence_ids": [
+     "E01.duration",
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and brief nature of the connection are consistent with a **DoS attack targeting network services**, though the lack of sustained traffic weakens a definitive flood classification.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP methods (is_GET_mthd=0) and error statuses (http_status_error=0) reduces probe-like behavior, but the **unspecified service (",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a **brief, targeted DoS probe** (e.g., a single high-rate packet burst) rather than sustained flooding, though this remains speculative without additional context.",
+   "The **Zeek history flags** (e.g., hist_orig_A, hist_resp_d) indicate a completed TCP exchange, which may obscure longer-term attack patterns."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting signals: the high packet rate suggests an attack, but the **short duration and benign packet/byte metrics** (except for rate) reduce confidence in a sustained flood. Additional evidence (e.g., replayed traffic, responder logs) is required to resolve this.",
+  "limitations": [
+   "Lack of sustained traffic beyond the initial burst.",
+   "No HTTP method or file transfer activity to confirm probe or legitimate use."
+  ],
+  "recommended_response": "Monitor for follow-up traffic or escalate to a human analyst for further investigation if this pattern recurs or additional context is available.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20307,
+  "completion_tokens": 1756,
+  "seconds": 40.76,
+  "tool_seconds": 0.644
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

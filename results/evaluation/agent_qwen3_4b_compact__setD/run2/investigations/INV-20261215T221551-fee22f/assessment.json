@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T221551-fee22f",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ occurs in 83.45% of probe training flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The source packet rate (1802 packets per second) exceeds the benign 95th percentile (1182.0) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 0.8936 confidence (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) mechanisms (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The dst_port=1 opposes probe classification (E03.shap_dst_port) but aligns with null scans (E04.CAPEC-300#p1)."
+  ],
+  "uncertainty": "No conflicting evidence; probe classification is well-supported by SHAP contributions and training data. Confidence: high (95%+).",
+  "limitations": [
+   "dst_port=1 is uncommon in benign flows (0.0013 share) but may indicate null scanning (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block port 1 scans and monitor for additional probe activity.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19278,
+  "completion_tokens": 3494,
+  "seconds": 74.46,
+  "tool_seconds": 0.404
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

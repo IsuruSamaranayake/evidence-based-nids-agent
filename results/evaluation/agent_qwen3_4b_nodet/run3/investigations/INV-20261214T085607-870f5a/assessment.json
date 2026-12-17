@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261214T085607-870f5a",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C161876 exhibits UDP protocol with connection state S0 (no reply) as observed in E03.ZEEK-CONN-STATE-S0#p1 and E01.record",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The flow shows a packet rate of 3949 packets per second, exceeding the benign 95th percentile (1182.0) as documented in E01.src_pkt_rate",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP flood behavior matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) mechanisms as supported by E02.ATTACK-T1498.001#p1, E02.ATTACK-T1499.001#p1, and E02.CAPEC-486#p1",
+    "evidence_ids": [
+     "E02.ATTACK-T1498.001#p1",
+     "E02.ATTACK-T1499.001#p1",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe activity is less likely due to connection state S0 being more characteristic of flood than probe (E01.class_profile_conn_state)"
+  ],
+  "uncertainty": "No conflicting evidence; packet rate and connection state S0 align with flood attack mechanisms without ambiguity",
+  "limitations": [
+   "No responder packets (dst_pkts=0) confirm flood behavior as observed in E01.dst_pkts"
+  ],
+  "recommended_response": "Block UDP port 5351 and implement rate limiting for UDP traffic",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 23019,
+  "completion_tokens": 4089,
+  "seconds": 68.92,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

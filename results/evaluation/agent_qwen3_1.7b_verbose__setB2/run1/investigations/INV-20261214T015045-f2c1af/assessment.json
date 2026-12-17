@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T015045-f2c1af",
+ "case_id": "C116873",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic uses UDP protocol on port 21116 with connection state S0, which is consistent with brute-force attacks where unauthorized attempts are made to guess passwords without expecting a response.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.bytes_per_src_pkt",
+     "E01.pkt_ratio_dst_src",
+     "E01.hist_len"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits high `src_bytes` and `bytes_per_src_pkt` values, which are typical of brute-force attacks where large amounts of data are sent in an attempt to guess passwords.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The predicted class is bruteforce with a model score of 0.4253, which aligns with the characteristics of brute-force attacks as described in MITRE ATT&CK T1110.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior matches the characteristics of a brute-force attack, as indicated by the predicted class and the model's attribution to the `dst_port` and `src_bytes` features.",
+    "evidence_ids": [
+     "E06.ATTACK-T1110.001#p1",
+     "E06.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits high `src_bytes` and `bytes_per_src_pkt` values, which are typical of brute-force attacks where unauthorized attempts are made to guess passwords.",
+    "evidence_ids": [
+     "E06.ATTACK-T1110#p1",
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service being '-' could be due to the lack of a known service for the observed traffic, but this does not contradict the attack hypothesis."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is an attack (bruteforce), as the observed behavior fits the characteristics of a brute-force attack, and the predicted class is well-supported by the retrieved knowledge. However, the lack of a known service (service '-') could introduce uncertainty, but this is not a strong point against the attack hypothesis.",
+  "limitations": [
+   "The service being '-' could be due to the lack of a known service for the observed traffic, but this does not contradict the attack hypothesis."
+  ],
+  "recommended_response": "Implement network segmentation and monitor for unusual UDP traffic patterns, especially on non-standard ports, to mitigate potential brute-force attacks.",
+  "case_id": "C116873"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 30079,
+  "completion_tokens": 1489,
+  "seconds": 34.3,
+  "tool_seconds": 0.659
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

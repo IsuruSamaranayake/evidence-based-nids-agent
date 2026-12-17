@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T023903-fc9d99",
+ "case_id": "C022185",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits a very low duration (1e-06 s) and a high src_pkt_rate (1998.0 packets/sec), which are above the benign median, strongly indicating an attack mechanism.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The dst_port (51044) is within the benign distribution of ports, but the src_pkt_rate is significantly above the benign median, suggesting a probe or scanning activity.",
+    "evidence_ids": [
+     "E01.dst_bytes",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is S0, which aligns with the behavior of a probe (connection attempt seen, no reply), further supporting the attack classification.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the model's prediction and the high confidence score for the probe class.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p1",
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The high src_pkt_rate and low duration are typical characteristics of probe attacks, which are often used to gather information about open ports on a target system.",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a false positive if the model's prediction is incorrect, but the high confidence score and the alignment with the CAPEC-308 classification strongly support the probe attack hypothesis."
+  ],
+  "uncertainty": "The evidence is strong, but the model's prediction is based on the features observed, which could be influenced by other factors. However, the high confidence score and the alignment with the CAPEC-308 classification provide sufficient certainty for the attack classification.",
+  "limitations": [
+   "The model's prediction is based on the observed features, but there is no direct evidence of the attacker's intent or the specific method used.",
+   "The Zeek connection state is S0, which is consistent with a probe, but there is no direct evidence of the attacker's actions."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further probing or exploitation. Consider implementing additional security measures to mitigate potential threats.",
+  "case_id": "C022185"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 22963,
+  "completion_tokens": 983,
+  "seconds": 28.58,
+  "tool_seconds": 1.205
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

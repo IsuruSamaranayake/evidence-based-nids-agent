@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T214957-1f2fe5",
+ "case_id": "C077225",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state of SF, which is common in benign web traffic but occurs in only 0.0343 of benign reference flows (E01.benign_share_service, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.2443s) and packet metrics (6 src_pkts, 5 dst_pkts) fall within benign 5-95% ranges, despite HTTP GET usage (`is_GET_mthd=1`) exceeding the benign 95th percentile (E01.duration, E01.src_pkts, E01.dst_pkts, E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "While HTTP GET usage and error status (`http_status_error=1`) are above benign thresholds, the overall connection metrics (duration, packet counts, bytes) are consistent with benign HTTP activity (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high `files_total_bytes` (459) and `bytes_per_dst_pkt` (190.8) exceed benign thresholds but are not definitive for malicious intent (E01.files_total_bytes, E01.bytes_per_dst_pkt).",
+   "The detector\u2019s prediction of \u2018web\u2019 (0.9996) relies on SHAP values for HTTP-specific features, but these may reflect benign web interactions rather than exploitation (E02.prediction, E03.shap_http_status_error, E03.shap_is_GET_mthd)."
+  ],
+  "uncertainty": "Moderate. The HTTP GET and error status flag the flow as suspicious, but benign metrics (duration, packet counts) and the absence of brute-force/flood indicators reduce confidence in an attack (E01.duration, E01.src_pkts, E01.class_profile_proto).",
+  "limitations": [
+   "Lack of additional context (e.g., user behavior, application logs) prevents ruling out benign activity like API calls or automated checks.",
+   "The detector\u2019s classification is model-dependent; real-world intent cannot be inferred solely from SHAP values (E03.explanation)."
+  ],
+  "recommended_response": "Classify as benign unless further investigation confirms anomalous payloads or repeated suspicious activity. Monitor for follow-up HTTP requests with error codes or large payloads.",
+  "case_id": "C077225"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19204,
+  "completion_tokens": 2031,
+  "seconds": 42.64,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

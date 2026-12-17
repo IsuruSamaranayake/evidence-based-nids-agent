@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T124703-5158b9",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'S1' (established but not terminated) occurs in 9.27% of benign reference flows (E01.benign_share_conn_state) and is rare in probe flows (0.03% share from E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet and byte counts (60 src_pkts, 18154 src_ip_bytes) are within the benign 5-95% ranges (E01.src_pkts, E01.src_ip_bytes) despite a high percentile (92.6% and 93.4%), likely due to normal SSL overhead.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek history string 'ShADTadtTt' indicates a mix of originator and responder activity typical of a short-lived HTTPS handshake or authentication attempt (E01.history_flags).",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "No HTTP methods (e.g., GET, POST) or error codes (e.g., HTTP status errors) were detected (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error), ruling out web-based attacks or probes.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP/SSL traffic on port 443 (E01.record, E01.benign_share_service) aligns with normal HTTPS communication, not port scanning or brute-force probing.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p2",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'S1' (E04.ZEEK-CONN-STATE-S1#p1) is consistent with a short-lived SSL handshake or authentication attempt rather than a probe or attack, as probes typically use REJ or SF states.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'S1' could theoretically be misinterpreted as a probe attempt, but the lack of repeated scans, ICMP responses, or HTTP methods strongly contradicts this (E02.CAPEC-300#p1, E02.CAPEC-308#p2)."
+  ],
+  "uncertainty": "Low uncertainty. The evidence aligns with benign HTTPS traffic, but the connection state 'S1' alone could theoretically be exploited in a short-lived probe if repeated or misinterpreted. Additional context (e.g., application-layer inspection) would be needed to fully rule out edge cases.",
+  "limitations": [
+   "No HTTP payload inspection or application-layer analysis was performed beyond Zeek\u2019s packet-level history flags (E01.history_flags)."
+  ],
+  "recommended_response": "Monitor for repeated or extended interactions on port 443, as this could indicate escalation to a legitimate service or a probe attempt. No immediate mitigation is required for this single event.",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10799,
+  "completion_tokens": 1832,
+  "seconds": 35.18,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

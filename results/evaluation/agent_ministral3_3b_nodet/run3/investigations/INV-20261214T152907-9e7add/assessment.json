@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T152907-9e7add",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which occurs in 0.4369 of benign reference flows and 0.4324 of flood flows, but is rare in web traffic (0.0126).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is commonly associated with STUN/TURN services (e.g., VoIP/real-time apps), which aligns more with benign flows (0.1256) than with probe or flood activities.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state 'SF' (half-open) is common in benign flows (0.7175) and probe flows (0.9862), but rare in flood flows (0.0745), suggesting a potential probe attempt.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p1",
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The low packet counts (1 packet each way) and short duration (0.1161 seconds) are consistent with benign or low-effort probe behavior rather than a sustained flood attack.",
+    "evidence_ids": [
+     "E03.CAPEC-486#p1",
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The lack of ICMP responses (required for UDP port scanning) and absence of repeated packets or sustained traffic weakens the likelihood of a flood attack.",
+   "The flow\u2019s behavior is consistent with benign or low-effort probe activity targeting UDP ports, but insufficient evidence excludes definitive classification."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence between benign/low-effort probe behavior and insufficient data to rule out a probe or flood. Further investigation is required to clarify the intent behind the connection.",
+  "limitations": [
+   "E01.missed_bytes = 0 (capture gaps) is unavailable for deeper analysis of packet loss or timing anomalies.",
+   "E01.http_trans_depth = 0 excludes HTTP-based traffic, but no other contextual metadata (e.g., source IP reputation) is available."
+  ],
+  "recommended_response": "Monitor the connection for additional packets or responses (e.g., ICMP replies) to determine if it escalates into a probe or flood. If benign, no immediate action is required; if suspicious, investigate further with additional context (e.g., source IP, historical traffic patterns).",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9878,
+  "completion_tokens": 1044,
+  "seconds": 27.68,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

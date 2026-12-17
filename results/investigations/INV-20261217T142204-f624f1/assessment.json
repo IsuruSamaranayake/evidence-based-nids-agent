@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261217T142204-f624f1",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web by the detector, with a score of 0.9996, and is significantly different from benign traffic, with a margin of 0.9993.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of HTTP GET requests and a high error status, which are indicative of potential malicious activity.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high frequency of HTTP transaction depth and file transfers, which are typical characteristics of web-based attacks.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, as indicated by the detector's top class prediction and the presence of high-frequency HTTP GET requests and error status.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, such as high HTTP transaction depth and file transfers, align with the behavior of web-based attacks, which often involve excessive data transfer and error handling.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score for the web class and the presence of suspicious characteristics make this less likely.",
+   "The traffic could be a legitimate web request with some anomalous behavior, but the high score and other evidence strongly suggest malicious intent."
+  ],
+  "uncertainty": "The assessment is highly confident in the classification of the traffic as an attack, given the strong evidence from the detector and the traffic characteristics. However, without further evidence, it is not possible to definitively determine if the attack is a false positive or if there are other factors at play.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and traffic characteristics, and there is no direct evidence of the attack's origin or method.",
+   "The traffic characteristics may not fully capture the complexity of the attack, and further analysis may be required."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a web-based attack, based on the detector's top class prediction and the presence of suspicious characteristics. Further analysis may be required to confirm the attack's origin and method, but the current evidence is sufficient to make this determination.",
+  "detector_check": "conflicting",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26161,
+  "completion_tokens": 932,
+  "seconds": 89.87,
+  "tool_seconds": 3.12
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.23",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T152837-91edeb",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is statistically more common in benign probe flows (0.4369) than in flood flows (0.4324) according to class-profile evidence (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection is in a half-open state (SF) with a single packet exchange (2 packets total), matching the benign percentile distribution for benign flows (E01.src_pkts, E01.dst_pkts, E01.duration).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The destination port (3478) is frequently targeted in benign probe flows (0.1256) and is a common port for legitimate probes (e.g., STUN, VoIP) according to class-profile evidence (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The packet rate (55.02 packets per second) is within the benign percentile range (62.8) and does not indicate a flood or brute-force attack (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP connection behavior aligns with a port scanning technique (CAPEC-300, CAPEC-308), where an adversary sends a single UDP datagram to determine port status, often resulting in an ICMP Port Unreachable response if the port is closed.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The lack of repeated connection attempts, high packet volume, or stateful behavior (e.g., TCP SYN/ACK) excludes flood or brute-force attack mechanisms (ATTACK-T1498.001, ATTACK-T1499.001).",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E03.ATTACK-T1499.001#p1",
+     "E01.src_pkts",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could also be a legitimate UDP-based service query (e.g., STUN, VoIP) or a benign port scan by a network scanner tool.",
+   "If the target port is closed, the ICMP response would confirm a probe attempt, but no ICMP data is captured in this record."
+  ],
+  "uncertainty": "The assessment relies on the absence of ICMP responses or repeated traffic, which could be due to packet loss or filtering. The lack of additional context (e.g., ICMP logs, repeated attempts) introduces moderate uncertainty. The evidence is sufficient to classify this as a probe, but further investigation (e.g., ICMP analysis) would strengthen confidence.",
+  "limitations": [
+   "No ICMP response data captured in this record (E01.missed_bytes = 0, but no ICMP evidence available)."
+  ],
+  "recommended_response": "Monitor the target port (3478) for repeated or sustained UDP probes. If this is part of a larger scanning campaign, consider blocking or rate-limiting UDP probes to this port. If benign, no immediate action is required, but log the event for future reference.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9961,
+  "completion_tokens": 1303,
+  "seconds": 29.85,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

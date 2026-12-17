@@ -1,0 +1,178 @@
+{
+ "investigation_id": "INV-20261215T001057-7d8894",
+ "case_id": "C099424",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 13,
+   "resolved": 13,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is frequently exploited in flooding attacks due to its lack of acknowledgment requirements (E01.record, E01.class_profile_proto).",
+   "evidence_ids": [
+    "E01.record",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (286.1 seconds) and packet/byte volumes (63 packets, 41264 src_ip_bytes) exceed the 95th percentile of benign flows (E01.duration, E01.src_ip_bytes).",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.src_ip_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "63"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state 'S0' (no responder reply) aligns with a flooding attempt where the attacker sends traffic without expecting or receiving acknowledgments (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+   "evidence_ids": [
+    "E01.record",
+    "E05.ZEEK-CONN-STATE-S0#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern strongly resembles a **Direct Network Flood** (MITRE ATT&CK T1498.001), where adversaries overwhelm a target\u2019s bandwidth or OS resources with UDP traffic (E04.ATTACK-T1498.001#p1).",
+   "evidence_ids": [
+    "E04.ATTACK-T1498.001#p1",
+    "E01.src_ip_bytes",
+    "E01.duration",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high volume of UDP packets targeting port 22 (SSH) suggests an attempt to consume system resources or disrupt service availability, consistent with UDP flood attacks (E01.class_profile_dst_port, E04.CAPEC-486#p1).",
+   "evidence_ids": [
+    "E04.CAPEC-486#p1",
+    "E01.class_profile_dst_port",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T084839-65f0e1",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (originator aborted) is observed in 14.93% of flood training flows, indicating potential OS exhaustion flooding behavior (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 443 occurs in 18.05% of flood training flows, aligning with service exhaustion flooding patterns targeting HTTPS (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed RSTO connection state matches the flood attack mechanism where adversaries send reset packets to exhaust OS resources (E02.ATTACK-T1499.001#p1, E03.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.001#p1",
+     "E03.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low bytes per source packet (43.0) below the 5th percentile may indicate a non-HTTP traffic pattern, but the RSTO state and port 443 align more strongly with flood than other classes."
+  ],
+  "uncertainty": "The long duration (23.28s) and low packet counts are within benign ranges, but the RSTO state and class profile evidence strongly indicate flood. Confidence: high (90%)",
+  "limitations": [
+   "HTTP metrics are zero, which rules out web attacks but does not fully explain the RSTO state"
+  ],
+  "recommended_response": "Block port 443 from the source IP to mitigate potential OS exhaustion flooding",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16905,
+  "completion_tokens": 3639,
+  "seconds": 61.63,
+  "tool_seconds": 0.033
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

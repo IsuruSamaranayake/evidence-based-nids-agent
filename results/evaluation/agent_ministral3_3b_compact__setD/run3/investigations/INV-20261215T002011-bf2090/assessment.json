@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261215T002011-bf2090",
+ "case_id": "C060030",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over DNS (port 53) with a state of SF, which aligns with benign DNS resolution traffic (E01.record, E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (e.g., src_pkts=12 at percentile 65.2, src_bytes=38 at percentile 17.0) are within benign percentiles, despite low payload bytes, indicating typical DNS interaction volume (E01.src_pkts, E01.src_bytes, E01.duration).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows strong benign contributions from features like `service_dns` (contribution 0.0651) and `dst_port` (contribution 0.0588), reinforcing benign classification (E03.shap_service_dns, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E03.shap_service_dns",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "DNS traffic with SF state and typical packet/byte ratios is consistent with legitimate name resolution, not an attack mechanism (E01.class_profile_proto, E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist; the evidence is unambiguously benign."
+  ],
+  "uncertainty": "No conflicting evidence or missing data suggests uncertainty. The detector\u2019s score of 1.0 and SHAP contributions are definitive, with all metrics falling within benign percentiles (E02.prediction, E03.explanation).",
+  "limitations": [
+   "The analysis relies on historical benign reference flows and SHAP attribution, which may not capture edge cases of legitimate DNS activity."
+  ],
+  "recommended_response": "No further action is required; the traffic is benign and does not require investigation.",
+  "case_id": "C060030"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14327,
+  "completion_tokens": 996,
+  "seconds": 30.21,
+  "tool_seconds": 0.448
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

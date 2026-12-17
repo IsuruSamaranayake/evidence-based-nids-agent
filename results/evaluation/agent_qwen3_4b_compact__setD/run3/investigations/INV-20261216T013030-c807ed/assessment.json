@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261216T013030-c807ed",
+ "case_id": "C165933",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C165933 exhibits UDP protocol with connection state S0 (no reply) and duration 286.2 seconds, exceeding benign 95th percentile thresholds for duration and source bytes (79,000).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_bytes",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.61% confidence, supported by SHAP contributions from duration (286.2s), source packets (126), and source bytes (79,000).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) where adversaries overwhelm bandwidth via high-volume UDP traffic without expected replies.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.class_profile_dst_port",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign SSH connections (port 22) with long durations are rare but possible (benign share 0.0 for port 22), though the high byte counts and no response contradict normal SSH behavior."
+  ],
+  "uncertainty": "The flow uses port 22 (SSH) which is typically TCP, but UDP SSH is possible. The absence of responder traffic (dst_pkts=0) aligns with flood behavior but requires confirmation of SSH protocol misuse. Confidence is high (99.61% detector score) but port 22 usage in UDP is atypical for benign flows (benign share 0.0).",
+  "limitations": [
+   "No explicit SSH handshake data to confirm protocol misuse",
+   "UDP flood attacks on port 22 are uncommon in benign traffic"
+  ],
+  "recommended_response": "Block UDP traffic to port 22 and monitor for sustained high-volume traffic patterns.",
+  "case_id": "C165933"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 24067,
+  "completion_tokens": 3709,
+  "seconds": 65.99,
+  "tool_seconds": 0.411
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

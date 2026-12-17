@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T053807-2e1cc2",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed UDP traffic to port 5353 shows a significant deviation from benign reference flows, with the service 'dns' and connection state 'S0' occurring at 0.3994 and 0.0862 shares, respectively, which are significantly below the benign 5-95% range.",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics of a UDP flood attack, as the port 5353 is commonly used in flood attacks and the connection state 'S0' is typical for such attacks, with the observed traffic showing a high rate of packets sent by the originator and a low responder packet rate.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as the service 'dns' is commonly targeted in such attacks, and the connection state 'S0' is a typical indicator of a flood attack.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E03.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator and a low responder packet rate, which is a typical characteristic of a UDP flood attack, and the observed traffic deviates significantly from the benign reference flows.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E03.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the deviation from the benign reference flows and the high originator packet rate are suspicious.",
+   "The traffic could be a legitimate flood attack, but the low responder packet rate and the high originator packet rate are typical of a flood attack."
+  ],
+  "uncertainty": "The traffic deviates significantly from the benign reference flows, but the exact nature of the traffic is unclear. The high originator packet rate and low responder packet rate are typical of a UDP flood attack, but the exact cause is unclear. The traffic could be a legitimate DNS query or a legitimate flood attack, but the deviation from the benign reference flows is suspicious and warrants further investigation.",
+  "limitations": [
+   "The traffic deviates significantly from the benign reference flows, but the exact nature of the traffic is unclear.",
+   "The traffic could be a legitimate DNS query or a legitimate flood attack, but the deviation from the benign reference flows is suspicious and warrants further investigation."
+  ],
+  "recommended_response": "Further investigation is recommended to confirm whether the traffic is a legitimate DNS query or a UDP flood attack. If it is a UDP flood attack, mitigation measures should be implemented to prevent further damage.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13206,
+  "completion_tokens": 886,
+  "seconds": 25.49,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

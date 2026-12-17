@@ -1,0 +1,186 @@
+{
+ "investigation_id": "INV-20261214T221845-57912c",
+ "case_id": "C155770",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T221845-57912c-T05",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 15,
+   "resolved": 15,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.4
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SF' indicates a normal TCP connection establishment and termination, excluding active attack behaviors like probes or connection rejection attempts (E01.record, E04.ZEEK-CONN-STATE-SF#p1).",
+   "evidence_ids": [
+    "E01.record",
+    "E04.ZEEK-CONN-STATE-SF#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about probe but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (e.g., src_pkts=12, dst_pkts=10, src_bytes=40) fall within benign percentiles, supporting a low-risk, standard DNS query (E01.src_pkts, E01.dst_pkts, E01.src_bytes).",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "src_bytes: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP contributions for benign classification include features like service='dns' (contribution 0.0564) and dst_port=53 (contribution 0.0511), reinforcing benign likelihood (E03.shap_service_dns, E03.shap_dst_port).",
+   "evidence_ids": [
+    "E03.shap_service_dns",
+    "E03.shap_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "DNS traffic over TCP (proto='tcp', service='dns') is a standard legitimate use case for hostname resolution, consistent with benign reference flows (E01.benign_share_proto, E01.benign_share_service).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E01.benign_share_proto",
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP transaction depth, error status codes, or file transfers (E01.http_trans_depth, E01.http_status_error, E01.files_total_bytes) further rules out malicious activity, aligning with benign DNS behavior.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E01.http_trans_depth",
+    "E01.http_status_error",
+    "E01.files_total_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

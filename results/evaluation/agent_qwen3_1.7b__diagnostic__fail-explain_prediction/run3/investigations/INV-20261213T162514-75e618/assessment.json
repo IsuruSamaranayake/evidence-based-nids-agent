@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261213T162514-75e618",
+ "case_id": "C187065",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a high share of benign reference flows in the service and connection state, but the model predicts a high probability of bruteforce, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high probability of being a bruteforce attack, as predicted by the model with a score of 0.9387, which is significantly above the benign threshold of 0.033.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Secure Forwarding), which is typically associated with normal establishment and termination, but the traffic shows a high frequency of packets sent by the responder (dst_pkts) and a low frequency of packets sent by the originator (src_pkts), indicating potential malicious",
+    "evidence_ids": [
+     "E01.record",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the model's prediction of bruteforce with a high score and the observed packet ratios.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in the service and connection state, but the model predicts a high probability of bruteforce, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate connection with a high share of benign reference flows, but the model's prediction of bruteforce with a high score and the observed packet ratios strongly suggest an attack mechanism."
+  ],
+  "uncertainty": "The evidence is insufficient to determine the exact nature of the attack, as the required evidence for the prediction model ('explain_prediction') is missing. The traffic is not considered benign, but the exact classification is not possible without further evidence.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and the model's prediction, but there is no direct evidence of the specific attack mechanism or the presence of malicious code.",
+   "The traffic is not considered benign, but the exact classification is not possible without further evidence."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further attack, such as increased packet rates or changes in packet ratios. If the traffic is confirmed to be a brute force attack, implement additional security measures such as rate limiting, authentication, and monitoring for suspicious activity.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 7,
+  "prompt_tokens": 32177,
+  "completion_tokens": 2858,
+  "seconds": 47.48,
+  "tool_seconds": 0.025
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

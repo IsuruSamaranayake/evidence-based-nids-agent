@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T213734-fedfdb",
+ "case_id": "C025984",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1), indicating a rejected connection attempt, which is atypical for benign traffic (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1723 packets per second (E01.src_pkt_rate) exceeds the 95th percentile of benign flows (E01.src_pkt_rate, E01.benign_share_proto) and aligns with rapid probing techniques.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000161 seconds (E01.duration) is below the 5th percentile for benign flows (E01.duration, E01.benign_share_proto), suggesting a brief, targeted probe attempt.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014rapid packet bursts, connection rejection, and absence of typical benign payloads\u2014is consistent with port scanning techniques (CAPEC-300#p1, CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.record",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The high probability score (0.9932) from the Random Forest detector (E02.prediction) is driven by features like `conn_state=REJ` and `src_pkt_rate` (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate), strongly supporting a probe classification.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The absence of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) and file transfers (E01.files_total_bytes) rules out benign web-related traffic, but a legitimate service could theoretically reject connections without payloads (e.g., a closed port)."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector confidence (0.9932) and alignment with known probe mechanisms. However, the lack of a reply (e.g., ICMP for UDP) or authentication could theoretically indicate a misconfigured benign service, but this is unlikely given the extreme packet rate and connection rejection.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis attributes contributions to features like `conn_state=REJ` and `src_pkt_rate`, but does not explain the *real-world* cause of the traffic (e.g., whether the port is open/closed or intentionally rejected)."
+  ],
+  "recommended_response": "Isolate the source IP to prevent further probing attempts. Monitor for follow-up actions (e.g., credential enumeration or lateral movement) and escalate to security operations if additional suspicious activity is detected.",
+  "case_id": "C025984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14875,
+  "completion_tokens": 1433,
+  "seconds": 34.57,
+  "tool_seconds": 0.463
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

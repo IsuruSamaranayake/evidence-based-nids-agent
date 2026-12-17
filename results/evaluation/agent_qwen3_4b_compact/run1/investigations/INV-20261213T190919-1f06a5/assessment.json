@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T190919-1f06a5",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C216642 exhibits UDP DNS service with connection state S0 (no reply) as observed in evidence E05.ZEEK-CONN-STATE-S0#p1 and E01.record",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The flow's features (src_bytes=3912, service=DNS, conn_state=S0) align with benign reference flows as indicated by E01.class_profile_proto, E01.class_profile_service, and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state S0 (no reply) is a common benign behavior for DNS queries that do not receive a response, as supported by evidence E05.ZEEK-CONN-STATE-S0#p1 and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a misconfigured DNS server or a test query to port 5353 (unusual for DNS), but the detector's high confidence score and feature alignment with benign profiles indicate this is not malicious"
+  ],
+  "uncertainty": "The port 5353 is uncommon for DNS (typically port 53), but the flow is within benign reference ranges and the connection state S0 is a known benign behavior. The evidence is sufficient to confirm benign with high confidence (95.49% probability).",
+  "limitations": [
+   "The flow's port 5353 is outside standard DNS port 53, but the model considers it benign based on historical data"
+  ],
+  "recommended_response": "No action required; the flow is benign",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26122,
+  "completion_tokens": 4832,
+  "seconds": 104.07,
+  "tool_seconds": 0.767
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

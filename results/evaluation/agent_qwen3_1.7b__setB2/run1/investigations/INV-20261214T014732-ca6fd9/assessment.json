@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T014732-ca6fd9",
+ "case_id": "C153425",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web (score 0.9662) with a strong support from the Zeek connection state SF and HTTP GET method, indicating a potential web-based attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, with a high percentage of HTTP error status and a large number of file transfers, which are typical characteristics of a service exhaustion flood attack.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights that several features, such as HTTP status error and file transfers, strongly support the web class, while others like HTTP GET method and destination port are indicative of a potential attack.",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a service exhaustion flood attack, where an attacker sends a large number of HTTP requests to overwhelm a web server, leading to a denial of service.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E07.ATTACK-T1499#p7",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as web, with a strong support from the Zeek connection state SF and HTTP GET method, indicating a potential web-based attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with some anomalies, but the high HTTP error status and file transfer volume strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as web, but the exact nature of the attack is uncertain due to the presence of benign patterns in the traffic. The SHAP analysis highlights several features that support the web class, but the absence of clear evidence of a specific attack mechanism makes it difficult to determine the exact attack type with certainty.",
+  "limitations": [
+   "The traffic shows a high probability of being classified as web, but the exact nature of the attack is uncertain due to the presence of benign patterns in the traffic.",
+   "The SHAP analysis highlights several features that support the web class, but the absence of clear evidence of a specific attack mechanism makes it difficult to determine the exact attack type with certainty."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential service exhaustion flood attacks. Monitor HTTP traffic for unusual patterns and ensure proper configuration of web servers to prevent denial of service attacks.",
+  "case_id": "C153425"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 21339,
+  "completion_tokens": 1008,
+  "seconds": 30.87,
+  "tool_seconds": 1.248
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

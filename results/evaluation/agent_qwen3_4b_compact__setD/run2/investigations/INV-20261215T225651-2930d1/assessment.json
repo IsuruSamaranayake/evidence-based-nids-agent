@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T225651-2930d1",
+ "case_id": "C135543",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP status error (E01.http_status_error=1) and file transfers (E01.files_total_bytes=274) which are above benign percentiles for their respective features, indicating anomalous HTTP behavior.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts 'web' with 99.93% confidence (E02.score_web=0.9993) based on SHAP contributions from HTTP error status, GET method usage, and file transfers (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status and file transfers align with web application misconfigurations (e.g., 404 errors) rather than active attacks, as supported by OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent normal web traffic with misconfigured error handling (e.g., 404 responses) rather than malicious activity, as the HTTP error status is common in legitimate web applications."
+  ],
+  "uncertainty": "The flow shows HTTP error status and file transfers, which are typical in web applications with misconfigurations (e.g., 404 errors), but the absence of malicious patterns like script injection (per OWASP) suggests benign misconfiguration rather than an attack. Confidence is medium due to the lack of explicit attack indicators in the traffic.",
+  "limitations": [
+   "The detector's high confidence score (0.9993) does not account for the context of web application misconfigurations, which can produce similar traffic patterns."
+  ],
+  "recommended_response": "Monitor for recurring HTTP errors and file transfers to identify potential web application misconfigurations; no immediate action required for this specific flow.",
+  "case_id": "C135543"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13794,
+  "completion_tokens": 3411,
+  "seconds": 72.79,
+  "tool_seconds": 0.411
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

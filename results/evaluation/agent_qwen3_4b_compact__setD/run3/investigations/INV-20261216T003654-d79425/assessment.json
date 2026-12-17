@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T003654-d79425",
+ "case_id": "C046912",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (connection attempt seen, no reply) is observed in flow C046912, as documented by E05.ZEEK-CONN-STATE-S0#p1 and E01.conn_state=\"REJ\" (E01.record).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.74% confidence, supported by E02.prediction and E03.explanation (SHAP contributions for probe class).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a port scan attack (MITRE CAPEC-300: Port Scanning), as the REJ state and non-standard port (33899) align with active probing without response.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; REJ state is highly unusual in benign flows (0.0004% share) and strongly correlates with probe behavior (83.45% in probe class). Confidence is high (99.74% detector score).",
+  "limitations": [
+   "No evidence of actual service response (e.g., ICMP error) for port 33899"
+  ],
+  "recommended_response": "Block port 33899 in firewall rules to prevent further probing attempts.",
+  "case_id": "C046912"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19980,
+  "completion_tokens": 3744,
+  "seconds": 63.93,
+  "tool_seconds": 0.389
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

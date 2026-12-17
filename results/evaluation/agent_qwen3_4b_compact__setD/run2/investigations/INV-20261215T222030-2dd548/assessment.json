@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T222030-2dd548",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) and destination port 8583 (E01.class_profile_dst_port) align with probe attack patterns as observed in training data (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The extremely short connection duration (6.6e-05 seconds) (E01.duration) and high packet rate (1876 packets per second) (E01.src_pkt_rate) are significantly below benign thresholds (E01.duration, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) mechanisms, as the REJ state indicates rejected connections during port scanning (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found; all evidence points to probe attack"
+  ],
+  "uncertainty": "No conflicting evidence; all features align with probe mechanisms (E03.shap_conn_state_REJ, E03.shap_duration). Confidence: high (99.74% prediction score).",
+  "limitations": [
+   "Port 8583 is not a common port for typical services (E01.class_profile_dst_port)"
+  ],
+  "recommended_response": "Block port 8583 and monitor for further probe activity",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19209,
+  "completion_tokens": 3611,
+  "seconds": 76.73,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

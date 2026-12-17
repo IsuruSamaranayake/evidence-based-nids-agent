@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T231453-967a6f",
+ "case_id": "C222398",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto) and port 3478 (E01.record, E01.class_profile_dst_port), which are commonly associated with flood and probe attacks in training data (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (E01.record, E04.ZEEK-CONN-STATE-SF#p1) is typical for benign flows but does not definitively exclude flood or probe activity, as such states can also occur in attack traffic (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low packet volume (1 packet each way, E01.src_pkts, E01.dst_pkts) and duration (0.2071 seconds, E01.duration) are within benign percentiles but do not rule out a lightweight attack like a probe or a controlled flood attempt.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The UDP protocol and port 3478 suggest potential for a flood attack (e.g., STUN/ICE for VoIP or UDP-based scanning), aligning with CAPEC-486 (E05.CAPEC-486#p1) and MITRE T1498.001 (E05.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection\u2019s benign SHAP contributions (e.g., duration, packet rate) are strong but conflict with the port and protocol evidence, indicating a potential misclassification or incomplete attack signature.",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Lightweight probe activity (e.g., UDP port scanning, CAPEC-308, E06.CAPEC-308#p1) or benign use of UDP port 3478 (e.g., VoIP STUN).",
+   "A controlled flood attempt (e.g., DoS via UDP, T1499.001, E05.ATTACK-T1499.001#p1) with insufficient volume to trigger a full attack signature."
+  ],
+  "uncertainty": "Conflicting evidence exists: benign SHAP contributions (E03.explanation) align with low packet volume, but the UDP protocol and port 3478 (E01.class_profile_dst_port) strongly suggest attack-like behavior. The detector\u2019s benign prediction (0.8778, E02.prediction) is high but may reflect incomplete attack signatures. **Human review is required** to resolve whether this is benign or a lightweight attack.",
+  "limitations": [
+   "Lack of additional context (e.g., target system, application layer details).",
+   "Zeek history flags (E01.history_flags) do not provide attack-specific indicators."
+  ],
+  "recommended_response": "Monitor for repeated or escalated traffic on port 3478. If benign, confirm with application-specific checks (e.g., VoIP STUN). If malicious, investigate further with deeper packet inspection or network segmentation.",
+  "case_id": "C222398"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 15768,
+  "completion_tokens": 1629,
+  "seconds": 37.5,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

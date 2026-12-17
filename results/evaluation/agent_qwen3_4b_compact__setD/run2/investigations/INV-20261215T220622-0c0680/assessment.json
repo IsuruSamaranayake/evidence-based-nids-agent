@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T220622-0c0680",
+ "case_id": "C007799",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C007799 exhibits a connection state of SF (established and terminated) with DNS service on port 53, as documented in E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.689, supported by SHAP contributions from features like high bytes_per_src_pkt (91.0) and src_pkt_rate (1.098), as documented in E02.prediction and E03.shap_bytes_per_src_pkt.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic with high packet rates and byte usage aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords through iterative attempts, as documented in E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be benign DNS traffic within normal usage, but the detector's prediction suggests an attack mechanism."
+  ],
+  "uncertainty": "The connection state SF is typical of benign flows, but the detector's prediction of bruteforce with DNS traffic may indicate a misclassification or a specific DNS-based brute-force attack (e.g., DNS brute-forcing), as the evidence shows the flow is within benign percentiles for most features. Confidence is moderate due to the mismatch between DNS service and typical bruteforce targets.",
+  "limitations": [
+   "The SHAP explanation does not specify the exact attack vector for DNS traffic."
+  ],
+  "recommended_response": "Investigate the DNS queries for potential password guessing attempts on DNS services, such as checking for repeated domain name queries with high volume.",
+  "case_id": "C007799"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13519,
+  "completion_tokens": 2737,
+  "seconds": 60.73,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,1233 @@
+﻿
+===== 2026-12-14T00:32:50  OVERNIGHT V3 session start (Ollama 0.40.22, battery 100%, status 2) =====
+GPU (name, driver, power limit, max power limit):
+  NVIDIA GeForce RTX 5060 Laptop GPU, 621.47, [N/A], 115.00 W
+Ollama models:
+  NAME          ID              SIZE      MODIFIED     
+  qwen3:4b      359d7dd4bcda    2.5 GB    40 hours ago    
+  qwen3:1.7b    8f68893c685c    1.4 GB    2 days ago      
+  qwen3:1.7b weights: SHA-256 3D0B790534FE4B79525FC3692950408DCA41171676ED7E21DB57AF5C65EF6AB6 (file name sha256-3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6)
+  qwen3:4b weights: SHA-256 3E4CB14174460404E7A233E531675303B2FBF7749C02F91864FE311AB6344E4F (file name sha256-3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f)
+
+===== 2026-12-14T00:32:57  START: 1/6 qwen3:4b smoke test, development case C123460 (not scored) =====
+
+==============================================================================
+ INVESTIGATION INV-20261213T190258-1930b9    case C123460
+ model qwen3:4b  (config agent_qwen3_4b_compact)    started 00:33:00
+==============================================================================
+
+ STEP 1  Gathering evidence (the model chooses tools; the harness runs them)
+ -----------------------------------------------------------------------------
+   #    tool                         status       time  result
+   ...  model call 1  (evidence):  37.3 s, 1195 tokens in / 702 out
+   T01  inspect_traffic              ok         0.01 s  tcp/- SF port 8080 (25 items)
+   T02  run_intrusion_detector       ok         0.05 s  predicts bruteforce (0.6048)
+   ---  repeated call to inspect_traffic not executed (same as T01)
+   ---  repeated call to run_intrusion_detector not executed (same as T02)
+   ...  model call 2  (evidence):  14.4 s, 3867 tokens in / 1024 out
+   ...  model call 3  (evidence):  14.5 s, 4926 tokens in / 1024 out
+   ...  model call 4  (evidence):  15.2 s, 5985 tokens in / 1024 out
+   ...  model call 5  (evidence):  10.3 s, 7062 tokens in / 602 out
+   T03  retrieve_security_knowledge  ok         0.00 s  3 passages: ATTACK-T1110.001#p1, ATTACK-T1110#p1, ATTACK-T1110.001#p2
+   ---  repeated call to retrieve_security_knowledge not executed (same as T03)
+   ...  model call 6  (evidence):  16.5 s, 8148 tokens in / 1024 out
+
+ STEP 2  Writing the assessment (JSON, evidence IDs restricted to collected evidence)
+ -----------------------------------------------------------------------------
+   ...  model call 7  (assessment):   8.4 s, 3098 tokens in / 422 out
+   ...  assessment attempt 1: rejected (1 problems)
+   ...  model call 8  (assessment):   7.0 s, 3550 tokens in / 400 out
+   ...  assessment attempt 2: accepted
+
+==============================================================================
+ RESULT
+------------------------------------------------------------------------------
+   Agent decision   : INSUFFICIENT EVIDENCE
+   Suspected class  : none      Severity: medium
+   Detector said    : bruteforce (0.6048)
+   Status           : incomplete  (required evidence unavailable: ['explain_prediction'])
+
+ KEY FINDINGS   (validator: OK = supported by the cited evidence)
+ -----------------------------------------------------------------------------
+  [OK  ] 1.
+     The connection shows a high packet rate of 22270.0 packets per second,
+     which is above the 95th percentile of benign flows (1182.0).
+     evidence: E01.src_pkt_rate
+  [OK  ] 2.
+     The detector predicts bruteforce with a confidence score of 0.6048,
+     indicating a high likelihood of brute force attack attempts.
+     evidence: E02.prediction
+
+ SECURITY INTERPRETATION   (validator: OK = supported by the cited evidence)
+ -----------------------------------------------------------------------------
+  [OK  ] 1.
+     This traffic pattern aligns with MITRE ATT&CK T1110 (Brute Force) where
+     adversaries attempt multiple password guesses to gain unauthorized
+     access.
+     evidence: E03.ATTACK-T1110#p1, E01.class_profile_conn_state,
+     E01.class_profile_proto
+
+ ALTERNATIVE EXPLANATIONS
+ -----------------------------------------------------------------------------
+   - The high packet rate could be due to legitimate high-traffic
+   applications, but the combination with the detector's prediction and MITRE
+   ATT&CK alignment strongly indicates an attack.
+
+ UNCERTAINTY
+ -----------------------------------------------------------------------------
+   The explain_prediction tool was not executed, which is required to confirm
+   the attack mechanism. Without this evidence, the decision cannot be made
+   with confidence.
+
+ RECOMMENDED RESPONSE
+ -----------------------------------------------------------------------------
+   Monitor the connection for further activity and ensure the
+   explain_prediction tool is executed to determine the attack vector.
+
+ VALIDATION (independent re-check of trace and evidence)
+ -----------------------------------------------------------------------------
+   Required tools completed : 3/4
+   Evidence references      : 5/5 resolve
+   Claims supported         : 3/3
+   Trace integrity          : pass
+   Overall                  : NOT VALID
+
+ RESOURCES
+ -----------------------------------------------------------------------------
+   Time 132 s (tools 0.1 s) | model calls 8 | tool calls 3 | tokens 37,831 in + 6,222 out
+
+ FILES
+ -----------------------------------------------------------------------------
+   Readable report : results\investigations\INV-20261213T190258-1930b9\report.md
+   Full trace      : results\investigations\INV-20261213T190258-1930b9\trace.jsonl
+==============================================================================
+
+===== 2026-12-14T00:35:12  END:   1/6 qwen3:4b smoke test, development case C123460 (not scored) =====
+
+===== 2026-12-14T00:35:12  START: 2/6 qwen3:4b paired run 1 (compact vs verbose, ABBA, 25 cases) =====
+paired run1: agent_qwen3_4b_compact vs agent_qwen3_4b_verbose; 0 of 25 pairs done
+model loaded (load 0.0 s, call 2.6 s)
+[codecarbon INFO @ 00:35:18] offline tracker init
+[codecarbon WARNING @ 00:35:18] Multiple instances of codecarbon are allowed to run at the same time.
+[1:01/25] C032996 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=False   53.8s tok=13243+2781 probe=7.37s power=AC
+[1:01/25] C032996 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=benign     complete   valid=True   98.6s tok=29309+4678 probe=10.78s power=AC
+[1:02/25] C216642 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   83.9s tok=24652+4010 probe=9.5s power=AC
+[1:02/25] C216642 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=False  104.1s tok=26122+4832 probe=11.81s power=AC
+[1:03/25] C012641 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=benign     complete   valid=False   80.5s tok=24472+3552 probe=10.98s power=AC
+[1:03/25] C012641 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False   85.7s tok=17449+3986 probe=8.67s power=AC
+[1:04/25] C153890 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=True   61.7s tok=13453+2813 probe=10.18s power=AC
+[1:04/25] C153890 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=benign     complete   valid=False   61.6s tok=16653+2660 probe=8.77s power=AC
+[1:05/25] C187065 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=True   86.6s tok=20913+3981 probe=14.54s power=AC
+[1:05/25] C187065 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=benign     complete   valid=False  122.2s tok=29199+5362 probe=10.75s power=AC
+[1:06/25] C214350 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  144.3s tok=29757+5385 probe=12.08s power=AC
+[1:06/25] C214350 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  100.5s tok=20149+3733 probe=15.3s power=AC
+[1:07/25] C100183 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False  146.7s tok=30678+5358 probe=14.34s power=AC
+[1:07/25] C100183 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=abstain    complete   valid=False  110.3s tok=20363+3861 probe=22.1s power=AC
+[1:08/25] C213396 agent_qwen3_4b_compact   truth=bruteforce det=benign     agent=benign     complete   valid=False  122.5s tok=24343+4566 probe=15.45s power=AC
+[1:08/25] C213396 agent_qwen3_4b_verbose   truth=bruteforce det=benign     agent=benign     complete   valid=False   98.5s tok=31058+4045 probe=10.83s power=AC
+[1:09/25] C198818 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    complete   valid=False   88.4s tok=19890+4090 probe=9.31s power=AC
+[1:09/25] C198818 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=flood      complete   valid=False  115.2s tok=23975+4501 probe=12.04s power=AC
+[1:10/25] C213731 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=flood      complete   valid=False  115.4s tok=21685+4435 probe=13.64s power=AC
+[1:10/25] C213731 agent_qwen3_4b_compact   truth=flood      det=flood      agent=flood      complete   valid=True  141.6s tok=28169+5115 probe=19.84s power=AC
+[1:11/25] C096842 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=benign     complete   valid=False  100.8s tok=23577+3711 probe=8.8s power=AC
+[1:11/25] C096842 agent_qwen3_4b_compact   truth=flood      det=benign     agent=benign     complete   valid=False   87.6s tok=25159+3617 probe=13.3s power=AC
+[1:12/25] C043590 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    complete   valid=True   76.6s tok=18434+3483 probe=7.8s power=AC
+[1:12/25] C043590 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=benign     complete   valid=False   86.8s tok=18007+3125 probe=12.42s power=AC
+[1:13/25] C166450 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=False   87.4s tok=13797+3118 probe=14.46s power=AC
+[1:13/25] C166450 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=probe      complete   valid=False  131.3s tok=29616+4705 probe=12.71s power=AC
+[1:14/25] C064512 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=probe      complete   valid=False  103.4s tok=28953+3894 probe=8.11s power=AC
+[1:14/25] C064512 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=True   93.2s tok=19055+3688 probe=8.21s power=AC
+[1:15/25] C153141 agent_qwen3_4b_verbose   truth=probe      det=flood      agent=abstain    incomplete valid=False  163.6s tok=44872+6904 probe=15.01s power=AC
+[1:15/25] C153141 agent_qwen3_4b_compact   truth=probe      det=flood      agent=flood      complete   valid=False  112.2s tok=26956+5329 probe=12.33s power=AC
+[1:16/25] C161876 agent_qwen3_4b_compact   truth=probe      det=bruteforce agent=bruteforce complete   valid=True   73.6s tok=14176+3593 probe=15.26s power=AC
+[1:16/25] C161876 agent_qwen3_4b_verbose   truth=probe      det=bruteforce agent=bruteforce complete   valid=False   82.5s tok=24446+3587 probe=10.25s power=AC
+[1:17/25] C114204 agent_qwen3_4b_compact   truth=web        det=web        agent=web        complete   valid=False   82.2s tok=20420+3831 probe=12.99s power=AC
+[1:17/25] C114204 agent_qwen3_4b_verbose   truth=web        det=web        agent=web        complete   valid=True   98.0s tok=25100+4484 probe=15.25s power=AC
+[1:18/25] C170499 agent_qwen3_4b_verbose   truth=web        det=web        agent=web        complete   valid=True   72.7s tok=18112+3299 probe=11.65s power=AC
+[1:18/25] C170499 agent_qwen3_4b_compact   truth=web        det=web        agent=abstain    complete   valid=True   79.6s tok=20980+3851 probe=12.96s power=AC
+[1:19/25] C196773 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=True   84.3s tok=24141+3841 probe=13.88s power=AC
+[1:19/25] C196773 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False   86.0s tok=20481+4201 probe=13.01s power=AC
+[1:20/25] C040035 agent_qwen3_4b_compact   truth=web        det=bruteforce agent=bruteforce complete   valid=False   75.7s tok=18799+3486 probe=7.68s power=AC
+[1:20/25] C040035 agent_qwen3_4b_verbose   truth=web        det=bruteforce agent=bruteforce complete   valid=True   84.1s tok=24542+3717 probe=9.34s power=AC
+[1:21/25] C163795 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=abstain    complete   valid=False   74.9s tok=19845+3512 probe=9.29s power=AC
+[1:21/25] C163795 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=bruteforce complete   valid=False   71.6s tok=18037+3295 probe=10.37s power=AC
+[1:22/25] C041792 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=abstain    incomplete valid=False  121.9s tok=37709+5888 probe=10.06s power=AC
+[1:22/25] C041792 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=abstain    complete   valid=False   82.2s tok=20252+3988 probe=11.25s power=AC
+[1:23/25] C027204 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=False   94.1s tok=31786+4196 probe=11.69s power=AC
+[1:23/25] C027204 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False   66.5s tok=19535+3108 probe=12.88s power=AC
+[1:24/25] C090209 agent_qwen3_4b_compact   truth=web        det=benign     agent=abstain    incomplete valid=False   87.9s tok=19336+4441 probe=14.01s power=AC
+[1:24/25] C090209 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=False   85.5s tok=23748+3988 probe=8.73s power=AC
+[1:25/25] C084354 agent_qwen3_4b_compact   truth=flood      det=benign     agent=benign     complete   valid=False   78.2s tok=19678+3818 probe=12.39s power=AC
+[1:25/25] C084354 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=benign     complete   valid=False   96.9s tok=28201+4479 probe=9.45s power=AC
+== agent_qwen3_4b_compact run1 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.36,
+  "macro_f1": 0.4333333333333333,
+  "coverage": 0.68,
+  "abstention_rate": 0.31999999999999995,
+  "selective_accuracy": 0.5294117647058824,
+  "binary_accuracy": 0.7058823529411765,
+  "fpr": 0.0,
+  "benign_abstained": 3,
+  "missed_attacks": 5
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.92,
+  "incomplete_rate": 0.08,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.34146341463414637,
+  "valid_investigations": 0.28
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 87.9692,
+   "sd": 19.174206398179823,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.52428,
+   "sd": 0.26062753116276877,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.04,
+   "sd": 0.6110100926607787,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 4.72,
+   "sd": 0.9363047936792093,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 20039.88,
+   "sd": 3944.73547190852,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 3872.88,
+   "sd": 635.2186841290696,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 7913.852,
+   "sd": 1660.6274662809437,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.001756389484897875,
+   "sd": 0.00037087808287989684,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 12.4956,
+   "sd": 3.620711348156142,
+   "n": 25
+  }
+ }
+}
+== agent_qwen3_4b_verbose run1 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.4,
+  "macro_f1": 0.46820728291316527,
+  "coverage": 0.84,
+  "abstention_rate": 0.16000000000000003,
+  "selective_accuracy": 0.47619047619047616,
+  "binary_accuracy": 0.5714285714285714,
+  "fpr": 0.16666666666666666,
+  "benign_abstained": 2,
+  "missed_attacks": 8
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.84,
+  "incomplete_rate": 0.16,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.35526315789473684,
+  "valid_investigations": 0.2
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 101.7624,
+   "sd": 25.37464536369589,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.477,
+   "sd": 0.24938106717765618,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.52,
+   "sd": 1.1590225767142472,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 4.32,
+   "sd": 1.0295630140987,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 26491.4,
+   "sd": 6303.452625347477,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 4283.96,
+   "sd": 949.160351749552,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 8335.332,
+   "sd": 1125.875253495401,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.002025384258666655,
+   "sd": 0.0005151510074822003,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 11.2572,
+   "sd": 2.0382253719023975,
+   "n": 25
+  }
+ }
+}
+===== 2026-12-14T01:54:33  END:   2/6 qwen3:4b paired run 1 (compact vs verbose, ABBA, 25 cases) =====
+
+===== 2026-12-14T01:54:33  START: 3/6 qwen3:1.7b diagnostic repeat run 4 (explain_prediction disabled, 10 cases) =====
+warm-up investigation (not scored) ...
+[codecarbon INFO @ 01:55:09] offline tracker init
+[codecarbon WARNING @ 01:55:09] Multiple instances of codecarbon are allowed to run at the same time.
+[4:01/10] C032996 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   31.3s tok=18049+1393 probe=3.11s power=AC
+[4:02/10] C216642 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   32.5s tok=17591+1578 probe=3.17s power=AC
+[4:03/10] C012641 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   33.3s tok=17371+1684 probe=3.25s power=AC
+[4:04/10] C153890 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   31.2s tok=18090+1361 probe=3.06s power=AC
+[4:05/10] C187065 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   35.5s tok=23319+1514 probe=3.07s power=AC
+[4:06/10] C214350 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   37.0s tok=26387+1525 probe=3.12s power=AC
+[4:07/10] C100183 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   37.1s tok=26421+1460 probe=3.12s power=AC
+[4:08/10] C213396 agent_qwen3_1.7b         truth=bruteforce det=benign     agent=abstain    incomplete valid=False   38.7s tok=26504+1604 probe=3.13s power=AC
+[4:09/10] C198818 agent_qwen3_1.7b         truth=flood      det=flood      agent=abstain    incomplete valid=False   41.8s tok=27697+2214 probe=3.08s power=AC
+[4:10/10] C213731 agent_qwen3_1.7b         truth=flood      det=flood      agent=abstain    incomplete valid=False   39.8s tok=26519+1931 probe=3.05s power=AC
+{
+ "agent": {
+  "n": 10,
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "coverage": 0.0,
+  "abstention_rate": 1.0,
+  "selective_accuracy": null,
+  "binary_accuracy": 0.0,
+  "fpr": 0.0,
+  "benign_abstained": 4,
+  "missed_attacks": 0
+ },
+ "detector_only": {
+  "n": 10,
+  "accuracy": 0.9,
+  "macro_f1": 0.5492063492063493,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.9,
+  "binary_accuracy": 0.9,
+  "fpr": 0.0,
+  "benign_abstained": 0,
+  "missed_attacks": 1
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.0,
+  "incomplete_rate": 1.0,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.3409090909090909,
+  "valid_investigations": 0.0
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 35.799,
+   "sd": 3.67423597500215,
+   "n": 10
+  },
+  "tool_seconds": {
+   "mean": 0.081,
+   "sd": 0.14023868542199364,
+   "n": 10
+  },
+  "llm_calls": {
+   "mean": 7.1,
+   "sd": 0.9944289260117531,
+   "n": 10
+  },
+  "tool_calls": {
+   "mean": 6.4,
+   "sd": 0.8432740427115678,
+   "n": 10
+  },
+  "prompt_tokens": {
+   "mean": 22794.8,
+   "sd": 4461.468487691767,
+   "n": 10
+  },
+  "completion_tokens": {
+   "mean": 1626.4,
+   "sd": 262.41070438870776,
+   "n": 10
+  },
+  "peak_mem_mb": {
+   "mean": 9949.65,
+   "sd": 415.83347428187324,
+   "n": 10
+  },
+  "energy_kwh": {
+   "mean": 0.000582343262448628,
+   "sd": 7.443938439366506e-05,
+   "n": 10
+  },
+  "first_llm_call_s": {
+   "mean": 3.116,
+   "sd": 0.05966573556070521,
+   "n": 10
+  }
+ }
+}
+===== 2026-12-14T02:01:13  END:   3/6 qwen3:1.7b diagnostic repeat run 4 (explain_prediction disabled, 10 cases) =====
+
+===== 2026-12-14T02:01:13  START: 3/6 qwen3:1.7b diagnostic repeat run 5 (explain_prediction disabled, 10 cases) =====
+warm-up investigation (not scored) ...
+[codecarbon INFO @ 02:01:47] offline tracker init
+[codecarbon WARNING @ 02:01:47] Multiple instances of codecarbon are allowed to run at the same time.
+[5:01/10] C032996 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   36.1s tok=22507+1884 probe=3.12s power=AC
+[5:02/10] C216642 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   34.2s tok=17660+1874 probe=3.3s power=AC
+[5:03/10] C012641 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   26.5s tok=10496+1328 probe=3.3s power=AC
+[5:04/10] C153890 agent_qwen3_1.7b         truth=benign     det=benign     agent=abstain    incomplete valid=False   32.0s tok=17917+1566 probe=3.02s power=AC
+[5:05/10] C187065 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   38.1s tok=26721+1706 probe=3.06s power=AC
+[5:06/10] C214350 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   35.2s tok=23143+1536 probe=3.09s power=AC
+[5:07/10] C100183 agent_qwen3_1.7b         truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   36.5s tok=26479+1505 probe=3.03s power=AC
+[5:08/10] C213396 agent_qwen3_1.7b         truth=bruteforce det=benign     agent=abstain    incomplete valid=False   30.8s tok=17756+1383 probe=3.02s power=AC
+[5:09/10] C198818 agent_qwen3_1.7b         truth=flood      det=flood      agent=abstain    incomplete valid=False   41.1s tok=27436+2170 probe=3.06s power=AC
+[5:10/10] C213731 agent_qwen3_1.7b         truth=flood      det=flood      agent=abstain    incomplete valid=False   39.5s tok=26438+1931 probe=3.08s power=AC
+{
+ "agent": {
+  "n": 10,
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "coverage": 0.0,
+  "abstention_rate": 1.0,
+  "selective_accuracy": null,
+  "binary_accuracy": 0.0,
+  "fpr": 0.0,
+  "benign_abstained": 4,
+  "missed_attacks": 0
+ },
+ "detector_only": {
+  "n": 10,
+  "accuracy": 0.9,
+  "macro_f1": 0.5492063492063493,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.9,
+  "binary_accuracy": 0.9,
+  "fpr": 0.0,
+  "benign_abstained": 0,
+  "missed_attacks": 1
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.0,
+  "incomplete_rate": 1.0,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.35185185185185186,
+  "valid_investigations": 0.0
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 35.013,
+   "sd": 4.358646706388476,
+   "n": 10
+  },
+  "tool_seconds": {
+   "mean": 0.03,
+   "sd": 0.020099751242241778,
+   "n": 10
+  },
+  "llm_calls": {
+   "mean": 6.8,
+   "sd": 1.3165611772087666,
+   "n": 10
+  },
+  "tool_calls": {
+   "mean": 6.3,
+   "sd": 0.8232726023485646,
+   "n": 10
+  },
+  "prompt_tokens": {
+   "mean": 21655.3,
+   "sd": 5556.083553687396,
+   "n": 10
+  },
+  "completion_tokens": {
+   "mean": 1688.3,
+   "sd": 270.55705908776844,
+   "n": 10
+  },
+  "peak_mem_mb": {
+   "mean": 9501.53,
+   "sd": 154.0486651101599,
+   "n": 10
+  },
+  "energy_kwh": {
+   "mean": 0.0005827534205140321,
+   "sd": 8.426738272517256e-05,
+   "n": 10
+  },
+  "first_llm_call_s": {
+   "mean": 3.108,
+   "sd": 0.10601886624558851,
+   "n": 10
+  }
+ }
+}
+===== 2026-12-14T02:07:42  END:   3/6 qwen3:1.7b diagnostic repeat run 5 (explain_prediction disabled, 10 cases) =====
+
+===== 2026-12-14T02:07:42  START: 4/6 qwen3:4b paired run 2 =====
+paired run2: agent_qwen3_4b_compact vs agent_qwen3_4b_verbose; 0 of 25 pairs done
+model loaded (load 0.0 s, call 2.7 s)
+[codecarbon INFO @ 02:07:49] offline tracker init
+[codecarbon WARNING @ 02:07:49] Multiple instances of codecarbon are allowed to run at the same time.
+[2:01/25] C032996 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False   82.9s tok=21301+4461 probe=9.35s power=AC
+[2:01/25] C032996 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   96.0s tok=26937+4830 probe=12.84s power=AC
+[2:02/25] C216642 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   87.6s tok=24593+4186 probe=8.27s power=AC
+[2:02/25] C216642 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=False   98.6s tok=26543+4781 probe=11.94s power=AC
+[2:03/25] C012641 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    complete   valid=False   73.6s tok=17139+3446 probe=10.45s power=AC
+[2:03/25] C012641 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    complete   valid=False   76.6s tok=18413+3705 probe=8.37s power=AC
+[2:04/25] C153890 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=True   71.2s tok=18455+3389 probe=10.16s power=AC
+[2:04/25] C153890 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   97.2s tok=25691+4693 probe=8.96s power=AC
+[2:05/25] C187065 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  113.0s tok=28117+5600 probe=13.92s power=AC
+[2:05/25] C187065 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=True   65.3s tok=18103+2888 probe=10.48s power=AC
+[2:06/25] C214350 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False   87.1s tok=24083+3962 probe=10.03s power=AC
+[2:06/25] C214350 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False   71.7s tok=20251+3446 probe=12.91s power=AC
+[2:07/25] C100183 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=abstain    complete   valid=False   92.4s tok=22232+4380 probe=12.29s power=AC
+[2:07/25] C100183 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=abstain    complete   valid=False   83.2s tok=20607+4056 probe=13.04s power=AC
+[2:08/25] C213396 agent_qwen3_4b_compact   truth=bruteforce det=benign     agent=benign     complete   valid=True   74.6s tok=18962+3602 probe=10.99s power=AC
+[2:08/25] C213396 agent_qwen3_4b_verbose   truth=bruteforce det=benign     agent=abstain    incomplete valid=False  103.0s tok=29841+4895 probe=10.19s power=AC
+[2:09/25] C198818 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    incomplete valid=False  123.8s tok=36871+6051 probe=9.0s power=AC
+[2:09/25] C198818 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=flood      complete   valid=False   94.3s tok=21725+4489 probe=11.73s power=AC
+[2:10/25] C213731 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=abstain    incomplete valid=False  143.8s tok=44762+6705 probe=12.35s power=AC
+[2:10/25] C213731 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    complete   valid=False   90.6s tok=20111+4351 probe=13.15s power=AC
+[2:11/25] C096842 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=abstain    incomplete valid=False   87.1s tok=24528+4155 probe=8.26s power=AC
+[2:11/25] C096842 agent_qwen3_4b_compact   truth=flood      det=benign     agent=benign     complete   valid=False   75.1s tok=19491+3632 probe=12.37s power=AC
+[2:12/25] C043590 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    complete   valid=False   89.9s tok=25145+4313 probe=7.51s power=AC
+[2:12/25] C043590 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=abstain    complete   valid=False  116.9s tok=29279+5587 probe=11.55s power=AC
+[2:13/25] C166450 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=False   57.2s tok=13702+2642 probe=10.65s power=AC
+[2:13/25] C166450 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=abstain    incomplete valid=False  109.7s tok=36235+5242 probe=11.27s power=AC
+[2:14/25] C064512 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=probe      complete   valid=False   55.9s tok=16445+2435 probe=7.52s power=AC
+[2:14/25] C064512 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=False   75.8s tok=18910+3675 probe=7.6s power=AC
+[2:15/25] C153141 agent_qwen3_4b_verbose   truth=probe      det=flood      agent=flood      complete   valid=False   68.7s tok=18315+3164 probe=13.4s power=AC
+[2:15/25] C153141 agent_qwen3_4b_compact   truth=probe      det=flood      agent=abstain    complete   valid=False   89.2s tok=20665+4407 probe=12.83s power=AC
+[2:16/25] C161876 agent_qwen3_4b_compact   truth=probe      det=bruteforce agent=bruteforce complete   valid=True   82.8s tok=19799+4012 probe=15.13s power=AC
+[2:16/25] C161876 agent_qwen3_4b_verbose   truth=probe      det=bruteforce agent=bruteforce complete   valid=False   89.3s tok=21579+4259 probe=10.52s power=AC
+[2:17/25] C114204 agent_qwen3_4b_compact   truth=web        det=web        agent=web        complete   valid=True  108.8s tok=26555+5326 probe=9.81s power=AC
+[2:17/25] C114204 agent_qwen3_4b_verbose   truth=web        det=web        agent=web        complete   valid=False   90.3s tok=24899+4123 probe=11.97s power=AC
+[2:18/25] C170499 agent_qwen3_4b_verbose   truth=web        det=web        agent=abstain    incomplete valid=False  126.1s tok=40218+5780 probe=14.03s power=AC
+[2:18/25] C170499 agent_qwen3_4b_compact   truth=web        det=web        agent=web        complete   valid=True  112.0s tok=27799+5458 probe=12.45s power=AC
+[2:19/25] C196773 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=True   93.2s tok=24463+4216 probe=13.89s power=AC
+[2:19/25] C196773 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False   80.1s tok=20406+3889 probe=13.15s power=AC
+[2:20/25] C040035 agent_qwen3_4b_compact   truth=web        det=bruteforce agent=bruteforce complete   valid=False   65.6s tok=13897+2924 probe=7.77s power=AC
+[2:20/25] C040035 agent_qwen3_4b_verbose   truth=web        det=bruteforce agent=bruteforce complete   valid=False  109.9s tok=29491+5073 probe=9.41s power=AC
+[2:21/25] C163795 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=abstain    complete   valid=True   62.5s tok=13961+2906 probe=9.36s power=AC
+[2:21/25] C163795 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=abstain    incomplete valid=False  108.5s tok=30279+5005 probe=10.48s power=AC
+[2:22/25] C041792 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=abstain    complete   valid=False  102.2s tok=28729+4702 probe=7.89s power=AC
+[2:22/25] C041792 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=abstain    complete   valid=False   60.4s tok=13737+2803 probe=8.24s power=AC
+[2:23/25] C027204 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=False   95.8s tok=28185+4403 probe=9.79s power=AC
+[2:23/25] C027204 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False   90.9s tok=26249+4459 probe=12.55s power=AC
+[2:24/25] C090209 agent_qwen3_4b_compact   truth=web        det=benign     agent=abstain    incomplete valid=False   89.8s tok=19318+4509 probe=14.22s power=AC
+[2:24/25] C090209 agent_qwen3_4b_verbose   truth=web        det=benign     agent=abstain    incomplete valid=False   85.0s tok=22247+4050 probe=8.71s power=AC
+[2:25/25] C084354 agent_qwen3_4b_compact   truth=flood      det=benign     agent=abstain    incomplete valid=False   99.2s tok=22200+5065 probe=12.38s power=AC
+[2:25/25] C084354 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=abstain    incomplete valid=False  102.8s tok=25952+4950 probe=9.53s power=AC
+== agent_qwen3_4b_compact run2 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.32,
+  "macro_f1": 0.4,
+  "coverage": 0.56,
+  "abstention_rate": 0.43999999999999995,
+  "selective_accuracy": 0.5714285714285714,
+  "binary_accuracy": 0.7142857142857143,
+  "fpr": 0.0,
+  "benign_abstained": 4,
+  "missed_attacks": 4
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.84,
+  "incomplete_rate": 0.16,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.32051282051282054,
+  "valid_investigations": 0.24
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 85.0224,
+   "sd": 17.24166206218724,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.46624,
+   "sd": 0.4436984035731178,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.28,
+   "sd": 0.8906926143924925,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 4.32,
+   "sd": 1.0295630140987,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 21258.6,
+   "sd": 5366.423630625272,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 4138.48,
+   "sd": 908.2586874527176,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 9446.244,
+   "sd": 306.2265298217427,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.0016378693338856825,
+   "sd": 0.0003459097652867904,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 11.154,
+   "sd": 2.284879646721026,
+   "n": 25
+  }
+ }
+}
+== agent_qwen3_4b_verbose run2 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.2,
+  "macro_f1": 0.2942857142857143,
+  "coverage": 0.4,
+  "abstention_rate": 0.6,
+  "selective_accuracy": 0.5,
+  "binary_accuracy": 0.8,
+  "fpr": 0.0,
+  "benign_abstained": 6,
+  "missed_attacks": 2
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.56,
+  "incomplete_rate": 0.44,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.3333333333333333,
+  "valid_investigations": 0.08
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 95.2688,
+   "sd": 18.850666946644974,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.28364,
+   "sd": 0.2463944804576596,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.72,
+   "sd": 1.2754084313139327,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 3.6,
+   "sd": 1.3844373104863459,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 26238,
+   "sd": 6755.983545470391,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 4464.72,
+   "sd": 915.223448126194,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 9563.548,
+   "sd": 337.805855386394,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.0018331589973996421,
+   "sd": 0.0003666303930847564,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 10.6324,
+   "sd": 1.866465643937761,
+   "n": 25
+  }
+ }
+}
+===== 2026-12-14T03:23:07  END:   4/6 qwen3:4b paired run 2 =====
+
+===== 2026-12-14T03:23:07  START: 4/6 qwen3:4b paired run 3 =====
+paired run3: agent_qwen3_4b_compact vs agent_qwen3_4b_verbose; 0 of 25 pairs done
+model loaded (load 0.0 s, call 2.7 s)
+[codecarbon INFO @ 03:23:15] offline tracker init
+[codecarbon WARNING @ 03:23:15] Multiple instances of codecarbon are allowed to run at the same time.
+[3:01/25] C032996 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=True   49.0s tok=13048+2222 probe=8.8s power=AC
+[3:01/25] C032996 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False  102.9s tok=31909+4758 probe=12.8s power=AC
+[3:02/25] C216642 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   96.3s tok=25668+4634 probe=9.97s power=AC
+[3:02/25] C216642 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=False   72.0s tok=19103+3484 probe=11.78s power=AC
+[3:03/25] C012641 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=benign     complete   valid=False   75.8s tok=23961+3516 probe=10.5s power=AC
+[3:03/25] C012641 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    complete   valid=True   71.3s tok=17967+3429 probe=8.28s power=AC
+[3:04/25] C153890 agent_qwen3_4b_compact   truth=benign     det=benign     agent=benign     complete   valid=False   63.9s tok=18258+2990 probe=9.91s power=AC
+[3:04/25] C153890 agent_qwen3_4b_verbose   truth=benign     det=benign     agent=abstain    incomplete valid=False   92.5s tok=25487+4483 probe=8.77s power=AC
+[3:05/25] C187065 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  109.2s tok=28213+5399 probe=13.97s power=AC
+[3:05/25] C187065 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False   70.0s tok=18186+3204 probe=10.43s power=AC
+[3:06/25] C214350 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=True   66.4s tok=17736+3016 probe=10.19s power=AC
+[3:06/25] C214350 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=bruteforce complete   valid=True   89.3s tok=19921+4341 probe=12.79s power=AC
+[3:07/25] C100183 agent_qwen3_4b_verbose   truth=bruteforce det=bruteforce agent=abstain    complete   valid=False   97.4s tok=22229+4672 probe=12.34s power=AC
+[3:07/25] C100183 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=benign     complete   valid=False  112.5s tok=27785+5534 probe=13.05s power=AC
+[3:08/25] C213396 agent_qwen3_4b_compact   truth=bruteforce det=benign     agent=benign     complete   valid=False   97.5s tok=25632+4766 probe=10.88s power=AC
+[3:08/25] C213396 agent_qwen3_4b_verbose   truth=bruteforce det=benign     agent=abstain    incomplete valid=False  142.6s tok=43142+6343 probe=10.39s power=AC
+[3:09/25] C198818 agent_qwen3_4b_compact   truth=flood      det=flood      agent=flood      complete   valid=False   70.0s tok=14005+2976 probe=9.54s power=AC
+[3:09/25] C198818 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=benign     complete   valid=False  120.6s tok=23864+4474 probe=12.39s power=AC
+[3:10/25] C213731 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=flood      complete   valid=True  132.3s tok=29596+4808 probe=14.39s power=AC
+[3:10/25] C213731 agent_qwen3_4b_compact   truth=flood      det=flood      agent=benign     complete   valid=False  124.8s tok=27956+5416 probe=15.97s power=AC
+[3:11/25] C096842 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=abstain    incomplete valid=False   86.8s tok=24451+4019 probe=8.4s power=AC
+[3:11/25] C096842 agent_qwen3_4b_compact   truth=flood      det=benign     agent=benign     complete   valid=True   90.9s tok=26468+4339 probe=12.34s power=AC
+[3:12/25] C043590 agent_qwen3_4b_compact   truth=flood      det=flood      agent=benign     complete   valid=True   92.8s tok=25256+4494 probe=7.53s power=AC
+[3:12/25] C043590 agent_qwen3_4b_verbose   truth=flood      det=flood      agent=benign     complete   valid=False   72.2s tok=18197+3349 probe=11.62s power=AC
+[3:13/25] C166450 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=False   64.7s tok=13977+3098 probe=10.56s power=AC
+[3:13/25] C166450 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=probe      complete   valid=False   99.6s tok=29708+4610 probe=11.54s power=AC
+[3:14/25] C064512 agent_qwen3_4b_verbose   truth=probe      det=probe      agent=probe      complete   valid=False   69.4s tok=24149+3067 probe=7.73s power=AC
+[3:14/25] C064512 agent_qwen3_4b_compact   truth=probe      det=probe      agent=probe      complete   valid=False   58.1s tok=13508+2718 probe=7.55s power=AC
+[3:15/25] C153141 agent_qwen3_4b_verbose   truth=probe      det=flood      agent=abstain    incomplete valid=False  134.5s tok=40604+6288 probe=13.27s power=AC
+[3:15/25] C153141 agent_qwen3_4b_compact   truth=probe      det=flood      agent=flood      complete   valid=False   86.5s tok=20157+4136 probe=12.09s power=AC
+[3:16/25] C161876 agent_qwen3_4b_compact   truth=probe      det=bruteforce agent=bruteforce complete   valid=False   83.8s tok=20391+4157 probe=15.01s power=AC
+[3:16/25] C161876 agent_qwen3_4b_verbose   truth=probe      det=bruteforce agent=bruteforce complete   valid=True   99.6s tok=29400+4665 probe=10.09s power=AC
+[3:17/25] C114204 agent_qwen3_4b_compact   truth=web        det=web        agent=web        complete   valid=False   84.9s tok=21051+4135 probe=12.85s power=AC
+[3:17/25] C114204 agent_qwen3_4b_verbose   truth=web        det=web        agent=web        complete   valid=False  100.0s tok=25611+4725 probe=15.1s power=AC
+[3:18/25] C170499 agent_qwen3_4b_verbose   truth=web        det=web        agent=web        complete   valid=True   90.2s tok=24315+4118 probe=11.69s power=AC
+[3:18/25] C170499 agent_qwen3_4b_compact   truth=web        det=web        agent=web        complete   valid=True   71.9s tok=20514+3428 probe=12.98s power=AC
+[3:19/25] C196773 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=False   69.6s tok=17685+3276 probe=13.81s power=AC
+[3:19/25] C196773 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=True   96.4s tok=27902+4742 probe=13.17s power=AC
+[3:20/25] C040035 agent_qwen3_4b_compact   truth=web        det=bruteforce agent=bruteforce complete   valid=True  102.2s tok=25628+5060 probe=7.68s power=AC
+[3:20/25] C040035 agent_qwen3_4b_verbose   truth=web        det=bruteforce agent=bruteforce complete   valid=True   91.3s tok=28874+4220 probe=9.17s power=AC
+[3:21/25] C163795 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=benign     complete   valid=False   92.1s tok=27048+4361 probe=9.1s power=AC
+[3:21/25] C163795 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=benign     complete   valid=False  109.9s tok=30058+5139 probe=10.53s power=AC
+[3:22/25] C041792 agent_qwen3_4b_verbose   truth=benign     det=bruteforce agent=abstain    complete   valid=False  102.4s tok=28578+4788 probe=7.89s power=AC
+[3:22/25] C041792 agent_qwen3_4b_compact   truth=benign     det=bruteforce agent=abstain    complete   valid=True   77.0s tok=19268+3711 probe=8.23s power=AC
+[3:23/25] C027204 agent_qwen3_4b_verbose   truth=web        det=benign     agent=abstain    incomplete valid=False   95.4s tok=25714+4557 probe=9.69s power=AC
+[3:23/25] C027204 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False   78.8s tok=19604+3892 probe=12.36s power=AC
+[3:24/25] C090209 agent_qwen3_4b_compact   truth=web        det=benign     agent=benign     complete   valid=False  110.7s tok=27780+5533 probe=14.08s power=AC
+[3:24/25] C090209 agent_qwen3_4b_verbose   truth=web        det=benign     agent=benign     complete   valid=True   60.0s tok=16735+2652 probe=8.99s power=AC
+[3:25/25] C084354 agent_qwen3_4b_compact   truth=flood      det=benign     agent=benign     complete   valid=False   79.8s tok=19888+3932 probe=12.23s power=AC
+[3:25/25] C084354 agent_qwen3_4b_verbose   truth=flood      det=benign     agent=abstain    incomplete valid=False  106.3s tok=29805+5203 probe=9.3s power=AC
+== agent_qwen3_4b_compact run3 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.44,
+  "macro_f1": 0.47468671679198,
+  "coverage": 0.92,
+  "abstention_rate": 0.07999999999999996,
+  "selective_accuracy": 0.4782608695652174,
+  "binary_accuracy": 0.6086956521739131,
+  "fpr": 0.0,
+  "benign_abstained": 2,
+  "missed_attacks": 9
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 1.0,
+  "incomplete_rate": 0.0,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.23170731707317074,
+  "valid_investigations": 0.36
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 85.21,
+   "sd": 18.359223385898797,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.48404,
+   "sd": 0.1862953479469272,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.24,
+   "sd": 0.7234178138070235,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 4.84,
+   "sd": 0.6244997998398398,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 21613.12,
+   "sd": 5019.649882544931,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 4091.72,
+   "sd": 914.9092632605706,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 9247.72,
+   "sd": 393.67279137205634,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.0016246679367240959,
+   "sd": 0.0003562737229748119,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 11.3092,
+   "sd": 2.4590477831876307,
+   "n": 25
+  }
+ }
+}
+== agent_qwen3_4b_verbose run3 complete (25 cases)
+{
+ "agent": {
+  "n": 25,
+  "accuracy": 0.36,
+  "macro_f1": 0.4666666666666667,
+  "coverage": 0.6,
+  "abstention_rate": 0.4,
+  "selective_accuracy": 0.6,
+  "binary_accuracy": 0.7333333333333333,
+  "fpr": 0.0,
+  "benign_abstained": 4,
+  "missed_attacks": 4
+ },
+ "detector_only": {
+  "n": 25,
+  "accuracy": 0.56,
+  "macro_f1": 0.5757575757575757,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.56,
+  "binary_accuracy": 0.68,
+  "fpr": 0.3333333333333333,
+  "benign_abstained": 0,
+  "missed_attacks": 6
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.68,
+  "incomplete_rate": 0.32,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.3287671232876712,
+  "valid_investigations": 0.24
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 95.3476,
+   "sd": 21.769674871251524,
+   "n": 25
+  },
+  "tool_seconds": {
+   "mean": 0.3598,
+   "sd": 0.1879206392780385,
+   "n": 25
+  },
+  "llm_calls": {
+   "mean": 5.6,
+   "sd": 1.224744871391589,
+   "n": 25
+  },
+  "tool_calls": {
+   "mean": 4.04,
+   "sd": 1.2069244660154448,
+   "n": 25
+  },
+  "prompt_tokens": {
+   "mean": 26226.48,
+   "sd": 6462.330288680701,
+   "n": 25
+  },
+  "completion_tokens": {
+   "mean": 4343.36,
+   "sd": 932.4291697853873,
+   "n": 25
+  },
+  "peak_mem_mb": {
+   "mean": 9300.492,
+   "sd": 411.6920966369569,
+   "n": 25
+  },
+  "energy_kwh": {
+   "mean": 0.001831082447189973,
+   "sd": 0.0004325518817046845,
+   "n": 25
+  },
+  "first_llm_call_s": {
+   "mean": 10.8396,
+   "sd": 2.0065901425054395,
+   "n": 25
+  }
+ }
+}
+===== 2026-12-14T04:38:41  END:   4/6 qwen3:4b paired run 3 =====
+
+===== 2026-12-14T04:38:41  START: 5/6 qwen3:4b diagnostic run 1 (explain_prediction disabled, 10 cases) =====
+warm-up investigation (not scored) ...
+[codecarbon INFO @ 04:40:11] offline tracker init
+[codecarbon WARNING @ 04:40:11] Multiple instances of codecarbon are allowed to run at the same time.
+[1:01/10] C032996 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False   91.5s tok=22266+4714 probe=12.81s power=AC
+[1:02/10] C216642 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False  106.3s tok=33536+5043 probe=8.22s power=AC
+[1:03/10] C012641 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False   79.3s tok=18301+3875 probe=10.41s power=AC
+[1:04/10] C153890 agent_qwen3_4b_compact   truth=benign     det=benign     agent=abstain    incomplete valid=False   97.0s tok=28442+4818 probe=9.93s power=AC
+[1:05/10] C187065 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False  105.4s tok=28627+5128 probe=13.75s power=AC
+[1:06/10] C214350 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False   89.2s tok=25535+4218 probe=10.07s power=AC
+[1:07/10] C100183 agent_qwen3_4b_compact   truth=bruteforce det=bruteforce agent=abstain    incomplete valid=False  129.2s tok=41571+6261 probe=12.2s power=AC
+[1:08/10] C213396 agent_qwen3_4b_compact   truth=bruteforce det=benign     agent=abstain    incomplete valid=False  120.7s tok=37167+5847 probe=14.99s power=AC
+[1:09/10] C198818 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    incomplete valid=False  106.3s tok=27801+5150 probe=9.02s power=AC
+[1:10/10] C213731 agent_qwen3_4b_compact   truth=flood      det=flood      agent=abstain    incomplete valid=False  109.3s tok=29647+5477 probe=12.25s power=AC
+{
+ "agent": {
+  "n": 10,
+  "accuracy": 0.0,
+  "macro_f1": 0.0,
+  "coverage": 0.0,
+  "abstention_rate": 1.0,
+  "selective_accuracy": null,
+  "binary_accuracy": 0.0,
+  "fpr": 0.0,
+  "benign_abstained": 4,
+  "missed_attacks": 0
+ },
+ "detector_only": {
+  "n": 10,
+  "accuracy": 0.9,
+  "macro_f1": 0.5492063492063493,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 0.9,
+  "binary_accuracy": 0.9,
+  "fpr": 0.0,
+  "benign_abstained": 0,
+  "missed_attacks": 1
+ },
+ "evidence": {
+  "all_required_tools_completed": 0.0,
+  "incomplete_rate": 1.0,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.16129032258064516,
+  "valid_investigations": 0.0
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 103.417,
+   "sd": 14.842464642594457,
+   "n": 10
+  },
+  "tool_seconds": {
+   "mean": 0.0293,
+   "sd": 0.023099062030019026,
+   "n": 10
+  },
+  "llm_calls": {
+   "mean": 6.8,
+   "sd": 1.0327955589886446,
+   "n": 10
+  },
+  "tool_calls": {
+   "mean": 5,
+   "sd": 1.3333333333333333,
+   "n": 10
+  },
+  "prompt_tokens": {
+   "mean": 29289.3,
+   "sd": 6819.877533113528,
+   "n": 10
+  },
+  "completion_tokens": {
+   "mean": 5053.1,
+   "sd": 710.2163129012956,
+   "n": 10
+  },
+  "peak_mem_mb": {
+   "mean": 9468.23,
+   "sd": 133.8299339543372,
+   "n": 10
+  },
+  "energy_kwh": {
+   "mean": 0.0019821501187317248,
+   "sd": 0.000287659866308498,
+   "n": 10
+  },
+  "first_llm_call_s": {
+   "mean": 11.365,
+   "sd": 2.1714217052940734,
+   "n": 10
+  }
+ }
+}
+===== 2026-12-14T04:57:30  END:   5/6 qwen3:4b diagnostic run 1 (explain_prediction disabled, 10 cases) =====
+
+===== 2026-12-14T04:57:30  START: 6/6 determinism test: qwen3:1.7b on CPU only (num_gpu 0), first 5 cases, two runs =====
+warm-up investigation (not scored) ...
+[codecarbon INFO @ 04:59:46] offline tracker init
+[codecarbon WARNING @ 04:59:46] Multiple instances of codecarbon are allowed to run at the same time.
+[1:01/5] C032996 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=benign     complete   valid=True  111.4s tok=16500+849 probe=10.5s power=AC
+[1:02/5] C216642 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=flood      complete   valid=False  192.6s tok=23860+1718 probe=10.9s power=AC
+[1:03/5] C012641 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=abstain    incomplete valid=False  341.0s tok=29557+3292 probe=10.63s power=AC
+[1:04/5] C153890 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=flood      complete   valid=True  198.3s tok=24616+1765 probe=10.44s power=AC
+[1:05/5] C187065 agent_qwen3_1.7b_cpu     truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  151.5s tok=24832+1202 probe=10.45s power=AC
+{
+ "agent": {
+  "n": 5,
+  "accuracy": 0.4,
+  "macro_f1": 0.27999999999999997,
+  "coverage": 0.8,
+  "abstention_rate": 0.19999999999999996,
+  "selective_accuracy": 0.5,
+  "binary_accuracy": 0.5,
+  "fpr": 0.5,
+  "benign_abstained": 1,
+  "missed_attacks": 0
+ },
+ "detector_only": {
+  "n": 5,
+  "accuracy": 1.0,
+  "macro_f1": 0.4,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 1.0,
+  "binary_accuracy": 1.0,
+  "fpr": 0.0,
+  "benign_abstained": 0,
+  "missed_attacks": 0
+ },
+ "evidence": {
+  "all_required_tools_completed": 1.0,
+  "incomplete_rate": 0.2,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.13636363636363635,
+  "valid_investigations": 0.4
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 198.97,
+   "sd": 86.82343923158076,
+   "n": 5
+  },
+  "tool_seconds": {
+   "mean": 0.4584,
+   "sd": 0.040221884590357034,
+   "n": 5
+  },
+  "llm_calls": {
+   "mean": 6.8,
+   "sd": 1.0954451150103321,
+   "n": 5
+  },
+  "tool_calls": {
+   "mean": 6,
+   "sd": 0.0,
+   "n": 5
+  },
+  "prompt_tokens": {
+   "mean": 23873,
+   "sd": 4694.168829516041,
+   "n": 5
+  },
+  "completion_tokens": {
+   "mean": 1765.2,
+   "sd": 934.0721064243381,
+   "n": 5
+  },
+  "peak_mem_mb": {
+   "mean": 10621.1,
+   "sd": 289.46195777683835,
+   "n": 5
+  },
+  "energy_kwh": {
+   "mean": 0.0029095869765852194,
+   "sd": 0.0012892563964387938,
+   "n": 5
+  },
+  "first_llm_call_s": {
+   "mean": 10.584,
+   "sd": 0.19217179813906138,
+   "n": 5
+  }
+ }
+}
+[2:01/5] C032996 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=benign     complete   valid=True  113.9s tok=20430+833 probe=10.87s power=AC
+[2:02/5] C216642 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=abstain    incomplete valid=False  328.2s tok=29464+3292 probe=10.39s power=AC
+[2:03/5] C012641 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=web        complete   valid=False  151.1s tok=18912+1551 probe=10.63s power=AC
+[2:04/5] C153890 agent_qwen3_1.7b_cpu     truth=benign     det=benign     agent=flood      complete   valid=True  182.9s tok=24655+1717 probe=10.58s power=AC
+[2:05/5] C187065 agent_qwen3_1.7b_cpu     truth=bruteforce det=bruteforce agent=bruteforce complete   valid=False  124.9s tok=24832+1001 probe=10.26s power=AC
+{
+ "agent": {
+  "n": 5,
+  "accuracy": 0.4,
+  "macro_f1": 0.27999999999999997,
+  "coverage": 0.8,
+  "abstention_rate": 0.19999999999999996,
+  "selective_accuracy": 0.5,
+  "binary_accuracy": 0.5,
+  "fpr": 0.5,
+  "benign_abstained": 1,
+  "missed_attacks": 0
+ },
+ "detector_only": {
+  "n": 5,
+  "accuracy": 1.0,
+  "macro_f1": 0.4,
+  "coverage": 1.0,
+  "abstention_rate": 0.0,
+  "selective_accuracy": 1.0,
+  "binary_accuracy": 1.0,
+  "fpr": 0.0,
+  "benign_abstained": 0,
+  "missed_attacks": 0
+ },
+ "evidence": {
+  "all_required_tools_completed": 1.0,
+  "incomplete_rate": 0.2,
+  "reference_resolution_rate": 1.0,
+  "unsupported_claim_rate": 0.15,
+  "valid_investigations": 0.4
+ },
+ "resources_per_investigation": {
+  "latency_s": {
+   "mean": 180.194,
+   "sd": 86.92122542854534,
+   "n": 5
+  },
+  "tool_seconds": {
+   "mean": 0.4684,
+   "sd": 0.060500413221729304,
+   "n": 5
+  },
+  "llm_calls": {
+   "mean": 6.8,
+   "sd": 0.8366600265340756,
+   "n": 5
+  },
+  "tool_calls": {
+   "mean": 5.8,
+   "sd": 0.4472135954999579,
+   "n": 5
+  },
+  "prompt_tokens": {
+   "mean": 23658.6,
+   "sd": 4154.106979845367,
+   "n": 5
+  },
+  "completion_tokens": {
+   "mean": 1678.8,
+   "sd": 974.0375762772194,
+   "n": 5
+  },
+  "peak_mem_mb": {
+   "mean": 10580.52,
+   "sd": 250.15983290688342,
+   "n": 5
+  },
+  "energy_kwh": {
+   "mean": 0.009524804048302686,
+   "sd": 0.010123307253092571,
+   "n": 5
+  },
+  "first_llm_call_s": {
+   "mean": 10.546,
+   "sd": 0.2341580662714823,
+   "n": 5
+  }
+ }
+}
+===== 2026-12-14T05:31:36  END:   6/6 determinism test: qwen3:1.7b on CPU only (num_gpu 0), first 5 cases, two runs =====
+
+===== 2026-12-14T05:31:36  ALL STAGES FINISHED. Recorded cases: =====
+  4B compact runs 1/2/3: 25/25/25 of 25
+  4B verbose runs 1/2/3: 25/25/25 of 25
+  1.7B diagnostic runs 4/5: 10/10 of 10
+  4B diagnostic run 1: 10 of 10
+  CPU determinism runs 1/2: 5/5 of 5

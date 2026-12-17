@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T063242-793455",
+ "case_id": "C039636",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector prediction score of 1.0 and the SHAP attribution highlighting multiple features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which is consistent with a brute force attack, as indicated by the Zeek connection state evidence (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of FTP service usage, which is a common target for brute force attacks, as supported by the class profile evidence (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting the FTP service, as the detector predicts it with high confidence and the connection state is SF, which is typical for such attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   },
+   {
+    "statement": "The high frequency of FTP service usage and the presence of multiple features supporting the bruteforce class, combined with the Zeek connection state evidence, strongly indicate a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session, but the high probability of being a brute force attack and the Zeek connection state evidence strongly suggest otherwise."
+  ],
+  "uncertainty": "The evidence is strong, but the traffic could be a legitimate FTP session with a high probability of being a brute force attack. The Zeek connection state evidence (E04.ZEEK-CONN-STATE-SF#p1) supports the brute force interpretation, but the presence of benign reference flows (E01.class_profile_proto) complicates the analysis. The decision is based on the high prediction score and SHAP attribution, but the absence of clear signs of legitimate use (e.g., no HTTP GET method, no HTTP error status) makes the interpretation less certain.",
+  "limitations": [
+   "The traffic could be a legitimate FTP session, but the high probability of being a brute force attack and the Zeek connection state evidence strongly suggest otherwise.",
+   "The presence of benign reference flows (E01.class_profile_proto) complicates the analysis, but the high prediction score and SHAP attribution provide strong evidence for the brute force interpretation."
+  ],
+  "recommended_response": "Implement additional security measures to prevent brute force attacks, such as rate limiting, account lockouts, and multi-factor authentication. Monitor for suspicious activity and ensure that the FTP service is configured to prevent brute force attacks.",
+  "case_id": "C039636"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24489,
+  "completion_tokens": 1054,
+  "seconds": 31.57,
+  "tool_seconds": 0.648
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

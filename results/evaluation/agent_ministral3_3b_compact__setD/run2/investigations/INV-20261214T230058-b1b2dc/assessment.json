@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T230058-b1b2dc",
+ "case_id": "C037657",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is frequently exploited in network flooding attacks (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port is 80, commonly targeted in HTTP-based flooding attacks, despite its low benign occurrence in reference flows (E01.record, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, indicating a connection attempt without a response, which is characteristic of an open-ended flood attempt (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The duration (53.33 seconds) and packet rate (0.375 packets/sec) are significantly higher than the benign median values, suggesting sustained, high-volume traffic (E01.duration, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with a UDP flood attack, where adversaries send a high volume of small packets to consume bandwidth and disrupt service availability (E01.record, E04.CAPEC-486#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence score (0.9989) for the flood class, driven by features like low bytes-per-packet ratio and high packet volume, supports this interpretation (E02.prediction, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference share for UDP on port 80 is low (0.0363), but this could theoretically be a legitimate but rare service (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the benign reference share for UDP on port 80 is unusually low, which could be coincidental or indicative of a targeted attack. The assessment is **highly confident** in the flood classification due to strong detector confidence and alignment with known attack patterns.",
+  "limitations": [
+   "The lack of responder packets (dst_pkts = 0) and payload bytes (dst_bytes = 0) may obscure potential legitimate responses, but this is consistent with a flood attempt (E01.dst_pkts, E01.dst_bytes)."
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on port 80 to mitigate potential UDP flood attacks. Monitor for repeated or escalating flood attempts and investigate suspicious sources.",
+  "case_id": "C037657"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14821,
+  "completion_tokens": 1188,
+  "seconds": 32.11,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,210 @@
+{
+ "investigation_id": "INV-20261214T071933-4b67d4",
+ "case_id": "C039538",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 20,
+   "resolved": 20,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of packets sent by the originator (src_pkts=2) and a significant share of benign reference flows (class_profile_proto=0.5506, class_profile_service=-, class_profile_conn_state=0.028). This suggests potential malicious activity.",
+   "evidence_ids": [
+    "E01.benign_share_proto",
+    "E01.benign_share_service",
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "2"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (16.41 s) is significantly higher than the benign median (0.2791 s), and the traffic shows a high packet rate (src_pkt_rate=0.1218 s\u207b\u00b9), which is outside the normal range for benign traffic.",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called high/large but evidence says 'within benign 5-95% range'",
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic is classified as flood by the prediction model (score=0.6758) and supported by SHAP attribution features (duration, src_pkt_rate, and service_-), indicating a potential denial-of-service (DoS) attack.",
+   "evidence_ids": [
+    "E02.prediction",
+    "E03.shap_duration",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_service_-"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic shows a high number of packets sent by the originator (src_pkts=2) and a high packet rate (src_pkt_rate=0.1218 s\u207b\u00b9), which aligns with the characteristics of a flood attack as observed in the explanation features.",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'",
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack, as indicated by the prediction model (score=0.6758) and SHAP attribution features (duration, src_pkt_rate, and service_-). This suggests the traffic is being used to overwhelm a target system.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E07.ATTACK-T1499.001#p1",
+    "E02.prediction",
+    "E03.shap_duration",
+    "E03.shap_src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high packet rate and a significant share of benign reference flows, which may indicate that the traffic is being used to exploit a vulnerability in the target system, as seen in the class_profile_proto and class_profile_service values.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E04.OWASP_XSS-1#p2",
+    "E01.class_profile_proto",
+    "E01.class_profile_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

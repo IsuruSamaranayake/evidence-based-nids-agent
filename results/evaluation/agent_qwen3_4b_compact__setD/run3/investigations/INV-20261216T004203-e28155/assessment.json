@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T004203-e28155",
+ "case_id": "C220096",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) occurs in 0.0004% of benign flows but 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow has an extremely short duration (0.000143s) below the 5th percentile of benign flows (E01.duration) and a high packet rate (1750 pps) above the 95th percentile of benign flows (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches MITRE CAPEC-300 (port scanning) where REJ states indicate rejected connection attempts during port discovery (E04.CAPEC-300#p1), and the high packet rate aligns with rapid UDP scans (E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist\u2014benign flows show negligible REJ states and the observed packet rate is highly anomalous for normal traffic."
+  ],
+  "uncertainty": "No conflicting evidence; the REJ state is exceptionally rare in benign flows (0.0004 share) and the high packet rate is well outside benign ranges. Confidence is high (99.32% model score).",
+  "limitations": [
+   "The flow has no payload bytes (E01.src_bytes) and no HTTP activity (E01.http_trans_depth), which is consistent with probe behavior but does not rule out other attack types."
+  ],
+  "recommended_response": "Block port 1685 and monitor for additional probe activity (E04.CAPEC-300#p1).",
+  "case_id": "C220096"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19435,
+  "completion_tokens": 3499,
+  "seconds": 60.67,
+  "tool_seconds": 0.394
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T225403-159b0f",
+ "case_id": "C019984",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a packet ratio of 0.7143, aligning with web traffic characteristics.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection includes an HTTP GET method (is_GET_mthd=1) and an HTTP error status (http_status_error=1), which are atypical for benign flows.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established) and high payload bytes (files_total_bytes=459) suggest a persistent interaction, often seen in web-based attacks like XSS or file uploads.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET request with error status and file transfer activity strongly suggests a potential Cross-Site Scripting (XSS) attack or malicious web interaction.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score=0.9996) in classifying this as 'web' traffic, combined with the presence of HTTP-specific anomalies, supports an attack mechanism rather than benign use.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign web request with an error response (e.g., due to misconfigured server) could theoretically explain the HTTP status error, but the high payload bytes and persistent connection state make this unlikely."
+  ],
+  "uncertainty": "Low uncertainty. The evidence strongly supports an attack mechanism, but further investigation (e.g., payload inspection or additional context) would be needed to confirm the exact attack vector (e.g., XSS payload vs. legitimate error handling).",
+  "limitations": [
+   "The detector\u2019s SHAP explanation attributes features to the model\u2019s training data, not the real-world cause of the traffic. No raw payload or context was examined beyond HTTP headers."
+  ],
+  "recommended_response": "Monitor for further suspicious activity, investigate the payload for malicious scripts or payloads, and consider blocking if this is part of a larger attack campaign.",
+  "case_id": "C019984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15072,
+  "completion_tokens": 1145,
+  "seconds": 31.8,
+  "tool_seconds": 0.439
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T225908-6d0be4",
+ "case_id": "C105906",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` (aborted by originator) in C105906 indicates a rapid, non-interactive flood attempt, as observed in E01.record and E05.ZEEK-CONN-STATE-RSTO#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The connection duration (13.52 seconds) and packet rate (1.035 packets per second) exceed benign reference medians, with src_pkts=14 and dst_pkts=10, supporting sustained, high-volume traffic patterns per E01.duration, E01.src_pkts, and E01.src_pkt_rate",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "Low payload bytes (src_bytes=0, dst_bytes=0) and high bytes_per_src_pkt (43.43) suggest a flood mechanism where many small, non-data packets dominate, as per E01.src_bytes, E01.dst_bytes, and E01.bytes_per_src_pkt",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where adversaries overwhelm system resources via high-volume network traffic, supported by E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1499.002#p1",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9402 for flood) is reinforced by SHAP feature contributions, particularly for `duration`, `hist_resp_d`, and `bytes_per_dst_pkt`, as detailed in E03.shap_duration, E03.shap_hist_resp_d, and E03.shap_bytes_per_dst_pkt",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No HTTP activity (E01.http_trans_depth=0, E01.is_GET_mthd=0) contradicts web-based flood mechanisms but is consistent with OS/network exhaustion floods targeting non-HTTP services",
+   "The benign reference share for `RSTO` (0.0404) and `dst_port=443` (0.349) is low, but the detector\u2019s high confidence (0.9402) outweighs this rarity"
+  ],
+  "uncertainty": "Minimal uncertainty due to strong detector prediction (0.9402 vs. 0.0592 for benign) and clear MITRE ATT&CK alignment, though the absence of HTTP activity could theoretically suggest misclassification if the flood targeted non-HTTP services. No conflicting evidence is present.",
+  "limitations": [
+   "No real-time context on target system capacity or adversary intent beyond observed traffic patterns."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on the target service (e.g., port 443) to mitigate potential DoS from OS/network exhaustion floods. Monitor for repeated `RSTO` connections and elevated packet rates.",
+  "case_id": "C105906"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15048,
+  "completion_tokens": 1416,
+  "seconds": 34.52,
+  "tool_seconds": 0.446
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

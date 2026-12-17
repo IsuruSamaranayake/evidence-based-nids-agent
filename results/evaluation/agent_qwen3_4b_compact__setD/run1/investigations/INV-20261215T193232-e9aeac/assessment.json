@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T193232-e9aeac",
+ "case_id": "C020984",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (originator aborted) with destination port 22 is observed in evidence E01.record and E05.ZEEK-CONN-STATE-RSTO#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.96% confidence based on high packet rate (3692 pps) and low bytes per packet (40) in evidence E02.prediction and E01.src_pkt_rate",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches MITRE ATT&CK T1498.001 (Direct Network Flood) which uses high packet rates to overwhelm systems, supported by evidence E04.ATTACK-T1498.001#p1 and E03.shap_src_pkts",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state RSTO could indicate a reset attack, but evidence E05.ZEEK-CONN-STATE-RSTO#p1 confirms it is a normal originator-aborted connection"
+  ],
+  "uncertainty": "No conflicting evidence; all metrics align with flood classification. Confidence: high (99.96% model score).",
+  "limitations": [
+   "Service '-' is non-standard but consistent with flood class profile"
+  ],
+  "recommended_response": "Block port 22 traffic to prevent OS exhaustion flood attacks",
+  "case_id": "C020984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13760,
+  "completion_tokens": 2548,
+  "seconds": 53.0,
+  "tool_seconds": 0.402
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

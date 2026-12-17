@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261214T082334-73290e",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C096842 uses UDP protocol (E01.record), which occurs in 43.69% of benign flows and 43.24% of flood flows according to class profiles (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The flow C096842 has a service of '-' (E01.record), which occurs in 98.62% of probe flows and 30.83% of benign flows (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The flow C096842 has a connection state of 'SF' (E01.record), which occurs in 99.46% of web flows and 88.29% of bruteforce flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The conflicting signals between probe (service) and web (connection state) indicate insufficient evidence to classify the flow as an attack or benign (E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a benign UDP traffic (e.g., STUN protocol) given the high prevalence of UDP in benign flows (43.69%) and the short duration (0.1143 seconds) (E01.duration)."
+  ],
+  "uncertainty": "The evidence shows conflicting signals between probe (service) and web (connection state) but no security knowledge was retrieved for connection_state (E01.record), so the decision is insufficient_evidence with 90% confidence.",
+  "limitations": [
+   "The tool never succeeded in retrieving security knowledge (E01.record)"
+  ],
+  "recommended_response": "Further investigation is required to determine the specific meaning of connection state 'SF' and the role of service '-' in this context.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 1,
+  "prompt_tokens": 16162,
+  "completion_tokens": 4145,
+  "seconds": 66.81,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

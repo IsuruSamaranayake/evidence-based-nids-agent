@@ -1,0 +1,173 @@
+{
+ "investigation_id": "INV-20261214T230531-058a27",
+ "case_id": "C135062",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 12,
+   "resolved": 12,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto) and port 80 (E01.record, E01.class_profile_dst_port), which is common in both benign web traffic and flood/probe attacks (E01.class_profile_dst_port).",
+   "evidence_ids": [
+    "E01.record",
+    "E01.benign_share_proto",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection exhibits an unusually high packet volume (src_pkts = 282, E01.src_pkts) exceeding the benign 95th percentile (96.5), suggesting potential abnormal traffic behavior (E01.src_pkts).",
+   "evidence_ids": [
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low bytes-per-packet ratio (28.0, E01.bytes_per_src_pkt) is below the benign 5th percentile (0.7), indicating atypical payload distribution (E01.bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic characteristics align with potential flood attacks (e.g., UDP Flood, CAPEC-486#p1), where high-volume UDP traffic is used to consume network resources and cause denial-of-service (E01.src_pkts, E01.duration, E03.shap_bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E04.CAPEC-486#p1",
+    "E01.src_pkts",
+    "E01.duration",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection state `S0` (no reply, E01.record, E05.ZEEK-CONN-STATE-S0#p1) is consistent with probes or flood attempts where responses are not expected or ignored.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-S0#p1",
+    "E01.record",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

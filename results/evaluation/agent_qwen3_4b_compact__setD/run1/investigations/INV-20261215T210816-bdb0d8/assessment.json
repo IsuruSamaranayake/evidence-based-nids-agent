@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T210816-bdb0d8",
+ "case_id": "C165933",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C165933 exhibits UDP connection state S0 (no reply) with duration 286.2s (above benign 95th percentile) and high src_bytes (79,000).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.61% confidence (score 0.9961) supported by SHAP contributions from duration, src_pkts, and src_ip_bytes.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) where attackers overwhelm bandwidth with high-volume UDP traffic without server response.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; all features align with flood attack behavior (no response, high volume, long duration). Confidence: high (99.61% detector score).",
+  "limitations": [
+   "No evidence of actual server response (dst_pkts=0) confirms no legitimate connection"
+  ],
+  "recommended_response": "Block UDP traffic to port 22 (common in flood attacks) and monitor for sustained high-volume traffic patterns.",
+  "case_id": "C165933"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18347,
+  "completion_tokens": 3022,
+  "seconds": 66.21,
+  "tool_seconds": 0.422
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T181758-aa2217",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being an attack, as it shows a significant deviation from benign reference flows in key metrics such as files_total_bytes and is_file_transfered, which are indicative of file transfer attacks.",
+    "evidence_ids": [
+     "E01.is_file_transfered",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF, which is common in benign flows, but the traffic shows above-benign 95th percentile values for files_total_bytes and is_file_transfered, indicating a potential file transfer attack.",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.is_file_transfered"
+    ]
+   },
+   {
+    "statement": "The traffic includes an HTTP GET method and an HTTP status error, which are strong indicators of a web-based attack, particularly a file transfer attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the mechanism of a file transfer attack, as evidenced by the high file transfer bytes and HTTP status error, which are common in such attacks.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.is_file_transfered",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a deviation from benign reference flows in key metrics, which is consistent with the behavior of a file transfer attack, as indicated by the model's prediction and the evidence from the Zeek connection state.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with unusual values in specific features, but the evidence strongly suggests it is an attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude the traffic is an attack, as the model's prediction and the deviation from benign reference flows in key metrics (files_total_bytes and is_file_transfered) strongly support the classification. However, the traffic's connection state (SF) is common in benign flows, which could introduce some uncertainty, but the other metrics are above the 95th percentile, making the classification highly confident.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data points that could further confirm the attack mechanism."
+  ],
+  "recommended_response": "Implement a deep packet inspection (DPI) solution to detect and block the traffic, and monitor for similar patterns in the network.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 30596,
+  "completion_tokens": 1347,
+  "seconds": 39.9,
+  "tool_seconds": 1.175
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

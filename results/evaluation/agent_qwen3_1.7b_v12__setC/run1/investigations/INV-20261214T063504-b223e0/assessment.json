@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T063504-b223e0",
+ "case_id": "C098962",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b_v12",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic is classified as `bruteforce` with a score of 0.4884, and the model attributes the behavior to `bruteforce` based on features like `dst_port=0`, `src_pkts=2`, and `conn_state=OTH`.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkts",
+     "E03.shap_conn_state_OTH"
+    ]
+   },
+   {
+    "statement": "The connection state is `OTH` (midstream traffic), which aligns with the explanation that 'no SYN seen, just midstream traffic' as observed in Zeek Conn::Info.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The observed traffic is `icmp` (echo requests) with no HTTP headers, which is consistent with brute force attacks that target services without a specific service (e.g., port 0).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the model's prediction aligns with the traffic characteristics, and the features supporting the `bruteforce` class are consistent with the observed behavior.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as `bruteforce` with a high confidence score, and the model attributes the behavior to `bruteforce` based on the observed features, which are consistent with the characteristics of a brute force attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the model's prediction and the observed features strongly support the `bruteforce` classification.",
+   "The traffic could be a legitimate non-interactive attempt, but the model's prediction and the observed features strongly support the `bruteforce` classification."
+  ],
+  "uncertainty": "The traffic is classified as `bruteforce` with a high confidence score, and the model's prediction aligns with the observed features. However, the traffic is `icmp` (echo requests) with no HTTP headers, which is consistent with brute force attacks targeting services without a specific service (e.g., port 0). The evidence is sufficient to conclude that the traffic is `bruteforce`.",
+  "limitations": [
+   "The traffic is `icmp` (echo requests) with no HTTP headers, which is consistent with brute force attacks targeting services without a specific service (e.g., port 0).",
+   "The traffic is classified as `bruteforce` with a high confidence score, and the model's prediction aligns with the observed features."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor for unusual traffic patterns and ensure that authentication mechanisms are secure and resistant to brute force attacks.",
+  "case_id": "C098962"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31201,
+  "completion_tokens": 1802,
+  "seconds": 41.3,
+  "tool_seconds": 1.665
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

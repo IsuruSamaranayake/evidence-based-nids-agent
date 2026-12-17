@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T082840-75a1a7",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow shows UDP with connection state S0 (no reply) and high source packet rate (3949 pps) as per E01.src_pkt_rate and E03.ZEEK-CONN-STATE-S0#p1",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "Service '-' occurs in 84.48% of flood flows and connection state S0 occurs in 40.19% of flood flows as per E01.class_profile_service and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE CAPEC-486 (UDP Flood) which uses high-volume UDP traffic to overwhelm bandwidth, as supported by E02.CAPEC-486#p1 and E01.src_pkt_rate",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe (98.62% for service '-') but lacks interactive traffic patterns"
+  ],
+  "uncertainty": "Port 5351 is non-standard but flood attacks can use any port; no conflicting evidence for benign use",
+  "limitations": [
+   "No HTTP fields indicate web activity"
+  ],
+  "recommended_response": "Block UDP traffic to port 5351 and monitor for sustained high packet rates",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 22870,
+  "completion_tokens": 4287,
+  "seconds": 71.43,
+  "tool_seconds": 0.01
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

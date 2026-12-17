@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T230755-19056b",
+ "case_id": "C187338",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' indicates a rejected TCP connection attempt, which is uncommon in benign traffic (occurs in only 0.0004 of benign reference flows, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic is brief (duration 0.00254 seconds) and exhibits a low packet/byte rate (40 bytes per originator packet, below the 5th percentile for benign flows, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector predicts a flood with a high score (0.9263) due to features like port 80 and low packet/byte ratios, which align with flood-like patterns (E02.prediction, E03.shap_dst_port, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The brief, high-volume burst of traffic targeting port 80 could indicate a **Service Exhaustion Flood** (MITRE ATT&CK T1499.002) or **Direct Network Flood** (MITRE ATT&CK T1498.001), where adversaries overwhelm a service\u2019s rate limits.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.duration",
+     "E01.bytes_per_src_pkt",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The rejected connection state ('REJ') may result from the target\u2019s OS or network rate limiting, which is a common mechanism in DoS attacks (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could also be a **SYN probe** (MITRE T1078), where an attacker sends rapid connection requests to identify open ports, though probes typically involve more varied or repeated attempts (E02.score_probe, E03.shap_conn_state_SF)."
+  ],
+  "uncertainty": "The ambiguity between a **flood attack** and a **probe** persists due to the lack of sustained traffic or repeated connection attempts. The brief nature of the flow and absence of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) make a web-specific flood less likely, but the target service remains undetermined. Further context (e.g., target service type, historical patterns) is required for a definitive assessment.",
+  "limitations": [
+   "No sustained traffic or repeated connection attempts to confirm a persistent flood or probe.",
+   "Lack of HTTP activity excludes web-specific flood mechanisms (e.g., HTTP flood attacks)."
+  ],
+  "recommended_response": "Monitor the target service for repeated or escalated traffic patterns. If this is a web service, verify if the target is a common DoS target (e.g., web servers, DNS). If the target is non-HTTP (e.g., UDP-based), assess for direct network flooding. Consider deploying rate-limiting or intrusion prevention measures if this behavior recurs.",
+  "case_id": "C187338"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15239,
+  "completion_tokens": 1519,
+  "seconds": 35.8,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

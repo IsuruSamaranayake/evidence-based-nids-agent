@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261215T001556-480222",
+ "case_id": "C124842",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established but not terminated) aligns with benign network traffic, as documented in Zeek Conn::Info (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The UDP protocol usage (E01.record) occurs in 0.4369 of benign reference flows (E01.benign_share_proto), and the destination port 3478 is commonly used for legitimate services like STUN/TURN (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The low packet exchange (2 packets each way) and balanced packet ratio (0.6667) are within benign 5-95% ranges (E01.src_pkts, E01.dst_pkts, E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic resembles legitimate UDP-based communication, such as VoIP or IoT protocols, rather than an attack mechanism like a UDP flood (E01.class_profile_dst_port, E05.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis (E03.explanation) supports benign classification, with contributions from low packet rate (E03.shap_src_pkt_rate), connection duration (E03.shap_duration), and responder activity (E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E05.ATTACK-T1498.001#p1",
+     "E05.ATTACK-T1499.001#p1",
+     "E03.explanation",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential but unlikely alternative is a brief, non-malicious UDP exchange for IoT or VoIP services, given the port 3478 usage and benign SHAP contributions."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the short duration and low packet volume alone do not rule out a benign UDP exchange for specialized protocols. The model confidence (0.8685) is high, but real-world context (e.g., application-layer inspection) could further validate this assessment.",
+  "limitations": [
+   "No HTTP or application-layer inspection data was available (E01.http_trans_depth, E01.files_total_bytes)."
+  ],
+  "recommended_response": "Monitor for repeated or prolonged UDP traffic on port 3478, but no immediate action is required for this single benign exchange.",
+  "case_id": "C124842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11577,
+  "completion_tokens": 1075,
+  "seconds": 28.89,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

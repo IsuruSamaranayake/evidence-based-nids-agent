@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T225012-2f78ee",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C040035 exhibits a high packet rate of 24020 packets per second, which is above the benign 95th percentile (1182.0) and aligns with rapid password guessing attempts as indicated by E01.src_pkt_rate and E03.shap_src_bytes.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established) and short duration (0.000374 seconds) observed in C040035 are consistent with the rapid, iterative nature of brute force attacks as supported by E01.conn_state and E01.duration.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern matches MITRE ATT&CK T1110 (Brute Force) where adversaries attempt repeated password guesses, as evidenced by E04.ATTACK-T1110#p1 and E03.shap_src_bytes.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 8080 is more commonly associated with flood attacks (E01.class_profile_dst_port), but the high packet rate and SHAP contributions specifically support bruteforce over flood."
+  ],
+  "uncertainty": "The port 8080 is more typical for flood attacks (E01.class_profile_dst_port), but the high packet rate and SHAP contributions strongly indicate bruteforce. Confidence is high (90%) based on E02.prediction and E03.explanation.",
+  "limitations": [
+   "The flow duration is extremely short, which may not fully capture the iterative nature of brute force attacks."
+  ],
+  "recommended_response": "Block port 8080 for password guessing attempts and implement rate limiting on the source IP.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 25628,
+  "completion_tokens": 5060,
+  "seconds": 102.19,
+  "tool_seconds": 0.448
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

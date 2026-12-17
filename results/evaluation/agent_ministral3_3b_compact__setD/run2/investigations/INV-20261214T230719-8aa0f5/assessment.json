@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T230719-8aa0f5",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTR' (E05.ZEEK-CONN-STATE-RSTR#p1) indicates the responder sent a RST packet, which can occur during a denial-of-service flood when the server is overwhelmed and terminates connections abruptly.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate of 75.38 packets per second (E01.src_pkt_rate) exceeds the benign median of 11.45 packets per second (E01.src_pkt_rate) and aligns with the SHAP analysis highlighting `is_GET_mthd=1` (E03.shap_is_GET_mthd) as a strong contributor to the flood classification.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The high `src_ip_bytes` value of 808 (E01.src_ip_bytes) and the benign percentile of 64.6% (E01.src_ip_bytes) suggest an unusually large payload volume per packet, which is consistent with flood traffic patterns.",
+    "evidence_ids": [
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (E04.ATTACK-T1499.002#p2) and CAPEC-469 (E04.CAPEC-469#p1), which describe HTTP-based service exhaustion floods where an adversary overwhelms a server with rapid, high-volume HTTP requests.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The high packet ratio of 0.8889 (E01.pkt_ratio_dst_src) and the benign percentile of 71.4% (E01.pkt_ratio_dst_src) suggest an imbalance indicative of a flood where the server may be responding aggressively due to overload.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499#p7",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign port usage (service='http' on port 8080 occurs in 0.0343% of benign flows, E01.class_profile_service) could be misinterpreted as benign, but the high packet rate and connection state strongly favor flood classification.",
+   "While the case could theoretically be a web-related attack (e.g., a high-volume request to a vulnerable endpoint), the detector\u2019s SHAP analysis and high confidence score (0.9998 for flood, E02.prediction) support the flood classification over benign or web."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong SHAP contributions (E03.shap_is_GET_mthd, E03.shap_src_ip_bytes) and high detector confidence (0.9998, E02.prediction). However, benign port usage (E01.class_profile_service) is an outlier and could be misinterpreted if not cross-referenced with other traffic patterns. The decision is supported by multiple attack mechanism references (E04.ATTACK-T1499.002#p2, E04.CAPEC-469#p1).",
+  "limitations": [
+   "The absence of file transfer (files_total_bytes=0, E01.files_total_bytes) and benign percentile for port 8080 (E01.class_profile_dst_port) may suggest benign use, but this is outweighed by the high packet rate and connection state anomalies."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation measures on the target service to prevent service exhaustion. Monitor for additional flood patterns and investigate the source IP for further analysis.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15193,
+  "completion_tokens": 1566,
+  "seconds": 35.82,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

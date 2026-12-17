@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T220957-e5b5c6",
+ "case_id": "C199654",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe (score 0.9974) based on the detector's top class prediction, with conflicting evidence from the Zeek connection state and other features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign behavior, including a very low source packet rate and a high responder packet ratio, which are indicative of a probe attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is explicitly marked as REJ, which is a strong indicator of a probe attack, as it suggests a connection attempt that was rejected.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a probe attack, as evidenced by the detector's top class prediction and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign behavior, including a very low source packet rate and a high responder packet ratio, which are indicative of a probe attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high detector score and Zeek connection state REJ strongly support a probe attack."
+  ],
+  "uncertainty": "The evidence is consistent with a probe attack, but there is no direct evidence of the specific attack mechanism. The detector's confidence is very high, but the traffic could still be a false positive if the Zeek connection state is misinterpreted. The evidence is sufficient to conclude an attack, but further analysis is recommended to confirm the nature of the attack.",
+  "limitations": [
+   "The Zeek connection state is REJ, but the exact reason for rejection is not clear, which could affect the interpretation.",
+   "The traffic shows a significant deviation from benign behavior, but the exact nature of the deviation is not clear."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the attack and to verify the Zeek connection state interpretation.",
+  "detector_check": "conflicting",
+  "case_id": "C199654"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25017,
+  "completion_tokens": 895,
+  "seconds": 30.71,
+  "tool_seconds": 0.628
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

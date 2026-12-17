@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T213218-635daf",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state S1 (E04.ZEEK-CONN-STATE-S1#p1) indicates a legitimate, active SSL session established without termination.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The flow uses standard HTTPS port 443 (E01.class_profile_dst_port) and has no HTTP errors (E01.http_status_error=0).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches normal HTTPS behavior (E01.service='ssl', E01.dst_port=443) with no signs of attack indicators.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_dst_port",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The model's margin between benign (0.3461) and web (0.3272) classes is small (0.0189), but SHAP features confirm benign behavior despite this."
+  ],
+  "uncertainty": "The model's low confidence (0.3461) is consistent with normal HTTPS traffic, but the small margin between benign and web classes requires careful interpretation. No conflicting evidence exists, so the assessment is highly certain (95% confidence).",
+  "limitations": [
+   "The SHAP explanation shows a minor opposing feature (conn_state_SF=0), but Zeek documentation confirms S1 is distinct from SF."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 24463,
+  "completion_tokens": 4216,
+  "seconds": 93.18,
+  "tool_seconds": 0.446
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

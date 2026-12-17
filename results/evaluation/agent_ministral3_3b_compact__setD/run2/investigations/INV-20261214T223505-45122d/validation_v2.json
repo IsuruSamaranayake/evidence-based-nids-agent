@@ -1,0 +1,48 @@
+{
+ "investigation_id": "INV-20261214T223505-45122d",
+ "case_id": "C076452",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection exhibits an abnormally high packet rate (22090.0 packets/sec), exceeding the benign 95th percentile (11.45 packets/sec) by a factor of ~1910, per E01.src_pkt_rate and E02.score_benign.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "Zeek\u2019s connection state 'SF' (established and terminated) aligns with a single, completed interaction rather than repeated attempts, though the high packet volume and rapid rate remain suspicious, per E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic strongly resembles brute-force activity due to the extreme packet rate, which the detector (E02.prediction) classifies with a score of 0.8395, supported by SHAP contributions (E03.shap_src_pkt_rate, E03.shap_duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "However, the connection state 'SF' and absence of HTTP errors or repeated attempts (per E01.http_status_error, E01.is_GET_mthd, E01.files_total_bytes) suggest this may not be a traditional brute-force attack targeting authentication, conflicting with typical patterns in the benign reference (E01.ben",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

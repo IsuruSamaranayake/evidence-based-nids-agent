@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T201425-274f63",
+ "case_id": "C137995",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with port scanning behavior observed in probe attacks (CAPEC-300#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "Destination port 14651 (E01.class_profile_dst_port) is non-standard and aligns with probe patterns where attackers scan uncommon ports (CAPEC-308#p2).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) attack mechanisms, as the REJ state and low payload bytes (E01.src_bytes) indicate a short-lived scan attempt (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_bytes",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ state (E01.benign_share_conn_state) or non-standard ports (E01.class_profile_dst_port), making this highly unlikely to be normal traffic."
+  ],
+  "uncertainty": "No conflicting evidence; all indicators (REJ state, non-standard port, low payload) align with probe behavior. Confidence is high due to strong SHAP contributions (E03.shap_conn_state_REJ) and detector confidence (E02.score_probe).",
+  "limitations": [
+   "No direct evidence of active scanning (e.g., multiple probes to the same port)."
+  ],
+  "recommended_response": "Block port 14651 and monitor for additional probe attempts to prevent service discovery.",
+  "case_id": "C137995"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14060,
+  "completion_tokens": 3210,
+  "seconds": 65.11,
+  "tool_seconds": 0.412
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

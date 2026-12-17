@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T215040-2bbce4",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF', which is consistent with typical web traffic and aligns with Zeek\u2019s documentation for normal HTTP request/response cycles (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits HTTP GET method usage (E01.is_GET_mthd) and file transfer activity (E01.files_total_bytes = 459 bytes), both above the 95th percentile for benign flows, suggesting active web interaction rather than benign activity (E01.benign_share_proto, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score = 0.9996) in classifying this traffic as 'web' is supported by SHAP contributions from HTTP-specific features, including HTTP error status and transaction depth (E02.prediction, E03.shap_http_status_error, E03.shap_http_trans_depth).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET method, file transfer, and error status align with potential malicious web interactions, such as automated script execution or data exfiltration, rather than benign browsing (E01.is_GET_mthd, E01.files_total_bytes, E03.shap_http_status_error).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP GET (E01.benign_share_proto) is low (0.0343), suggesting this behavior is uncommon in benign traffic, but does not definitively rule out benign use (e.g., automated scripts or edge cases)."
+  ],
+  "uncertainty": "The decision relies heavily on the detector\u2019s classification confidence (0.9996), but lacks direct evidence of malicious intent beyond HTTP GET usage and file transfer. No evidence contradicts the web classification, but further investigation (e.g., payload inspection or context) would be needed to confirm malicious intent.",
+  "limitations": [
+   "The detector\u2019s SHAP explanations describe model behavior, not real-world causality (e.g., HTTP GET could be benign for automated tasks).",
+   "No evidence of packet-level anomalies (e.g., SYN floods, unusual payloads) that would distinguish this from benign web interactions."
+  ],
+  "recommended_response": "Monitor for repeated or escalated web interactions, especially if this is part of a larger traffic pattern. Consider additional checks (e.g., payload analysis, user context) to validate if this is a legitimate automated process or a potential attack.",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14986,
+  "completion_tokens": 1170,
+  "seconds": 32.01,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

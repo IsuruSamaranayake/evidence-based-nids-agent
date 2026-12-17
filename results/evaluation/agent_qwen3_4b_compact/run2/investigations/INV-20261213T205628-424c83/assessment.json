@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T205628-424c83",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce (score 0.5056) but evidence shows a short UDP flow (2 packets each way) on port 3478 (SIP signaling in 5G O-RAN) with connection state SF (normal termination).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "SHAP contributions (e.g., low dst_bytes, short duration) align with benign traffic patterns, not brute force.",
+    "evidence_ids": [
+     "E03.shap_dst_bytes",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior (short duration, few packets) contradicts the expected mechanism of a brute force attack (repeated credential guesses), which requires multiple attempts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Legitimate SIP signaling in 5G O-RAN (port 3478) is a common benign use case for short UDP exchanges."
+  ],
+  "uncertainty": "The detector's margin (0.0589) is low, and all features fall within benign percentiles. Port 3478 is confirmed as a legitimate SIP service in 5G O-RAN, making bruteforce unlikely. Evidence contradicts attack behavior; confidence is high for benign interpretation but insufficient to rule out rare edge cases (e.g., misconfigured SIP servers).",
+  "limitations": [
+   "No evidence of repeated attempts (required for bruteforce).",
+   "Short duration (0.1232s) and low packet counts (2 each way) are atypical for brute force attacks."
+  ],
+  "recommended_response": "Monitor for repeated SIP exchanges on port 3478; no immediate action required.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20607,
+  "completion_tokens": 4056,
+  "seconds": 83.2,
+  "tool_seconds": 0.452
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

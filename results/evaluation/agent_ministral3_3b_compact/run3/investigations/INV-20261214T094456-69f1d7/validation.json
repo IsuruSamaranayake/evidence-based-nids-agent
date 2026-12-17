@@ -1,0 +1,159 @@
+{
+ "investigation_id": "INV-20261214T094456-69f1d7",
+ "case_id": "C012641",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T094456-69f1d7-T04",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 13,
+   "resolved": 13,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 721.9 seconds exceeds the benign 95th percentile (225.4 seconds) by a significant margin (E01.duration).",
+   "evidence_ids": [
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is 'OTH', indicating midstream traffic rather than a full connection or rejection, which is rare in benign flows (E01.benign_share_conn_state, E06.ZEEK-CONN-STATE-OTH#p1).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E06.ZEEK-CONN-STATE-OTH#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The high packet volume (142 packets sent) and benign-like features (e.g., `bytes_per_src_pkt = 167.1`) suggest potential resource exhaustion, but the low packet rate (0.1967 packets/sec) and negligible payload bytes (0) are inconsistent with typical flood behavior (E01.src_pkts, E01.src_pkt_rate, E0",
+   "evidence_ids": [
+    "E05.ATTACK-T1499.001#p1",
+    "E05.ATTACK-T1499.002#p1",
+    "E01.src_pkts",
+    "E01.src_pkt_rate",
+    "E01.src_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "167.1"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The model\u2019s benign prediction (score 0.4211) is supported by benign-like SHAP contributions (e.g., `conn_state_OTH`, `bytes_per_src_pkt`), but the long duration and high packet volume conflict with benign expectations (E03.shap_conn_state_OTH, E03.shap_bytes_per_src_pkt, E01.duration).",
+   "evidence_ids": [
+    "E06.ZEEK-CONN-STATE-OTH#p1",
+    "E05.ATTACK-T1499#p3",
+    "E03.shap_conn_state_OTH",
+    "E03.shap_bytes_per_src_pkt",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.4211"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

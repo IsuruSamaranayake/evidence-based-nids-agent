@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T020900-5b8c59",
+ "case_id": "C022185",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high rate of packets sent by the originator (src_pkt_rate = 1998.0) and a specific destination port (dst_port = 51044) that is not commonly used in benign traffic.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_bytes",
+     "E01.dst_ip_bytes",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign reference flows in terms of packet ratios and byte ratios, indicating potential malicious intent.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the high model confidence score (0.9904) and the significant deviation from benign reference flows.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p1",
+     "E02.score_probe",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence score and deviation from benign reference flows strongly suggest an attack."
+  ],
+  "uncertainty": "While the traffic deviates significantly from benign reference flows, the model confidence score is extremely high (0.9904), indicating a strong likelihood of an attack. However, the evidence is not conclusive, and further analysis is needed to confirm the exact nature of the attack. The traffic is not fully consistent with a known benign pattern, but the model's confidence is so high that the decision is made with certainty.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user behavior data.",
+   "The model's confidence score is based on the observed traffic and does not account for external factors such as network congestion or other potential influences."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the nature of the traffic. Consider deploying additional network monitoring tools to detect potential probe attacks and ensure network security.",
+  "case_id": "C022185"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23831,
+  "completion_tokens": 1759,
+  "seconds": 34.29,
+  "tool_seconds": 1.211
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

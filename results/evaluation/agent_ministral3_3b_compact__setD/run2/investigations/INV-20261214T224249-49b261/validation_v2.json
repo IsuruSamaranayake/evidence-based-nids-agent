@@ -1,0 +1,61 @@
+{
+ "investigation_id": "INV-20261214T224249-49b261",
+ "case_id": "C046912",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state is `REJ` (rejected attempt), which is highly unusual for benign TCP traffic (only 0.0004 share of benign reference flows, E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 1499 packets per second exceeds the benign 95th percentile (1182.0 packets/s, E01.src_pkt_rate), indicating an abnormally high activity level.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The destination port (33899) is non-standard and does not align with common benign services (e.g., benign ports include 53, 443, 80, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The connection duration (0.000334 seconds) is below the benign 5th percentile (0.000422 seconds, E01.duration), suggesting a rapid, transient interaction.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern\u2014rapid, rejected TCP packets to an unusual port\u2014is consistent with port scanning techniques (CAPEC-300, ATTACK-T1046), where attackers probe for open services.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (score 0.9974 for probe class, E02.prediction) is supported by SHAP feature contributions, particularly `conn_state=REJ` (contribution 0.102, E03.shap_conn_state_REJ) and `src_pkt_rate` (contribution 0.0443, E03.shap_src_pkt_rate).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

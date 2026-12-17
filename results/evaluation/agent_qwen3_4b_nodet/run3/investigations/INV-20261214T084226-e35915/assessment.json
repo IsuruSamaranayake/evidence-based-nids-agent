@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261214T084226-e35915",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'OTH' (midstream traffic without closure) is observed in flow C012641, as documented in E03.ZEEK-CONN-STATE-OTH#p1.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The duration of 721.9 seconds (above benign 95th percentile) and source packets of 142 (above benign 95th percentile) align with flood attack characteristics, as documented in E01.duration and E01.src_pkts.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior matches MITRE ATT&CK T1499 (Endpoint Denial of Service) and T1499.001 (OS Exhaustion Flood) mechanisms, where attackers overwhelm OS resources with traffic without responses, supported by E02.ATTACK-T1499.001#p1 and E02.ATTACK-T1499.002#p1.",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.001#p1",
+     "E02.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce (22.32% share for service '-') is less likely than flood (84.48% share) based on E01.class_profile_service and E01.class_profile_conn_state."
+  ],
+  "uncertainty": "No conflicting evidence; mechanism requires no server replies (observed), fitting the data. Confidence: high (95%+).",
+  "limitations": [
+   "No payload bytes (dst_bytes=0) confirm server non-response, consistent with flood attacks."
+  ],
+  "recommended_response": "Block traffic from source IP to prevent OS exhaustion.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17174,
+  "completion_tokens": 3725,
+  "seconds": 62.45,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

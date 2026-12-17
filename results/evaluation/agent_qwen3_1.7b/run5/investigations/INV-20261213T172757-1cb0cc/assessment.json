@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261213T172757-1cb0cc",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with brute force attacks, including repeated packet exchanges and a high packet ratio between responder and originator.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, indicating normal establishment and termination, which aligns with the benign reference flows but still shows suspicious patterns.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the MITRE ATT&CK T1110.001 pattern of brute force, where adversaries attempt to guess passwords through repeated attempts.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The prediction of 'bruteforce' is supported by the model's confidence score and the attribution features, but further analysis is needed to confirm the attack mechanism.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign if the patterns are within the normal 5-95% range of benign flows.",
+   "The Zeek connection state SF is typically benign, but the packet ratio and other metrics suggest potential malicious intent."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm an attack due to the potential for benign traffic patterns and the lack of clear indicators of malicious intent. The model's prediction is supported by the attribution features, but further analysis is needed to confirm the attack mechanism.",
+  "limitations": [
+   "The evidence is insufficient to definitively confirm an attack due to the potential for benign traffic patterns and the lack of clear indicators of malicious intent.",
+   "The Zeek connection state SF is typically benign, but the packet ratio and other metrics suggest potential malicious intent."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the attack mechanism and to investigate the potential for benign traffic patterns.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16431,
+  "completion_tokens": 1037,
+  "seconds": 27.45,
+  "tool_seconds": 0.463
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

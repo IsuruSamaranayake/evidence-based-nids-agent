@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261216T082507-f6d768",
+ "case_id": "C156680",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score in the bruteforce class prediction (1.0) and aligns with the 'SF' connection state, which is characteristic of brute-force attacks.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The service 'ftp' is targeted in brute-force attacks, and the packet and byte counts are within the benign reference range, but the features like `dst_port=21` and `src_bytes=25` are indicative of brute-force behavior.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack targeting the 'ftp' service, as indicated by the high prediction score and the 'SF' connection state.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The lack of signs of web exploitation (e.g., HTTP transactions, status errors, or files transferred) further supports the classification of this traffic as a brute-force attack rather than a web-based attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the benign reference range is considered, but the features like `dst_port=21` and `src_bytes=25` are strongly indicative of brute-force behavior."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is a brute-force attack, but the absence of web-related features (e.g., HTTP transactions, status errors, or files transferred) makes it less likely to be a web-based attack. However, the classification is based on the model's prediction, which may have some limitations in real-world scenarios.",
+  "limitations": [
+   "The model's prediction may not account for all possible attack vectors, and the absence of web-related features could lead to a false positive.",
+   "The 'web' class is not strongly supported by the evidence, and the 'bruteforce' class is the top prediction."
+  ],
+  "recommended_response": "Implement additional monitoring for brute-force attacks targeting 'ftp' services, and consider using additional detection methods to confirm the attack.",
+  "case_id": "C156680"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31255,
+  "completion_tokens": 1370,
+  "seconds": 37.35,
+  "tool_seconds": 1.21
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

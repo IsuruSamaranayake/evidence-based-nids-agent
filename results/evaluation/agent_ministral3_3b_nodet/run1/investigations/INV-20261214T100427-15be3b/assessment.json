@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T100427-15be3b",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection terminates abruptly in `RSTO` state, which occurs in 0.0404 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 443 (HTTPS) is present in 0.349 of benign reference flows, but also aligns with common attack targets (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The abrupt termination (`RSTO`) and destination port 443 suggest potential DoS activity, consistent with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) or T1498.001 (Direct Network Flood) (E02.ATTACK-T1499.001#p1, E02.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.001#p1",
+     "E02.ATTACK-T1498.001#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "Low packet/byte counts (`src_bytes=0`, `dst_bytes=0`) and benign median values for other metrics (e.g., `src_pkts=16`, `dst_pkts=12`) reduce the likelihood of a malicious flood but do not rule it out entirely (E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `RSTO` state and port 443 could also indicate a port scan (e.g., MITRE CAPEC-300 or T1046), though probes typically involve more packet activity (e.g., SYN packets, HTTP requests) and do not terminate abruptly (E03.CAPEC-300#p1, E03.ATTACK-T1046#p1).",
+   "Benign flows with `src_bytes=0` and `dst_bytes=0` are common (E01.src_bytes, E01.dst_bytes), but the connection state and port are more suggestive of an attack than a benign interaction."
+  ],
+  "uncertainty": "The evidence conflicts between potential flood and probe behaviors, with missing high-volume traffic or payload activity to confirm malicious intent. The low packet/byte counts may reflect a controlled test or benign edge case, but the abrupt termination (`RSTO`) and HTTPS port suggest suspicious activity. Further investigation is required to resolve ambiguity.",
+  "limitations": [
+   "Insufficient high-volume traffic or payload data to confirm DoS or probe intent (E01.src_bytes, E01.dst_bytes).",
+   "Zeek history flags (`hist_orig_R`, `hist_resp_h`) do not provide additional context beyond benign or attack behavior (E01.history_flags)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated similar connections. If no further activity is observed, classify as benign; otherwise, investigate further for potential DoS or probe activity.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 13595,
+  "completion_tokens": 1553,
+  "seconds": 34.67,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T212052-c00c2a",
+ "case_id": "C174361",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state S1 (established, not terminated) is observed in the traffic flow C174361 as per E04.ZEEK-CONN-STATE-S1#p1",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The traffic flow has 2 source packets and 8 destination packets with a pkt_ratio_dst_src of 2.667, which exceeds the benign 95th percentile (2.4) but is still classified as benign by the model",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern (HTTPS on port 443 with low packet counts) aligns with normal user behavior for secure web browsing, supported by E01.class_profile_dst_port and E01.class_profile_proto",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The pkt_ratio_dst_src exceeding the benign 95th percentile could indicate a potential flood attack, but the model's SHAP analysis shows this feature contributes positively to benign classification (E03.shap_pkt_ratio_dst_src)"
+  ],
+  "uncertainty": "The pkt_ratio_dst_src value (2.667) is slightly above the benign 95th percentile (2.4), but the model's high confidence in benign classification (0.8683) and SHAP contributions indicate this is not a significant concern. The evidence is sufficient for benign classification with high confidence (95% certainty).",
+  "limitations": [
+   "The pkt_ratio_dst_src value is slightly above the benign 95th percentile, but the model's SHAP analysis confirms it is still within benign patterns"
+  ],
+  "recommended_response": "No action required; the traffic flow is benign and consistent with normal HTTPS usage.",
+  "case_id": "C174361"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13451,
+  "completion_tokens": 3035,
+  "seconds": 63.64,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T210651-8a26a8",
+ "case_id": "C113348",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic is UDP with connection state S0 (no reply) as observed in E01.record and E05.ZEEK-CONN-STATE-S0#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The connection duration (292.6s) exceeds the 95th percentile of benign flows (225.4s) as documented in E01.duration",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) where high-volume UDP traffic overwhelms resources without expected replies",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 22 (SSH) is unusual for flood attacks but the model attributes it to flood behavior via SHAP contributions (E03.shap_dst_port)"
+  ],
+  "uncertainty": "The port 22 usage is atypical for flood attacks but the model's SHAP analysis confirms it contributes to flood classification (E03.shap_dst_port). Confidence is high based on strong feature alignment with flood patterns (E01.duration, E01.src_bytes).",
+  "limitations": [
+   "The connection state S0 indicates no reply but does not confirm the attack's origin or intent"
+  ],
+  "recommended_response": "Block UDP traffic to port 22 and monitor for sustained high-volume connections",
+  "case_id": "C113348"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20055,
+  "completion_tokens": 4052,
+  "seconds": 84.62,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "investigation_id": "INV-20261214T212621-12de22",
+ "case_id": "C023359",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is commonly associated with UDP flood attacks (CAPEC-486) and aligns with the high share of benign flows using UDP (0.4369) and the rare share of benign flows on port 80 (0.0363).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is `S0`, indicating a connection attempt with no reply, which is characteristic of a flood attack where the target is overwhelmed or ignored.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The extremely low `dst_pkts`/`dst_bytes` (0) and high `bytes_per_src_pkt` (28.0) below the benign 5th percentile indicate minimal target response, consistent with a denial-of-service attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.dst_pkts",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The duration (37.13 seconds) is significantly longer than the benign median (0.2791 seconds) and contributes strongly to the flood classification (SHAP contribution 0.0617).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to exhaust network resources, causing a DoS.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The `conn_state=",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign class has a minimal score (0.0006), but the `conn_state=",
+   "pkt_ratio_dst_src` (0) and port 80 are rare in benign flows (0.0363 share), suggesting benign traffic with atypical characteristics could exist but is unlikely given the other metrics."
+  ],
+  "uncertainty": "Low uncertainty due to strong alignment with flood classification, but the benign class share of port 80 (0.0363) and the rare occurrence of `conn_state=",
+  "limitations": [
+   "The benign median for `duration` (0.2791s) and `bytes_per_src_pkt` (46.87) are not directly applicable to this case due to the extreme values observed, but the SHAP analysis supports the flood classification strongly (e.g., `duration` contribution 0.0617).",
+   "The `src_pkts` (28) and `src_ip_bytes` (784) are within benign ranges, but the combination of these metrics with the `dst_pkts`/`dst_bytes` (0) and `bytes_per_src_pkt` (28.0) strongly suggests an anomaly."
+  ],
+  "recommended_response": "Implement immediate monitoring for DoS effects. Investigate if this is part of a larger flood campaign or a targeted attack. Consider applying rate limiting or bandwidth throttling to mitigate potential impact.",
+  "case_id": "C023359"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19665,
+  "completion_tokens": 2578,
+  "seconds": 48.7,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261216T101514-67f987",
+ "case_id": "C156680",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a high frequency of `dst_port=21` (FTP) and `service=ftp`, which are typical characteristics of brute-force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state `SF` (Established and Terminated) aligns with the normal behavior of brute-force attacks, as it indicates a typical establishment and termination process.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a brute-force attack with a high confidence score (1.0), and the SHAP analysis confirms the model's attribution to the `dst_port=21` and `service=ftp` features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic and connection state are consistent with a brute-force attack, as the features `dst_port=21`, `service=ftp`, and `hist_resp_d=1` are typical of brute-force attacks.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis confirms that the traffic is classified as brute-force, with the model attributing the attack to the `dst_port=21` and `service=ftp` features, which are indicative of brute-force attempts.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session with a normal connection state, but the observed features (e.g., `dst_port=21`, `service=ftp`, `hist_resp_d=1`) are not typical of legitimate FTP sessions.",
+   "The traffic could be a legitimate session with a normal connection state, but the observed features (e.g., `dst_port=21`, `service=ftp`, `hist_resp_d=1`) are not typical of legitimate FTP sessions."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is a brute-force attack, as the features and connection state align with known patterns of brute-force attacks. The detector's prediction is clear, and the SHAP analysis confirms the model's attribution to the `dst_port=21` and `service=ftp` features, which are indicative of brute-force attempts. However, the evidence is not fully conclusive due to the presence of multiple potential explanations, such as legitimate FTP sessions with normal connection states. The traffic is classified as an attack (brute-force).",
+  "limitations": [
+   "The evidence is not fully conclusive due to the presence of multiple potential explanations, such as legitimate FTP sessions with normal connection states.",
+   "The evidence is not fully conclusive due to the presence of multiple potential explanations, such as legitimate FTP sessions with normal connection states."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor the traffic for suspicious patterns and ensure that access control mechanisms are in place to prevent unauthorized access.",
+  "case_id": "C156680"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31155,
+  "completion_tokens": 1552,
+  "seconds": 38.39,
+  "tool_seconds": 1.21
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

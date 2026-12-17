@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T232942-03665e",
+ "case_id": "C185737",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP (E01.record, E01.benign_share_proto) and port 443 (E01.dst_port, E01.class_profile_dst_port), which are common in benign flows (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The packet ratio (3.333) exceeds the benign 95th percentile (E01.pkt_ratio_dst_src), but other metrics like packet counts, duration, and payload bytes remain within benign ranges (E01.src_pkts, E01.duration, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet ratio (E01.pkt_ratio_dst_src) aligns with potential DoS mechanisms like OS Exhaustion Flood (E04.ATTACK-T1499.001#p1) or Service Exhaustion Flood (E04.ATTACK-T1499.002#p1), but the lack of payload bytes (E01.src_bytes, E01.dst_bytes) and HTTP activity (E01.http_trans_depth) weakens a",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The model\u2019s prediction of flood (E02.prediction, E02.score_flood) is supported by features like `bytes_per_dst_pkt` (E03.shap_bytes_per_dst_pkt) and `duration` (E03.shap_duration), but these do not definitively distinguish flood from benign or probe-like traffic (E01.class_profile_probe, E01.class",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state `S1` (E05.ZEEK-CONN-STATE-S1#p1) could indicate a benign or benign-like probe (E01.class_profile_probe), as it is rare in benign flows (E01.class_profile_conn_state) but not exclusive to attacks.",
+   "The benign reference allows for similar packet ratios in benign flows, especially if the service is unspecified (E01.class_profile_service)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the packet ratio exceeds benign thresholds, other features (e.g., payload bytes, HTTP activity) align with benign or benign-like behavior. The detector\u2019s prediction relies on a single feature (pkt_ratio_dst_src) that overlaps with benign or probe-like traffic. Further investigation is required to confirm or refute the flood hypothesis.",
+  "limitations": [
+   "Insufficient evidence for a definitive attack classification; model prediction driven by a single feature with overlap in benign flows.",
+   "Missing evidence for payload content, authentication attempts, or error responses that would strengthen a flood hypothesis."
+  ],
+  "recommended_response": "Monitor the connection for sustained or escalated traffic patterns. If additional benign-like activity is observed, classify as benign. If malicious intent is suspected (e.g., repeated DoS attempts), escalate for further investigation.",
+  "case_id": "C185737"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15135,
+  "completion_tokens": 1469,
+  "seconds": 35.18,
+  "tool_seconds": 0.45
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

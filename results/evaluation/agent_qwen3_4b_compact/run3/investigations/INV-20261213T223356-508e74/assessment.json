@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T223356-508e74",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with port scanning behavior as defined in MITRE CAPEC-300 (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.71% confidence (E02.prediction), supported by SHAP contributions from conn_state_REJ (E03.shap_conn_state_REJ), low duration (E03.shap_duration), and dst_port=12572 (E03.shap_dst_port).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 port scanning (E04.CAPEC-300#p1) where probes scan for open ports, and the REJ state (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt without authentication.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The destination port 12572 is uncommon in training data (E01.class_profile_dst_port), but the SHAP analysis confirms it contributes positively to probe classification (E03.shap_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists; the REJ state is explicitly documented as a probe indicator (E05.ZEEK-CONN-STATE-REJ#p1), and the detector's confidence (99.71%) is high with no benign alternatives. Assessment certainty: high.",
+  "limitations": [
+   "The destination port 12572 is not a common port in training data (E01.class_profile_dst_port), but the model's SHAP analysis confirms it is part of probe behavior."
+  ],
+  "recommended_response": "Block port 12572 from external traffic to prevent further port scanning attempts.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13508,
+  "completion_tokens": 2718,
+  "seconds": 58.14,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

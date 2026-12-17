@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T162602-65b04f",
+ "case_id": "C214350",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a brute force attack, as indicated by the prediction model with a score of 1.0 for the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which is consistent with a normal establishment process, but the high frequency of bruteforce class predictions suggests an attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting a web service, as indicated by the prediction model and the connection state SF.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web transfer, but the high score for the bruteforce class and the connection state SF suggest an attack."
+  ],
+  "uncertainty": "The evidence is insufficient to confirm the attack's intent or scope. The prediction model's confidence level is high, but it is not a calibrated probability of attack, so it should be interpreted with caution. Further analysis is required to confirm the attack's nature and intent.",
+  "limitations": [
+   "The prediction model's confidence level is high, but it is not a calibrated probability of attack, so it should be interpreted with caution.",
+   "The evidence is insufficient to confirm the attack's intent or scope."
+  ],
+  "recommended_response": "Implement network segmentation, monitor for unusual traffic patterns, and consider deploying a firewall or intrusion detection system to block the attack.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 26174,
+  "completion_tokens": 1169,
+  "seconds": 34.51,
+  "tool_seconds": 0.026
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

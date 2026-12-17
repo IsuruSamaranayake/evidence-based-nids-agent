@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T053029-a1e201",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a connection rejection (conn_state REJ) with a destination port of 1783, which is commonly associated with web services and is often targeted by brute force attacks.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-REJ#p1",
+     "E04.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high frequency of brute force attempts, as indicated by the class profile showing a 0.8345 share of flows with conn_state REJ, which is strongly indicative of password guessing attacks.",
+    "evidence_ids": [
+     "E04.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting a web service, as evidenced by the connection rejection and the high frequency of attempts on port 1783.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E04.class_profile_dst_port",
+     "E04.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic pattern aligns with the MITRE ATT&CK T1110.001 (Password Guessing) attack, where adversaries systematically guess passwords to gain access to accounts, as supported by the class profile data.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E04.class_profile_proto",
+     "E04.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as the connection state is REJ, but the traffic pattern does not match known benign traffic patterns.",
+   "The traffic could be a legitimate web service with a high number of concurrent connections, but the class profile data does not support this."
+  ],
+  "uncertainty": "The traffic pattern is consistent with a brute force attack, but the exact nature of the attack (e.g., whether it is a targeted attack or a general brute force attempt) is uncertain due to the lack of additional evidence. The class profile data is limited and does not provide sufficient detail to confirm the exact attack mechanism or the level of sophistication of the attack. The evidence for the attack is partially available, but the data is not fully conclusive.",
+  "limitations": [
+   "The class profile data is limited and does not provide sufficient detail to confirm the exact attack mechanism or the level of sophistication of the attack.",
+   "The evidence for the attack is partially available, but the data is not fully conclusive."
+  ],
+  "recommended_response": "Implement network segmentation to isolate the web service from other parts of the network. Monitor for additional signs of attack, such as unusual login attempts or failed authentication attempts. Consider deploying a firewall or intrusion detection system to block unauthorized access attempts.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 10723,
+  "completion_tokens": 1900,
+  "seconds": 31.09,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

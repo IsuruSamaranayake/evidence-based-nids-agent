@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T230831-01c842",
+ "case_id": "C045374",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks (E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'S0' (no reply), indicative of a stateless flood attempt where packets are sent without acknowledgments (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate and duration (53.07 seconds with 40 packets) are abnormally high and sustained, suggesting a deliberate flood (E01.duration, E01.src_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The low payload efficiency (`bytes_per_src_pkt = 28.0`, below the 5th percentile) and lack of responder traffic (`dst_pkts = 0`) align with a flood where the target does not engage (E01.bytes_per_src_pkt, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a **Direct Network Flood (MITRE ATT&CK T1498.001)** or **UDP Flood (CAPEC-486)**, where adversaries overwhelm a target\u2019s bandwidth or resources with UDP packets (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.class_profile_dst_port",
+     "E01.src_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9989 for flood) and SHAP analysis (e.g., `src_pkts`, `dst_port=80`, `duration`) strongly support this classification (E02.prediction, E03.shap_bytes_per_src_pkt, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential probe (e.g., SYN flood) could also use UDP, but this case lacks the typical probing patterns (e.g., repeated connection attempts with gaps) (E01.class_profile_probe)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the assessment relies on the detector\u2019s high confidence (0.9989) and SHAP contributions. The model\u2019s attribution describes model behavior, not real-world causality, so external validation (e.g., network logs or endpoint monitoring) would strengthen confidence.",
+  "limitations": [
+   "No HTTP activity (E01.http_trans_depth) or file transfers (E01.files_total_bytes) rules out benign web traffic."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation for UDP traffic on port 80, monitor for sustained high-volume UDP activity, and investigate potential DoS attacks on critical services.",
+  "case_id": "C045374"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14989,
+  "completion_tokens": 1379,
+  "seconds": 33.99,
+  "tool_seconds": 0.437
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

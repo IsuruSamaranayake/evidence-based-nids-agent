@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T230036-735b6a",
+ "case_id": "C013918",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state S1 (E05.ZEEK-CONN-STATE-S1#p1) indicates a connection established but not terminated, which is observed in 9.27% of benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic has a short duration (16.07 seconds) and low packet counts (4 source packets, 12 responder packets) within benign statistical ranges (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector's flood prediction (E02.score_flood) is inconsistent with the low traffic volume observed, as flood attacks typically require high traffic volume (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state S1 could represent a normal HTTPS handshake (E05.ZEEK-CONN-STATE-S1#p1) with no data exchange yet (E01.src_bytes, E01.dst_bytes)."
+  ],
+  "uncertainty": "The detector's flood prediction (E02.score_flood) conflicts with the low traffic volume (E01.src_bytes, E01.dst_bytes), but the connection state S1 is consistent with normal HTTPS handshakes (E05.ZEEK-CONN-STATE-S1#p1). The model may have misclassified due to feature correlations rather than actual attack behavior; confidence is low (74.6% of benign flows for duration).",
+  "limitations": [
+   "The SHAP contributions (E03.shap_duration, E03.shap_src_pkt_rate) do not reflect real-world attack mechanisms but model behavior (E03.explanation).",
+   "The traffic has zero payload bytes (E01.src_bytes, E01.dst_bytes), which is atypical for flood attacks (E04.ATTACK-T1499.001#p1)."
+  ],
+  "recommended_response": "Monitor for additional traffic volume before classifying as flood; current evidence suggests a normal HTTPS handshake.",
+  "case_id": "C013918"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20477,
+  "completion_tokens": 4393,
+  "seconds": 93.27,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T091659-5ffdae",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected), which Zeek documentation confirms as a connection attempt explicitly denied by the target, a common indicator of a probe attempt (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 925.9 packets per second is abnormally high for benign traffic, aligning with the rapid, non-interactive nature of port-scanning probes (E01.src_pkt_rate, E02.score_probe).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The duration of 8e-05 seconds is below the benign 5th percentile, suggesting a brief, targeted interaction typical of scanning probes rather than sustained communication (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state=REJ` and `src_pkt_rate` as dominant features supporting the classification of this flow as a probe, with a model confidence of 0.9971 (E03.explanation, E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning), where adversaries use rejected connection attempts to determine open ports on a target system (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow\u2019s characteristics (e.g., `REJ` state, high packet rate) are consistent with MITRE ATT&CK T1046 (Network Service Discovery), where probes enumerate available services on a network (E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence contradicts the probe classification, but the port (1783) is uncommon in benign traffic, which may suggest a targeted probe rather than a generic scan."
+  ],
+  "uncertainty": "The assessment is highly confident (99.71% model probability) due to strong SHAP contributions from `conn_state=REJ` and `src_pkt_rate`, but the port number\u2019s rarity in benign traffic could imply a specialized probe. No conflicting evidence exists, but further context (e.g., IP reputation or historical scanning patterns) would strengthen the conclusion.",
+  "limitations": [
+   "Lack of contextual metadata (e.g., source IP reputation, geolocation) to validate the probe\u2019s intent or origin."
+  ],
+  "recommended_response": "Isolate the source IP to prevent further scanning attempts, monitor for follow-up reconnaissance (e.g., additional probes or lateral movement), and investigate if this is part of a larger attack campaign.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14858,
+  "completion_tokens": 1370,
+  "seconds": 34.07,
+  "tool_seconds": 0.822
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

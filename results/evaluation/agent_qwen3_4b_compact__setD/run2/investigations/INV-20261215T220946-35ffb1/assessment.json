@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T220946-35ffb1",
+ "case_id": "C025984",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with port scanning behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1723 packets/sec) (E01.src_pkt_rate) exceeds benign median (11.45) by 96.2 percentile, indicating rapid scanning activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "Destination port 1654 (E01.class_profile_dst_port) is non-standard and associated with 5G O-RAN testbeds, typical in probe scans.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) mechanisms where probes scan for open ports (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist\u2014benign flows rarely show REJ (0.0004 share) or such high packet rates (E01.src_pkt_rate)."
+  ],
+  "uncertainty": "No conflicting evidence; the REJ state and high packet rate are consistent with probe scans (E05.ZEEK-CONN-STATE-REJ#p1, E01.src_pkt_rate). Confidence: high (99.32% model score).",
+  "limitations": [
+   "No direct evidence of successful port scanning (e.g., open ports) exists in this flow."
+  ],
+  "recommended_response": "Block port 1654 and monitor for further probe activity (E04.CAPEC-300#p1).",
+  "case_id": "C025984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 25946,
+  "completion_tokens": 4474,
+  "seconds": 93.35,
+  "tool_seconds": 0.409
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

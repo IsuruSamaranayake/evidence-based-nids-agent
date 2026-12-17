@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261213T174427-fba26c",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of HTTP requests to port 443, with a significant share of benign reference flows, indicating potential flood activity.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is S1, which is consistent with a normal establishment and termination, but the traffic shows characteristics of a flood attack, including high packet rates and byte ratios.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high number of packets and bytes sent by the responder, with a significant share of benign reference flows, indicating potential flood activity.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting the operating system of an endpoint, as indicated by the high packet and byte rates, and the presence of a significant share of benign reference flows.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E06.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high number of packets and bytes sent by the responder, with a significant share of benign reference flows, indicating potential flood activity.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high packet and byte rates, along with the presence of a significant share of benign reference flows, suggest it is not a legitimate request."
+  ],
+  "uncertainty": "The traffic shows characteristics of a flood attack, but the evidence is limited to the traffic patterns and the model predictions. The exact nature of the attack is uncertain, and further analysis is needed to confirm the attack type and its impact on the system.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and the model predictions, and there is no direct evidence of the attack's impact on the system.",
+   "The traffic could be a legitimate web request, but the high packet and byte rates, along with the presence of a significant share of benign reference flows, suggest it is not a legitimate request."
+  ],
+  "recommended_response": "Implement monitoring and logging for the traffic, and consider implementing rate limiting or other security measures to prevent potential flood attacks.",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 30927,
+  "completion_tokens": 966,
+  "seconds": 31.59,
+  "tool_seconds": 0.828
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

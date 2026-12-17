@@ -1,0 +1,50 @@
+{
+ "investigation_id": "INV-20261214T093856-cccd76",
+ "case_id": "C163795",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol and DNS service, which are common targets for brute-force credential guessing attacks (E01.record, E01.class_profile_proto, E01.class_profile_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' indicates a normal establishment and termination, but the high packet rate (303 packets/sec) and low duration (0.0023 seconds) suggest rapid, repeated attempts typical of automated brute-force activity (E01.src_pkt_rate, E01.duration, E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights extreme values in packet rate and byte metrics as key contributors to the bruteforce classification, reinforcing the likelihood of an automated attack (E03.shap_src_pkt_rate, E03.shap_duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where attackers repeatedly query a service (e.g., DNS) to guess credentials without waiting for responses (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

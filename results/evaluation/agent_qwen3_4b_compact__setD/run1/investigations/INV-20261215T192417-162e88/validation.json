@@ -1,0 +1,153 @@
+{
+ "investigation_id": "INV-20261215T192417-162e88",
+ "case_id": "C000541",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 9,
+   "resolved": 9,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.75
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates the server rejected the connection attempt with no reply, consistent with a flood attack where the target system is overwhelmed.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-REJ#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector predicts flood with high confidence (0.9672) based on the extremely high source packet rate (12770 packets/sec) which is 1182 times above the benign median (E01.src_pkt_rate).",
+   "evidence_ids": [
+    "E02.score_flood",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) and port 123 (E01.class_profile_dst_port) align with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) targeting NTP services.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-REJ#p1",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [
+    "T1499.001"
+   ],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": false,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) as the high packet rate (12770 packets/sec) and connection rejection (E05.ZEEK-CONN-STATE-REJ#p1) indicate the attacker is overwhelming the target OS with connection attempts.",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E01.src_pkt_rate",
+    "E01.src_pkts",
+    "E01.src_ip_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

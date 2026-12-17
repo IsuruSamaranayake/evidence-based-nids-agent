@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T230048-e1c74c",
+ "case_id": "C192302",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9974, which is significantly above the threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), and the traffic involves a high rate of packets sent by the originator, which is consistent with probe attacks that attempt to exploit services.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high ratio of responder packets to originator packets, which is a common characteristic of probe attacks that attempt to interact with services.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the classifier's top class prediction and the evidence supporting the connection state and packet ratios.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The high score of the probe class and the presence of a high packet ratio support the interpretation that the traffic is an attempt to exploit services, which is a common tactic in probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it falls within the normal range of packet ratios and connection states for benign traffic.",
+   "The traffic could be a legitimate service discovery attempt, as it involves a high rate of packets sent by the originator, which is a common behavior in network service discovery."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the classifier's top class prediction is strong and the evidence supports the connection state and packet ratios. However, the traffic could be a false positive, and further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic could be a false positive, as it falls within the normal range of packet ratios and connection states for benign traffic.",
+   "The traffic could be a legitimate service discovery attempt, as it involves a high rate of packets sent by the originator, which is a common behavior in network service discovery."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic, as the traffic could be a false positive or a legitimate service discovery attempt. Further analysis is needed to determine the exact nature of the traffic and whether it constitutes an attack.",
+  "detector_check": "conflicting",
+  "case_id": "C192302"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24975,
+  "completion_tokens": 953,
+  "seconds": 31.05,
+  "tool_seconds": 0.638
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

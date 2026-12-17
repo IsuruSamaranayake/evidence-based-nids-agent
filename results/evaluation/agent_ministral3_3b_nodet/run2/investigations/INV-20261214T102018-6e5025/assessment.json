@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T102018-6e5025",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` occurs in 83.45% of probe flows but only 0.0004% of benign flows (E01.class_profile_conn_state, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 12572 is atypical for benign traffic, which predominantly uses ports like 53, 443, 3478, 80, or 8080 (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000132s) is below the 5th percentile for benign flows, and the packet ratio (0.5) is within benign range, but the single-packet nature aligns with a quick probe attempt (E01.duration, E01.src_pkts, E01.dst_pkts, E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags (`hist_orig_S`, `hist_resp_r`) indicate a TCP connection attempt followed by a rejection, consistent with a probe mechanism (E01.history_flags, E02.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E02.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection rejection (`REJ`) and atypical port (12572) strongly suggest a port-scanning probe attempt, as documented in MITRE CAPEC-300 (E03.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The lack of sustained traffic or authentication attempts rules out brute-force or web-based attacks, which would exhibit longer-lived connections or HTTP activity (E01.class_profile_proto, E01.class_profile_service).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.ATTACK-T1046#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks (E01.class_profile_conn_state, E01.src_pkts) are unlikely due to the single-packet nature of the flow.",
+   "Bruteforce attacks (E01.class_profile_proto, E01.src_bytes) are unlikely due to the absence of authentication attempts or payload data."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong alignment with probe characteristics, but no additional context (e.g., source IP reputation, application-layer details) confirms the attacker\u2019s intent beyond port discovery.",
+  "limitations": [
+   "No evidence of malicious payloads or further interaction beyond the rejected connection attempt."
+  ],
+  "recommended_response": "Monitor the target port (12572) for repeated probes or escalation to deeper scanning techniques. Investigate the source IP for suspicious activity patterns or prior scanning behavior.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9510,
+  "completion_tokens": 1241,
+  "seconds": 29.46,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

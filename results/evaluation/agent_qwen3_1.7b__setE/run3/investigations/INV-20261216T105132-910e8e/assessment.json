@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261216T105132-910e8e",
+ "case_id": "C153607",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits typical web behavior, including HTTP GET requests, HTTP status errors, and file transfers, with a high confidence score of 0.9972 from the detector.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which is consistent with web traffic and aligns with the detector's classification of the flow as 'web'.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector's explanation, supported by SHAP features, indicates a web attack with high confidence, as evidenced by the presence of HTTP status errors, file transfers, and repeated HTTP requests.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_http_status_error",
+     "E03.shap_is_file_transfered",
+     "E03.shap_service_http"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as evidenced by the high confidence score from the detector and the presence of HTTP status errors, file transfers, and repeated HTTP requests.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic patterns are within the expected range for web traffic, but the high confidence score from the detector suggests a potential attack, particularly given the presence of HTTP status errors and file transfers.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be legitimate web traffic, but the high confidence score and the presence of HTTP status errors and file transfers suggest a potential attack."
+  ],
+  "uncertainty": "The evidence is strong enough to conclude the traffic is an attack, particularly given the high confidence score from the detector and the presence of HTTP status errors and file transfers. However, the exact nature of the attack is not fully determined due to the detector's explanation being based on model predictions rather than real-world causes.",
+  "limitations": [
+   "The detector's explanation is based on model predictions and does not provide real-world cause of the traffic.",
+   "The evidence does not fully determine the exact nature of the attack, but the high confidence score and traffic patterns strongly suggest a web attack."
+  ],
+  "recommended_response": "Monitor the traffic for any anomalies and consider further analysis to confirm the nature of the attack.",
+  "case_id": "C153607"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 21133,
+  "completion_tokens": 1072,
+  "seconds": 30.18,
+  "tool_seconds": 1.193
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

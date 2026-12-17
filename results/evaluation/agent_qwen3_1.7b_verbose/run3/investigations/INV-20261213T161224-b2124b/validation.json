@@ -1,0 +1,181 @@
+{
+ "investigation_id": "INV-20261213T161224-b2124b",
+ "case_id": "C040035",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 17,
+   "resolved": 17,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.4
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high number of packets and bytes sent, which aligns with the behavior of a brute-force attack, as evidenced by the elevated src_pkt_rate and dst_pkts values.",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (Stateful), indicating a normal establishment and termination process, but the traffic profile shows significant deviations from the benign reference range, suggesting an attack.",
+   "evidence_ids": [
+    "E01.class_profile_conn_state",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic is within the benign reference range for most features, but the packet and byte counts are significantly higher than the benign median, indicating potential malicious activity.",
+   "evidence_ids": [
+    "E01.bytes_per_src_pkt",
+    "E01.bytes_per_dst_pkt",
+    "E01.src_pkts",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute-force attack, as indicated by the predicted class and the model's attribution to specific features like src_bytes and bytes_per_dst_pkt.",
+   "evidence_ids": [
+    "E04.OWASP_XSS-1#p2",
+    "E04.CAPEC-66#p1",
+    "E02.prediction",
+    "E03.shap_bytes_per_dst_pkt",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['web']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high packet and byte counts, along with the SF connection state, suggest that the traffic is not a normal user interaction but rather an attempt to gain unauthorized access to a system.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.class_profile_conn_state",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

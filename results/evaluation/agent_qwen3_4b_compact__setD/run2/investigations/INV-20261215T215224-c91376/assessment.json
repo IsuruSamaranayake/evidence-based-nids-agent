@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T215224-c91376",
+ "case_id": "C185737",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with score 0.53 (E03.score_flood), but the flow has only 2 source packets and 10 responder packets with zero payload bytes (E02.src_pkts, E02.dst_pkts, E02.src_bytes, E02.dst_bytes).",
+    "evidence_ids": [
+     "E03.score_flood",
+     "E02.src_pkts",
+     "E02.dst_pkts",
+     "E02.src_bytes"
+    ]
+   },
+   {
+    "statement": "Connection state S1 (established, not terminated) contradicts flood attack behavior which typically terminates connections (E06.ZEEK-CONN-STATE-S1#p1).",
+    "evidence_ids": [
+     "E06.ZEEK-CONN-STATE-S1#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low traffic volume (2 source packets, 10 responder packets) aligns with benign flows (E02.src_pkts, E02.dst_pkts), and zero payload bytes are common in benign reference (E02.src_bytes, E02.dst_bytes).",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.001#p1",
+     "E05.ATTACK-T1499.002#p1",
+     "E02.src_pkts",
+     "E02.dst_pkts",
+     "E02.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's low confidence (0.53) and marginal SHAP contributions (e.g., hist_resp_d=0) suggest misclassification due to the flow's small size (E04.shap_hist_resp_d, E04.shap_dst_bytes)."
+  ],
+  "uncertainty": "The flow's low traffic volume (2 source packets) and connection state S1 (established) contradict flood attack mechanisms (E05.ATTACK-T1499.001#p1, E06.ZEEK-CONN-STATE-S1#p1). The margin between flood (0.53) and benign (0.4698) is small (<0.07), so the evidence is insufficient for flood classification. Confidence: 85% that this is benign with low traffic volume (E02.duration, E02.src_pkts).",
+  "limitations": [
+   "The detector's score (0.53) is close to benign (0.4698), but the flow's characteristics (zero payload bytes, short duration) are more consistent with benign than flood (E02.src_bytes, E02.duration)."
+  ],
+  "recommended_response": "Monitor for increased traffic volume (e.g., >10 source packets) before reclassifying as flood (E02.src_pkts, E02.duration).",
+  "case_id": "C185737"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 20358,
+  "completion_tokens": 4292,
+  "seconds": 90.91,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

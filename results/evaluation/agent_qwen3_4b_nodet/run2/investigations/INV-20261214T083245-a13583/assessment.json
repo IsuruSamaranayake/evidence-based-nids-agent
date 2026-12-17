@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T083245-a13583",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (normal establishment and termination) occurs in 71.75% of benign flows but the flow exhibits a packet rate of 24,020 pps, which is 98.4th percentile above benign 95th percentile (1,182 pps).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 8080 occurs in 6.85% of flood flows and 0.0312% of benign flows, indicating service exhaustion potential.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood) mechanisms that overwhelm targets through high-volume traffic.",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.001#p1",
+     "E02.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Web traffic is unlikely due to http_trans_depth=1 (benign median 0) and port 8080 being rare in web flows (0.0012 share)."
+  ],
+  "uncertainty": "The connection state 'SF' is normal, but the extreme packet rate and short duration (below benign 5th percentile) strongly indicate flood attack; no conflicting evidence exists for benign classification.",
+  "limitations": [
+   "No HTTP error status or file transfers observed (http_status_error=0, files_total_bytes=0)"
+  ],
+  "recommended_response": "Block port 8080 traffic and monitor for further flood activity",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 23046,
+  "completion_tokens": 4376,
+  "seconds": 72.82,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

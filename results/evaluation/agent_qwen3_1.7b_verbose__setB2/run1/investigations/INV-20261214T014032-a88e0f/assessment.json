@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T014032-a88e0f",
+ "case_id": "C221457",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits a connection state of RSTO, which is characteristic of a probe, as it involves an aborted connection by the originator.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The model predicts the flow as a probe with a high confidence score (0.9326), and the observed features (e.g., src_bytes=0, bytes_per_src_pkt=50.0) are consistent with probe behavior.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with the MITRE ATT&CK T1046: Network Service Discovery attack mechanism, which involves probing for open services on remote hosts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The probe activity is further supported by the Zeek detection of a connection state RSTO, which indicates that the originator aborted the connection, a common pattern in probe attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.record",
+     "E01.hist_len",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a false positive, but the high model confidence and the alignment with Zeek detection make this less likely.",
+   "The observed features (e.g., src_bytes=0, bytes_per_src_pkt=50.0) are within the benign reference range, but the model's prediction is still strong."
+  ],
+  "uncertainty": "The evidence is strong, but the model's prediction is based on a probabilistic classification. While the features align with probe behavior, the absence of clear indicators of a more sophisticated attack (e.g., a brute-force or flood attack) makes the classification of 'probe' the most likely explanation. The evidence is sufficient to conclude the flow is an attack, but the classification is based on probabilistic model scores rather than definitive proof of an attack mechanism.",
+  "limitations": [
+   "The model's prediction is based on a probabilistic classification, and the evidence does not definitively prove the attack mechanism.",
+   "The observed features are within the benign reference range, but the model's prediction is still strong."
+  ],
+  "recommended_response": "Monitor the network for any signs of further probe activity or potential exploitation. Ensure that the system is protected against known probe attacks and that the detection mechanism is configured to handle such threats.",
+  "case_id": "C221457"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23197,
+  "completion_tokens": 1105,
+  "seconds": 30.05,
+  "tool_seconds": 1.268
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

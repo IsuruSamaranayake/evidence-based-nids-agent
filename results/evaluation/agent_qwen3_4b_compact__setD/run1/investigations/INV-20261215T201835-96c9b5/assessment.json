@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T201835-96c9b5",
+ "case_id": "C031142",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP status error (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) which are above benign thresholds (E01.http_status_error: 100.0% percentile, E01.files_total_bytes: 97.7% percentile).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with high confidence (E02.score_web=0.9996) and SHAP analysis shows contributions from HTTP error, GET method, and file transfers (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with OWASP Cross-Site Scripting (XSS) attacks (E04.OWASP_XSS-1#p2) as it involves HTTP errors and file transfers, which are common in XSS payloads.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E01.conn_state) is common in benign HTTP traffic (E01.benign_share_conn_state: 0.7175), but the HTTP errors and file transfers indicate malicious activity."
+  ],
+  "uncertainty": "The connection state SF is typical for benign flows, but the HTTP errors and file transfers are strong indicators of XSS. No conflicting evidence found; confidence is high (99.96% model score).",
+  "limitations": [
+   "The model's web class may include benign web traffic, but the high HTTP errors and file transfers are specific to attacks."
+  ],
+  "recommended_response": "Block HTTP traffic with status errors and file transfers to prevent XSS attacks.",
+  "case_id": "C031142"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 14530,
+  "completion_tokens": 3634,
+  "seconds": 72.42,
+  "tool_seconds": 0.414
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

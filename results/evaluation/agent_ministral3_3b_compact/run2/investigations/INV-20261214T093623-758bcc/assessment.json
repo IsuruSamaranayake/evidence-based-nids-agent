@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T093623-758bcc",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF', which aligns with benign HTTP traffic patterns (E01.record, E01.benign_share_proto, E01.benign_share_service, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET method usage (E01.is_GET_mthd) and file transfer activity (E01.files_total_bytes = 459), both of which are common in benign web interactions and exceed benign 95th percentiles (E01.is_GET_mthd, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic\u2019s benign statistical properties (e.g., packet/byte ratios, duration) and connection state suggest normal HTTP activity rather than an attack (E01.duration, E01.src_pkts, E01.dst_pkts, E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "While the detector predicts 'web' with high confidence (E02.prediction, E03.explanation), the absence of malicious payloads or flooding patterns (e.g., no script injection, no CAPEC-469-like DoS indicators) supports benign classification.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E02.prediction",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high SHAP contributions for HTTP GET and file transfer features (E03.shap_is_GET_mthd, E03.shap_files_total_bytes) could reflect benign user activity, but the detector\u2019s strong 'web' prediction may misclassify low-risk benign flows.",
+   "CAPEC-469 (HTTP DoS) requires sustained flooding, but this flow\u2019s low packet count (E01.src_pkts = 12) and benign percentile alignment (E01.src_pkts, E01.dst_pkts) contradict typical DoS indicators."
+  ],
+  "uncertainty": "Conflicting evidence exists: the detector\u2019s high 'web' prediction (E02.prediction) aligns with benign HTTP activity (E01.is_GET_mthd, E01.files_total_bytes), but the absence of malicious patterns (e.g., script injection, flooding) raises uncertainty. A human review is recommended to resolve ambiguity.",
+  "limitations": [
+   "No direct evidence of malicious payloads or attack signatures (e.g., XSS, DoS payloads).",
+   "Detector\u2019s 'web' prediction may overclassify benign flows with HTTP GET/file transfer activity."
+  ],
+  "recommended_response": "Monitor the flow for anomalous behavior (e.g., repeated requests, unusual payloads) or escalate to human review if further investigation is warranted.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15007,
+  "completion_tokens": 1187,
+  "seconds": 32.13,
+  "tool_seconds": 0.639
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

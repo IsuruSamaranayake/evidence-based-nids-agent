@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T225435-0f480d",
+ "case_id": "C031272",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=\"http\") with a share of 0.0343 in benign reference flows (E01.benign_share_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated normally), consistent with 0.7175 of benign reference flows (E01.benign_share_conn_state) and Zeek documentation confirming SF as a normal state (E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The HTTP transaction depth is 1, with a GET method (above benign 95th percentile at 1) and an HTTP error status (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error), alongside 459 bytes of file transfer activity (E01.files_total_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic pattern aligns with a single HTTP request/response cycle, likely a legitimate web interaction (e.g., file download, error handling), supported by the detector\u2019s SHAP values emphasizing HTTP-specific features (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection metrics (duration 0.2643s, src_pkts=12, dst_pkts=10, src_bytes=142, dst_bytes=686) fall within benign 5-95% ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes), excluding attack patterns like CAPEC-469 HTTP flooding (E04.CAPEC-469#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

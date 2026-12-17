@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T184331-26c6c7",
+ "case_id": "C020294",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek Conn::Info report with conn_state REJ and the Random Forest prediction score of 0.9974 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous behavior in terms of packet ratios and bytes per packet, which are significantly below the benign 5th percentile, supporting the classification of this traffic as a probe.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_src_pkt",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high rate of packets sent by the originator, which is above the benign 95th percentile, further indicating the traffic is not normal and is likely a probe.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a probe, as indicated by the Zeek Conn::Info report and the Random Forest prediction model, which strongly supports the classification of this traffic as a probe.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics that are significantly different from benign traffic, such as the high packet ratio and low bytes per packet, which are indicative of a probe attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high prediction score and the Zeek Conn::Info report strongly support the classification as a probe.",
+   "The traffic could be a legitimate probe for a service discovery, but the anomalous packet ratios and bytes per packet are not typical for legitimate service discovery traffic."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe, but the evidence is limited to the Zeek Conn::Info report and the Random Forest prediction model. There is no direct evidence of the specific service or purpose of the probe, making it difficult to determine the exact nature of the attack. The traffic is not typical of benign traffic, but the evidence is insufficient to definitively classify it as an attack. The decision is based on the strong prediction score and the Zeek Conn::Info report, but further analysis would be needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the Zeek Conn::Info report and the Random Forest prediction model, which may not capture all aspects of the traffic.",
+   "The traffic is not typical of benign traffic, but the evidence is insufficient to definitively classify it as an attack."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the nature of the traffic and to determine if it is a legitimate probe or an attack. The traffic should be monitored for any potential malicious activity, and additional evidence should be collected if necessary.",
+  "case_id": "C020294"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24094,
+  "completion_tokens": 1054,
+  "seconds": 32.15,
+  "tool_seconds": 0.501
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

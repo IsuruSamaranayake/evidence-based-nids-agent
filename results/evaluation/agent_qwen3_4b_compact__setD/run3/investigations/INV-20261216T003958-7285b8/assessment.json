@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261216T003958-7285b8",
+ "case_id": "C055351",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C055351 exhibits connection state REJ (connection attempt rejected) as documented in E06.ZEEK-CONN-STATE-REJ#p1 and E01.conn_state=\"REJ\" with a share of 0.0004 in benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E06.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.71% confidence (E02.score_probe) supported by SHAP contributions from features including conn_state_REJ (contribution 0.1049) and high packet rate (956.0 packets/sec) (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E02.score_probe",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) as the connection state REJ indicates rejected port scans (E05.CAPEC-300#p1, E05.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist\u2014benign flows show negligible shares for REJ (0.0004) and low confidence in probe (99.71%) rules out false positives."
+  ],
+  "uncertainty": "No conflicting evidence; the connection state REJ and high packet rate are consistent with probe behavior (E06.ZEEK-CONN-STATE-REJ#p1, E03.shap_src_pkt_rate). Confidence is high (99.71% detector score).",
+  "limitations": [
+   "The destination port 5903 is uncommon in typical probe patterns (E01.class_profile_dst_port), but the SHAP model confirms it supports probe classification."
+  ],
+  "recommended_response": "Block port 5903 and monitor for additional port scan attempts to prevent further exploitation.",
+  "case_id": "C055351"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 19471,
+  "completion_tokens": 3510,
+  "seconds": 62.11,
+  "tool_seconds": 0.401
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

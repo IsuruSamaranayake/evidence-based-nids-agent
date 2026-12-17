@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261216T093918-364674",
+ "case_id": "C151815",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits characteristics consistent with a brute force attack, as evidenced by the detector's top class prediction of 'bruteforce' with a score of 0.6901, supported by multiple SHAP feature attributions, including high contributions from src_pkt_rate, hist_resp_d, and dst_bytes.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is 'SF' (Established), which aligns with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature values deviate from benign reference flows, suggesting potential malicious activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic involves a single source and responder packet, with a low packet ratio and minimal HTTP transaction depth, which are typical patterns observed in brute force attacks targeting weak credentials.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called low/small but 'within benign 5-95% range'",
+     "http_trans_depth: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute force attack, as indicated by the detector's top class prediction and the SHAP feature attributions supporting the 'bruteforce' class. The attack is likely aimed at guessing passwords for accounts with weak or unknown credentials.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic patterns, including the use of UDP, low packet ratios, and minimal HTTP transaction depth, are typical of brute force attacks targeting weak credentials. These patterns are within the normal 5-95% range for benign traffic, but the high model confidence in the 'bruteforce' class indicates",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

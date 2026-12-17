@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261213T203359-8352c1",
+ "case_id": "C187065",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a high probability of being a brute force attack, as the detector predicts bruteforce with a score of 0.9387, and the connection state is SF, which is consistent with normal establishment.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a significant deviation from benign traffic patterns, with the SSL service occurring in a much lower share of benign reference flows compared to the normal distribution.",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio (1.462) and a long duration (21.88 seconds), which are typical characteristics of brute force attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic includes a high number of packets sent by the responder (19 packets) and a low number of packets sent by the originator (12 packets), which is a typical pattern for brute force attacks.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the detector predicts the attack with high confidence, and the connection state is SF, which is typical for normal establishment.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, which is a strong indicator of an attack, as the SSL service occurs in a much lower share of benign reference flows compared to the normal distribution.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.benign_share_service",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate SSL/TLS connection, but the high packet ratio and deviation from benign patterns strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a brute force attack, but the evidence is limited to the detector's prediction and Zeek connection state, which may not capture all aspects of the traffic. The absence of the prediction explanation makes the conclusion uncertain.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and Zeek connection state, which may not capture all aspects of the traffic."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the nature of the traffic, and consider deploying additional detection mechanisms to identify potential threats.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 26721,
+  "completion_tokens": 1706,
+  "seconds": 38.14,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

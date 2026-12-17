@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T102824-292be9",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state), indicating a normal half-open connection pattern.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The port 3478, while commonly associated with probes, also appears in benign STUN/TURN traffic (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The flow duration (0.2865 seconds) and packet counts (1 src_pkt, 1 dst_pkt) fall within benign 5-95% ranges (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The single-packet exchange and benign protocol/state distribution suggest this is likely a benign STUN/TURN request rather than a flood or probe, though port 3478 is historically used in probes (E01.class_profile_dst_port, E03.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E03.CAPEC-308#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a benign one-off UDP exchange (e.g., STUN/TURN) or a rare probe attempt, but insufficient evidence excludes sustained malicious activity.",
+   "The lack of repeated packets or ICMP responses (E01.missed_bytes = 0) reduces likelihood of a probe or flood attack."
+  ],
+  "uncertainty": "Conflicting evidence exists: port 3478 is benign for STUN/TURN but historically used in probes (E01.class_profile_dst_port). The single-packet nature and benign metrics reduce suspicion but do not rule out a benign STUN/TURN request. Additional context (e.g., repeated traffic) would improve certainty.",
+  "limitations": [
+   "No ICMP responses or repeated packets to confirm probe intent (E01.missed_bytes = 0).",
+   "No HTTP/TCP traffic to rule out web-related benign activity."
+  ],
+  "recommended_response": "Monitor for repeated or sustained UDP traffic on port 3478 to confirm benign status or escalate if additional malicious patterns emerge.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 14620,
+  "completion_tokens": 1515,
+  "seconds": 34.96,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

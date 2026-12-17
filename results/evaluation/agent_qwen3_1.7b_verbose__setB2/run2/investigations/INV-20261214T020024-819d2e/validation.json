@@ -1,0 +1,213 @@
+{
+ "investigation_id": "INV-20261214T020024-819d2e",
+ "case_id": "C174760",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 22,
+   "resolved": 22,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a brute force attack, as indicated by the model prediction with a score of 0.9927 and the SHAP attribution highlighting multiple features supporting this class.",
+   "evidence_ids": [
+    "E02.score_bruteforce",
+    "E03.shap_duration",
+    "E03.shap_hist_resp_r",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is 'SF' (Established), which is consistent with the Zeek Conn::Info documentation, but the traffic shows unusual characteristics such as a high packet ratio and large number of bytes sent by the responder, which are typical of brute force attacks.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.pkt_ratio_dst_src",
+    "E01.bytes_per_dst_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "bytes_per_dst_pkt: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high share of benign reference flows in terms of protocol and service, but the packet ratio and byte ratio are significantly different from benign traffic, indicating potential malicious activity.",
+   "evidence_ids": [
+    "E01.class_profile_proto",
+    "E01.class_profile_service",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic duration is within the benign 5-95% range, but the high packet ratio and large responder bytes suggest a deviation from normal traffic patterns, which is a red flag for brute force attacks.",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.pkt_ratio_dst_src",
+    "E01.bytes_per_dst_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called high/large but evidence says 'within benign 5-95% range'",
+    "bytes_per_dst_pkt: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is highly likely to be a brute force attack, as indicated by the model prediction and SHAP attribution, which highlight specific features that are commonly associated with this type of attack.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E07.ATTACK-T1110.001#p1",
+    "E02.score_bruteforce",
+    "E03.shap_duration",
+    "E03.shap_hist_resp_r"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic characteristics, such as the high packet ratio and large responder bytes, are typical of brute force attacks and suggest that the traffic is not normal user activity but rather an attempt to gain unauthorized access to accounts.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E07.ATTACK-T1110.001#p1",
+    "E01.pkt_ratio_dst_src",
+    "E01.bytes_per_dst_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "bytes_per_dst_pkt: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

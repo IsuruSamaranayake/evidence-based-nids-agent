@@ -1,0 +1,177 @@
+{
+ "investigation_id": "INV-20261216T192611-46023a",
+ "case_id": "C073601",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 12,
+   "resolved": 12,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a probe (score 0.9974) based on the detector's top class prediction, with strong support from multiple evidence IDs including E02.score_probe and E03.shap_conn_state_REJ.",
+   "evidence_ids": [
+    "E02.score_probe",
+    "E03.shap_conn_state_REJ"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the src_pkt_rate (1446.0) and dst_pkts (2) being above the benign 95th percentile, indicating potential malicious intent.",
+   "evidence_ids": [
+    "E01.src_pkt_rate",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state is REJ, which is a strong indicator of a probe attack, as confirmed by the Zeek evidence (E04.ZEEK-CONN-STATE-REJ#p1) and the detector's top class prediction.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-REJ#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about probe but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is highly likely to be a probe attack, as indicated by the detector's top class prediction (probe) and the Zeek connection state being REJ. This aligns with the MITRE ATT&CK T1046 (Network Service Discovery) attack vector, which involves probing for services on remote hosts.",
+   "evidence_ids": [
+    "E06.ATTACK-T1046#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E02.score_probe",
+    "E03.shap_conn_state_REJ"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the src_pkt_rate (1446.0) and dst_pkts (2) being above the benign 95th percentile, indicating potential malicious intent.",
+   "evidence_ids": [
+    "E06.CAPEC-308#p2",
+    "E01.src_pkt_rate",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

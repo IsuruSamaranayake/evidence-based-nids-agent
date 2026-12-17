@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T234357-382b8f",
+ "case_id": "C057093",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.1667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'REJ' (rejected attempt) is highly indicative of a probe activity, as it aligns with Zeek\u2019s documentation for connection rejection in scanning attempts (E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 1340 packets per second exceeds the benign 95th percentile (11.45 packets/s) (E01.src_pkt_rate), strongly suggesting a high-frequency scanning behavior.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The unusually low payload bytes per source packet (44 bytes) falls below the benign 5th percentile (71 bytes) (E01.bytes_per_src_pkt), indicating minimal payload processing typical of scanning probes.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The destination port 25734 is not commonly used in benign traffic (only 0% of benign flows use this port) (E01.class_profile_dst_port), raising suspicion of an atypical scanning target.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic aligns with MITRE CAPEC-300 (Port Scanning) and MITRE ATT&CK T1046 (Network Service Discovery), where adversaries use rapid, low-payload TCP probes to enumerate open ports.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (0.9974) in classifying this as a probe is supported by SHAP feature contributions, particularly the rejected connection state and high packet rate (E02.prediction, E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

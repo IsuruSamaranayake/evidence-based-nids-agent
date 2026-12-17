@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261214T075642-d5f8e9",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'S1' (established, not terminated) and service '-' with destination port 443 align with probe class profiles (98.62% share for service '-', 0.03% in benign).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The low packet counts (2 originator packets, 4 responder packets) and absence of HTTP activity match single-port scan behavior for probe attacks.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow represents a probe attack using port scanning techniques as defined by MITRE CAPEC-300 (Port Scanning) and CAPEC-308 (UDP Scan).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks require high packet rates (observed: 0.6313 originator packets/sec, within benign range), bruteforce involves repeated service attempts (not observed here)"
+  ],
+  "uncertainty": "No conflicts in evidence; 99.9% confidence in probe classification based on port scanning behavior and Zeek state definitions.",
+  "limitations": [
+   "No HTTP activity confirms absence of web exploitation attempts"
+  ],
+  "recommended_response": "Block port 443 scans from this source IP",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16658,
+  "completion_tokens": 3064,
+  "seconds": 54.91,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

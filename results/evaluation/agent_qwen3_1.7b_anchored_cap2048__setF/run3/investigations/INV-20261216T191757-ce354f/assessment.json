@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T191757-ce354f",
+ "case_id": "C108496",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a UDP connection attempt with a destination port of 137, matching the characteristics of a brute-force attack as detected by the model.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The detector assigns a high probability (0.7344) to the traffic being a brute-force attack, supported by the model's confidence in the class prediction.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is S0, indicating a connection attempt seen, which aligns with the detector's classification of the traffic as a brute-force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack attempt, as indicated by the detector's classification and Zeek's connection state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous patterns such as a low packet ratio, high source packet rate, and a destination port of 137, which are typical indicators of a brute-force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the anomalous characteristics and Zeek connection state strongly suggest a brute-force attack."
+  ],
+  "uncertainty": "The evidence is consistent with a brute-force attack, but the detector's confidence is high, and there is no conflicting evidence. The traffic is not fully conclusive, but the probability of a brute-force attack is strong.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and Zeek connection state, and there is no direct evidence of the attacker's intent or the specific account being targeted."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the detector's classification and the lack of conflicting evidence. Further analysis is needed to confirm the attack's intent and scope.",
+  "detector_check": "conflicting",
+  "case_id": "C108496"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25151,
+  "completion_tokens": 856,
+  "seconds": 30.44,
+  "tool_seconds": 0.643
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

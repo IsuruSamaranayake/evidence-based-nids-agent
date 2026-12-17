@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T224213-2cbfda",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (reject), which is uncommon in benign traffic (0.0004 share) and aligns with probes triggering firewall/IDS rules.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 1876 packets/sec`) exceeds the 95th percentile of benign flows (11.45 packets/sec) and is consistent with rapid, transient probe activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The port `8583` is often used in probe scans (e.g., for web services or O-RAN testing), though it does not appear in the benign training data for this port.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic behavior (high packet rate, `REJ` connection state) strongly suggests port scanning (CAPEC-300), where an adversary determines open ports by triggering rejection responses.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference allows for some extreme cases (e.g., a brief scan), but the detector\u2019s confidence (0.9974) and the `REJ` state strongly favor probe activity over benign use."
+  ],
+  "uncertainty": "Minimal, but the benign reference includes flows with extreme packet rates (e.g., 1876 packets/sec) that could theoretically occur in benign scans. However, the `REJ` state and port 8583 are highly indicative of probe activity, reducing uncertainty.",
+  "limitations": [
+   "The detector\u2019s confidence is very high, but the benign reference does not exclude all possibilities. Further investigation (e.g., context from other flows or logs) may be needed to confirm the intent."
+  ],
+  "recommended_response": "Monitor for further probe activity, investigate the source of the scan, and consider blocking or logging the port 8583 traffic if this is part of an ongoing attack.",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15221,
+  "completion_tokens": 1477,
+  "seconds": 35.02,
+  "tool_seconds": 0.478
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

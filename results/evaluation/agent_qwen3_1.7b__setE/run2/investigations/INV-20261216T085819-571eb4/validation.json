@@ -1,0 +1,209 @@
+{
+ "investigation_id": "INV-20261216T085819-571eb4",
+ "case_id": "C189242",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 20,
+   "resolved": 20,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.3333
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being classified as web (score 0.9996) with a strong support from multiple features, including HTTP GET method (is_GET_mthd=1), HTTP status error (http_status_error=1), and file transfer (is_file_transfered=1).",
+   "evidence_ids": [
+    "E02.score_web",
+    "E03.shap_is_GET_mthd",
+    "E03.shap_http_status_error",
+    "E03.shap_is_file_transfered"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (Secure Fragment), indicating a normal establishment and termination process, but the traffic shows a high frequency of HTTP GET requests and error responses, which are typical characteristics of a service exhaustion attack.",
+   "evidence_ids": [
+    "E01.class_profile_conn_state",
+    "E01.is_GET_mthd",
+    "E01.http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic has a high payload size (src_bytes=142, dst_bytes=686) and a high packet ratio (pkt_ratio_dst_src=0.7692), which are consistent with a sustained HTTP flood attack targeting a web server.",
+   "evidence_ids": [
+    "E01.src_bytes",
+    "E01.dst_bytes",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_bytes: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'",
+    "pkt_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic shows a high frequency of HTTP transaction depth (http_trans_depth=1) and a high number of packets sent by the responder, which are typical of a service exhaustion attack aimed at overwhelming a web server.",
+   "evidence_ids": [
+    "E01.http_trans_depth",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "http_trans_depth: called high/large but evidence says 'within benign 5-95% range'",
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a service exhaustion attack (MITRE ATT&CK T1499.002) where an attacker sends a large number of HTTP requests to overwhelm a web server, leading to denial of service.",
+   "evidence_ids": [
+    "E07.ATTACK-T1499.002#p2",
+    "E03.shap_http_trans_depth",
+    "E03.shap_is_GET_mthd",
+    "E03.shap_http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high probability of being classified as web (score 0.9996) with strong support from multiple features, including HTTP GET method, HTTP status error, and file transfer, which are typical of a service exhaustion attack.",
+   "evidence_ids": [
+    "E04.CAPEC-469#p1",
+    "E02.score_web",
+    "E03.shap_is_GET_mthd",
+    "E03.shap_http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

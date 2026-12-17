@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T213512-497331",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection has a high originator packet rate of 24020 packets per second, which is above the 95th percentile of benign flows (11.45).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.5782, significantly higher than the benign score of 0.3395.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed high packet rate aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries systematically guess passwords, as indicated by E04.ATTACK-T1110#p1 and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_src_bytes",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment and termination) could indicate a legitimate flow, but the high packet rate and short duration suggest an attack rather than normal use."
+  ],
+  "uncertainty": "The connection state SF is consistent with normal traffic, but the high packet rate and short duration (below 5th percentile) are strong indicators of brute force. The evidence is sufficient to classify as attack with high confidence.",
+  "limitations": [
+   "The service field is '-', which may indicate a non-standard port (8080) but does not confirm the attack mechanism."
+  ],
+  "recommended_response": "Block the source IP and monitor for further password guessing attempts.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13897,
+  "completion_tokens": 2924,
+  "seconds": 65.58,
+  "tool_seconds": 0.551
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

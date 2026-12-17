@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T103740-4be73f",
+ "case_id": "C216642",
+ "label": "diagnostic",
+ "config": "agent_ministral3_3b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection is in state S0, which is rare in attack classes like flood (0.4019) but occurs in 0.0862 of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow lacks responder packets (dst_pkts = 0) and has minimal originator traffic (src_pkts = 7, src_bytes = 3912), aligning with benign DNS queries (E01.dst_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The absence of responder traffic and benign packet metrics (E01.src_pkts, E01.dst_pkts) suggest a legitimate DNS query rather than a flood or probe, but the uncommon port 5353 (E01.class_profile_dst_port) could indicate a targeted probe attempt.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.CAPEC-308#p1",
+     "E01.class_profile_dst_port",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The uncommon port 5353 (E01.class_profile_dst_port) could be part of a probe (E05.CAPEC-300#p1) or a legitimate non-standard DNS service query, but insufficient evidence excludes definitive classification.",
+   "The conn_state S0 (E06.ZEEK-CONN-STATE-S0#p1) alone does not conclusively indicate benign or malicious intent without further context or explanation from the detector."
+  ],
+  "uncertainty": "Uncertainty exists due to the lack of available explanation for the detector\u2019s prediction (E02.explain_prediction UNAVAILABLE) and the rare port 5353 (E01.class_profile_dst_port), which could imply targeted scanning or a non-standard service. The model\u2019s confidence (0.9549) is high but not definitive without deeper analysis.",
+  "limitations": [
+   "The required evidence for explanation (E02.explain_prediction) was unavailable, preventing a definitive assessment."
+  ],
+  "recommended_response": "Further investigation or monitoring for additional packets or responses is recommended before concluding benign or malicious intent.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 27166,
+  "completion_tokens": 2162,
+  "seconds": 47.79,
+  "tool_seconds": 0.04
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

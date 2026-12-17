@@ -1,0 +1,175 @@
+{
+ "investigation_id": "INV-20261214T234834-303a49",
+ "case_id": "C031142",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 12,
+   "resolved": 12,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "200"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=80) with a connection state of SF (established and terminated), matching 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "80"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The HTTP transaction depth is 1, with a GET method and an HTTP error status returned, both above the 95th percentile for benign flows (E01.is_GET_mthd, E01.http_status_error).",
+   "evidence_ids": [
+    "E01.is_GET_mthd",
+    "E01.http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The total bytes transferred (459) and packet ratio (0.7692) are within benign 5-95% ranges, despite the high file transfer bytes (E01.files_total_bytes).",
+   "evidence_ids": [
+    "E01.files_total_bytes",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTP traffic aligns with benign web activity, such as file downloads or standard web requests, supported by the high probability of a web class prediction (0.9996) and SHAP contributions for HTTP-specific features (E02.score_web, E03.shap_http_status_error, E03.shap_is_GET_mthd).",
+   "evidence_ids": [
+    "E04.OWASP_XSS-1#p2",
+    "E04.OWASP_XSS-1#p3",
+    "E02.score_web",
+    "E03.shap_http_status_error",
+    "E03.shap_is_GET_mthd"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the traffic could theoretically represent a web-based attack (e.g., XSS or a single HTTP DoS attempt), CAPEC-469 (HTTP DoS) requires sustained flooding, which is not observed (E04.CAPEC-469#p1).",
+   "evidence_ids": [
+    "E04.CAPEC-469#p1",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

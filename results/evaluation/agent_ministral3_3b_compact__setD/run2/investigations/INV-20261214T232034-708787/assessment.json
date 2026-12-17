@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T232034-708787",
+ "case_id": "C080835",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The ICMP traffic for record C080835 exhibits a connection state of 'OTH' (E01.record, E06.ZEEK-CONN-STATE-OTH#p1), which is consistent with non-TCP-based, midstream or partial connections.",
+    "evidence_ids": [
+     "E01.record",
+     "E06.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The duration of 18.43 seconds (E01.duration) and packet metrics (7 src_pkts, 0 dst_pkts) fall within benign reference ranges, despite a low src_pkt_rate (0.3798 packets per second) (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The absence of TCP activity and a server response (e.g., HTTP status errors or file transfers) makes a brute-force attack unlikely, despite SHAP values weakly supporting it (E07.shap_bytes_per_src_pkt, E07.shap_dst_port, E07.shap_conn_state_OTH).",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p2",
+     "E07.shap_bytes_per_src_pkt",
+     "E07.shap_dst_port",
+     "E07.shap_conn_state_OTH"
+    ]
+   },
+   {
+    "statement": "The benign probability (0.6166) from the Random Forest classifier (E02.prediction) is plausible, but the model\u2019s SHAP values do not strongly differentiate this flow from other benign ICMP traffic (E03.shap_duration, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E06.ZEEK-CONN-STATE-OTH#p1",
+     "E06.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "ICMP traffic for monitoring, diagnostics, or legitimate network testing (E01.benign_share_proto, E01.benign_share_conn_state)",
+   "A single, isolated ICMP packet exchange (e.g., a ping response or error message) that does not fit typical attack patterns."
+  ],
+  "uncertainty": "The evidence conflicts between benign and weak bruteforce associations, and the lack of TCP interaction or server responses leaves ambiguity. Additional context (e.g., historical flow patterns, responder behavior) is required for a definitive assessment.",
+  "limitations": [
+   "No TCP activity or service interaction (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes)"
+  ],
+  "recommended_response": "Further investigation via human review or correlation with other flows is recommended to resolve ambiguity.",
+  "case_id": "C080835"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 23612,
+  "completion_tokens": 1512,
+  "seconds": 41.47,
+  "tool_seconds": 0.845
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

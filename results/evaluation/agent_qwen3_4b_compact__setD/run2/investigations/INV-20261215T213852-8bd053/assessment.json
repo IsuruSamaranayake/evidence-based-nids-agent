@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261215T213852-8bd053",
+ "case_id": "C000541",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) occurs in only 0.0004% of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The source packet rate (12,770 packets per second) exceeds the 95th percentile of benign flows (1,182 packets per second) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration (9.6e-05 seconds) falls below the 5th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1499 (OS Exhaustion Flood) and T1498 (Direct Network Flood) attack patterns due to high packet rates and REJ states (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe (0.0315 score) is inconsistent with the observed packet rate and connection state (E02.score_probe)."
+  ],
+  "uncertainty": "No conflicting evidence; confidence is high (99.9%) based on multiple independent evidence streams.",
+  "limitations": [
+   "No evidence of actual payload data (E01.src_bytes, E01.dst_bytes both 0)."
+  ],
+  "recommended_response": "Block port 123 and implement rate limiting for high-priority connections.",
+  "case_id": "C000541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18675,
+  "completion_tokens": 2890,
+  "seconds": 61.99,
+  "tool_seconds": 0.404
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

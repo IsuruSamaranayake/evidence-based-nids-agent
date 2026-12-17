@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T053928-71bcb7",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high share of benign reference flows in the SSL service and TCP protocol, but shows significant deviations in the connection state and packet ratios, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection state SF is observed with a high share in the training flows of the web class, which is typically associated with normal web traffic, but the packet ratio and other metrics suggest a more complex or malicious pattern.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, specifically a potential SQL injection or similar attack, given the high share of benign reference flows in the SSL service and the unusual packet ratios.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The high share of benign reference flows in the SSL service and the unusual packet ratios suggest that the traffic is not typical web traffic, but rather a more sophisticated attack, possibly involving a web application with vulnerabilities.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service with unusual configurations, but the high share of benign reference flows and the unusual packet ratios make it unlikely.",
+   "The traffic could be a legitimate web service with unusual configurations, but the high share of benign reference flows and the unusual packet ratios make it unlikely."
+  ],
+  "uncertainty": "The traffic is highly suspicious given the high share of benign reference flows in the SSL service and the unusual packet ratios. However, without additional evidence, it is difficult to determine the exact nature of the attack. The traffic could be a legitimate web service with unusual configurations, but the high share of benign reference flows and the unusual packet ratios make it unlikely to be a legitimate service.",
+  "limitations": [
+   "The traffic could be a legitimate web service with unusual configurations, but the high share of benign reference flows and the unusual packet ratios make it unlikely.",
+   "The traffic could be a legitimate web service with unusual configurations, but the high share of benign reference flows and the unusual packet ratios make it unlikely."
+  ],
+  "recommended_response": "Further investigation is required to determine the exact nature of the traffic. This includes analyzing the specific web application, checking for potential vulnerabilities, and examining the packet ratios for any anomalies.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13488,
+  "completion_tokens": 839,
+  "seconds": 25.03,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

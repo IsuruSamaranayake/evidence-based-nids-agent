@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-20261214T213327-2d1c65",
+ "case_id": "C096189",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `REJ` occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state) and is atypical for benign traffic, aligning with flood attack mechanisms (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1498.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate (`src_pkt_rate = 46230.0 packets per second`) exceeds the benign 95th percentile by over 4000x (E01.src_pkt_rate), indicating a high-volume attack.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The zero payload bytes (`src_bytes = 0`, `dst_bytes = 0`) (E01.src_bytes, E01.dst_bytes) despite the extreme packet volume suggests a probe or exhaustion attack rather than legitimate traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The detector\u2019s SHAP analysis highlights `src_pkts` and `src_pkt_rate` as the most influential features supporting the flood classification (E03.shap_src_pkts, E03.shap_src_pkt_rate).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic behavior\u2014extreme packet volume, zero payload bytes, and a rejected connection state\u2014is characteristic of a **SYN flood or UDP flood targeting a service** (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1498.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

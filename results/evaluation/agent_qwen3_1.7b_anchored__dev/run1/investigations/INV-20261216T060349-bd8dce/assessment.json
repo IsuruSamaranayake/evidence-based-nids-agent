@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T060349-bd8dce",
+ "case_id": "C048730",
+ "label": "dev",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits anomalous connection state (OTH) with high packet ratio (0.9565) and above benign 95th percentile duration (450.2 s).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic shows elevated packet rates (src_pkt_rate=0.04886 s\u207b\u00b9) and high dst_ip_bytes (1144 bytes) with a score of 0.3294 for class web.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as web by the detector with a score of 0.3294, which is above the margin threshold of 0.0298.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an HTTP web server response, as indicated by the detector's top class prediction and the benign reference flow shares.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows signs of potential attack, as indicated by the detector's prediction of class web with a score above the margin threshold, and the presence of high packet rates and unusual connection states.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web server response, but the detector's prediction of class web with a score above the margin threshold suggests potential attack."
+  ],
+  "uncertainty": "The traffic shows some anomalies, but the detector's prediction of class web with a score above the margin threshold is consistent with the observed traffic. However, the evidence is limited, and further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and some reference flow shares, which may not fully capture the traffic's context.",
+   "The traffic's connection state and packet rates may be normal for a web server response, but the detector's prediction of class web with a score above the margin threshold suggests potential attack."
+  ],
+  "recommended_response": "The traffic is classified as an attack with a suspected class of web. Further analysis is needed to confirm the nature of the traffic and to determine if it is a legitimate web server response or an attack. The evidence is limited, and human review is recommended to confirm the classification.",
+  "detector_check": "conflicting",
+  "case_id": "C048730"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20886,
+  "completion_tokens": 897,
+  "seconds": 29.21,
+  "tool_seconds": 0.577
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

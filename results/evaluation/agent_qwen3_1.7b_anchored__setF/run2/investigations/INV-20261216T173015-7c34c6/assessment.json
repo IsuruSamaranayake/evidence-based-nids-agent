@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T173015-7c34c6",
+ "case_id": "C037976",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe (score 0.9971) based on the detector's top class prediction, with conflicting evidence from Zeek and other classifiers.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (rejected), and the traffic shows anomalous packet rates and IP byte counts that deviate from benign patterns, supporting the probe classification.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as it matches the detector's top class prediction and exhibits anomalous behavior consistent with probing activities.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The probe classification is further supported by Zeek's connection state rejection and the anomalous packet rates, which are indicative of probing attempts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the probe classification is not well-supported by the evidence.",
+   "The anomalous packet rates and IP byte counts may be due to legitimate network traffic, but the connection state rejection and other evidence strongly suggest a probe attack."
+  ],
+  "uncertainty": "The evidence is conflicting between the detector's top class prediction (probe) and the Zeek connection state rejection (REJ), but the probe classification is strongly supported by the anomalous packet rates and IP byte counts. However, the evidence is not conclusive enough to definitively determine if the traffic is an attack or a false positive.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and Zeek's connection state rejection, which may not capture all possible attack vectors.",
+   "The traffic may be a false positive if the probe classification is not well-supported by the evidence."
+  ],
+  "recommended_response": "Human review is recommended due to conflicting evidence between the detector's top class prediction (probe) and Zeek's connection state rejection (REJ). Further analysis is needed to confirm if the traffic is an attack or a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C037976"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24955,
+  "completion_tokens": 899,
+  "seconds": 31.18,
+  "tool_seconds": 0.652
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

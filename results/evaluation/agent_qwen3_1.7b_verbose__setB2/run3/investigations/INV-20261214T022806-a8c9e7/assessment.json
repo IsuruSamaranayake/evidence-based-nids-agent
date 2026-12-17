@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T022806-a8c9e7",
+ "case_id": "C114934",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits UDP protocol usage, connection state SF, and specific packet and byte counts that align with brute-force attack characteristics.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_dst_pkt",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a brute-force attack, as indicated by the prediction model with a score of 0.5945 and the SHAP attribution analysis.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the behavior of a brute-force attack, as evidenced by the UDP protocol, connection state SF, and the high probability prediction from the SHAP model.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state and service are within the normal range for benign flows, but the traffic characteristics are consistent with a brute-force attack, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate benign flow with similar characteristics, but the high probability prediction and specific packet/bounce counts strongly suggest a brute-force attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude the traffic is a brute-force attack, but the connection state and service are within the normal range for benign flows, making it difficult to definitively confirm the attack without additional evidence. The traffic characteristics are consistent with a brute-force attack, but the evidence is not definitive enough to conclusively determine the attack type.",
+  "limitations": [
+   "The evidence is not definitive, as the connection state and service are within the normal range for benign flows.",
+   "The SHAP attribution analysis does not provide the real-world cause of the traffic, only the model's behavior."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor UDP traffic for suspicious patterns and consider deploying additional security measures to mitigate potential threats.",
+  "case_id": "C114934"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38385,
+  "completion_tokens": 1300,
+  "seconds": 36.89,
+  "tool_seconds": 1.241
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

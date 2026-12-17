@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T204638-cd1829",
+ "case_id": "C164899",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C164899 exhibits UDP protocol with connection state S0 and destination port 80, as documented in E01.record and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.88% confidence, supported by SHAP contributions from features including src_pkts=110, duration=124.8s, and bytes_per_src_pkt=28.0, as per E02.prediction and E03.shap_src_pkts.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) mechanisms, as evidenced by the high volume of packets and connection state S0, supported by E04.ATTACK-T1498.001#p1 and E04.CAPEC-486#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low responder packet count (dst_pkts=0) and short duration (124.8s) could indicate a benign HTTP request, but the model's high confidence in flood class suggests an attack."
+  ],
+  "uncertainty": "The absence of responder traffic (dst_pkts=0) conflicts with typical flood behavior, but the model's strong prediction and alignment with UDP flood patterns indicate high confidence in the attack classification.",
+  "limitations": [
+   "The flow's connection state S0 is uncommon in benign traffic (0.0862% share) but common in flood (0.4019% share), which may indicate a targeted attack."
+  ],
+  "recommended_response": "Block UDP traffic to port 80 and monitor for additional flood activity to prevent potential DoS.",
+  "case_id": "C164899"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 14195,
+  "completion_tokens": 3389,
+  "seconds": 68.82,
+  "tool_seconds": 0.415
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

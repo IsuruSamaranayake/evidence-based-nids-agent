@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T192520-98bc11",
+ "case_id": "C120509",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C120509 exhibits a connection state of RSTR (responder sent a RST) as documented in E05.ZEEK-CONN-STATE-RSTR#p1, which aligns with the attack mechanism of service exhaustion floods where connections are abruptly terminated.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.99% confidence (E02.prediction) and the SHAP analysis confirms that features like is_GET_mthd=1 (HTTP GET request) and dst_bytes=0 (no responder payload) support this classification (E03.shap_is_GET_mthd, E03.shap_dst_bytes).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE ATT&CK T1499.002 (Service Exhaustion Flood) where HTTP requests overwhelm the server, causing abrupt connection termination via RST (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E03.shap_conn_state_RSTR"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign HTTP request with a short duration (0.04067s) and low payload (dst_bytes=0), but the high packet rate (192.0 packets/s) and connection state RSTR are atypical for normal HTTP traffic (E01.src_pkt_rate, E01.conn_state)."
+  ],
+  "uncertainty": "The flow's short duration and low payload suggest it may be a single HTTP request rather than a sustained flood, but the detector's high confidence and RSTR state align with service exhaustion attacks (E02.prediction, E05.ZEEK-CONN-STATE-RSTR#p1). Confidence: high (95%+).",
+  "limitations": [
+   "The flow has only 8 packets, which is below typical flood attack volumes, but the detector's prediction and RSTR state indicate a potential attack mechanism."
+  ],
+  "recommended_response": "Block HTTP traffic to port 8080 and monitor for additional flood attempts (E01.dst_port).",
+  "case_id": "C120509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14884,
+  "completion_tokens": 3530,
+  "seconds": 65.49,
+  "tool_seconds": 0.45
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

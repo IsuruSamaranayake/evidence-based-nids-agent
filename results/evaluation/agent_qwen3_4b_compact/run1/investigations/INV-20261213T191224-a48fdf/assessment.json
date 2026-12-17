@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261213T191224-a48fdf",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'OTH' occurs in 0.028% of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration of 721.9 seconds exceeds the 95th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The long connection duration may indicate a legitimate process (e.g., a slow network scan) or an attack such as a slowloris attack (E01.class_profile_proto, E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'OTH' is common in legitimate network operations (E01.benign_share_conn_state)."
+  ],
+  "uncertainty": "The connection duration is significantly longer than benign flows, but the detector predicts benign with low confidence (0.4211). The required evidence for explanation (explain_prediction and retrieve_security_knowledge) was unavailable, so the assessment is uncertain (confidence: low).",
+  "limitations": [
+   "The tool failed to explain the prediction (E02.prediction) and retrieve security knowledge (E02.score_benign)."
+  ],
+  "recommended_response": "Further investigation is needed to determine the cause of the long connection duration.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 17449,
+  "completion_tokens": 3986,
+  "seconds": 85.74,
+  "tool_seconds": 0.057
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

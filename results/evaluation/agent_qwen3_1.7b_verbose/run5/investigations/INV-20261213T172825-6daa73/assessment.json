@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261213T172825-6daa73",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic is classified as benign by the model with a high confidence score (0.8677).",
+    "evidence_ids": [
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Synchronizing Flow), which is typical for benign flows.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The UDP protocol and service (-) are observed in a share of 0.4369 and 0.3083, respectively, among benign reference flows.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The traffic pattern shows low packet rates, short duration, and consistent byte counts with benign reference flows.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with benign flows, but the model's prediction is ambiguous between benign and probe classes due to close scores.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_probe",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation supports the benign prediction, but the traffic pattern could be considered suspicious for an attack due to low packet rates and short duration.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be considered suspicious for an attack, but the evidence is insufficient to confirm this."
+  ],
+  "uncertainty": "The model's prediction is close to the probe class (scores 0.0034 vs. 0.0037), and the traffic pattern is consistent with benign flows. The evidence is insufficient to determine if the traffic is benign or suspicious for an attack. Human review is required to resolve the ambiguity between benign and probe classes.",
+  "limitations": [
+   "The evidence is insufficient to confirm whether the traffic is benign or suspicious for an attack.",
+   "The model's prediction is ambiguous between benign and probe classes due to close scores."
+  ],
+  "recommended_response": "Human review is required to resolve the ambiguity between benign and probe classes.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28697,
+  "completion_tokens": 1699,
+  "seconds": 34.97,
+  "tool_seconds": 0.467
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

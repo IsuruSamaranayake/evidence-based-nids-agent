@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T015119-d41246",
+ "case_id": "C116873",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of UDP packets with a specific destination port (21116) and shows significant deviation from benign reference flows, indicating potential brute force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is in 'S0' (connection attempt seen, no reply), which is a strong indicator of brute force attacks, as it suggests an ongoing attempt to gain access to a service.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of UDP packets with a low number of packets sent by the responder, which is consistent with brute force attacks where attackers attempt to guess passwords by sending multiple requests to a service.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack on a web service, as evidenced by the high frequency of UDP packets, the low number of packets sent by the responder, and the Zeek connection state in 'S0'.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign reference flows, which is a strong indicator of malicious activity, and the Zeek connection state in 'S0' further supports the presence of a brute force attack.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate user attempting to access a service with multiple requests, but the deviation from benign reference flows and the Zeek connection state in 'S0' strongly suggest malicious intent."
+  ],
+  "uncertainty": "The traffic shows significant deviation from benign reference flows, which is a strong indicator of malicious activity, but the exact nature of the attack is not fully clear due to the lack of additional evidence. The Zeek connection state in 'S0' is a strong indicator of brute force attacks, but the exact method and target of the attack remain unclear.",
+  "limitations": [
+   "The traffic shows a high frequency of UDP packets, but the exact target of the attack is not clear, and the number of packets sent by the responder is low, which could be due to various factors such as network configuration or user behavior."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Monitor the traffic for any signs of repeated attempts to guess passwords and take appropriate action to mitigate the risk.",
+  "case_id": "C116873"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24284,
+  "completion_tokens": 967,
+  "seconds": 31.13,
+  "tool_seconds": 0.651
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

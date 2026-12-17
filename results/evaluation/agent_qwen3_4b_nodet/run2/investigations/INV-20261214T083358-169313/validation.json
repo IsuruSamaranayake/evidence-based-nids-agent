@@ -1,0 +1,124 @@
+{
+ "investigation_id": "INV-20261214T083358-169313",
+ "case_id": "C163795",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 2,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 6,
+   "resolved": 6,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.6667
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "95%"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow uses standard DNS (UDP, port 53) with connection state SF, which is consistent with benign reference flows where DNS occurs in 39.94% of training flows (E01.benign_share_service).",
+   "evidence_ids": [
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "53"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state SF (normal establishment and termination) is observed in 71.75% of benign reference flows (E01.benign_share_conn_state), indicating typical benign behavior despite the UDP protocol mismatch.",
+   "evidence_ids": [
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow is benign as DNS over UDP is a standard service with low packet counts (1 each) matching benign patterns (E01.src_pkts, E01.dst_pkts), and the connection state SF is a misclassification for UDP traffic but still aligns with benign reference flows (E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E02.ZEEK-CONN-STATE-SF#p1",
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

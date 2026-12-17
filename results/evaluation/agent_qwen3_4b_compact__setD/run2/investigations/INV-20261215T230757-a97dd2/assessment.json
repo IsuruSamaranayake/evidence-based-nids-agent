@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T230757-a97dd2",
+ "case_id": "C023671",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.88% confidence (E02.score_flood=0.9988) but the required evidence explain_prediction is unavailable",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "UDP traffic with service '-' and connection state S0 (E01.proto, E01.service, E01.conn_state) aligns with flood class profiles where service '-' occurs in 84.48% of flood flows (E01.class_profile_service) and connection state S0 occurs in 40.19% of flood flows (E01.class_profile_conn_state)",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed one-way traffic (55 packets sent, 0 replies) matches MITRE ATT&CK T1498.001 (Direct Network Flood) which uses UDP to overwhelm targets without responses (E03.ATTACK-T1498.001#p1)",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "Required evidence explain_prediction is unavailable (per EVIDENCE INDEX), so the decision must be insufficient_evidence",
+  "limitations": [
+   "No evidence of HTTP traffic (http_trans_depth=0) or file transfers (files_total_bytes=0) to rule out other benign use cases"
+  ],
+  "recommended_response": "Re-run analysis with explain_prediction to determine attack class",
+  "case_id": "C023671"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 35934,
+  "completion_tokens": 5638,
+  "seconds": 123.35,
+  "tool_seconds": 0.02
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

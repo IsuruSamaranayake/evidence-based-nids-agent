@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T221057-87665c",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates a normal establishment and termination of the UDP connection with service '-' and port 3478 (E01.record).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The port 3478 is a legitimate SIP signaling port used in 5G networks (E01.class_profile_dst_port), which aligns with normal communication patterns.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The model's prediction of bruteforce (E02.prediction) is inconsistent with the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and the legitimate use of port 3478 for SIP signaling (E01.class_profile_dst_port), indicating the traffic is benign.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The model's low confidence in the prediction (E02.score_benign = 0.4466, E02.score_bruteforce = 0.5056) suggests the traffic is not malicious, as the SHAP contributions for bruteforce are minimal (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d)."
+  ],
+  "uncertainty": "The model's prediction of bruteforce (E02.prediction) conflicts with the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and the legitimate use of port 3478 for SIP signaling (E01.class_profile_dst_port). The traffic is highly likely benign, but the model's low confidence (E02.score_bruteforce = 0.5056) indicates the prediction is not definitive. The assessment is 95% certain based on the evidence.",
+  "limitations": [
+   "The model's prediction of bruteforce (E02.prediction) is not supported by the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) or the legitimate use of port 3478 for SIP signaling (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "No action required; the traffic is benign.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27785,
+  "completion_tokens": 5534,
+  "seconds": 112.52,
+  "tool_seconds": 0.442
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

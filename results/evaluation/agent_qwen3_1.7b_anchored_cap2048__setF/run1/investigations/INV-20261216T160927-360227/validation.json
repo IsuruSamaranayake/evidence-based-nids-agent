@@ -1,0 +1,207 @@
+{
+ "investigation_id": "INV-20261216T160927-360227",
+ "case_id": "C097695",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 14,
+   "resolved": 14,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 5,
+   "unsupported_claim_rate": 0.8333
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a web attack, as detected by the classifier with a score of 0.9996, which is significantly above the benign score of 0.0003, indicating a strong likelihood of an attack mechanism being in place.",
+   "evidence_ids": [
+    "E02.score_web"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.0003"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high rate of HTTP GET requests (is_GET_mthd=1) and a high number of bytes transferred (files_total_bytes=459), which are typical characteristics of web-based attacks, such as HTTP floods.",
+   "evidence_ids": [
+    "E01.is_GET_mthd",
+    "E01.files_total_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic has a high packet ratio from the responder to the originator (pkt_ratio_dst_src=0.75), which is a common pattern in web-based attacks, such as HTTP floods, where the responder is the primary source of traffic.",
+   "evidence_ids": [
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "pkt_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic has a high number of bytes sent by the responder (dst_ip_bytes=1006) and a high number of packets sent by the originator (src_pkts=7), which are typical characteristics of web-based attacks, such as HTTP floods.",
+   "evidence_ids": [
+    "E01.dst_ip_bytes",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_ip_bytes: called high/large but evidence says 'within benign 5-95% range'",
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with an HTTP flood attack, as evidenced by the high score for the web class and the presence of typical attack characteristics such as high HTTP GET requests, high bytes transferred, and a high responder-to-originator packet ratio.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E01.is_GET_mthd",
+    "E01.files_total_bytes",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic also shows a high probability of being a web-based attack, as indicated by the classifier's top class prediction (web) and the high confidence score (0.9996) for that class, which is significantly above the benign score (0.0003).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E02.score_web"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.0003"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,61 @@
+{
+ "investigation_id": "INV-20261214T221845-57912c",
+ "case_id": "C155770",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SF' indicates a normal TCP connection establishment and termination, excluding active attack behaviors like probes or connection rejection attempts (E01.record, E04.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (e.g., src_pkts=12, dst_pkts=10, src_bytes=40) fall within benign percentiles, supporting a low-risk, standard DNS query (E01.src_pkts, E01.dst_pkts, E01.src_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called low/small but 'within benign 5-95% range'",
+     "dst_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP contributions for benign classification include features like service='dns' (contribution 0.0564) and dst_port=53 (contribution 0.0511), reinforcing benign likelihood (E03.shap_service_dns, E03.shap_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "DNS traffic over TCP (proto='tcp', service='dns') is a standard legitimate use case for hostname resolution, consistent with benign reference flows (E01.benign_share_proto, E01.benign_share_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP transaction depth, error status codes, or file transfers (E01.http_trans_depth, E01.http_status_error, E01.files_total_bytes) further rules out malicious activity, aligning with benign DNS behavior.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

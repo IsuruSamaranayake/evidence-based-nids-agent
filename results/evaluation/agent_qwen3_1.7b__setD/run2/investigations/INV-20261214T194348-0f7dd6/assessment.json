@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T194348-0f7dd6",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of REJ, which aligns with port scanning and network service discovery techniques as supported by Zeek evidence (E04.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of originator packets (src_pkt_rate = 1802.0) and a responder packet ratio (pkt_ratio_dst_src = 0.6667), which are consistent with probe attacks as observed in the class profile (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe attack by the prediction model (E02.prediction) with a high confidence score (0.8936), and the SHAP attribution supports this classification (E03.shap_conn_state_REJ).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic is consistent with MITRE CAPEC-300 and MITRE ATT&CK T1046, indicating the use of port scanning and network service discovery techniques (E05.CAPEC-300#p1, E05.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the connection state REJ, high packet rate, and responder packet ratio, which are typical of port scanning and network service discovery (E01.class_profile_conn_state, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe attack by the prediction model, which aligns with the class profile and SHAP attribution evidence, indicating the use of TCP and the connection state (E02.prediction, E03.shap_conn_state_REJ).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the connection state is misclassified, but the high packet rate and responder packet ratio strongly support a probe attack."
+  ],
+  "uncertainty": "The traffic is classified as a probe attack based on the connection state, packet rate, and responder packet ratio, but the exact nature of the attack (e.g., whether it is a brute-force or flood attack) is uncertain due to the lack of additional evidence. The classification is based on the provided evidence, but further analysis would be needed to confirm the specific attack mechanism.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific type of probe attack (e.g., whether it is a brute-force or flood attack), which could affect the interpretation.",
+   "The traffic is classified as a probe attack based on the connection state and packet rate, but the exact nature of the attack is not fully determined."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further exploitation or potential escalation. Further analysis may be required to confirm the specific attack mechanism and its impact.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15992,
+  "completion_tokens": 1269,
+  "seconds": 28.75,
+  "tool_seconds": 0.479
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

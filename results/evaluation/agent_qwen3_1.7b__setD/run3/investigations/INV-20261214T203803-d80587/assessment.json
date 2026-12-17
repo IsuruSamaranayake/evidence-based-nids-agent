@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T203803-d80587",
+ "case_id": "C158097",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for brute-force attack prediction (1.0) and is within the benign 5-95% range for most features, suggesting potential malicious behavior but not definitive evidence of an attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF', which is common in benign flows, but the detector's prediction for brute-force attack is not strongly supported by the security knowledge retrieved for the 'web' class.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The service is 'ftp', which is commonly targeted in brute-force attacks, and the `dst_port=21` and `src_bytes=26` are typical in brute-force attempts.",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic may be a brute-force attack attempt targeting the 'ftp' service on port 21, but the evidence is insufficient to confirm an attack due to conflicting detector predictions and benign reference ranges.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' is typical in benign flows, which may conflict with the attack classification, indicating the need for further analysis to determine the true nature of the traffic.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate benign flow with a high score for brute-force attack prediction due to the high number of packets and bytes sent, but the evidence is insufficient to confirm this.",
+   "The traffic could be a legitimate benign flow with a high score for brute-force attack prediction due to the high number of packets and bytes sent, but the evidence is insufficient to confirm this."
+  ],
+  "uncertainty": "The evidence is conflicting, and the detector's prediction for brute-force attack lacks clear justification against the benign reference. Human review is required to determine the true nature of the traffic and resolve the conflict between the detector's prediction and the benign reference ranges.",
+  "limitations": [
+   "The evidence is insufficient to confirm an attack due to conflicting detector predictions and benign reference ranges.",
+   "The connection state 'SF' is common in benign flows, which may conflict with the attack classification."
+  ],
+  "recommended_response": "Human review is required to resolve the conflict between the detector's prediction and the benign reference ranges, and to determine the true nature of the traffic.",
+  "case_id": "C158097"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31352,
+  "completion_tokens": 1482,
+  "seconds": 38.05,
+  "tool_seconds": 0.823
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

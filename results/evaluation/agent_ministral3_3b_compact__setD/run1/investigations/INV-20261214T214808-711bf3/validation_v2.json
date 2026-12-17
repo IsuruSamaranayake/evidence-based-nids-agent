@@ -1,0 +1,43 @@
+{
+ "investigation_id": "INV-20261214T214808-711bf3",
+ "case_id": "C132805",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.25,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=\"http\") with a normal state (conn_state=\"SF\"), aligning with web traffic patterns (E01.class_profile_service, E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The HTTP transaction includes a GET request (is_GET_mthd=1) and an error status (http_status_error=1), both above benign thresholds (E01.is_GET_mthd, E01.http_status_error).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `files_total_bytes=459` and `http_trans_depth=1` as strong indicators of web activity, despite benign flows rarely exceeding 0 bytes for these features (E03.shap_files_total_bytes, E03.shap_http_trans_depth).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTP GET request with error status and file transfer activity suggests a potential **Cross-Site Scripting (XSS) payload** or misconfigured upload, given the high SHAP contributions for web-class features (E03.explanation, E03.shap_http_status_error).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

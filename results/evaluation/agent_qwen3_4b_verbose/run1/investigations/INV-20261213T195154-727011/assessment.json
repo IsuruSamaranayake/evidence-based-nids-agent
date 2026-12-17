@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T195154-727011",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ (rejected), which occurs in only 0.0004% of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (9.3e-05 seconds) is below the 5th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator packet rate (1830 pps) exceeds the 95th percentile of benign flows (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and REJ state suggest potential flood behavior, but without explain_prediction evidence, the specific features contributing to the flood prediction cannot be verified (E02.prediction).",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short duration (9.3e-05 seconds) may indicate a brief burst rather than sustained flooding, but the high packet rate and REJ state align with flood behavior."
+  ],
+  "uncertainty": "The margin between flood (0.6542) and probe (0.3453) is 0.3089, which is below the typical threshold for confidence; however, the high packet rate and REJ state strongly support flood as the most likely class (E02.prediction).",
+  "limitations": [
+   "The explain_prediction evidence is unavailable (E02.explain_prediction), so the feature contributions cannot be verified."
+  ],
+  "recommended_response": "Monitor for further activity and re-evaluate once explain_prediction evidence is available.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 3,
+  "prompt_tokens": 44872,
+  "completion_tokens": 6904,
+  "seconds": 163.55,
+  "tool_seconds": 0.067
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

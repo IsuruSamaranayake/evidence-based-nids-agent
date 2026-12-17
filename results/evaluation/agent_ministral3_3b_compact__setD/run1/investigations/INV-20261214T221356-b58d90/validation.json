@@ -1,0 +1,177 @@
+{
+ "investigation_id": "INV-20261214T221356-b58d90",
+ "case_id": "C093900",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 18,
+   "resolved": 18,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": true,
+   "n_claims": 5,
+   "unsupported": 0,
+   "unsupported_claim_rate": 0.0
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP, which is commonly associated with flooding attacks but also benign protocols like VoIP (e.g., port 3478).",
+   "evidence_ids": [
+    "E01.class_profile_proto",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' indicates a normal, established, and terminated connection, which is typical for both benign and attack traffic depending on context.",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E05.ZEEK-CONN-STATE-SF#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The packet rate (4.795 packets per second) and duration (0.2076 seconds) are high relative to benign expectations but insufficient to definitively classify as a flood given the low packet counts (1 each side).",
+   "evidence_ids": [
+    "E01.src_pkt_rate",
+    "E01.duration",
+    "E01.src_pkts",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic could be indicative of a flood attack if sustained or repeated, but the single, brief burst of low-volume UDP traffic aligns more closely with benign VoIP communication.",
+   "evidence_ids": [
+    "E04.CAPEC-486#p1",
+    "E04.ATTACK-T1498.001#p1",
+    "E01.src_pkt_rate",
+    "E01.duration",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The SHAP analysis highlights `src_pkt_rate` and `duration` as strong predictors of flood, but the actual traffic volume and pattern are inconsistent with typical flood characteristics.",
+   "evidence_ids": [
+    "E04.CAPEC-486#p1",
+    "E04.ATTACK-T1498.001#p1",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_duration",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": true
+}

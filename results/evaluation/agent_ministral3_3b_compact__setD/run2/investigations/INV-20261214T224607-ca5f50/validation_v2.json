@@ -1,0 +1,56 @@
+{
+ "investigation_id": "INV-20261214T224607-ca5f50",
+ "case_id": "C030875",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `REJ` (rejected attempt) is highly indicative of probe activity, as Zeek documentation confirms that `REJ` indicates a connection attempt that was explicitly denied by the target system.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 958.8 packets per second is far above the benign median of 11.45 packets per second, suggesting a rapid, automated scanning behavior typical of port scanning probes.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The port 50800 is non-standard and uncommon in benign traffic, where the most common ports (e.g., 53, 443, 80) dominate, aligning with the MITRE CAPEC-300 definition of port scanning.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and ATT&CK T1046 (Network Service Discovery), where adversaries use rapid, targeted connection attempts to enumerate open ports or services.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high SHAP contributions from `conn_state=REJ` and `src_pkt_rate` in the Random Forest model strongly support the classification of this traffic as a probe, despite the absence of HTTP activity (which is common in web probes).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

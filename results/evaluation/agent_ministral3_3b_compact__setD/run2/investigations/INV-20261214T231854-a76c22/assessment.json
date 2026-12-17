@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T231854-a76c22",
+ "case_id": "C077118",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over DNS (port 53) with a state of SF, which aligns with E01.benign_share_service and E01.benign_share_conn_state, indicating typical benign TCP-based DNS communication patterns.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (e.g., src_pkts=12, dst_pkts=10, src_bytes=52, dst_bytes=216) fall within benign percentiles (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes), supporting normal DNS traffic behavior.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `SF` (E04.ZEEK-CONN-STATE-SF#p1) indicates a properly established and terminated connection, consistent with benign DNS queries rather than an attack attempt.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic over TCP with SF state is characteristic of legitimate DNS queries, as supported by E01.class_profile_service and E01.class_profile_conn_state, which show DNS over TCP with SF is rare in attack classes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis (E03.shap_service_dns, E03.shap_dst_port) and detector prediction (E02.prediction, E02.score_benign) strongly favor benign classification, with no conflicting features for attack classes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_service_dns",
+     "E03.shap_dst_port",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist due to the absence of HTTP errors, unusual packet ratios, or connection rejection states (e.g., REJ) that would suggest an attack."
+  ],
+  "uncertainty": "No conflicting evidence or missing data exists; the decision is based on strong alignment with benign traffic patterns across all provided metrics.",
+  "limitations": [
+   "The analysis relies on historical benign reference flows and SHAP-based model explanations, which may not capture all edge cases of legitimate DNS traffic."
+  ],
+  "recommended_response": "No further investigation is required; the traffic is classified as benign.",
+  "case_id": "C077118"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14373,
+  "completion_tokens": 1132,
+  "seconds": 31.83,
+  "tool_seconds": 0.474
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

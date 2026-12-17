@@ -1,0 +1,51 @@
+{
+ "investigation_id": "INV-20261215T002011-bf2090",
+ "case_id": "C060030",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over DNS (port 53) with a state of SF, which aligns with benign DNS resolution traffic (E01.record, E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (e.g., src_pkts=12 at percentile 65.2, src_bytes=38 at percentile 17.0) are within benign percentiles, despite low payload bytes, indicating typical DNS interaction volume (E01.src_pkts, E01.src_bytes, E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'",
+     "duration: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "SHAP analysis shows strong benign contributions from features like `service_dns` (contribution 0.0651) and `dst_port` (contribution 0.0588), reinforcing benign classification (E03.shap_service_dns, E03.shap_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "DNS traffic with SF state and typical packet/byte ratios is consistent with legitimate name resolution, not an attack mechanism (E01.class_profile_proto, E01.class_profile_service, E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  }
+ ]
+}

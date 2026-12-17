@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T204903-96914e",
+ "case_id": "C023671",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C023671 exhibits UDP protocol with connection state S0 (no reply) and destination port 80 as indicated by E01.record and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.88% confidence (score 0.9988) supported by SHAP contributions from src_pkts=55, dst_pkts=0, and port 80 as per E02.prediction and E03.shap_src_pkts.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) where UDP traffic overwhelms bandwidth without replies, supported by E04.ATTACK-T1498.001#p1 and E03.shap_bytes_per_src_pkt.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a benign UDP connection with no replies (S0) but the high packet count (55) and port 80 are atypical for benign traffic as per E01.class_profile_dst_port and E01.class_profile_proto."
+  ],
+  "uncertainty": "The connection state S0 is rare in benign flows (0.0862 share) but the absence of responder packets (dst_pkts=0) aligns with flood behavior. Confidence is high due to strong detector prediction and SHAP contributions.",
+  "limitations": [
+   "The service field is '-' which may indicate non-standard HTTP traffic but flood class training data includes port 80 (0.4738 share)."
+  ],
+  "recommended_response": "Block UDP traffic to port 80 and monitor for additional flood patterns.",
+  "case_id": "C023671"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18184,
+  "completion_tokens": 2822,
+  "seconds": 61.95,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

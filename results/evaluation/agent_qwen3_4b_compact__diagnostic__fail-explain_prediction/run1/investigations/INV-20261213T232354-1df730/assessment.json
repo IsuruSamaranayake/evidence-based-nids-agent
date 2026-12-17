@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T232354-1df730",
+ "case_id": "C198818",
+ "label": "diagnostic",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection with a RST packet, which aligns with flood attack patterns where connections are abruptly closed to exhaust resources (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ATTACK-T1499.001#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 98.24% confidence (E02.score_flood) based on the connection state RSTO (0.1493 share in flood training flows) and destination port 443 (0.1805 share in flood training flows) (E01.class_profile_conn_state, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high flood prediction score (98.24%) suggests potential OS exhaustion flooding (E04.ATTACK-T1499.001#p1), but the explain_prediction tool is unavailable (E02.prediction), preventing definitive analysis.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low payload bytes (0) and short duration (23.28s) could indicate a benign HTTPS handshake, but the RSTO state and high flood score contradict this."
+  ],
+  "uncertainty": "The explain_prediction tool is unavailable (E02.prediction), so the decision cannot be made with confidence.",
+  "limitations": [
+   "Explain prediction tool unavailable (E02.prediction)"
+  ],
+  "recommended_response": "Monitor traffic from the source IP and investigate further once explain_prediction is available.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 27801,
+  "completion_tokens": 5150,
+  "seconds": 106.32,
+  "tool_seconds": 0.095
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T223212-fbe20f",
+ "case_id": "C179814",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection exhibits an unusually high volume of packets (`src_pkts=2494`, `src_bytes=1,294,490`) exceeding the 95th percentile of benign reference flows (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state `RSTO` (originator aborted with RST) aligns with flood attempts, where the target\u2019s resources are overwhelmed and connections are terminated (E01.record, E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags (`hist_len=13`) and mix of originator/responder events (`DTaTdtATtTfRR`) indicate sustained or repeated activity, characteristic of a flooding attack (E01.hist_len, E01.history_flags).",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic volume and connection termination (`RSTO`) strongly suggest a **Service Exhaustion Flood** (MITRE ATT&CK T1499.002), where adversaries overwhelm network services (e.g., HTTPS) to exhaust resources and disrupt availability.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis confirms that high packet/byte volumes (`src_pkts`, `src_ip_bytes`) and connection state (`RSTO`) are key predictors of flood attacks, reinforcing the likelihood of an attack mechanism.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "While `RSTO` could theoretically occur in benign scenarios (e.g., client-side timeouts), the extreme volume metrics (`src_bytes=1,294,490`) and detector confidence (`score_flood=0.8963`) make alternative explanations (e.g., benign traffic) highly improbable."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s prediction relies on statistical patterns rather than direct behavioral confirmation. The high volume and connection termination are strong indicators, but further forensic analysis (e.g., endpoint logs) would be needed to confirm adversarial intent.",
+  "limitations": [
+   "The decision is based on statistical modeling (Random Forest) and Zeek connection state analysis, which may not capture all attack nuances. Unavailable evidence (e.g., deeper packet inspection for malicious payloads) could refine the assessment."
+  ],
+  "recommended_response": "Isolate the connection to prevent further resource exhaustion. Monitor for repeated high-volume traffic patterns and escalate to incident response if additional evidence of malicious intent (e.g., lateral movement) is detected.",
+  "case_id": "C179814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15374,
+  "completion_tokens": 1322,
+  "seconds": 33.51,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

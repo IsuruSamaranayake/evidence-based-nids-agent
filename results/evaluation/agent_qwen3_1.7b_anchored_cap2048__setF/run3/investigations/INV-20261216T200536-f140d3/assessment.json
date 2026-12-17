@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T200536-f140d3",
+ "case_id": "C036762",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as detected by the detector with a score of 0.9995, which is significantly above the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and an HTTP error status, which are typical characteristics of a web attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, indicating a potential web service interaction.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as indicated by the detector's top class prediction and the presence of typical web attack characteristics such as HTTP GET requests and error statuses.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of normal behavior in terms of connection duration and packet ratios, which supports the conclusion that the attack is not a false positive.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high confidence score and the presence of web attack characteristics make this less likely.",
+   "The traffic could be a legitimate web service interaction, but the high packet ratio and HTTP error status make this less likely."
+  ],
+  "uncertainty": "The traffic is highly likely to be a web attack based on the detector's top class prediction and the presence of typical web attack characteristics. However, the exact nature of the attack is uncertain due to the lack of additional evidence. The detector's confidence score is extremely high, but the absence of other evidence makes it difficult to determine the exact attack mechanism.",
+  "limitations": [
+   "The traffic is highly likely to be a web attack, but the exact nature of the attack is uncertain due to the lack of additional evidence.",
+   "The traffic could be a false positive, but the detector's high confidence score and the presence of web attack characteristics make this less likely."
+  ],
+  "recommended_response": "The traffic is highly likely to be a web attack. The detector's top class prediction and the presence of typical web attack characteristics support this conclusion. However, the exact nature of the attack is uncertain due to the lack of additional evidence. A human review is recommended to confirm the attack mechanism and ensure no false positives are present.",
+  "detector_check": "conflicting",
+  "case_id": "C036762"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26158,
+  "completion_tokens": 976,
+  "seconds": 32.27,
+  "tool_seconds": 1.199
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

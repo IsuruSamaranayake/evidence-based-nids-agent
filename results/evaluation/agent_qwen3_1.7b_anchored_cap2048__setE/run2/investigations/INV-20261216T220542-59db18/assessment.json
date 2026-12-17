@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261216T220542-59db18",
+ "case_id": "C189007",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts 'probe' with a high score (0.814) and confirms a rejected connection state (REJ), which is consistent with probe traffic characteristics.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic metrics show a high packet rate (902.5 pkts/s), a specific destination port (3859), and a rejected connection state (REJ), aligning with probe class behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'REJ' is uncommon in benign traffic but is within the benign percentile ranges for most metrics, supporting the detector's confidence in the 'probe' class.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.duration",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic exhibits characteristics of a probe attack, including a rejected connection state and specific destination port, which aligns with the probe class's behavior as identified by the detector.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The high confidence score from the detector (0.814) and the alignment of traffic metrics with probe class behavior suggest a potential probe attack, despite the connection state being 'REJ' which is uncommon in benign traffic.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as the connection state 'REJ' is uncommon in benign traffic but is within the benign percentile ranges for most metrics."
+  ],
+  "uncertainty": "The connection state 'REJ' is uncommon in benign traffic, but the traffic metrics show a high packet rate and specific destination port, which align with probe class behavior. However, the detector's confidence is high, and there is no conflicting evidence to override the prediction. The assessment is based on the detector's top class prediction, which is supported by the evidence.",
+  "limitations": [
+   "The evidence does not provide additional context or confirm the attack's intent or method.",
+   "The detector's confidence score is high, but the classification is based on the detector's model, which may have limitations in real-world scenarios."
+  ],
+  "recommended_response": "The evidence supports the prediction of 'probe' with high confidence. The connection state 'REJ' is consistent with probe traffic characteristics, and the traffic metrics align with the probe class's behavior. However, the connection state 'REJ' is uncommon in benign traffic, and there is no conflicting evidence to override the prediction. A human review is recommended to confirm the classification and ensure accuracy in real-world scenarios.",
+  "detector_check": "conflicting",
+  "case_id": "C189007"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 26223,
+  "completion_tokens": 1477,
+  "seconds": 34.83,
+  "tool_seconds": 0.641
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

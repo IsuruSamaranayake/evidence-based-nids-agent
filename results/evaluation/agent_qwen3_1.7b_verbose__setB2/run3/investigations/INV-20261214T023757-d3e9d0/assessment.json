@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T023757-d3e9d0",
+ "case_id": "C139821",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a non-zero history entry (hist_orig_A=1) and a high packet ratio (pkt_ratio_dst_src=1), consistent with brute force attacks.",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a low number of bytes sent by the originator (src_bytes=0) and a high proportion of bytes sent by the responder (dst_bytes=31), which aligns with brute force attack patterns.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SHR' (Responder sent a SYN ACK followed by a FIN), which is a known indicator of brute force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the model prediction and the Zeek connection state.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.ZEEK-CONN-STATE-SHR#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including the low originator byte count and high responder byte count, support the use of brute force techniques to guess passwords.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the model prediction and Zeek connection state strongly support a brute force attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute force attack, but the model's confidence level (0.5308) indicates some uncertainty. However, the Zeek connection state and traffic characteristics provide sufficient evidence to conclude an attack.",
+  "limitations": [
+   "The model's confidence level is below 0.7, which may affect the certainty of the conclusion.",
+   "The evidence does not explicitly show the attacker's intent or the specific account being targeted."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Consider using multi-factor authentication and account lockout policies to mitigate the risk.",
+  "case_id": "C139821"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37928,
+  "completion_tokens": 1095,
+  "seconds": 35.21,
+  "tool_seconds": 1.216
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

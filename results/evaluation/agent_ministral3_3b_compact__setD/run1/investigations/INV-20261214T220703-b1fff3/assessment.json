@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T220703-b1fff3",
+ "case_id": "C075847",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 328.7 seconds exceeds the benign 95th percentile (225.4 seconds) and aligns with sustained flood traffic patterns (E01.duration, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The presence of `is_GET_mthd=1` (HTTP GET request) and sustained packet activity (`src_pkts=64`, `src_pkt_rate=0.1947`) strongly supports a flood mechanism targeting HTTP services (E01.is_GET_mthd, E01.src_pkts, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.src_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `S1` (established, not terminated) and the `ShDTaAT` history string indicate a long-lived connection consistent with flood attacks (E05.ZEEK-CONN-STATE-S1#p1, E01.history_flags).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where adversaries send persistent HTTP requests to overwhelm a target (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.duration",
+     "E01.is_GET_mthd",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The high `src_pkts` and `dst_pkts` ratio (0.7077) combined with `dst_bytes=0` suggests a flood mechanism like CAPEC-469 (HTTP DoS), where minimal packets can exhaust resources (E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.dst_pkts",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port `8000` is uncommon in benign HTTP traffic (0% share in class profile), but this alone does not invalidate a flood targeting a custom HTTP service (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s classification relies on SHAP contributions (e.g., `duration`, `src_pkts`) that do not definitively distinguish benign long-lived connections from floods. The high confidence (0.9974) suggests strong but not absolute certainty.",
+  "limitations": [
+   "The absence of server responses (`dst_bytes=0`) could theoretically apply to other attack vectors (e.g., SYN floods), but the combination of sustained activity and HTTP GET usage strongly supports flood classification."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation on the target service to prevent resource exhaustion. Monitor for additional flood patterns (e.g., increased traffic volume, connection state anomalies).",
+  "case_id": "C075847"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15303,
+  "completion_tokens": 1485,
+  "seconds": 35.32,
+  "tool_seconds": 0.45
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

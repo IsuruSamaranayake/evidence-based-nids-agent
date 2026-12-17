@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261216T175844-96b84f",
+ "case_id": "C206366",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior in terms of connection duration, packet ratios, and IP byte counts, with all metrics falling within the benign 5-95% range. The detector predicts the traffic as 'web' with a score of 0.9996, which is significantly higher than the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution model, which highlights features like HTTP status error, file transfer, and destination port that strongly support the web class.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes",
+     "E03.shap_is_file_transfered"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high rate of packets sent by the responder, a long connection duration, and a high percentage of HTTP GET requests, which are all typical indicators of a web-based attack, particularly a service exhaustion flood.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.duration",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a web-based service exhaustion flood, as indicated by the detector's top class prediction and the SHAP attribution model. The high score for the web class and the presence of features like HTTP status error and file transfer strongly support this attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits normal behavior in terms of connection metrics and packet ratios, but the high probability of being a web attack and the presence of specific attack features (e.g., HTTP status error, file transfer) indicate a potential service exhaustion flood, which is a common attack vector.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow, but the high score for the web class and the presence of attack features strongly contradict this possibility.",
+   "The traffic could be a brute force attack, but the high score for the web class and the presence of features like HTTP status error and file transfer strongly contradict this possibility."
+  ],
+  "uncertainty": "The assessment is based on the detector's top class prediction and the SHAP attribution model, which provide strong evidence for the web class. However, the traffic could be a benign reference flow, and the evidence is not fully conclusive. The detector's top class prediction is highly reliable, but the absence of additional evidence makes the assessment somewhat uncertain.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and the SHAP attribution model, which may not capture all possible attack vectors.",
+   "The traffic could be a benign reference flow, and the evidence is not fully conclusive."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class prediction and the absence of additional evidence. The traffic is highly likely to be a web-based service exhaustion flood, but further analysis is needed to confirm this conclusion.",
+  "detector_check": "conflicting",
+  "case_id": "C206366"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26123,
+  "completion_tokens": 1132,
+  "seconds": 33.48,
+  "tool_seconds": 1.195
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

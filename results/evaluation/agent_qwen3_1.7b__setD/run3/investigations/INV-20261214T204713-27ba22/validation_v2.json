@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-20261214T204713-27ba22",
+ "case_id": "C105683",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the model prediction score of 0.9974 and the SHAP attribution highlighting the src_pkt_rate, dst_port, and hist_resp_d features as strongly supporting the probe class.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is S0, which is indicative of a connection attempt seen, no reply, as observed in Zeek's Conn::Info, suggesting a potential probing activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows anomalous behavior in terms of packet rates and IP bytes, with the src_pkt_rate being significantly above the benign median, which is a strong indicator of a probe attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic is characterized by a low number of packets sent by the responder (dst_pkts = 0) and a high number of packets sent by the originator (src_pkts = 2), which is a typical pattern observed in probing activities.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a probe attack, as indicated by the high model confidence score for the probe class and the anomalous packet rates and IP bytes observed.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The probe attack is further supported by the Zeek connection state being S0, which indicates a connection attempt seen, no reply, and the high src_pkt_rate, which is a known characteristic of probing activities.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T064237-6e07d4",
+ "case_id": "C192302",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as indicated by the model prediction with a score of 0.9974 and the Zeek connection state REJ flag.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous behavior in terms of packet rates and IP bytes, which are significantly above the benign median values, suggesting potential malicious intent.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high responder packet ratio, which is a typical indicator of probing activities in network traffic.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe by the model, with strong support from the SHAP attribution analysis, indicating a high likelihood of malicious intent.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the model prediction and Zeek connection state REJ flag.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The high responder packet ratio and anomalous packet rates suggest that the traffic is being used for probing activities, which is a common technique in network reconnaissance.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence and Zeek connection state REJ flag strongly support the probe classification."
+  ],
+  "uncertainty": "The traffic is highly suspicious and shows clear indicators of a probe attack. However, without additional evidence, it is difficult to determine if the attack is ongoing or if it is a false positive. The Zeek connection state REJ flag and the model prediction provide strong support for the probe classification, but further analysis is needed to confirm the nature of the attack and its impact on the network.",
+  "limitations": [
+   "The traffic is not fully analyzed for potential malicious payloads or other attack vectors.",
+   "The model prediction is based on a limited dataset and may not account for all possible attack scenarios."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to probe attacks. Conduct further analysis to confirm the nature of the traffic and its impact on the network.",
+  "case_id": "C192302"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24070,
+  "completion_tokens": 946,
+  "seconds": 31.03,
+  "tool_seconds": 0.652
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261213T164859-5de815",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as 'web' by the Random Forest model, with a score of 0.9996, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign reference flows, with the 'http' service and 'SF' connection state occurring at unusually high shares in the training data.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic includes a high volume of file transfers and a specific HTTP status error, which are indicative of a potential web-based attack.",
+    "evidence_ids": [
+     "E01.is_file_transfered",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of packet ratio and byte ratio between the responder and originator, which is consistent with a web-based attack involving persistent connections.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly indicative of a web-based attack, specifically a flood or brute-force attack, based on the model's classification and the characteristics of the traffic.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of deviation from benign reference flows, with the 'http' service and 'SF' connection state occurring at unusually high shares in the training data, which is consistent with a web-based attack.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with a high level of similarity to benign reference flows, but the high probability of the model classifying it as 'web' and the specific characteristics (file transfer, HTTP status error) strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as 'web' by the model, but the exact nature of the attack is not definitively determined due to the high level of similarity to benign reference flows. The evidence is sufficient to conclude it is an attack, but further analysis is needed to confirm the specific type of attack.",
+  "limitations": [
+   "The traffic shows a high level of similarity to benign reference flows, which could indicate a legitimate web request, but the high probability of the model classifying it as 'web' and the specific characteristics (file transfer, HTTP status error) strongly suggest an attack."
+  ],
+  "recommended_response": "Implement a deep analysis of the traffic to confirm the nature of the attack, including network traffic analysis and potential forensic examination of the traffic to determine the exact attack mechanism.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 24155,
+  "completion_tokens": 1917,
+  "seconds": 35.6,
+  "tool_seconds": 0.8
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "investigation_id": "INV-20261214T220004-ba6b59",
+ "case_id": "C013918",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 18,
+   "resolved": 18,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 16.07 seconds (E01.duration) and packet ratio of 2.4 (E01.pkt_ratio_dst_src) align with characteristics commonly associated with flood traffic patterns in network security analysis.",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector\u2019s strong prediction of flood with a score of 0.8738 (E02.prediction) is supported by SHAP contributions from connection duration, packet rate, and destination port 443 (E03.shap_duration, E03.shap_src_pkt_rate, E03.shap_dst_port).",
+   "evidence_ids": [
+    "E02.prediction",
+    "E03.shap_duration",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state S1 (E05.ZEEK-CONN-STATE-S1#p1) indicates an active connection, which is consistent with flood traffic targeting a service like HTTPS (port 443, E01.dst_port).",
+   "evidence_ids": [
+    "E01.dst_pkts",
+    "E01.dst_bytes",
+    "E01.dst_bytes",
+    "E05.ZEEK-CONN-STATE-S1#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic behavior, including high packet volume and low payload activity, suggests a potential **Service Exhaustion Flood** (T1499.002) targeting network services like HTTPS, as supported by MITRE ATT&CK (E04.ATTACK-T1499.002#p1).",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.002#p1",
+    "E01.pkt_ratio_dst_src",
+    "E01.src_pkt_rate",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP GET methods or file transfers (E01.http_trans_depth, E01.is_GET_mthd, E01.files_total_bytes) does not definitively rule out a flood attack, as some DoS techniques may not require data transfer.",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E04.ATTACK-T1498.001#p1",
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

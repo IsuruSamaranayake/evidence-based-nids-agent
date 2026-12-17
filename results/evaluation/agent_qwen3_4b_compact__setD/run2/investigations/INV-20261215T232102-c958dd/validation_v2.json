@@ -1,0 +1,45 @@
+{
+ "investigation_id": "INV-20261215T232102-c958dd",
+ "case_id": "C187338",
+ "validator": "v2",
+ "n_claims": 3,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 1.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) with destination port 80 (E01.class_profile_dst_port) and very low traffic volume (src_bytes=0, dst_bytes=0) is observed in this flow (E01.record).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector predicts flood with high confidence (score 0.9263) but the traffic characteristics (2 packets each way, 0 payload bytes) contradict typical flood behavior (E01.src_pkts, E01.dst_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The model's prediction of flood (E02.prediction) may be a false positive due to the connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) being a negative factor for flood (E03.shap_conn_state_REJ) but the high packet rate (565 packets per second) (E01.src_pkt_rate) suggests a probe rather than flood.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

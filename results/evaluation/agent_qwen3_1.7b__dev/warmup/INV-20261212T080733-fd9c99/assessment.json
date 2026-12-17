@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261212T080733-fd9c99",
+ "case_id": "C123460",
+ "label": "warmup",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high packet rate (22270.0 packets per second) and a significant share of benign reference flows (0.5506 for proto='tcp', 0.3083 for service='-', 0.7175 for conn_state='SF') which aligns with the bruteforce class prediction.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Normal establishment and termination), which is consistent with the probe class in the security knowledge, but the probe class is not directly supported by the observed service or port.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation supports the bruteforce class with features such as bytes_per_src_pkt (value 79.09), src_bytes (value 290), and conn_state_SF (value 1), which are strongly associated with the bruteforce class.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_src_bytes",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a bruteforce attack, as evidenced by the high packet rate, the presence of the conn_state_SF, and the strong association with the bytes_per_src_pkt and src_bytes features.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.CAPEC-300#p1",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_src_bytes",
+     "E03.shap_conn_state_SF"
+    ]
+   },
+   {
+    "statement": "The connection state SF is consistent with the probe class in the security knowledge, but the probe class is not directly supported by the observed service or port. This suggests that the traffic may be part of a broader attack vector, such as a brute force attempt against a vulnerable service.",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p2",
+     "E05.OWASP_XSS-1#p3",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may be a false positive, as the observed features do not strongly align with the probe or flood classes.",
+   "The traffic may be part of a larger attack, such as a brute force attempt against a vulnerable service, which is not directly supported by the observed service or port."
+  ],
+  "uncertainty": "The evidence is sufficient to support the bruteforce class, but the observed service or port does not directly align with the probe class. This suggests that the traffic may be part of a broader attack vector, such as a brute force attempt against a vulnerable service.",
+  "limitations": [
+   "The observed features do not strongly align with the probe or flood classes, making it difficult to confirm the exact nature of the attack.",
+   "The connection state SF is consistent with the probe class in the security knowledge, but the probe class is not directly supported by the observed service or port."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Additionally, consider implementing rate limiting and authentication mechanisms to prevent unauthorized access to vulnerable services.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 10,
+  "tool_calls": 7,
+  "prompt_tokens": 29883,
+  "completion_tokens": 2192,
+  "seconds": 562.67,
+  "tool_seconds": 3.315
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

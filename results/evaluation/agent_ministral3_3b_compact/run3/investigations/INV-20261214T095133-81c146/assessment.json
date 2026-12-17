@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T095133-81c146",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is 'REJ' (rejected attempt), which is highly indicative of a probing activity and occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000132 seconds is below the benign 5th percentile, suggesting an unusually rapid connection attempt (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The packet rate of 883.4 packets per second is within the benign 5-95% range but aligns with the high contribution of src_pkt_rate to the probe prediction (0.0471) (E01.src_pkt_rate, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic behavior aligns with port-scanning techniques, as described in CAPEC-300 (port scanning) and CAPEC-308 (UDP scanning), where rapid connection attempts to unusual ports are common probing methods (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9971) in the probe class is supported by SHAP analysis, where the connection state 'REJ' and port 12572 (uncommon in benign flows) strongly contribute to the classification (E02.prediction, E03.shap_conn_state_REJ, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.dst_pkts",
+     "E01.src_ip_bytes",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could theoretically be a benign misconfiguration or a very fast, non-malicious test, but these explanations are inconsistent with the detector\u2019s high confidence in probe and the rarity of 'REJ' in benign flows (E01.benign_share_conn_state)."
+  ],
+  "uncertainty": "None. The evidence strongly supports a probe classification, with no conflicting indicators. The detector\u2019s margin of error is negligible, and the behavior aligns with known attack patterns (CAPEC-300, ATT&CK T1046).",
+  "limitations": [
+   "The detector\u2019s classification is based on machine learning features, not real-world causality. While the evidence strongly supports probe, the actual intent of the attacker cannot be determined without further context."
+  ],
+  "recommended_response": "Monitor the target port (12572) for further probing activity. Investigate whether this port is legitimate or if it should be blocked. Consider deploying additional firewalls or intrusion prevention systems to mitigate potential scanning attempts.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14812,
+  "completion_tokens": 1278,
+  "seconds": 32.95,
+  "tool_seconds": 0.626
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

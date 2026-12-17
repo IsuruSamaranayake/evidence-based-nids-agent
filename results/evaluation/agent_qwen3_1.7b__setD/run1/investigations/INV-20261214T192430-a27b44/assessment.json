@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261214T192430-a27b44",
+ "case_id": "C060030",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal benign characteristics, including normal connection state SF, normal packet rates, and normal packet sizes, but shows a significant deviation in the service and port distribution, with DNS service being the primary target.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as benign by the prediction model, but the explanation model indicates that the traffic is more likely to be associated with a brute force attack, as supported by the SHAP feature attributions.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_service_dns",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting DNS services, as indicated by the SHAP feature attributions, which show that the traffic is associated with a brute force attack.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E07.ATTACK-T1499#p1",
+     "E03.shap_service_dns",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it shows normal characteristics of benign traffic.",
+   "The traffic could be a legitimate DNS query, as it is targeted at the DNS service and shows normal characteristics."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as benign by the prediction model, but the explanation model indicates that the traffic is more likely to be associated with a brute force attack. However, the evidence is limited, and the classification is not definitive. The traffic could be a false positive, as it shows normal characteristics of benign traffic, or it could be a legitimate DNS query. Further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited, and the classification is not definitive.",
+   "The traffic could be a false positive, as it shows normal characteristics of benign traffic."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the nature of the traffic, including network traffic analysis and packet capture to verify the traffic's legitimacy and determine if it is a false positive or a legitimate DNS query.",
+  "case_id": "C060030"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25665,
+  "completion_tokens": 1524,
+  "seconds": 35.98,
+  "tool_seconds": 0.901
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

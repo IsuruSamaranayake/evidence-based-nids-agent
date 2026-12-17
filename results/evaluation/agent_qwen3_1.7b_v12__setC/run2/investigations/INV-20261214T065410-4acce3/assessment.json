@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T065410-4acce3",
+ "case_id": "C072976",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b_v12",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a src_pkt_rate of 136.1 packets per second, which aligns with the characteristics of a brute force attack, as supported by the detector's prediction and Zeek connection state SF.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state SF, along with high src_pkts and dst_pkts, indicates a normal establishment and termination process, but the observed features are consistent with a brute force attack, as per the class profile analysis.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The detector predicts a bruteforce attack with a score of 0.6448, and the SHAP attribution highlights the importance of features like src_pkt_rate and hist_resp_d in supporting this classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the detector's prediction and the class profile analysis, which show a high score for the bruteforce class and the presence of features that support this classification.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The presence of a probe class with a high score and the conflicting factors in the class profile analysis indicate that the evidence is insufficient to definitively confirm an attack, as the traffic may be misclassified due to overlapping classes.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, as the connection state SF and other features are within the normal 5-95% range of benign traffic.",
+   "The traffic could be a probe attack, as the class profile analysis shows a high score for the probe class, but this is not definitively confirmed due to the conflicting factors."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm an attack due to the presence of a probe class with a high score and conflicting factors in the class profile analysis. The detector's prediction is strong, but the classification is not conclusive without further analysis. The traffic may be misclassified due to overlapping classes, and the evidence is not fully available to confirm an attack definitively.",
+  "limitations": [
+   "The evidence is insufficient to definitively confirm an attack due to the presence of a probe class with a high score and conflicting factors in the class profile analysis.",
+   "The detector's prediction is strong, but the classification is not conclusive without further analysis."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the nature of the traffic and to resolve the conflicting class profile analysis. The traffic may be a brute force attack, but additional evidence is needed to confirm this definitively.",
+  "case_id": "C072976"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 25440,
+  "completion_tokens": 2727,
+  "seconds": 42.61,
+  "tool_seconds": 0.882
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

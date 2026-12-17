@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-20261214T235933-a3cd5b",
+ "case_id": "C006651",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto), which is common in UDP flood attacks (E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration of 292.4 seconds exceeds the benign 95th percentile (E01.duration), indicating sustained high-volume activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state is S0 (E01.record, E05.ZEEK-CONN-STATE-S0#p1), consistent with a connection attempt without a responder reply, typical in stateless flooding.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The total source IP bytes (41264) and payload bytes (39500) are far above benign percentiles (E01.src_ip_bytes, E01.src_bytes), suggesting excessive traffic volume.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with a **Direct Network Flood (T1498.001)** or **UDP Flood (CAPEC-486)**, where adversaries overwhelm network resources with high-volume UDP packets (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of a responder reply (conn_state S0) suggests the attack avoids triggering defensive mechanisms, consistent with stateless flooding techniques.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

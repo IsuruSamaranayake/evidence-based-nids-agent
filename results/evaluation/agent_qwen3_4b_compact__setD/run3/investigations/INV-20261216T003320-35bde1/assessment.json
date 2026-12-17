@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261216T003320-35bde1",
+ "case_id": "C049393",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts `probe` with 99.73% confidence (E02.score_probe).",
+    "evidence_ids": [
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The connection state is `REJ` (rejected), which occurs in only 0.0004% of benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The source packet rate (1711.0 packets/sec) is 96.2% above the benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and CAPEC-308 (UDP scan) where probes check port states via rejected connections (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence supports benign activity (e.g., port 2288 is non-standard for benign traffic)."
+  ],
+  "uncertainty": "No conflicting evidence; the REJ state and high packet rate are consistent with probe attacks (99.73% confidence).",
+  "limitations": [
+   "Port 2288 is uncommon in benign flows (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block port 2288 and monitor for further probe activity.",
+  "case_id": "C049393"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27573,
+  "completion_tokens": 5110,
+  "seconds": 82.82,
+  "tool_seconds": 0.392
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

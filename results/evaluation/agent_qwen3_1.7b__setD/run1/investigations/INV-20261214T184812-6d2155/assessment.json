@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T184812-6d2155",
+ "case_id": "C126307",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek Conn::Info report with conn_state REJ and the Random Forest prediction score of 0.9948 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous behavior in terms of packet rates and IP bytes, with the originator sending 1523 packets per second, which is significantly above the benign median of 11.45 packets per second.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe by the Random Forest model, with the model confidence strongly favoring the probe class, and the SHAP attribution highlights the importance of features like conn_state REJ and src_pkt_rate in supporting this classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack targeting network services, as indicated by the high model confidence in the probe class and the anomalous packet rates and IP bytes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by the use of high packet rates and specific IP byte values, which are consistent with the behavior observed in the traffic, and the Zeek Conn::Info report confirms the connection attempt was rejected.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate network service discovery attempt, but the high packet rates and specific IP byte values deviate from the benign 5-95% range, suggesting anomalous behavior.",
+   "The traffic could be a brute-force attack, but the high model confidence in the probe class and the specific features supporting the probe classification make this less likely."
+  ],
+  "uncertainty": "The traffic is classified as a probe attack based on the Random Forest model and SHAP attribution, but the exact nature of the attack is not fully determined due to the lack of additional evidence. The high model confidence in the probe class and the anomalous packet rates provide strong support for the classification, but further analysis is needed to confirm the specific attack mechanism.",
+  "limitations": [
+   "The evidence is limited to the traffic data and the Zeek Conn::Info report, which may not capture all aspects of the attack.",
+   "The traffic is classified as a probe attack, but the exact nature of the probe (e.g., type of service, method of exploitation) is not determined."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation of the identified service, and consider implementing additional security measures to mitigate the risk of probe attacks, such as rate limiting, service discovery restrictions, and network segmentation.",
+  "case_id": "C126307"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24100,
+  "completion_tokens": 1044,
+  "seconds": 31.88,
+  "tool_seconds": 0.494
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

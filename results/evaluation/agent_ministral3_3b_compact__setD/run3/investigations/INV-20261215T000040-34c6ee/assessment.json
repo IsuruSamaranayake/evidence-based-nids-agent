@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261215T000040-34c6ee",
+ "case_id": "C164899",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is commonly abused in flooding attacks despite being rare in benign flows (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection exhibits an extremely high packet count (110 packets) and low payload bytes per packet (28.0), below the 5th percentile for benign flows, indicating small, frequent packets typical of UDP flooding (E01.src_pkts, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is `S0` (no responder reply), consistent with a flood attempt where the target does not acknowledge packets (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high-volume, one-sided UDP packets directed at port 80\u2014matches the MITRE ATT&CK technique T1498.001 (Direct Network Flood), where adversaries overwhelm targets with traffic to cause denial-of-service (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_src_pkt`, `src_pkts`, and `dst_port` as dominant features supporting the flood classification, reinforcing the likelihood of a deliberate traffic attack (E03.shap_bytes_per_src_pkt, E03.shap_src_pkts, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_src_pkts",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The absence of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) and benign class share for web traffic (E01.class_profile_web) makes other classes (e.g., web) implausible.",
+   "While UDP on port 80 is rare in benign flows (E01.class_profile_proto), the detector\u2019s confidence (0.9988) is so high that benign classification is unlikely."
+  ],
+  "uncertainty": "No conflicting evidence contradicts the flood classification, but the detector\u2019s SHAP contributions and knowledge base are model-based explanations rather than real-world causality. The certainty is high (99.88% confidence), but the absence of HTTP interaction or responder replies could theoretically allow for benign misclassification in edge cases (e.g., misconfigured services).",
+  "limitations": [
+   "The model\u2019s SHAP analysis does not explain *why* the target did not respond (e.g., firewall rules, misconfiguration), only *that* the traffic fits flood patterns."
+  ],
+  "recommended_response": "Implement rate-limiting or packet filtering for UDP traffic on port 80 to mitigate potential DoS risk. Monitor for repeated similar events to confirm sustained flooding behavior.",
+  "case_id": "C164899"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11688,
+  "completion_tokens": 1419,
+  "seconds": 32.4,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

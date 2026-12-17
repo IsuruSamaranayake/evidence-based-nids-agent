@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261213T174841-f19ea3",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP protocol usage with a destination port of 5351, matching the characteristics of a brute-force attack.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, and the traffic shows normal levels of packet and byte counts relative to benign references.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic is predicted as 'bruteforce' with a model confidence score of 0.5645, indicating a potential brute-force attack.",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the behavior of a brute-force attack, as indicated by the model prediction and the lack of typical attack features such as encryption or authentication.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic does not show signs of authentication or encryption, which is consistent with a brute-force attack where unauthorized attempts are made to gain access to accounts.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, as the packet and byte counts are within the normal range of benign references."
+  ],
+  "uncertainty": "The traffic is predicted as 'bruteforce' with a model confidence score of 0.5645, but the evidence does not definitively prove it is an attack. The traffic shows normal levels of packet and byte counts, which could suggest a legitimate normal use case. However, the model prediction and the lack of typical attack features indicate a potential brute-force attack. The evidence is sufficient to support the prediction but does not definitively prove it is an attack.",
+  "limitations": [
+   "The evidence does not provide direct evidence of the attacker's intent or the specific account being targeted.",
+   "The traffic does not show signs of authentication or encryption, which is consistent with a brute-force attack, but the absence of such features does not rule out other potential attack mechanisms."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further activity or potential compromise. Consider implementing additional security measures such as rate limiting, account lockouts, and multi-factor authentication to mitigate the risk of a brute-force attack.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22884,
+  "completion_tokens": 1172,
+  "seconds": 29.04,
+  "tool_seconds": 0.427
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

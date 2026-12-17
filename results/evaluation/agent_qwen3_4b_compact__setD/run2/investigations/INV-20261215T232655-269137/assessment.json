@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T232655-269137",
+ "case_id": "C173044",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state S1 (E05.ZEEK-CONN-STATE-S1#p1) indicates a normal established connection without termination, consistent with benign traffic patterns.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The traffic volume (2 source packets, 6 destination packets, 0 bytes) falls within benign 5-95% ranges for all metrics (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector's flood prediction (E02.score_flood) is inconsistent with MITRE T1499.001/002 (OS/Service Exhaustion Flood) and T1498.001 (Direct Network Flood) mechanisms, which require high-volume traffic (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The model's flood prediction (E02.score_flood) is likely a false positive due to the traffic's minimal volume (E01.src_pkts, E01.dst_pkts) and the SHAP contributions (E03.shap_dst_bytes, E03.shap_service_-) being atypical for flood attacks."
+  ],
+  "uncertainty": "The detector's flood prediction (E02.score_flood) is borderline (0.5371 < 0.6) but the traffic volume (E01.src_pkts, E01.dst_pkts) and connection state (E05.ZEEK-CONN-STATE-S1#p1) are consistent with benign behavior. Confidence: high (95% certainty).",
+  "limitations": [
+   "The model's flood prediction (E02.score_flood) is not supported by the actual traffic characteristics (E01.src_pkts, E01.dst_pkts)."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C173044"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27748,
+  "completion_tokens": 5144,
+  "seconds": 111.13,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T223828-5f33f5",
+ "case_id": "C077225",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C077225 exhibits an HTTP status error (http_status_error=1) with a value above the benign 95th percentile (E01.http_status_error).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The flow C077225 has a HTTP transaction depth of 1 (http_trans_depth=1) which is above the benign 95th percentile (E01.http_trans_depth).",
+    "evidence_ids": [
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The flow C077225 has a files_total_bytes=459 which is above the benign 95th percentile (E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP status error (E01.http_status_error) and file transfers (E01.files_total_bytes) indicate a web application attack such as a malformed HTTP request causing an error response, supported by OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal for HTTP traffic, so this is not a connection-level attack like flood or probe."
+  ],
+  "uncertainty": "The connection state is normal (SF), but the HTTP error status and file transfers suggest a web application attack. The model's high confidence (0.9996) supports the web class prediction (E02.score_web).",
+  "limitations": [
+   "The flow's history string 'ShADadfF' (E01.history_flags) is not fully interpreted, but the SHAP values indicate the model's focus on HTTP error responses."
+  ],
+  "recommended_response": "Investigate the HTTP error response (e.g., 404 or 500) for misconfigured web applications or potential XSS vulnerabilities.",
+  "case_id": "C077225"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14101,
+  "completion_tokens": 3266,
+  "seconds": 70.36,
+  "tool_seconds": 0.406
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

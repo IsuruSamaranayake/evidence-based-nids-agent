@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T092715-c3d00e",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 721.9 seconds exceeds the benign 95th percentile (225.4 seconds), suggesting an unusually long interaction.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The connection state is 'OTH' (Zeek documentation indicates midstream traffic or partial connection), which is atypical for typical attack signatures like brute-force or flood.",
+    "evidence_ids": [
+     "E01.record",
+     "E06.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The absence of HTTP methods (e.g., GET, POST) and payload bytes (0/0) contradicts typical brute-force or web-based attack patterns, which often involve authentication attempts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "While the high packet counts (142 src, 130 dst) and bytes (23728 src, 12656 dst) align with flood-like characteristics, the lack of service-specific exhaustion (e.g., DNS, web ports) weakens this interpretation.",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.001#p1",
+     "E05.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'OTH' could indicate benign partial data transfer (e.g., file transfer, partial download), but this is not definitively confirmed by available evidence.",
+   "The model\u2019s weak margin (benign 0.4211 vs. bruteforce 0.3571) and conflicting features (e.g., no authentication attempts, unusual connection state) suggest ambiguity."
+  ],
+  "uncertainty": "Conflicting evidence exists for both benign and attack classifications. The absence of HTTP activity and authentication attempts contradicts typical attack patterns, while the long duration and unusual connection state raise suspicion for benign or misclassified traffic. Further investigation is required to resolve ambiguity.",
+  "limitations": [
+   "Lack of HTTP-related metadata (e.g., request methods, status codes) limits interpretation of potential authentication attempts.",
+   "Unusual connection state ('OTH') is not commonly associated with brute-force or flood attacks, but benign partial transfers are possible."
+  ],
+  "recommended_response": "Conduct manual review of the connection logs and packet capture to verify the connection state and payload content. Cross-reference with network activity logs to determine if this is a legitimate partial transfer or an anomalous event.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 21066,
+  "completion_tokens": 1723,
+  "seconds": 41.4,
+  "tool_seconds": 1.261
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

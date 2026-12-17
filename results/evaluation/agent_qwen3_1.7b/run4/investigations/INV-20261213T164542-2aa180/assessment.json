@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T164542-2aa180",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ, which is consistent with probe attacks that typically involve requests to a server that are not responding.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The observed destination port 12572 and the absence of a service indicate a probe attack, as these are common characteristics of probe attempts to discover services.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts a probe attack with a high confidence score (0.9971), and the explanation attributes the traffic to probe behavior.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as it involves a connection state of REJ and a destination port that is not associated with a known service.",
+    "evidence_ids": [
+     "E05.CAPEC-308#p2",
+     "E05.ATTACK-T1046#p1",
+     "E01.duration",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The high confidence score from the detector and the explanation align with the known behavior of probe attacks, which often involve non-responding requests to discover services.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic does not show signs of brute force or flood attacks, as the packet rates and byte counts are within benign ranges.",
+   "The absence of HTTP methods and status errors further supports the classification as a probe attack rather than a web-based attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a probe attack, but there is no direct evidence of the specific type of probe (e.g., DNS, HTTP, or other). The detector's confidence is high, but the explanation is based on model behavior rather than real-world cause. The traffic does not show signs of more complex attacks like brute force or flood, which would have been indicated by different patterns in the data.",
+  "limitations": [
+   "The evidence does not provide direct evidence of the specific type of probe attack, only that it is a probe.",
+   "The traffic does not show signs of a web-based attack, which would have been indicated by more complex patterns in the data."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation of the discovered services. Ensure that the network infrastructure is protected against potential vulnerabilities associated with probe attacks.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16464,
+  "completion_tokens": 1143,
+  "seconds": 27.97,
+  "tool_seconds": 0.424
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261213T164030-f2fa70",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a high number of HTTP requests, with a connection state of RSTR (Responder sent a RST), indicating a potential flood attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high percentage of HTTP GET requests (is_GET_mthd=1), which aligns with the typical pattern of a flood attack targeting web servers.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior matches the attack mechanism described in the retrieved knowledge, which involves sending a large number of HTTP requests to overwhelm a web server, targeting resource depletion weaknesses in web server software.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E07.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a flood attack based on the high confidence prediction from the Random Forest model and the alignment with the attack mechanism described in the knowledge base.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E07.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web server request, but the high number of HTTP requests and the RSTR connection state strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic is classified as an attack based on the high confidence prediction from the Random Forest model and the alignment with the attack mechanism described in the knowledge base. However, the evidence is limited to the observed traffic and does not provide additional context or confirmations. The decision is based on the available evidence, and there is no conflicting evidence to override this conclusion.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not provide additional context or confirmations.",
+   "The traffic could be a legitimate web server request, but the high number of HTTP requests and the RSTR connection state strongly suggest an attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor the traffic for any anomalies and consider deploying rate-limiting or other mitigation techniques to prevent resource depletion.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38064,
+  "completion_tokens": 1125,
+  "seconds": 37.02,
+  "tool_seconds": 0.796
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

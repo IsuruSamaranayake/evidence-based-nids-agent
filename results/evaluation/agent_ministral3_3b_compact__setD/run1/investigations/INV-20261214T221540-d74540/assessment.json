@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T221540-d74540",
+ "case_id": "C124842",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) aligns with benign traffic patterns, as documented in Zeek Conn::Info (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet counts (2 packets each way) and payload byte volumes (80 src_bytes, 64 dst_bytes) are within the benign 5-95% percentile ranges (E01.src_pkts, E01.dst_bytes, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_bytes",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The UDP protocol usage (proto=",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 3478, while commonly used for STUN/TURN services, does not exhibit suspicious volume or interaction patterns in this single flow (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic behaviour is consistent with normal UDP-based peer-to-peer or VoIP communication, supported by the benign SHAP contributions (E03.shap_duration, E03.shap_src_pkt_rate, E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The lack of high-volume traffic (e.g., >100 packets or >1000 bytes) and absence of connection rejection (conn_state REJ) rules out DoS flooding (E04.ZEEK-CONN-STATE-REJ#p1, E05.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential probe (class score 0.0044) could involve UDP port 3478, but probes typically require more packets (e.g., SYN/ACK sequences) or longer interactions (E01.class_profile_proto, E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s classification relies on a single short flow. A larger dataset or additional context (e.g., application-layer inspection) could refine confidence further.",
+  "limitations": [
+   "Single-flow analysis may miss multi-stage or layered attacks.",
+   "UDP-specific features (e.g., port 3478) alone are insufficient for attack classification."
+  ],
+  "recommended_response": "Monitor for repeated or extended flows on port 3478, but no immediate action is required for this isolated event.",
+  "case_id": "C124842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11726,
+  "completion_tokens": 1283,
+  "seconds": 31.26,
+  "tool_seconds": 0.477
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "investigation_id": "INV-20261213T173300-d8fa94",
+ "case_id": "C216642",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 4,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 22,
+   "resolved": 22,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 5,
+   "unsupported_claim_rate": 0.8333
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a connection state of S0, which is typically associated with an established connection, but the high frequency of this state combined with the specific destination port (5353) suggests potential malicious activity.",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.dst_bytes",
+    "E01.dst_ip_bytes",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic involves a UDP connection to port 5353, which is commonly used for DNS queries, but the unusual combination of parameters (e.g., high src_bytes, non-zero dst_bytes, and specific connection state) indicates potential exploitation of a vulnerability in the DNS protocol.",
+   "evidence_ids": [
+    "E01.record",
+    "E01.src_bytes",
+    "E01.dst_bytes",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_bytes: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high frequency of UDP packets with a non-zero dst_bytes, which is unusual for normal DNS traffic, suggesting potential exploitation of a vulnerability in the DNS protocol or a malicious intent to perform a denial-of-service attack.",
+   "evidence_ids": [
+    "E01.record",
+    "E01.dst_bytes",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic shows a high src_pkt_rate, which is unusual for normal DNS traffic, suggesting potential exploitation of a vulnerability in the DNS protocol or a malicious intent to perform a denial-of-service attack.",
+   "evidence_ids": [
+    "E01.record",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a potential attack on the DNS protocol, specifically a brute force attack, as indicated by the high src_pkt_rate and non-zero dst_bytes, which are unusual for normal DNS traffic.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E04.OWASP_XSS-1#p2",
+    "E01.record",
+    "E01.src_pkt_rate",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['web']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high frequency of UDP packets with a non-zero dst_bytes, which is unusual for normal DNS traffic, suggesting potential exploitation of a vulnerability in the DNS protocol or a malicious intent to perform a denial-of-service attack.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E04.OWASP_XSS-1#p2",
+    "E01.record",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['web']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

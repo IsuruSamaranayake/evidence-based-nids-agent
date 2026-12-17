@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T220751-0485b4",
+ "case_id": "C031317",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9933, which is significantly above the benign threshold of 0.0001.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate (1671.0 packets per second) and a low responder packet ratio (0.6667), which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a strong indicator of a probe attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as evidenced by the high model confidence score (0.9933) and the rejection of the connection attempt (conn_state REJ).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the high packet rate and the low responder packet ratio, which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the model's confidence score is not sufficiently high, but the evidence strongly supports a probe attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, but the model's confidence score is extremely high, making the decision highly certain. However, the model's attribution is based on the features, not the real-world cause, which could introduce some uncertainty in the interpretation.",
+  "limitations": [
+   "The model's attribution is based on the features, not the real-world cause, which could introduce some uncertainty in the interpretation."
+  ],
+  "recommended_response": "The traffic is highly likely a probe attack. The detector's top class is probe with a score of 0.9933, and the evidence strongly supports this conclusion. Further analysis is recommended to confirm the attack mechanism and ensure no false positives are present.",
+  "detector_check": "conflicting",
+  "case_id": "C031317"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25575,
+  "completion_tokens": 888,
+  "seconds": 31.98,
+  "tool_seconds": 1.184
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

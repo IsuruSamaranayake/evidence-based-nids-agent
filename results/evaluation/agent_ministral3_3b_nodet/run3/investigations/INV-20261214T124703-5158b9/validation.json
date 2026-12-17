@@ -1,0 +1,204 @@
+{
+ "investigation_id": "INV-20261214T124703-5158b9",
+ "case_id": "C196773",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 4,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 17,
+   "resolved": 17,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 6,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'S1' (established but not terminated) occurs in 9.27% of benign reference flows (E01.benign_share_conn_state) and is rare in probe flows (0.03% share from E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte counts (60 src_pkts, 18154 src_ip_bytes) are within the benign 5-95% ranges (E01.src_pkts, E01.src_ip_bytes) despite a high percentile (92.6% and 93.4%), likely due to normal SSL overhead.",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.src_ip_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'",
+    "src_ip_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek history string 'ShADTadtTt' indicates a mix of originator and responder activity typical of a short-lived HTTPS handshake or authentication attempt (E01.history_flags).",
+   "evidence_ids": [
+    "E01.history_flags"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "No HTTP methods (e.g., GET, POST) or error codes (e.g., HTTP status errors) were detected (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error), ruling out web-based attacks or probes.",
+   "evidence_ids": [
+    "E01.http_trans_depth",
+    "E01.is_GET_mthd",
+    "E01.http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed TCP/SSL traffic on port 443 (E01.record, E01.benign_share_service) aligns with normal HTTPS communication, not port scanning or brute-force probing.",
+   "evidence_ids": [
+    "E02.CAPEC-300#p1",
+    "E02.CAPEC-308#p2",
+    "E01.benign_share_proto",
+    "E01.benign_share_service",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection state 'S1' (E04.ZEEK-CONN-STATE-S1#p1) is consistent with a short-lived SSL handshake or authentication attempt rather than a probe or attack, as probes typically use REJ or SF states.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E01.benign_share_conn_state",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about probe but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

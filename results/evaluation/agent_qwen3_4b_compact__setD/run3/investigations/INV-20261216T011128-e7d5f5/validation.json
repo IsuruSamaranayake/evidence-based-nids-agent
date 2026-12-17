@@ -1,0 +1,126 @@
+{
+ "investigation_id": "INV-20261216T011128-e7d5f5",
+ "case_id": "C037657",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 7,
+   "resolved": 7,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.3333
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow C037657 shows UDP protocol with service \"-\" and connection state S0 (no reply) as indicated by E01.record and E05.ZEEK-CONN-STATE-S0#p1, which aligns with probe behavior rather than flood traffic.",
+   "evidence_ids": [
+    "E01.record",
+    "E05.ZEEK-CONN-STATE-S0#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector predicts flood with high confidence (0.9989) based on features like duration (53.33s) and bytes_per_src_pkt (28.0), but the observed packet count (20) and zero responder traffic (dst_pkts=0) contradict typical flood attack characteristics as per E02.prediction and E01.src_pkts.",
+   "evidence_ids": [
+    "E02.prediction",
+    "E01.src_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "53.33",
+    "28.0",
+    "0"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow's low packet count and lack of responder traffic suggest it is not a flood attack but rather a probe or failed connection attempt, supported by E04.CAPEC-486#p1 and E05.ZEEK-CONN-STATE-S0#p1.",
+   "evidence_ids": [
+    "E04.CAPEC-486#p1",
+    "E05.ZEEK-CONN-STATE-S0#p1",
+    "E01.record"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T134111-e8406c",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as detected by the classifier with a score of 0.9974, which is significantly above the benign threshold of 0.0001.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), and the traffic shows a high packet rate and a specific destination port (8583), which aligns with probe behavior as observed in the training data.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio (0.6667) from the responder to the originator, which is consistent with probe patterns where the responder sends more packets than the originator.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the classifier's high score and the presence of specific characteristics such as REJ connection state, high packet rate, and a specific destination port.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The probe behavior is further supported by the training data, which shows that the traffic is classified as probe with a high confidence score, indicating a potential attack mechanism involving network service discovery or probing.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the classifier's confidence is not sufficiently high, but the evidence strongly supports a probe attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, but the classifier's confidence is extremely high (0.9974), which makes the decision highly certain. However, the classifier's margin is 0.9953, indicating a very narrow decision boundary, which could be influenced by minor variations in the data. The evidence is fully available and consistent with the detector's top class, so the decision is well-supported and not insufficient evidence.",
+  "limitations": [
+   "The classifier's confidence is extremely high, but the margin is very narrow, which could be due to the specific nature of the traffic or the model's training data."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a probe attack, based on the strong evidence and the classifier's high confidence score. The traffic shows clear signs of probing behavior, including REJ connection state, high packet rate, and a specific destination port. The evidence is fully available and consistent with the detector's top class, so the decision is well-supported and not insufficient evidence. A human review is not required as the evidence is fully available and consistent with the detector's top class.",
+  "detector_check": "conflicting",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24975,
+  "completion_tokens": 1010,
+  "seconds": 31.59,
+  "tool_seconds": 0.633
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

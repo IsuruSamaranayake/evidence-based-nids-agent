@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T214637-61cd27",
+ "case_id": "C141077",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.86% confidence based on evidence E02.score_flood=0.9986 and E02.prediction=detector 5class_rf-c7b89414e4e2 predicts flood with score 0.9986 (Random Forest class score).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state RSTO (originator reset) aligns with flood attacks as documented in E05.ZEEK-CONN-STATE-RSTO#p1: Zeek conn_state RSTO: Connection established, originator aborted (sent a RST).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1498.001 (Direct Network Flood) as described in E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1498.001#p1, where high-volume traffic overwhelms the target system.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_hist_resp_d",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; benign score is negligible (0.001) and all features align with flood mechanisms without requiring unobserved elements (e.g., server replies). Confidence: high (99.86% prediction score).",
+  "limitations": [
+   "No evidence of actual server responses (e.g., RST packets from responder)"
+  ],
+  "recommended_response": "Block port 22 traffic to prevent OS exhaustion flood attacks.",
+  "case_id": "C141077"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20010,
+  "completion_tokens": 3924,
+  "seconds": 82.02,
+  "tool_seconds": 0.412
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

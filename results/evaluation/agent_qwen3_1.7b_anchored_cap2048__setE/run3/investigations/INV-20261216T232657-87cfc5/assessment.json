@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T232657-87cfc5",
+ "case_id": "C129473",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP DNS queries with a connection state of SF, which is typical for normal DNS queries, but the detector predicts it as bruteforce with a score of 0.3105, indicating potential brute force attacks.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkts=1) and a low rate of packets sent by the responder (dst_pkts=1), which is within the normal range for DNS queries.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector's top class is bruteforce with a score of 0.3105, which is above the margin threshold of 0.0222, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack on a DNS server, as indicated by the detector's prediction and the features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The high packet rate from the originator and the low packet rate from the responder, along with the connection state SF, are typical for normal DNS queries, but the detector's prediction of bruteforce suggests an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query with a connection state of SF, but the detector's prediction of bruteforce is not supported by the evidence.",
+   "The traffic could be a legitimate DNS query with a connection state of SF, but the detector's prediction of bruteforce is not supported by the evidence."
+  ],
+  "uncertainty": "The evidence is consistent with a brute force attack, but the detector's prediction is based on model scores rather than real-world evidence. There is a potential conflict between the detector's top class and the evidence, which requires human review.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and the features supporting it, which may not capture all aspects of the traffic.",
+   "The detector's prediction is based on model scores, which may not be fully accurate without additional evidence."
+  ],
+  "recommended_response": "Human review is recommended due to the potential conflict between the detector's top class and the evidence, as well as the limitations of the evidence provided.",
+  "detector_check": "conflicting",
+  "case_id": "C129473"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30794,
+  "completion_tokens": 1000,
+  "seconds": 34.86,
+  "tool_seconds": 1.244
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

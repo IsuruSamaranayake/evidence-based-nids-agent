@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261216T001208-cbe34f",
+ "case_id": "C084587",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicted flood with 99.95% confidence (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The connection state RSTRH (responder sent SYN ACK followed by RST) indicates a reset due to resource exhaustion (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The `dst_bytes` value (1.285 billion) exceeds the benign 95th percentile (33,190) by 100x (E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) where adversaries overwhelm systems with high-volume traffic to cause resets (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.dst_bytes",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence supports benign traffic (e.g., `dst_bytes` is 100x higher than benign 95th percentile)."
+  ],
+  "uncertainty": "No conflicting evidence; the `RSTRH` state and extreme `dst_bytes` are consistent with flood attacks (99.95% confidence).",
+  "limitations": [
+   "The `RSTRH` state is unusual for benign traffic but aligns with flood behavior."
+  ],
+  "recommended_response": "Block traffic to port 80 and monitor for further resource exhaustion.",
+  "case_id": "C084587"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27980,
+  "completion_tokens": 5133,
+  "seconds": 83.29,
+  "tool_seconds": 0.388
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

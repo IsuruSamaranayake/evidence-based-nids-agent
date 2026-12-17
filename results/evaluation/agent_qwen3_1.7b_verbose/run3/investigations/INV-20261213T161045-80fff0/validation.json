@@ -1,0 +1,152 @@
+{
+ "investigation_id": "INV-20261213T161045-80fff0",
+ "case_id": "C196773",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 16,
+   "resolved": 16,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": true,
+   "n_claims": 4,
+   "unsupported": 0,
+   "unsupported_claim_rate": 0.0
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high share of benign reference flows in terms of protocol, service, and connection state, but shows significant deviations from normal behavior, including a high packet ratio and byte ratio, which are indicative of a service exhaustion attack.",
+   "evidence_ids": [
+    "E01.class_profile_proto",
+    "E01.class_profile_service",
+    "E01.class_profile_conn_state",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high probability of being classified as benign by the prediction model, but the SHAP explanation indicates that several features (e.g., dst_port, src_bytes, and service_ssl) support the benign classification, while others (e.g., conn_state_SF) oppose it, suggesting a potential im",
+   "evidence_ids": [
+    "E02.prediction",
+    "E03.shap_dst_port",
+    "E03.shap_service_ssl",
+    "E03.shap_conn_state_SF"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a service exhaustion flood attack, as it involves a high packet and byte ratio, and the connection state is in a normal establishment phase (S1), which is typically seen in benign traffic.",
+   "evidence_ids": [
+    "E07.ATTACK-T1499.002#p1",
+    "E01.duration",
+    "E01.byte_ratio_dst_src",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high share of benign reference flows in terms of protocol, service, and connection state, but the deviation in packet and byte ratios, along with the presence of a high probability of being classified as benign by the prediction model, suggests a potential attack mechanism.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-S1#p1",
+    "E01.record",
+    "E01.class_profile_proto",
+    "E01.class_profile_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": true
+}

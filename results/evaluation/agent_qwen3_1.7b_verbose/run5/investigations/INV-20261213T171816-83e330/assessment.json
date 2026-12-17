@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T171816-83e330",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed connection state is REJ (Rejected), which is consistent with probe attacks that attempt to discover network services and ports.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a short duration and low packet rate, which are typical characteristics of probe attacks that aim to gather information about network services.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in terms of protocol and service, but the connection state is REJ, indicating a probe attempt to fingerprint the network.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with a probe attack, as indicated by the detector's prediction and the evidence supporting network service discovery and port scanning.",
+    "evidence_ids": [
+     "E05.CAPEC-308#p2",
+     "E05.CAPEC-300#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the historical data and the connection state, which are typical indicators of network service discovery and fingerprinting.",
+    "evidence_ids": [
+     "E05.CAPEC-308#p2",
+     "E05.CAPEC-300#p1",
+     "E01.history_flags",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a probe attack.",
+   "The traffic could be a legitimate network service discovery, but the connection state and other metrics are inconsistent with normal use."
+  ],
+  "uncertainty": "The evidence is strong, but the traffic is short in duration and the connection state is REJ, which are typical of probe attacks. However, the traffic could be a false positive, and further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic is short in duration, which could make it difficult to determine the full context of the attack.",
+   "The evidence is limited to the observed traffic and does not include additional data that could confirm the attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further activity and consider additional analysis to confirm the nature of the attack.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22643,
+  "completion_tokens": 1015,
+  "seconds": 27.92,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

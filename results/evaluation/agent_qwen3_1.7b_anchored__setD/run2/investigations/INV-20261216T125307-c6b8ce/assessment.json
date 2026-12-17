@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T125307-c6b8ce",
+ "case_id": "C064660",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as evidenced by the detector's top class prediction with a score of 0.9996 and a significant margin of 0.9993.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are typical characteristics of web-based attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high share of benign reference flows in terms of protocol and service, but the detector assigns it to the web class with a very high confidence score.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, as indicated by the detector's top class prediction and the presence of typical web attack characteristics such as HTTP GET requests and error responses.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of normal behavior in terms of connection duration, packet rates, and IP byte counts, but the detector assigns it to the web class with a very high confidence score, indicating a potential attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high confidence score and the presence of typical web attack characteristics make this less likely.",
+   "The traffic could be a legitimate web request with a high probability of being a web attack, but the detector's top class prediction is strongly supported by the evidence."
+  ],
+  "uncertainty": "The evidence is consistent with a web-based attack, but there is no direct evidence of the specific attack mechanism. The detector's high confidence score and the presence of typical web attack characteristics strongly support the conclusion of an attack, but further analysis is needed to determine the exact nature of the attack.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and the presence of typical web attack characteristics, but there is no direct evidence of the specific attack mechanism.",
+   "The evidence does not include direct evidence of the attack's origin or the specific web application being targeted."
+  ],
+  "recommended_response": "The traffic is highly likely to be a web-based attack, as indicated by the detector's top class prediction and the presence of typical web attack characteristics. Further analysis is needed to determine the exact nature of the attack and to confirm the presence of any specific attack mechanism. The traffic should be classified as an attack, and further investigation is recommended to confirm the attack's nature and potential impact on the network.",
+  "detector_check": "conflicting",
+  "case_id": "C064660"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30304,
+  "completion_tokens": 1049,
+  "seconds": 34.94,
+  "tool_seconds": 1.202
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

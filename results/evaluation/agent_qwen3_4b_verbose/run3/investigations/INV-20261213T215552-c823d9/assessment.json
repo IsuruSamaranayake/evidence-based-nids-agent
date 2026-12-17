@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T215552-c823d9",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C216642 uses UDP protocol with DNS service and connection state S0, as evidenced by E01.record and E01.history_flags.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The flow's duration (16.01 seconds) and payload metrics (src_bytes=3912, dst_bytes=0) fall within benign percentile ranges for their respective metrics, as evidenced by E01.duration, E01.src_bytes, and E01.dst_bytes.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high confidence prediction (0.9549) for benign class, with minimal deviation from benign baselines, indicates normal network behavior for DNS queries, supported by E02.prediction and E02.score_benign.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a legitimate DNS query using a non-standard port (5353) for internal network services, as DNS typically uses port 53 but may use other ports in specific environments."
+  ],
+  "uncertainty": "The flow's use of port 5353 is uncommon for DNS (typically port 53), but the evidence shows no malicious patterns or deviations from benign baselines. The decision is certain based on the absence of attack indicators and the high confidence prediction score.",
+  "limitations": [
+   "The tool did not retrieve security knowledge for the connection state, which could provide additional context for port 5353 usage."
+  ],
+  "recommended_response": "No action required; the flow is benign and consistent with normal DNS traffic patterns.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 25668,
+  "completion_tokens": 4634,
+  "seconds": 96.32,
+  "tool_seconds": 0.022
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

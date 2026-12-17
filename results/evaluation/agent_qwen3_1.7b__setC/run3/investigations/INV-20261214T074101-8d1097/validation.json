@@ -1,0 +1,180 @@
+{
+ "investigation_id": "INV-20261214T074101-8d1097",
+ "case_id": "C100683",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 17,
+   "resolved": 17,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of UDP packets with a specific destination port (3478) and a low connection state (SF), which is consistent with a direct network flood attack as observed in the Zeek connection state analysis.",
+   "evidence_ids": [
+    "E01.class_profile_conn_state",
+    "E01.history_flags",
+    "E04.ZEEK-CONN-STATE-SF#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "3478"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a significant share of benign reference flows in terms of protocol and service, but the packet ratio and byte counts deviate from the normal distribution, indicating potential malicious activity.",
+   "evidence_ids": [
+    "E01.benign_share_proto",
+    "E01.benign_share_service",
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP model attribution highlights that the traffic is classified as benign by the Random Forest model, but the features related to packet rate, duration, and history flags are strongly associated with the attack, suggesting a possible evasion mechanism.",
+   "evidence_ids": [
+    "E03.shap_src_pkt_rate",
+    "E03.shap_duration",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a UDP flood attack, as evidenced by the high packet rate, low connection state, and the presence of a specific destination port, which are typical characteristics of such attacks.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E07.CAPEC-486#p1",
+    "E01.src_pkt_rate",
+    "E01.dst_pkts",
+    "E01.hist_len"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The attack is likely to be a direct network flood, as the traffic patterns and model predictions align with the MITRE ATT&CK T1498.001 attack vector, which involves sending a high volume of UDP traffic to a target.",
+   "evidence_ids": [
+    "E07.ATTACK-T1498.001#p1",
+    "E02.prediction",
+    "E03.explanation"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

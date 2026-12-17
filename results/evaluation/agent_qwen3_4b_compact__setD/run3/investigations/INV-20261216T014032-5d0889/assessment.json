@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261216T014032-5d0889",
+ "case_id": "C174361",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts benign with 0.8683 confidence score (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "Connection state S1 indicates a normal established connection without termination (E04.ZEEK-CONN-STATE-S1#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern aligns with normal HTTPS connections (dst_port=443) and benign traffic characteristics (E01.class_profile_dst_port, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The pkt_ratio_dst_src (2.667) exceeds benign 95th percentile (2.4), but SHAP contributions for benign features outweigh this anomaly (E03.shap_pkt_ratio_dst_src)."
+  ],
+  "uncertainty": "No conflicting evidence exists; all metrics align with benign profiles and Zeek connection states. Confidence is high (0.8683) with no significant deviations from normal traffic patterns.",
+  "limitations": [
+   "The pkt_ratio_dst_src exceeds benign 95th percentile but is still supported by benign features in the model."
+  ],
+  "recommended_response": "No action required; traffic is benign.",
+  "case_id": "C174361"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 25541,
+  "completion_tokens": 4275,
+  "seconds": 72.32,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

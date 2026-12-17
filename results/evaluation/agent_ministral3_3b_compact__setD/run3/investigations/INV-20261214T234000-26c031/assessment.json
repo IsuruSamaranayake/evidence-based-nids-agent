@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T234000-26c031",
+ "case_id": "C049393",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (rejected) is highly indicative of a port-scanning probe, where the attacker sends a packet expecting a rejection response (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1711 packets per second is far above the benign 95th percentile (11.45 packets/sec) and aligns with the rapid, bursty nature of scanning techniques (E01.src_pkt_rate, E02.score_probe).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The absence of payload bytes (`src_bytes = 0`, `dst_bytes = 0`) suggests empty or control packets typical of SYN probes rather than data transfer (E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The port `2288` is uncommon in benign traffic (0% share of benign flows) and aligns with potential probe targets for custom or less common services (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles a **port-scanning probe** (CAPEC-300#p1), where an adversary attempts to determine open ports on a target system by sending rapid, empty packets and interpreting rejection responses.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The high confidence prediction (`score_probe = 0.9973`) from the Random Forest classifier (E02.prediction) is supported by SHAP feature contributions, particularly `src_pkt_rate` and `conn_state_REJ` (E03.shap_src_pkt_rate, E03.shap_conn_state_REJ).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks could theoretically involve rapid packets, but they typically exhibit higher total traffic volume and target common ports (e.g., 80, 443), which are absent here (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the port `2288` is uncommon in benign traffic, which could indicate a targeted probe rather than a generic scan. The detector\u2019s high confidence (0.9973) reduces uncertainty, but real-world context (e.g., network policies) would be needed to confirm intent.",
+  "limitations": [
+   "Lack of context on the target system or attacker intent beyond Zeek\u2019s passive detection."
+  ],
+  "recommended_response": "Monitor for additional probes targeting port `2288` and investigate if this is part of a broader scanning campaign. Consider blocking or restricting access to the port if it is non-critical.",
+  "case_id": "C049393"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14895,
+  "completion_tokens": 1349,
+  "seconds": 33.86,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

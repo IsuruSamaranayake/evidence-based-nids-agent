@@ -1,0 +1,164 @@
+{
+ "investigation_id": "INV-20261215T002123-fda46d",
+ "case_id": "C146684",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261215T002123-fda46d-T05",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    },
+    {
+     "call_id": "INV-20261215T002123-fda46d-T06",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 11,
+   "resolved": 11,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP over DNS (port 53) with a connection state of SF, which occurs in 71.75% of benign reference flows (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "53"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (2 packets each way, 520.4 packets per second) are within benign percentiles, despite a high packet rate (91.8% percentile), which is not strongly indicative of an attack (E01.src_pkt_rate, E01.class_profile_proto).",
+   "evidence_ids": [
+    "E01.src_pkt_rate",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "2"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkt_rate: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed DNS traffic is consistent with normal DNS resolution, not an attack mechanism like brute-force probing or flooding, which are rare in DNS traffic (E01.class_profile_service, E01.class_profile_dst_port).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-REJ#p1",
+    "E01.class_profile_service",
+    "E01.class_profile_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP explanation supports benign classification due to low duration, absence of HTTP errors, and balanced packet ratio, despite the high packet rate being borderline (E03.shap_duration, E03.shap_http_status_error).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E03.shap_duration",
+    "E03.shap_http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

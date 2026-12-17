@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261213T174531-50ba7b",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a TCP connection rejection (REJ) and history flags (hist_resp_d), which are indicative of a probe attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.history_flags",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The model's prediction for the traffic is strongly supported by the connection state (REJ) and duration (8e-05), which are key features of probe attacks.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with the MITRE ATT&CK T1046: Network Service Discovery attack mechanism, which involves probing for open ports on remote hosts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The probe attack mechanism is confirmed by the observed connection state (REJ), history flags, and low packet rates, which are all consistent with the model's prediction.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.record",
+     "E01.history_flags",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the model's high confidence (99.71%) and the alignment with the probe attack mechanism strongly support the conclusion."
+  ],
+  "uncertainty": "The evidence is sufficient to confirm the traffic is a probe attack. The model's high confidence and the alignment with the attack mechanism provide strong support. However, without additional evidence, it is not possible to definitively rule out other attack types.",
+  "limitations": [
+   "The evidence does not provide information about the specific service or application being probed.",
+   "The model's prediction is based on the observed traffic and does not account for potential network filtering or spoofing."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate probe attacks. Monitor for unusual connection states and history flags.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 22961,
+  "completion_tokens": 989,
+  "seconds": 28.6,
+  "tool_seconds": 0.799
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

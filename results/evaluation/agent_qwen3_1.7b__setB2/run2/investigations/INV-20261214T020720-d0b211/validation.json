@@ -1,0 +1,181 @@
+{
+ "investigation_id": "INV-20261214T020720-d0b211",
+ "case_id": "C139821",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 16,
+   "resolved": 16,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SHR' (Responder sent a SYN ACK followed by a FIN, we never saw a SYN from the originator) is consistent with brute-force attacks, as it indicates repeated credential guesses without knowing the correct password.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SHR#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic involves repeated attempts (src_pkts = 1, dst_pkts = 2, and the packet ratio dst_pkts/(src_pkts+1) = 1) which aligns with the mechanism described in the retrieved knowledge for brute-force attacks.",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector predicts 'bruteforce' with a high score (0.5308) and the SHAP contributions support this prediction, indicating that the traffic involves repeated credential guesses.",
+   "evidence_ids": [
+    "E02.prediction",
+    "E03.shap_bytes_per_dst_pkt",
+    "E03.shap_hist_resp_d",
+    "E03.shap_dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute-force attack, as it involves repeated credential guesses without knowing the correct password, and the detector's prediction aligns with the SHAP contributions.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SHR#p1",
+    "E04.CAPEC-66#p1",
+    "E02.prediction",
+    "E03.shap_bytes_per_dst_pkt",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all', 'web']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP status errors and the lack of a 'GET' method further support the 'bruteforce' classification, as brute-force attacks often involve non-HTTP traffic.",
+   "evidence_ids": [
+    "E04.CAPEC-66#p1",
+    "E01.http_status_error",
+    "E01.is_GET_mthd"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['web']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

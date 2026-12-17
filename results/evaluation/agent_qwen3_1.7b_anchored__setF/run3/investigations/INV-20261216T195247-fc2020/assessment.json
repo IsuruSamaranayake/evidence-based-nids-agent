@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T195247-fc2020",
+ "case_id": "C149676",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a web class prediction, with a high confidence score of 0.9996, and is classified as 'web' by the detector.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic includes HTTP GET requests, a high packet rate, and a significant number of bytes sent, which align with the behavior observed in the 'web' class.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Normal establishment and termination), which is consistent with the behavior observed in benign flows, but the traffic patterns are highly indicative of a web class attack.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic patterns, including the use of HTTP GET requests, high packet rates, and significant byte transfers, are indicative of a web class attack, specifically a potential HTTP DoS attack.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E05.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, such as the use of HTTP status errors and the responder's packet ratio, are consistent with the behavior of a web class attack, and the detector's prediction is strongly supported by the observed traffic patterns.",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p3",
+     "E05.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be classified as 'benign' if the detector's prediction is incorrect, but the high confidence score and traffic patterns strongly suggest an attack."
+  ],
+  "uncertainty": "The detector's prediction is highly confident, but the margin between the top two classes is extremely narrow (0.9993), which introduces a potential for misclassification. However, the observed traffic patterns are consistent with a web class attack, and there is no conflicting evidence to suggest an alternative classification. The decision is based on the detector's top class prediction, which is strongly supported by the evidence.",
+  "limitations": [
+   "The evidence is sufficient to support the prediction that the flow is classified as 'web', but the narrow margin between the top two classes may indicate a potential for misclassification."
+  ],
+  "recommended_response": "The traffic patterns are highly indicative of a web class attack, and the detector's prediction is strongly supported by the observed traffic characteristics. The margin between the top two classes is extremely narrow, but the detector's prediction is consistent with the observed traffic patterns. A human review is recommended to confirm the classification and ensure accuracy.",
+  "detector_check": "conflicting",
+  "case_id": "C149676"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25966,
+  "completion_tokens": 1152,
+  "seconds": 32.95,
+  "tool_seconds": 1.21
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

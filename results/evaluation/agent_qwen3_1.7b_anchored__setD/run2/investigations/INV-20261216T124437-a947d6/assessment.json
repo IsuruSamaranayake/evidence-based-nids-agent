@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T124437-a947d6",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts a probe with a high confidence score of 0.8936, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a rejection state (conn_state=REJ) and has a high packet rate (src_pkt_rate=1802.0), which are typical characteristics of probing activities.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, and the traffic has a high packet ratio (pkt_ratio_dst_src=0.6667), which is consistent with probing behavior.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the associated evidence.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The high packet rate and rejection state are indicative of a probing attack, which is a common method used to enumerate services on remote hosts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the context is benign, but the evidence strongly supports a probe attack."
+  ],
+  "uncertainty": "The evidence is consistent with a probe attack, but there is no direct evidence of the target's actual behavior or the presence of a vulnerable service. The high confidence score from the detector suggests a potential attack, but further analysis is needed to confirm the nature of the attack and its impact on the target system.",
+  "limitations": [
+   "The evidence does not provide direct evidence of the target system's vulnerability or the specific service being probed.",
+   "The traffic is isolated and does not show signs of exploitation or further activity, which may limit the scope of the attack."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the attack and its impact on the target system. Further analysis is needed to determine if the traffic is a false positive or a legitimate probing attempt.",
+  "detector_check": "conflicting",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24987,
+  "completion_tokens": 902,
+  "seconds": 30.9,
+  "tool_seconds": 0.623
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

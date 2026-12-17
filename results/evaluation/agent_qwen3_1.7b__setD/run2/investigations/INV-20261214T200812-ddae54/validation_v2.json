@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T200812-ddae54",
+ "case_id": "C033967",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 4,
+ "unsupported_v2": 5,
+ "unsupported_claim_rate_v2": 0.8333,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of UDP packets from the originator, with a significant deviation from benign reference flows in terms of packet ratios and bytes per packet.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'",
+     "bytes_per_src_pkt: called high/unusual but 'below benign 5th percentile'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a strong association with a flood attack, as indicated by the model prediction and SHAP attribution, with a high score for the flood class and significant contributions from features like src_pkts and bytes_per_src_pkt.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic is characterized by a high connection duration and a large number of packets sent by the originator, which aligns with the behavior of a flood attack targeting a service on port 80.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The Zeek connection state is S0, indicating a connection attempt seen, no reply, which is consistent with the behavior of a flood attack.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a UDP flood attack, as evidenced by the high score for the flood class, significant contributions from src_pkts and bytes_per_src_pkt features, and the Zeek connection state S0 indicating a connection attempt seen, no reply.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a deviation from benign reference flows in terms of packet ratios and bytes per packet, which is a key indicator of a flood attack, as these deviations are typically associated with high-volume network traffic patterns.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "bytes_per_src_pkt: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

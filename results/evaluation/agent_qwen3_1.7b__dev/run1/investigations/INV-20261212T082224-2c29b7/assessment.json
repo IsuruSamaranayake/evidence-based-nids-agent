@@ -1,0 +1,103 @@
+{
+ "investigation_id": "INV-20261212T082224-2c29b7",
+ "case_id": "C031164",
+ "label": "dev",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic features dst_port=21, service_ftp=1, hist_resp_d=1, bytes_per_dst_pkt=64.0, src_bytes=25, byte_ratio_dst_src=1.126, which align with the MITRE ATT&CK T1110.001 attack profile for brute-force password guessing.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Normal establishment and termination), consistent with the behavior of a brute-force attack, as indicated by the intrusion detector and SHAP explanation.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics (e.g., low src_bytes, high byte_ratio_dst_src) fit the pattern of brute-force attacks, where the attacker sends a limited number of packets to test credentials.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The evidence supports the prediction of 'bruteforce' with a high score, as indicated by the intrusion detector and the SHAP explanation.",
+    "evidence_ids": [
+     "E01.missed_bytes",
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is indicative of a brute-force attack, as the connection state is 'SF' and the traffic characteristics align with the MITRE ATT&CK T1110.001 attack profile for password guessing.",
+    "evidence_ids": [
+     "E08.ATTACK-T1110.001#p1",
+     "E08.ATTACK-T1110#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic features (dst_port=21, service_ftp=1, hist_resp_d=1, bytes_per_dst_pkt=64.0, src_bytes=25, byte_ratio_dst_src=1.126) are consistent with the behavior of a brute-force attack, where the attacker sends a limited number of packets to test credentials.",
+    "evidence_ids": [
+     "E08.ATTACK-T1110.001#p1",
+     "E08.ATTACK-T1110#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic characteristics (e.g., low src_bytes, high byte_ratio_dst_src) fit the pattern of brute-force attacks, where the attacker sends a limited number of packets to test credentials.",
+   "The connection state is 'SF' (Normal establishment and termination), consistent with the behavior of a brute-force attack, as indicated by the intrusion detector and SHAP explanation."
+  ],
+  "uncertainty": "The evidence supports the prediction of 'bruteforce' with a high score, as indicated by the intrusion detector and the SHAP explanation. The traffic characteristics (e.g., low src_bytes, high byte_ratio_dst_src) fit the pattern of brute-force attacks, where the attacker sends a limited number of packets to test credentials.",
+  "limitations": [
+   "The traffic features (e.g., dst_port=21, service_ftp=1, hist_resp_d=1, bytes_per_dst_pkt=64.0, src_bytes=25, byte_ratio_dst_src=1.126) are consistent with the behavior of a brute-force attack, where the attacker sends a limited number of packets to test credentials.",
+   "The connection state is 'SF' (Normal establishment and termination), consistent with the behavior of a brute-force attack, as indicated by the intrusion detector and SHAP explanation."
+  ],
+  "recommended_response": "Implement a firewall rule to block traffic with dst_port=21 and service_ftp=1. Monitor the traffic for any further signs of brute-force attempts. Consider deploying a more advanced intrusion detection system to identify and mitigate potential threats.",
+  "case_id": "C031164"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 10,
+  "tool_calls": 8,
+  "prompt_tokens": 31050,
+  "completion_tokens": 1595,
+  "seconds": 393.57,
+  "tool_seconds": 2.197
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

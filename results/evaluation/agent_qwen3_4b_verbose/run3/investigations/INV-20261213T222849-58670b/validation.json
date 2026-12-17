@@ -1,0 +1,135 @@
+{
+ "investigation_id": "INV-20261213T222849-58670b",
+ "case_id": "C043590",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 9,
+   "resolved": 9,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.6667
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "0.0366",
+    "0.0366"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The detector predicted flood with score 0.5181 (E02.score_flood), but the flow shows near-zero traffic (src_bytes=0, dst_bytes=0) and minimal packets (src_pkts=2, dst_pkts=4) (E01.src_bytes, E01.dst_bytes, E01.src_pkts, E01.dst_pkts).",
+   "evidence_ids": [
+    "E01.src_bytes",
+    "E01.dst_bytes",
+    "E01.src_pkts",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.5181"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_bytes: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called low/small but evidence says 'within benign 5-95% range'",
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The model's top flood-supporting features (e.g., hist_resp_d=0, bytes_per_dst_pkt=52.0) are inconsistent with flood attack characteristics (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt).",
+   "evidence_ids": [
+    "E03.shap_hist_resp_d",
+    "E03.shap_bytes_per_dst_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow is **benign** as it lacks the high-volume traffic required for flood attacks (e.g., MITRE T1499.001 targets OS exhaustion via high traffic volume, but this flow has negligible bytes/packets).",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_bytes: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_bytes: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

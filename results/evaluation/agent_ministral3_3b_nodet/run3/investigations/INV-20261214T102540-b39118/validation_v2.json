@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261214T102540-b39118",
+ "case_id": "C012641",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 4,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 721.9 seconds exceeds the benign 95th percentile of 225.4 seconds (E01.duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet counts (142 src, 130 dst) and byte counts (23,728 src, 12,656 dst) are elevated but within benign 5\u201395% ranges for some features, yet the sustained volume aligns with flood patterns (E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes, E01.dst_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_ip_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_ip_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The protocol is 'unknown_transport' (0.0017 share of benign flows) and occurs in 0.0041 share of flood training flows, suggesting a likelihood of an attack (E01.class_profile_proto).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The connection state 'OTH' (no SYN detected) and sustained midstream traffic (E02.ZEEK-CONN-STATE-OTH#p1) is characteristic of flood attacks targeting services without initiating a full connection cycle.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['OTH'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern\u2014high, sustained packet/byte volume and midstream 'OTH' state\u2014is consistent with a Service Exhaustion Flood (T1499) targeting a network service (e.g., DNS, web) to exhaust resources (E01.src_pkts, E01.dst_pkts, E01.duration, E01.class_profile_service).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "Z_state_observed": "state(s) ['OTH'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

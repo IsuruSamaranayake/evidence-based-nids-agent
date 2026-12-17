@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T210406-64a429",
+ "case_id": "C080149",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class, with a model confidence of 0.9803, and is classified as a flood by the prediction model.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, with a high packet ratio and a low number of packets sent by the originator.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is RSTO, indicating that the connection was aborted by the originator, which is a common behavior in flood attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as evidenced by the high model confidence score for the flood class and the RSTO connection state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and Zeek connection state are indicative of a flood attack, as the originator sends a large number of packets with low packet size and the responder has a low packet ratio.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence and Zeek connection state RSTO strongly support a flood attack."
+  ],
+  "uncertainty": "The traffic patterns and Zeek connection state are consistent with a flood attack, but the model's confidence is high, and there is no clear evidence of a different attack mechanism. The traffic is not fully conclusive, but the evidence strongly supports a flood attack.",
+  "limitations": [
+   "The traffic is not fully conclusive, but the evidence strongly supports a flood attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor the traffic patterns and Zeek connection state for any anomalies.",
+  "case_id": "C080149"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23894,
+  "completion_tokens": 1435,
+  "seconds": 33.69,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

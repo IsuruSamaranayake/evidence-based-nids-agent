@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261213T203437-f82dc5",
+ "case_id": "C214350",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits high packet rates (src_pkt_rate = 2.017 packets/sec) and high packet ratios (pkt_ratio_dst_src = 0.875), which are consistent with brute-force attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The destination port (21) is commonly used in brute-force attacks, especially for FTP services.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state (SF) is typical for brute-force attempts, as it indicates a normal establishment and termination process.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The benign share for the destination port (21) is 0.0, indicating that this port is not commonly used in benign flows, which supports the prediction of a brute-force attack.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack targeting FTP services, as evidenced by the high packet ratios and the absence of the FTP service in benign reference flows.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_bruteforce",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The conflict between the predicted class (bruteforce) and the observed service (ftp) suggests that the flow may be classified as web traffic in the benign reference, which complicates the interpretation of the attack mechanism.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.class_profile_service",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow may be classified as web traffic in the benign reference, which could explain the high share in the class profile for web.",
+   "The observed traffic may be a legitimate FTP session with a brute-force attack component, but the evidence is insufficient to confirm the attack mechanism."
+  ],
+  "uncertainty": "The evidence is insufficient due to the conflicting classification between the predicted class (bruteforce) and the observed service (ftp). The detector's prediction is not clear due to the conflicting evidence, and the mechanism described in the retrieved knowledge does not fit the observed service or port. The benign share for the destination port (21) is 0.0, which is unusual for benign flows, but this is consistent with the predicted class (bruteforce). The class profile for web shows a high share (0.987), suggesting that the flow is classified as web traffic, which creates a conflict between the predicted class and the observed service. The evidence is insufficient to determine the exact attack mechanism or confirm the classification of the flow as brute-force or web traffic.",
+  "limitations": [
+   "The evidence is insufficient due to the conflicting classification between the predicted class (bruteforce) and the observed service (ftp).",
+   "The detector's prediction is not clear due to the conflicting evidence."
+  ],
+  "recommended_response": "Further analysis is required to resolve the conflict between the predicted class (bruteforce) and the observed service (ftp). The evidence is insufficient to confirm the attack mechanism or the classification of the flow as brute-force or web traffic.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 23143,
+  "completion_tokens": 1536,
+  "seconds": 35.18,
+  "tool_seconds": 0.023
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

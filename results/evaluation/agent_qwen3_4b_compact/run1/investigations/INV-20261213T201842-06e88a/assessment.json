@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261213T201842-06e88a",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' occurs in 71.75% of benign flows but 88.29% of bruteforce flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration is 0.000358 seconds, below the 5th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The extremely short connection duration (0.000358s) is atypical for benign traffic, which has a median duration of 0.2791s (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short connection duration could be due to a high-speed network interface or a very fast application layer protocol (e.g., WebSocket) that completes quickly."
+  ],
+  "uncertainty": "The connection duration is significantly below benign thresholds, but the detector's low confidence (0.3972) and the absence of explain_prediction evidence prevent a definitive conclusion (E02.prediction).",
+  "limitations": [
+   "The explain_prediction tool was not called (UNAVAILABLE REQUIRED EVIDENCE)."
+  ],
+  "recommended_response": "Further investigation is required to determine if the short connection duration is a sign of an attack or normal behavior.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 19336,
+  "completion_tokens": 4441,
+  "seconds": 87.91,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

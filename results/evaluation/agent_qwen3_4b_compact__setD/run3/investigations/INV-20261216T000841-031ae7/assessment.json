@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261216T000841-031ae7",
+ "case_id": "C141077",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.86% confidence (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "Connection state RSTO (originator-aborted) aligns with flood attack behavior (E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "High packet rate (1662 pps) exceeds benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE ATT&CK T1499 (OS Exhaustion Flood) and T1498 (Direct Network Flood) attack mechanisms (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; margin of confidence is clear (flood score 0.9986 vs bruteforce 0.0001).",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "Block port 22 traffic to prevent OS exhaustion flood attacks.",
+  "case_id": "C141077"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19997,
+  "completion_tokens": 3706,
+  "seconds": 63.66,
+  "tool_seconds": 0.399
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

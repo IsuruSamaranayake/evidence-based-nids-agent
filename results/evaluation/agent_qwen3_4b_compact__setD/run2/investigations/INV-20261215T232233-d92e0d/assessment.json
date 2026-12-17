@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T232233-d92e0d",
+ "case_id": "C045374",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow uses UDP protocol (E01.record) with connection state S0 (E01.record) and service '-' (E01.record), matching the UDP flood attack profile described in MITRE ATT&CK T1498.001 and CAPEC-486.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.89% confidence (E02.prediction), and the flow shows no responder packets (E01.dst_pkts) consistent with a flood attack overwhelming the target.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where high-volume UDP traffic is used to consume network bandwidth and overwhelm targets (E03.ATTACK-T1498.001#p1, E03.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E03.CAPEC-486#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations were found in the evidence."
+  ],
+  "uncertainty": "The tool failed to provide an explanation for the prediction (E02.prediction), so the decision cannot be confirmed as attack or benign. The evidence shows a high-confidence flood prediction but lacks context to validate the attack mechanism.",
+  "limitations": [
+   "The detector's prediction is not explained (explain_prediction not called), so the classification cannot be verified."
+  ],
+  "recommended_response": "Re-run the detector with full explanation capabilities to validate the prediction.",
+  "case_id": "C045374"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 36981,
+  "completion_tokens": 6089,
+  "seconds": 129.38,
+  "tool_seconds": 0.025
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

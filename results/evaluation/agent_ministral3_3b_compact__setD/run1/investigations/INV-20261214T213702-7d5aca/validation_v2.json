@@ -1,0 +1,56 @@
+{
+ "investigation_id": "INV-20261214T213702-7d5aca",
+ "case_id": "C158097",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses FTP service (port 21) which is strongly associated with brute-force attacks in the training data (E01.class_profile_service, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' indicates a successful connection attempt, typical for credential guessing attempts in brute-force attacks (E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low payload bytes (26/76) and high packet ratio (0.933) suggest repeated, short-lived interactions consistent with credential guessing attempts (E01.src_bytes, E01.dst_bytes, E01.pkt_ratio_dst_src).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where adversaries attempt repeated login attempts to FTP accounts (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis highlights key features (port 21, FTP service, and packet ratio) that strongly support the classification of this traffic as brute-force (E03.shap_dst_port, E03.shap_service_ftp, E03.shap_byte_ratio_dst_src).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

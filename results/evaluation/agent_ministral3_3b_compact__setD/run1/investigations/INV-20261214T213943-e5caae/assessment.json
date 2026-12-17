@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T213943-e5caae",
+ "case_id": "C206075",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (rejected attempt) is highly indicative of a probing activity, occurring in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The high packet rate of 1295 packets per second exceeds the 95th percentile of benign traffic (95.2%) and is atypical for legitimate communication (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The port 16993 is uncommon in benign traffic and aligns with scanning behavior, as no benign reference flows include this port (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and MITRE ATT&CK T1046 (Network Service Discovery), where adversaries probe open ports for vulnerability assessment.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `REJ` confirms a rejected connection attempt, a key indicator of probing rather than legitimate communication (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks could also exhibit high packet rates, but they typically involve larger payloads or persistent traffic patterns rather than rapid, small-packet scanning (E01.src_pkt_rate, E01.bytes_per_src_pkt).",
+   "Bruteforce attempts are less likely without explicit authentication probes or repeated login attempts, which are not observed here (E01.src_pkt_rate, E01.src_bytes)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s classification relies on probabilistic attribution (SHAP contributions) rather than direct causal evidence. The high confidence score (0.9974) suggests strong alignment with probe behavior, but real-world context (e.g., network policies, host responses) could refine interpretation.",
+  "limitations": [
+   "E01.dst_port=16993 lacks benign reference traffic for direct comparison (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Isolate the source IP, monitor for repeated scanning attempts, and investigate potential open ports (16993) for misconfigurations or vulnerabilities.",
+  "case_id": "C206075"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14798,
+  "completion_tokens": 1129,
+  "seconds": 31.63,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

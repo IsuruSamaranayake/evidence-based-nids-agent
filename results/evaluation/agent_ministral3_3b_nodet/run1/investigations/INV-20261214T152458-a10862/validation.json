@@ -1,0 +1,157 @@
+{
+ "investigation_id": "INV-20261214T152458-a10862",
+ "case_id": "C163795",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 3,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 17,
+   "resolved": 17,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "60%"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow exhibits a single-packet UDP/DNS exchange with a connection state of SF, aligning with both benign DNS queries and targeted UDP-based probe scans.",
+   "evidence_ids": [
+    "E01.record",
+    "E01.benign_share_proto",
+    "E01.benign_share_service",
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The low packet and byte counts (1 packet each side, 53/153 payload bytes) are within the benign 5-95% range, but the class profile suggests a higher likelihood of probe activity (0.1257) compared to other classes.",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.1257"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow\u2019s UDP/DNS characteristics and single-packet nature are consistent with a probe attempt (e.g., UDP port scanning), as documented in CAPEC-308 and CAPEC-300.",
+   "evidence_ids": [
+    "E02.CAPEC-308#p1",
+    "E02.CAPEC-300#p1",
+    "E01.class_profile_proto",
+    "E01.class_profile_service",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "However, the benign class profile shares for UDP/DNS with SF (0.4369/0.3994) and low packet rates (303 packets/sec) make a definitive attack classification uncertain.",
+   "evidence_ids": [
+    "E03.ZEEK-CONN-STATE-SF#p1",
+    "E01.src_pkt_rate",
+    "E01.benign_share_proto",
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkt_rate: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T084941-6c3d4c",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The HTTP service on port 8080 with connection state RSTR is observed in 98.13% of web class flows (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The single HTTP transaction depth (1) and HTTP GET method (is_GET_mthd=1) align with typical web request behavior (E01.http_trans_depth, E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The RSTR connection state indicates normal termination of a web request (E03.ZEEK-CONN-STATE-RSTR#p1), consistent with benign web traffic rather than an attack.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-RSTR#p1",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The RSTR state is more common in flood class (0.0948) but the low packet count (8) and single transaction depth (1) rule out flood behavior (E01.class_profile_conn_state, E01.http_trans_depth)."
+  ],
+  "uncertainty": "The RSTR state is a potential indicator of flood in class profiles, but the low packet volume and single transaction depth confirm benign web behavior; confidence is high (95%+).",
+  "limitations": [
+   "No evidence of high packet rates or multiple transactions to support flood classification."
+  ],
+  "recommended_response": "No action required; this is a normal web request flow.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 23255,
+  "completion_tokens": 4390,
+  "seconds": 72.82,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

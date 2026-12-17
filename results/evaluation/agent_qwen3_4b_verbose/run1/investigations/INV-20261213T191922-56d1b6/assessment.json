@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T191922-56d1b6",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow shows a single FTP connection (E01.record) with connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and low traffic volume (src_bytes=23, dst_bytes=76) that the detector predicts as bruteforce (E02.prediction).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis indicates features like service_ftp (E03.shap_service_ftp) and dst_port=21 (E03.shap_dst_port) support the bruteforce classification (E03.explanation).",
+    "evidence_ids": [
+     "E03.shap_service_ftp",
+     "E03.shap_dst_port",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1110 (brute force) where adversaries guess passwords for FTP accounts (E04.ATTACK-T1110#p1), though the single connection state SF (E05.ZEEK-CONN-STATE-SF#p1) suggests no immediate failure.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.explanation",
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low traffic volume (E01.src_bytes, E01.dst_bytes) may indicate a single successful login attempt rather than repeated brute force attempts."
+  ],
+  "uncertainty": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) suggests a normal connection, but the detector's high confidence (E02.prediction) and SHAP features (E03.explanation) indicate potential password guessing. The absence of REJ state (E05.ZEEK-CONN-STATE-REJ#p1) reduces certainty to 70%.",
+  "limitations": [
+   "The flow lacks indicators of repeated failed attempts (e.g., REJ state), which are typical for brute force attacks."
+  ],
+  "recommended_response": "Monitor for additional FTP connections with failed authentication attempts (REJ state) to confirm brute force activity.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 29757,
+  "completion_tokens": 5385,
+  "seconds": 144.33,
+  "tool_seconds": 0.609
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

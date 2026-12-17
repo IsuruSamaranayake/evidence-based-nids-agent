@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T001555-a1bfeb",
+ "case_id": "C179814",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C179814 exhibits high traffic volume with src_pkts=2494 and src_bytes=1294490, both exceeding benign medians by significant margins (98.9th percentile and 99.4th percentile respectively).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state RSTO occurs in 0.0404 of benign flows but 0.1493 of flood flows, indicating a higher likelihood of flood activity.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high traffic volume and RSTO state align with MITRE ATT&CK T1498.001 (Direct Network Flood) and T1499.001 (OS Exhaustion Flood) mechanisms, where adversaries overwhelm systems through high-volume traffic causing resets.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Service '-' is more typical of probe flows (0.9862 share) but the traffic volume and RSTO state are inconsistent with probe behavior."
+  ],
+  "uncertainty": "No conflicting evidence; traffic volume and connection state are consistent with flood mechanisms per MITRE ATT&CK definitions. Confidence: high (95%+).",
+  "limitations": [
+   "Service '-' could indicate probe, but SHAP analysis confirms flood features dominate the prediction."
+  ],
+  "recommended_response": "Block traffic to port 443 and monitor for further flood activity.",
+  "case_id": "C179814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 18994,
+  "completion_tokens": 3131,
+  "seconds": 56.53,
+  "tool_seconds": 0.409
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

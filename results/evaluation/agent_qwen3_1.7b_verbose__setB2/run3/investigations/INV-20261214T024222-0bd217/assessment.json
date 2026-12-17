@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261214T024222-0bd217",
+ "case_id": "C132118",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a benign connection state (SF) and a common destination port (443), consistent with normal HTTPS traffic.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a benign percentile range for src_bytes, dst_bytes, and duration, supporting a benign classification.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation supports the benign prediction, indicating the traffic is consistent with normal benign behavior.",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The model scores for probe and flood are relatively high, but the traffic does not show signs of these attack types.",
+    "evidence_ids": [
+     "E02.score_probe",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with benign HTTPS traffic, as evidenced by the benign classification and normal percentile ranges.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The high model scores for probe and flood may indicate potential attack behavior, but the traffic does not show clear signs of these attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_probe",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTPS connection.",
+   "The traffic could be a benign but unusual connection with a high model score for probe/flood."
+  ],
+  "uncertainty": "The model scores for probe and flood are relatively high, but the traffic does not show clear signs of these attacks. The evidence is insufficient to definitively classify the traffic as an attack. The final assessment is insufficient_evidence with human review.",
+  "limitations": [
+   "The model scores for probe and flood are not conclusive.",
+   "The traffic does not show clear signs of these attacks."
+  ],
+  "recommended_response": "Further analysis is recommended to determine if the traffic is a legitimate HTTPS connection or if it may be a potential attack.",
+  "case_id": "C132118"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28499,
+  "completion_tokens": 1487,
+  "seconds": 33.19,
+  "tool_seconds": 0.65
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

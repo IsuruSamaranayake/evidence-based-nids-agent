@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T152557-1e192d",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which is stateless and commonly used for low-volume, sporadic traffic like VoIP or UDP-based probes, aligning with E01.benign_share_proto and E01.class_profile_proto.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (half-open) and destination port 3478 (commonly associated with STUN/TURN or UDP-based services) suggest benign or probe-like activity, supported by E01.benign_share_conn_state and E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The single-packet exchange (src_pkts=1, dst_pkts=1) and low payload (src_bytes=40, dst_bytes=32) are consistent with benign or sporadic activity, within benign 5-95% ranges per E01.src_pkts, E01.dst_pkts, and E01.src_bytes.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The lack of repeated packets or sustained traffic rules out typical flood or brute-force patterns, despite port 3478 being a common target for probes, per E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The activity resembles a single UDP probe (e.g., port scanning) rather than a flood or brute-force attack, supported by CAPEC-308 (UDP Scan) and ATTACK-T1498.001 (Direct Network Flood) requiring multiple packets.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "While UDP flooding could theoretically occur with a single packet if the target is misconfigured (e.g., UDP amplification), the absence of ICMP responses or repeated traffic makes this unlikely, per CAPEC-308 and CAPEC-486.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.history_flags",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign UDP service (e.g., VoIP, gaming, or STUN/TURN) or a one-off probe for port availability.",
+   "A misconfigured system could theoretically allow a single UDP packet to trigger a flood, but this is speculative without further context."
+  ],
+  "uncertainty": "Conflicting evidence exists: the single-packet nature aligns with benign or probe activity (E01.src_pkts, E01.class_profile_proto), but port 3478 is commonly targeted in probes/floods (E01.class_profile_dst_port). Missing evidence includes ICMP responses (required for UDP scans) and sustained traffic (required for floods). The assessment is **moderately uncertain** due to the lack of definitive attack indicators but insufficient to classify definitively.",
+  "limitations": [
+   "UNAVAILABLE: No ICMP responses or repeated packets to confirm probe/flood intent.",
+   "UNAVAILABLE: No HTTP activity to rule out web-related traffic."
+  ],
+  "recommended_response": "Monitor for repeated or sustained UDP traffic on port 3478. If no further activity occurs, classify as benign; otherwise, investigate further for potential misconfiguration or probe activity.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9941,
+  "completion_tokens": 1332,
+  "seconds": 30.3,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

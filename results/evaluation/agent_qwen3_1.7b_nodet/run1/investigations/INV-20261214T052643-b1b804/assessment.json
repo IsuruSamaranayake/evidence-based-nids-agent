@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T052643-b1b804",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high share of benign reference flows for the 'web' class, with the 'ssl' service and 'tcp' protocol showing significant deviations from normal behavior.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which is typically associated with normal service discovery and is not indicative of an attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the characteristics of a web service discovery attack, as indicated by the high share of 'web' class flows and the 'ssl' service usage.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The 'SF' connection state and the high share of 'web' class flows suggest that the traffic is being used to discover services on a remote target, which is a common tactic in web service discovery attacks.",
+    "evidence_ids": [
+     "E02.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be legitimate if it is part of a normal web service discovery process, but the high share of 'web' class flows and the 'ssl' service usage are suspicious.",
+   "The 'SF' connection state is typically associated with normal service discovery, but the high share of 'web' class flows and the 'ssl' service usage suggest that the traffic is being used to discover services on a remote target, which is a common tactic in web service discovery attacks."
+  ],
+  "uncertainty": "The traffic appears to be part of a web service discovery attack, but the evidence is limited and the classification is not definitive. The 'SF' connection state is typically associated with normal service discovery, but the high share of 'web' class flows and the 'ssl' service usage are suspicious. The evidence is insufficient to confirm whether the traffic is an attack or a normal process.",
+  "limitations": [
+   "The evidence is limited and does not provide enough information to confirm whether the traffic is an attack or a normal process.",
+   "The 'SF' connection state is typically associated with normal service discovery, but the high share of 'web' class flows and the 'ssl' service usage are suspicious."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further exploitation or unauthorized access. Consider implementing additional security measures to prevent unauthorized service discovery and protect against potential vulnerabilities.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13576,
+  "completion_tokens": 853,
+  "seconds": 25.26,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

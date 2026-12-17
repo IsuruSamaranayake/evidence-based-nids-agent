@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261216T000622-b44d93",
+ "case_id": "C020581",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state SF (E01.conn_state) is observed in 71.75% of benign flows but 88.29% of bruteforce flows, indicating a higher likelihood of attack activity.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The source packet rate (22270 packets per second) is 97.4th percentile above benign, with a contribution of 0.0281 to the bruteforce prediction (E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed high source packet rate aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries iteratively guess passwords, as supported by E04.ATTACK-T1110#p1 and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is normal for benign traffic (E05.ZEEK-CONN-STATE-SF#p1), but the high packet rate indicates an attack mechanism that does not require a specific connection state."
+  ],
+  "uncertainty": "The connection state SF is common in benign flows, but the high source packet rate is a strong indicator of bruteforce. The evidence is consistent with the attack mechanism, so uncertainty is low (90% confidence).",
+  "limitations": [
+   "The service is '-' which is less common in bruteforce flows (22.32% share), but the high packet rate outweighs this."
+  ],
+  "recommended_response": "Block the source IP and monitor for further password guessing attempts.",
+  "case_id": "C020581"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27523,
+  "completion_tokens": 5431,
+  "seconds": 88.75,
+  "tool_seconds": 0.41
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

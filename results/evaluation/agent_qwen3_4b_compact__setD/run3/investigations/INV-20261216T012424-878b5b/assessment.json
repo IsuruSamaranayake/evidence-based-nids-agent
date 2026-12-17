@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T012424-878b5b",
+ "case_id": "C187338",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt by the server, observed in a flow with destination port 80 (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with high confidence (0.9263) based on features including destination port 80 (E03.shap_dst_port) and low bytes per source packet (E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) as it shows a rejected connection attempt targeting port 80, which could exhaust OS resources during a DoS attack (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (2 packets each way) and zero payload bytes (E01.src_bytes) suggest this may be a probe or a rejected connection rather than a sustained flood attack."
+  ],
+  "uncertainty": "The connection state REJ has a negative contribution to flood prediction (E03.shap_conn_state_REJ), indicating potential misclassification; however, the high detector score and MITRE T1499 alignment support flood as the most likely class.",
+  "limitations": [
+   "The flow duration is extremely short (0.00254 seconds), which may not represent a sustained flood attack."
+  ],
+  "recommended_response": "Block port 80 traffic from this source IP to prevent potential OS exhaustion attacks.",
+  "case_id": "C187338"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19892,
+  "completion_tokens": 4144,
+  "seconds": 68.94,
+  "tool_seconds": 0.406
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

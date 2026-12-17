@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T193400-8c3332",
+ "case_id": "C077930",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9496, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator, with a packet ratio of 0.5, which is consistent with probe attacks that often involve a high number of packets from the originator.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the detector's top class prediction and the Zeek connection state being REJ. This aligns with the characteristics of probe attacks, which often involve a high number of packets from the originator and a rejected connection attempt.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator, which is a common characteristic of probe attacks. The high packet ratio and the rejected connection state further support the classification of this traffic as a probe attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E01.pkt_ratio_dst_src",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it shows characteristics of a probe attack but lacks the typical indicators of a real probe attack, such as a high number of packets from the responder or a specific service being used.",
+   "The traffic could be a legitimate network discovery attempt, as it involves a high number of packets from the originator and a rejected connection attempt, which is a common part of network discovery processes."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a probe attack, but there is some uncertainty due to the lack of additional evidence, such as a high number of packets from the responder or a specific service being used. The traffic also lacks the typical indicators of a real probe attack, such as a high number of packets from the responder or a specific service being used, which could make it a false positive.",
+  "limitations": [
+   "The traffic lacks the typical indicators of a real probe attack, such as a high number of packets from the responder or a specific service being used.",
+   "The traffic shows a high number of packets from the originator, which is a common characteristic of probe attacks, but there is no evidence to confirm that this is a real probe attack."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class prediction and the lack of additional evidence to confirm the traffic as a real probe attack. The traffic shows a high probability of being a probe attack, but there is some uncertainty due to the lack of additional evidence, such as a high number of packets from the responder or a specific service being used. The traffic also lacks the typical indicators of a real probe attack, such as a high number of packets from the responder or a specific service being used, which could make it a false positive. Therefore, further investigation is needed to confirm the nature of the traffic and to determine whether it is a real probe attack or a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C077930"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25539,
+  "completion_tokens": 1179,
+  "seconds": 33.35,
+  "tool_seconds": 1.189
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

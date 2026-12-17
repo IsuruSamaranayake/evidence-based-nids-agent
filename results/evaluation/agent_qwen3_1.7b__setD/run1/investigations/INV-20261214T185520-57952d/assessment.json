@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T185520-57952d",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web (score 0.9996) with a strong support from multiple features like http_status_error (1), is_GET_mthd (1), and files_total_bytes (459).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (established and terminated), which is typical for benign traffic, but the traffic shows a high frequency of HTTP GET requests and error responses, indicating potential exploitation of a web application.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are common in web exploitation attacks, and the traffic is classified as web with a high confidence score.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is indicative of a web exploitation attack, specifically a service exhaustion flood, where an attacker sends a large number of HTTP requests to overwhelm a web application.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E07.ATTACK-T1499#p7",
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are common in web exploitation attacks, and the traffic is classified as web with a high confidence score.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E07.ATTACK-T1499#p7",
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign if the context is not known, but the high frequency of HTTP GET requests and error responses, along with the classification as web with a high confidence score, strongly suggests an attack."
+  ],
+  "uncertainty": "The traffic is classified as web with a high confidence score, but the exact nature of the attack is not fully determined due to the presence of multiple features supporting the web classification. The traffic could be benign if the context is not known, but the high frequency of HTTP GET requests and error responses, along with the classification as web with a high confidence score, strongly suggests an attack. The evidence is sufficient to determine the attack type, but the exact method is not fully known due to the complexity of the traffic patterns observed.",
+  "limitations": [
+   "The traffic is classified as web with a high confidence score, but the exact nature of the attack is not fully determined due to the presence of multiple features supporting the web classification.",
+   "The traffic could be benign if the context is not known, but the high frequency of HTTP GET requests and error responses, along with the classification as web with a high confidence score, strongly suggests an attack."
+  ],
+  "recommended_response": "Implement a network-based intrusion detection system (NIDS) to monitor and analyze the traffic for signs of web exploitation attacks. Conduct a detailed analysis of the traffic patterns and potential attack vectors to confirm the nature of the attack.",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 21395,
+  "completion_tokens": 1110,
+  "seconds": 31.69,
+  "tool_seconds": 0.95
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

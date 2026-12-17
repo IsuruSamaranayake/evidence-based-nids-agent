@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T224655-cdeeb9",
+ "case_id": "C019984",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C019984 is classified as web with 99.96% confidence based on E02.score_web and E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_http_trans_depth, E03.shap_files_total_bytes, E03.shap_is_file_transfered, E03.shap_service_http, E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt, E01.0",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   },
+   {
+    "statement": "HTTP service on port 80 with connection state SF (normal termination) is consistent with web traffic patterns per E01.service, E01.conn_state, E05.ZEEK-CONN-STATE-SF#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow represents normal web traffic with a possible HTTP error (404) but no attack indicators, supported by E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3, E04.CAPEC-469#p1",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a normal web request with a 404 error (http_status_error=1) but no malicious intent"
+  ],
+  "uncertainty": "The http_status_error=1 suggests a failed request but remains consistent with web traffic patterns; no conflicting evidence exists for attack indicators. Confidence: high (99.96% model confidence).",
+  "limitations": [
+   "The SHAP analysis does not indicate the root cause of the HTTP error"
+  ],
+  "recommended_response": "Monitor for additional web traffic patterns; no immediate action required",
+  "case_id": "C019984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18540,
+  "completion_tokens": 2908,
+  "seconds": 64.33,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

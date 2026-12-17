@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T124013-bfd1cc",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' occurs in 71.75% of benign flows (E01.benign_share_conn_state) but aligns with a single, rapid TCP connection attempt typical of flood attacks (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 8080 occurs in 6.85% of flood flows (E01.class_profile_dst_port) and is commonly targeted in web service exhaustion attacks (E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1499.002#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 24,020 packets per second exceeds the benign 95th percentile (E01.src_pkt_rate) and is characteristic of a DoS flood attack (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E04.ATTACK-T1498.001#p1"
+    ]
+   },
+   {
+    "statement": "The Zeek history string 'ShADTadtTFf' indicates a full TCP handshake and close, consistent with a single, transient connection attempt in a flood sequence (E01.history_flags).",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic exhibits characteristics of a **Service Exhaustion Flood** (T1499.002), where adversaries overwhelm a target\u2019s network service (e.g., port 8080) with high-frequency, short-lived connections to exhaust available resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The benign-like packet and byte counts (E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes) contrast sharply with the extreme packet rate, suggesting this is part of a broader flood campaign rather than a single anomalous event.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could theoretically be explained by a legitimate high-throughput service (e.g., a specialized API), but port 8080 and the lack of HTTP methods (E01.is_GET_mthd, E01.http_trans_depth) make this unlikely.",
+   "A brief, high-rate connection could also be part of a **Password Guessing** (T1110.001) attempt if credentials were guessed and rejected, but the absence of authentication failures (E01.http_status_error) and the benign-like packet counts reduce this likelihood."
+  ],
+  "uncertainty": "The assessment relies heavily on the packet rate, which is strong but not definitive alone. The lack of HTTP activity or authentication attempts limits correlation to other attack classes. Further investigation (e.g., flow chaining or temporal analysis) would improve confidence in this classification.",
+  "limitations": [
+   "No additional context on the target\u2019s service type or expected traffic patterns.",
+   "The short duration and benign-like packet counts may obscure broader flood patterns if this is part of a multi-phase attack."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on port 8080 to mitigate potential DoS impact. Monitor for additional high-rate connections from the same source or correlated flows. Consider correlating with other security systems to confirm flood activity.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10917,
+  "completion_tokens": 1706,
+  "seconds": 34.41,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

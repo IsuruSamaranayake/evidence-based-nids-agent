@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T160451-7f9114",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ, indicating a probe attempt, as supported by evidence E01 and E03.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The flow exhibits characteristics consistent with probing, including low src_pkt_rate and high dst_pkt_rate, as noted in evidence E01 and E06.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E06.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The probe behavior is further supported by the model prediction with a high score (0.9971) from evidence E02 and E03.",
+    "evidence_ids": [
+     "E02.score_probe",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the model prediction and the connection state REJ, which aligns with MITRE ATT&CK T1046 (network service discovery).",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_probe",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The probe behavior is further supported by the historical flags (hist_orig_S, hist_resp_r) and the low src_pkt_rate, which are typical of probing activities.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.history_flags",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a false positive, but the model prediction and evidence strongly suggest it is a probe."
+  ],
+  "uncertainty": "The evidence is strong, but the model's confidence is high (99.71%), and the probe behavior is well-documented in the MITRE ATT&CK framework. However, the absence of additional evidence (e.g., file transfers, persistent connections) makes the decision slightly uncertain.",
+  "limitations": [
+   "The evidence does not confirm the exact nature of the probe (e.g., whether it is a port scan or a service discovery attempt).",
+   "The model's prediction is based on the given evidence, but there is no direct evidence of the probe's intent or target."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation or persistence. Further analysis may be needed to confirm the probe's intent.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 22941,
+  "completion_tokens": 1009,
+  "seconds": 28.41,
+  "tool_seconds": 0.803
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

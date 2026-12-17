@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T205344-f04e64",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C214350 uses FTP service on port 21 with connection state SF, which aligns with MITRE ATT&CK T1110.001 password guessing patterns (E04.ATTACK-T1110.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with 100% confidence (score 1.0) based on FTP service and connection state SF (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits classic bruteforce behavior as FTP is a common target for password guessing attacks (MITRE T1110), supported by SHAP contributions from service_ftp and dst_port=21 (E03.shap_service_ftp, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_service_ftp",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist; benign flows show 0% FTP usage (E01.benign_share_service) and connection state SF is typical for normal FTP sessions (E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "No conflicting evidence; all features align with bruteforce patterns (E01.class_profile_service, E03.shap_contributions). Confidence is high (100% model score).",
+  "limitations": [
+   "The flow's byte counts and packet ratios fall within benign ranges (E01.duration, E01.src_pkts), but these are overridden by the attack-specific features (E01.class_profile_service)."
+  ],
+  "recommended_response": "Block FTP access on port 21 to prevent password guessing attempts.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20251,
+  "completion_tokens": 3446,
+  "seconds": 71.71,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

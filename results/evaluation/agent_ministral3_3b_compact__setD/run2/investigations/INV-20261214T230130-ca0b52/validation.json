@@ -1,0 +1,185 @@
+{
+ "investigation_id": "INV-20261214T230130-ca0b52",
+ "case_id": "C164899",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 16,
+   "resolved": 16,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 5,
+   "unsupported_claim_rate": 1.0
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol on port 80 (HTTP) with a connection state of S0, indicating a UDP flood attempt where no reply is expected or received (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+   "evidence_ids": [
+    "E01.record",
+    "E05.ZEEK-CONN-STATE-S0#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet volume (110 packets in 124.8 seconds) and low mean IP bytes per packet (28.0) are statistically significant outliers for benign traffic, with the latter falling below the 5th percentile (E01.src_pkts, E01.bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "124.8"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `src_pkts`, `duration`, and `bytes_per_src_pkt` as dominant features supporting the flood classification, with contributions summing to 0.9988 (E03.shap_src_pkts, E03.shap_duration, E03.shap_bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E03.shap_src_pkts",
+    "E03.shap_duration",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.9988"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with **Direct Network Flood (MITRE ATT&CK T1498.001)** and **UDP Flood (CAPEC-486)**, where adversaries overwhelm targets with high-volume UDP packets to cause a denial-of-service (DoS) attack.",
+   "evidence_ids": [
+    "E04.ATTACK-T1498.001#p1",
+    "E04.CAPEC-486#p1",
+    "E01.src_pkts",
+    "E01.bytes_per_src_pkt",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "src_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of responder packets (`dst_pkts=0`) and the stateless nature of UDP traffic (no connection state transition to S1 or REJ) further supports a flood mechanism, as legitimate HTTP interactions typically include replies.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-S0#p1",
+    "E05.ZEEK-CONN-STATE-S1#p1",
+    "E01.dst_pkts",
+    "E01.pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

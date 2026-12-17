@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T212538-6efaf5",
+ "case_id": "C020581",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration (0.000482 seconds) and packet rate (22270.0 packets/sec) are far above the benign 95th percentile (0.1212 packets/sec), indicating rapid, non-benign activity.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established) and high packet ratio (0.7059) align with typical brute-force probing patterns, where connections are frequently initiated and terminated.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.pkt_ratio_dst_src",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s Random Forest model (score 0.6287) strongly predicts 'bruteforce' due to contributions from features like src_pkt_rate (0.0281) and conn_state_SF (0.0193).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles credential guessing (MITRE ATT&CK T1110.001) or brute-force attacks (MITRE ATT&CK T1110), where adversaries repeatedly attempt authentication attempts with minimal payloads.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "While the absence of HTTP errors or file transfers could suggest benign activity, the extreme packet rate and connection state strongly suggest repeated, automated attempts\u2014classic brute-force behavior.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could theoretically be a benign high-throughput service (e.g., a load balancer or API with rapid polling), but the **benign reference share** for port 8080 (0.0312) and packet rate (0.5506 for TCP) does not support this.",
+   "The **Zeek history flags** (e.g., `hist_resp_d`, `hist_resp_h`) indicate a mix of originator and responder activity, which is common in brute-force probing but not definitive for benignness."
+  ],
+  "uncertainty": "The lack of explicit authentication failures (e.g., HTTP 401/403) introduces minor uncertainty, but the **extreme packet rate, connection state, and model prediction** overwhelmingly favor an attack. The evidence is **highly certain** (confidence: 95%) that this is a brute-force attempt.",
+  "limitations": [
+   "No captured HTTP responses or authentication failures to confirm failed login attempts.",
+   "The model\u2019s SHAP explanation does not reveal the *real-world* cause but only the model\u2019s feature contributions."
+  ],
+  "recommended_response": "Implement rate-limiting on port 8080, monitor for repeated failed authentication attempts, and investigate if this is part of a larger credential-guessing campaign.",
+  "case_id": "C020581"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20468,
+  "completion_tokens": 1833,
+  "seconds": 42.29,
+  "tool_seconds": 0.535
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T223320-85b533",
+ "case_id": "C123721",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `conn_state=\"OTH\"` indicates midstream traffic with no SYN packet, aligning with potential flood or probing activity but not typical for benign flows.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The unusually long duration (142.6 seconds) and high packet volume (44 src pkts, 50 dst pkts) are within benign 5-95% ranges but exceed benign medians, supporting a flood-like pattern.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s prediction of `flood` with a score of 0.7263 is driven by features like packet rate (0.3085) and connection state (`OTH`), though SHAP contributions indicate partial model confidence.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with **MITRE ATT&CK T1498.001 (Direct Network Flood)** or **T1499.002 (Service Exhaustion Flood)**, where sustained high-volume traffic exhausts system resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The `conn_state=\"OTH\"` and absence of HTTP activity suggest the flood may target non-HTTP services (e.g., DNS, network protocols), rather than web-based traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E05.ZEEK-CONN-STATE-OTH#p1",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `conn_state=\"OTH\"` could also indicate **probing** (e.g., SYN floods or port scanning), though MITRE ATT&CK T1071 (Passive Reconnaissance) does not explicitly map to this traffic pattern.",
+   "The weak SHAP contributions for `src_pkt_rate` (0.042) suggest the model may not fully capture the attack\u2019s unique characteristics, leaving some uncertainty."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector strongly predicts `flood` (score 0.7263), the benign 5-95% ranges for packet volume and the rare `conn_state=\"OTH\"` could also allow for benign or probing activity. The absence of HTTP activity and the lack of clear target/response further reduce confidence in a direct attack. **Next steps**: Investigate if the connection was targeted at a specific service (e.g., DNS, web proxy) or if it was part of a broader flood campaign. Retest with a probe-specific detector if available.",
+  "limitations": [
+   "No HTTP activity detected (E01.http_trans_depth=0), limiting web-specific flood mechanisms."
+  ],
+  "recommended_response": "Monitor for repeated or escalated flooding activity. If this is part of a larger campaign, consider blocking the source IP or adjusting rate limits for the target service (e.g., 443).",
+  "case_id": "C123721"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15441,
+  "completion_tokens": 1495,
+  "seconds": 35.44,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

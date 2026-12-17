@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T195737-d9d4e8",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts probe with a score of 0.8936 (E02.score_probe).",
+    "evidence_ids": [
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "REJ connection state occurs in 0.0004% of benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Source packet rate of 1802 packets per second exceeds benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed REJ state and high packet rate align with port scanning (CAPEC-300, ATT&CK T1046).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; REJ state and high packet rate are consistent with probe behavior (CAPEC-300, ATT&CK T1046). Confidence: high (95%+).",
+  "limitations": [
+   "dst_port=1 is non-standard but matches testbed scanning patterns (E01.class_profile_dst_port)"
+  ],
+  "recommended_response": "Block port 1 scans and monitor for further probe activity",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13464,
+  "completion_tokens": 2760,
+  "seconds": 57.7,
+  "tool_seconds": 0.409
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

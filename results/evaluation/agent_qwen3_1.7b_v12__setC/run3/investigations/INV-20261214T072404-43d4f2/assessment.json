@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T072404-43d4f2",
+ "case_id": "C159470",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b_v12",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high anomaly score from the prediction model (0.6486) and is classified as flood by the detector, with strong SHAP attribution to features like duration, bytes_per_dst_pkt, and dst_port.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is RSTR, which is indicative of a potential denial-of-service (DoS) attack, as it suggests a responder sent a RST to an originator, a common behavior in service exhaustion attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows significant deviations from benign traffic patterns, including above 95th percentile packet sizes and durations, and is associated with a flood class in the training data.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a service exhaustion flood attack, as evidenced by the high prediction score, SHAP attribution to duration and packet ratios, and the RSTR connection state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1",
+     "E06.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The attack is likely targeting network services, as the traffic is associated with the web class in the training data and the SHAP attribution highlights the role of the destination port and packet ratios in the attack.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p1",
+     "E06.ATTACK-T1499.001#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high prediction score and SHAP attribution strongly support a flood attack."
+  ],
+  "uncertainty": "The evidence is strong, but the exact nature of the attack is inferred from the SHAP attribution and the RSTR connection state. The traffic is clearly anomalous and not consistent with benign traffic patterns, but the exact attack mechanism is not fully determined due to the lack of additional evidence on the specific attack vector or payload.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and classification scores, and there is no direct evidence of the attack's payload or specific service targeted."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential service exhaustion attacks. Monitor for unusual connection states and packet ratios, and consider deploying rate-limiting or traffic filtering mechanisms to prevent excessive traffic on critical services.",
+  "case_id": "C159470"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 6,
+  "prompt_tokens": 34750,
+  "completion_tokens": 2970,
+  "seconds": 48.3,
+  "tool_seconds": 0.686
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

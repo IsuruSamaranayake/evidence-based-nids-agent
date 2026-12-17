@@ -1,0 +1,41 @@
+{
+ "investigation_id": "INV-20261213T210253-0f3946",
+ "case_id": "C198818",
+ "validator": "v2",
+ "n_claims": 3,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the connection was established but the originator aborted with a RST packet, which aligns with flood attack patterns where connections are reset to exhaust resources (E04.ATTACK-T1499.001#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector's flood prediction (E02.score_flood) with a high confidence score (0.9824) is supported by SHAP contributions from features like duration (E03.shap_duration), src_pkts (E03.shap_src_pkts), and conn_state_SF (E03.shap_conn_state_SF), indicating the model identifies this flow as a flood (",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "This flow exhibits characteristics of a service exhaustion flood (E04.ATTACK-T1499.002#p1) where the attacker targets HTTPS (port 443) to exhaust system resources, as the RSTO state suggests connection resets are being used to overwhelm the target.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

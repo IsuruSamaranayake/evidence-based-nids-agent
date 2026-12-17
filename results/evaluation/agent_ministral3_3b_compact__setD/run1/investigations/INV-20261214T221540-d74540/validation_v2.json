@@ -1,0 +1,66 @@
+{
+ "investigation_id": "INV-20261214T221540-d74540",
+ "case_id": "C124842",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SF' (established and terminated normally) aligns with benign traffic patterns, as documented in Zeek Conn::Info (E04.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet counts (2 packets each way) and payload byte volumes (80 src_bytes, 64 dst_bytes) are within the benign 5-95% percentile ranges (E01.src_pkts, E01.dst_bytes, E01.src_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The UDP protocol usage (proto=",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The destination port 3478, while commonly used for STUN/TURN services, does not exhibit suspicious volume or interaction patterns in this single flow (E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic behaviour is consistent with normal UDP-based peer-to-peer or VoIP communication, supported by the benign SHAP contributions (E03.shap_duration, E03.shap_src_pkt_rate, E03.shap_hist_resp_d).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of high-volume traffic (e.g., >100 packets or >1000 bytes) and absence of connection rejection (conn_state REJ) rules out DoS flooding (E04.ZEEK-CONN-STATE-REJ#p1, E05.ATTACK-T1498.001#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261214T090544-d5e1a4",
+ "case_id": "C084354",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow uses UDP port 3478 with connection state SF (normal establishment and termination) as documented in E02.ZEEK-CONN-STATE-SF#p1 and E01.record",
+    "evidence_ids": [
+     "E01.record",
+     "E02.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "All numeric features (e.g., 2 packets, 136 bytes) fall within benign percentiles as per E01.duration, E01.src_pkts, E01.src_ip_bytes",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF is a legitimate benign state (not an attack state) as confirmed by Zeek documentation E02.ZEEK-CONN-STATE-SF#p1, resolving class profile conflicts with bruteforce (88.29%) and probe (98.62%) shares",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port 3478 is used for SIP in 5G O-RAN testbeds (legitimate service)"
+  ],
+  "uncertainty": "Class profiles show high shares for bruteforce (88.29%) and probe (98.62%) but Zeek documentation confirms SF is benign; this conflict is resolved by Zeek's definition. Confidence: high (95%) based on connection state and traffic metrics matching benign patterns.",
+  "limitations": [
+   "Class profiles may have misclassifications in training data"
+  ],
+  "recommended_response": "Monitor for additional traffic patterns in O-RAN environments",
+  "case_id": "C084354"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 16285,
+  "completion_tokens": 3496,
+  "seconds": 59.45,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

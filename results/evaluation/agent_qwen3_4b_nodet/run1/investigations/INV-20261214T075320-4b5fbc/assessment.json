@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261214T075320-4b5fbc",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E02.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection by sending a RST packet, which is common in probe attacks where the attacker checks port openness without data exchange.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The service field is '-', which occurs in 98.62% of probe flows (E01.class_profile_service) and is highly indicative of a probe attack as it signifies no service identification.",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The bytes per source packet (43.0) is below the 5th percentile of benign flows (46.87) (E01.bytes_per_src_pkt), suggesting minimal data exchange typical of probe traffic.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a probe attack (E01.class_profile_service, E01.class_profile_conn_state) as the high prevalence of service '-' in probe flows (98.62%) and RSTO state (0.8% in probe) align with port-scanning behavior.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet counts (16 source packets) and zero payload bytes (E01.src_bytes, E01.dst_bytes) could indicate a benign connection termination, but the combination of RSTO state and service '-' strongly points to probe activity."
+  ],
+  "uncertainty": "The flow's zero payload bytes and low packet counts are consistent with probe attacks, but the absence of HTTP traffic (E01.http_trans_depth) rules out web-based attacks. The decision is highly certain based on the class profile evidence (E01.class_profile_service) and connection state (E02.ZEEK-CONN-STATE-RSTO#p1).",
+  "limitations": [
+   "The evidence does not capture the full context of the probe's target port, but the service '-' field and RSTO state are sufficient for classification."
+  ],
+  "recommended_response": "Block port 443 from probe traffic using firewall rules to prevent port scanning.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 22250,
+  "completion_tokens": 4626,
+  "seconds": 75.37,
+  "tool_seconds": 0.011
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

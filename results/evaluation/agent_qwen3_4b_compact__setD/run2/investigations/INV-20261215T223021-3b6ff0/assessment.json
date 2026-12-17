@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261215T223021-3b6ff0",
+ "case_id": "C105683",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow (C105683) shows UDP protocol with connection state S0 (no reply), high packet rate (2000/s), and random port 57676 as evidenced by E01.record, E01.src_pkt_rate, E01.class_profile_proto, E01.class_profile_conn_state, E01.class_profile_dst_port, E02.prediction, E03.shap_src_pkt_rate, E03.shap",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts *probe* with 99.74% confidence based on SHAP analysis of UDP scanning features (e.g., high packet rate, duration 0) as evidenced by E02.prediction, E03.shap_src_pkt_rate, E03.shap_duration, E03.shap_dst_port",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches MITRE CAPEC-308 (UDP scanning) where attackers send UDP datagrams to check port status without replies, as evidenced by E04.CAPEC-308#p1, E04.CAPEC-308#p2, E05.ZEEK-CONN-STATE-S0#p1",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E04.CAPEC-308#p2",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show such high packet rates in UDP (benign percentile 96.5 for src_pkt_rate) as evidenced by E01.src_pkt_rate"
+  ],
+  "uncertainty": "No conflicting evidence exists; the observed behavior aligns with UDP probe mechanics as described in MITRE CAPEC-308. Confidence is high (99.74% detector score).",
+  "limitations": [
+   "No evidence of actual port responses (e.g., ICMP Type 3) in this flow"
+  ],
+  "recommended_response": "Block UDP traffic to port 57676 and monitor for further scanning attempts",
+  "case_id": "C105683"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19349,
+  "completion_tokens": 3641,
+  "seconds": 76.24,
+  "tool_seconds": 0.41
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

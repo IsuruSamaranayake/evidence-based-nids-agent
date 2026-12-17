@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T071555-02f97a",
+ "case_id": "C116119",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the bruteforce class (0.975) with a Random Forest model confidence, indicating a potential brute force attack.",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, which is associated with normal establishment and termination, but the traffic shows a high probability of being a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio (1.417) and a long duration (17.12 s), which are typical characteristics of brute force attacks.",
+    "evidence_ids": [
+     "E03.shap_pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the high model confidence score and the presence of typical brute force attack characteristics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a brute force attack, as evidenced by the model's prediction and the presence of typical brute force attack features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, but the high model confidence and the presence of typical brute force attack features make it unlikely.",
+   "The traffic could be a phishing attempt, but the high model confidence and the presence of typical brute force attack features make it unlikely."
+  ],
+  "uncertainty": "The traffic is highly likely to be a brute force attack, as indicated by the high model confidence score and the presence of typical brute force attack features. However, there is no definitive evidence to confirm the attack's origin or target, and the traffic could be a legitimate normal use case. The evidence is sufficient to make a strong case for an attack, but further analysis is needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the model's prediction, but there is no definitive evidence to confirm the attack's origin or target.",
+   "The traffic could be a legitimate normal use case, but the high model confidence and the presence of typical brute force attack features make it unlikely."
+  ],
+  "recommended_response": "Implement additional security measures to prevent brute force attacks, such as rate limiting, account lockouts, and multi-factor authentication. Monitor network traffic for unusual patterns and consider deploying a honeypot to detect and analyze potential brute force attacks.",
+  "case_id": "C116119"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24765,
+  "completion_tokens": 981,
+  "seconds": 31.4,
+  "tool_seconds": 0.676
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

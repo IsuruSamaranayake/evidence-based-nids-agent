@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T221344-614dd7",
+ "case_id": "C162181",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-S0#p1) indicates a rejected connection attempt, consistent with probe behavior as seen in MITRE CAPEC-300 port scanning (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1453 packets per second) and short duration (0.000376s) align with UDP scan patterns described in MITRE CAPEC-308 (E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a port scan attack (E04.CAPEC-300#p1, E04.CAPEC-308#p2), as the connection state REJ and high packet rate match MITRE CAPEC-300's definition of port scanning (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ state (0.0004 share) and have much lower packet rates (median 11.45 packets/s), making this highly unlikely to be benign (E01.class_profile_conn_state, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "No conflicting evidence exists; the probe class prediction (0.9974) is significantly higher than benign (0.0001) with clear alignment to port scanning behavior (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+  "limitations": [
+   "The detector's explanation (E03.explanation) focuses on model behavior rather than real-world causes, but the observed features match known probe patterns."
+  ],
+  "recommended_response": "Block port 27853 and monitor for further scan activity to prevent potential exploitation.",
+  "case_id": "C162181"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13875,
+  "completion_tokens": 2876,
+  "seconds": 61.58,
+  "tool_seconds": 0.415
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

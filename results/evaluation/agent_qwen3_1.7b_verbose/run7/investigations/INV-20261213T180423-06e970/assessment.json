@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261213T180423-06e970",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high packet ratio (1.462) and large byte counts (3891) consistent with brute force attacks, which are common in password guessing scenarios.",
+    "evidence_ids": [
+     "E03.shap_pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (Stateful) is typical for brute force attacks, as it indicates a persistent connection that is actively being used to attempt login credentials.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The observed service 'ssl' (Secure Sockets Layer) is common in brute force attacks targeting web applications, and the traffic shows a high percentage of benign reference flows, but the model's prediction is clear and consistent with the observed behavior.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic and detector/explanation evidence strongly support a brute force attack, as the high packet ratios, large byte counts, and stateful connection state are all consistent with password guessing attacks.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high percentage of benign reference flows, but the model's prediction is clear and consistent with the observed behavior, indicating that the traffic is not a false positive.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a brute force attack.",
+   "The traffic could be a legitimate use case, but the evidence strongly supports a brute force attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute force attack, but there is no direct evidence of the specific target or method used. The traffic shows characteristics of a brute force attack, but the exact method is not clear. The evidence is sufficient to determine the attack type, but the exact details of the attack are not fully known.",
+  "limitations": [
+   "The evidence does not show conflicting behavior or missing elements required for an attack.",
+   "The traffic shows a high percentage of benign reference flows, but the model's prediction is clear and consistent with the observed behavior."
+  ],
+  "recommended_response": "Implement a brute force detection and prevention strategy, including rate limiting, account lockout policies, and password complexity requirements. Monitor for high packet ratios, large byte counts, and stateful connections.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38941,
+  "completion_tokens": 1393,
+  "seconds": 37.97,
+  "tool_seconds": 0.867
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

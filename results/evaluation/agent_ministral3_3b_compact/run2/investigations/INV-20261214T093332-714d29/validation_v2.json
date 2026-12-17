@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261214T093332-714d29",
+ "case_id": "C043590",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `S1` (established but not terminated) and HTTP-like flags (`hist_resp_h`) suggest a potential flood attempt, though benign long-lived connections can also exhibit similar states.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The low packet and byte counts (`src_pkts=2`, `dst_pkts=4`, `src_bytes=0`, `dst_bytes=0`) are inconsistent with typical flood attack volumes, which often exceed thousands of packets.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkts: called low/small but 'within benign 5-95% range'",
+     "dst_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'",
+     "dst_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_dst_pkt` (52.0) and `hist_resp_d` (0) as contributing to the flood prediction, but these values are not definitive indicators of malicious traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic could represent a benign long-lived connection (e.g., HTTPS) or a low-volume flood attempt targeting OS/network resources (MITRE ATT&CK T1499.001/002).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

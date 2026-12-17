@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T193155-91efe9",
+ "case_id": "C029268",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe (score 0.9847) based on the detector's top class prediction, with conflicting evidence from the Zeek connection state and other metrics.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio from the responder to the originator (0.4) and a short connection duration (0.01502 s), which are consistent with probe behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state indicates a RSTO (Connection established, originator aborted) which is a common pattern in probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is likely a probe attack, as it matches the detector's top class prediction and exhibits characteristics consistent with probe behavior, such as high responder-to-originator packet ratio and short connection duration.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The high score for the probe class and the detector's confidence in this classification suggest that the traffic is not benign and is likely an attempt to exploit a service or application, as indicated by the Zeek connection state and other metrics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the detector's confidence is not sufficiently high, but the evidence strongly supports the probe classification."
+  ],
+  "uncertainty": "The evidence is consistent with a probe attack, but the detector's confidence is high, and there is no conflicting evidence to suggest otherwise. However, the traffic does not exhibit any signs of a legitimate service discovery or network service scanning, which could indicate a potential attack. The decision is based on the detector's top class prediction and the Zeek connection state, which are both consistent with probe behavior.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and Zeek connection state, which may not capture all possible attack vectors.",
+   "The traffic does not exhibit any signs of a legitimate service discovery or network service scanning, which could indicate a potential attack."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the probe classification and the presence of conflicting evidence from the Zeek connection state and other metrics. Further analysis is needed to confirm the nature of the traffic and ensure there are no false positives or legitimate attacks.",
+  "detector_check": "conflicting",
+  "case_id": "C029268"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25153,
+  "completion_tokens": 978,
+  "seconds": 31.36,
+  "tool_seconds": 0.641
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

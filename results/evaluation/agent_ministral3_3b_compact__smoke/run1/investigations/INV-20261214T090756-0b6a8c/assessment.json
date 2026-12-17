@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T090756-0b6a8c",
+ "case_id": "C123460",
+ "label": "smoke",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state), but also aligns with 0.8829 of bruteforce flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 22270 packets per second exceeds the 95th percentile of benign flows (97.4%, benign 5-95% range [0.1212, 1182.0] pps) (E01.src_pkt_rate), though this feature alone is not definitive for brute-force detection.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow lacks HTTP methods (e.g., GET, POST) or authentication failures (e.g., HTTP 401 errors), which are common in credential-guessing attacks (T1110.001, T1110) (E01.is_GET_mthd, E01.http_status_error).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The destination port 8080 is common for web services (e.g., APIs, web servers) rather than brute-force attempts, which often target ports like 21 (FTP) or 22 (SSH) (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow resembles benign web traffic due to its connection state 'SF' and port 8080, which are typical for legitimate HTTP communication (E01.class_profile_dst_port, E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector predicts bruteforce (score 0.6048) due to high packet rate and SHAP contributions (E02.prediction, E03.explanation), the absence of HTTP authentication attempts and benign connection state 'SF' suggests benign or non-attack behavior. Missing evidence includes explicit authentication failure logs or repeated connection attempts. The model\u2019s margin for classification is weak, and no definitive attack indicators (e.g., XSS/SQL payloads) are present (E06.OWASP_XSS-1#p2, E06.CAPEC-66#p1).",
+  "limitations": [
+   "Insufficient evidence for attack classification due to conflicting benign/bruteforce indicators (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+   "Detector prediction relies on weak SHAP contributions (e.g., bytes_per_dst_pkt, hist_resp_d) that do not uniquely identify brute-force (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d)."
+  ],
+  "recommended_response": "Further investigation is required to confirm the nature of the traffic. Consider cross-referencing with application-layer logs (e.g., HTTP request logs) to validate the absence of credential guessing attempts or authentication failures. If this is part of a web service, ensure proper rate-limiting is in place to mitigate potential abuse.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20164,
+  "completion_tokens": 1531,
+  "seconds": 38.04,
+  "tool_seconds": 0.65
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

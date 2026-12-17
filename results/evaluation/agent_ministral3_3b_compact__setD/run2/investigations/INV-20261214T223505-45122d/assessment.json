@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T223505-45122d",
+ "case_id": "C076452",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection exhibits an abnormally high packet rate (22090.0 packets/sec), exceeding the benign 95th percentile (11.45 packets/sec) by a factor of ~1910, per E01.src_pkt_rate and E02.score_benign.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "Zeek\u2019s connection state 'SF' (established and terminated) aligns with a single, completed interaction rather than repeated attempts, though the high packet volume and rapid rate remain suspicious, per E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles brute-force activity due to the extreme packet rate, which the detector (E02.prediction) classifies with a score of 0.8395, supported by SHAP contributions (E03.shap_src_pkt_rate, E03.shap_duration).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "However, the connection state 'SF' and absence of HTTP errors or repeated attempts (per E01.http_status_error, E01.is_GET_mthd, E01.files_total_bytes) suggest this may not be a traditional brute-force attack targeting authentication, conflicting with typical patterns in the benign reference (E01.ben",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a legitimate high-throughput service (e.g., a web server under load) or a misconfigured automated tool (e.g., a scripted data fetch), though the benign share for port 8080 (0.0312) and high packet rate make this less likely.",
+   "Uncertainty arises from the lack of repeated connection attempts or authentication failures, which are hallmarks of brute-force activity, despite the high packet rate."
+  ],
+  "uncertainty": "The decision is uncertain due to conflicting evidence: while the packet rate strongly supports a brute-force classification (E02.prediction, E03.shap_src_pkt_rate), the connection state 'SF' and absence of HTTP errors or repeated attempts (E01.http_status_error, E01.is_GET_mthd) suggest an alternative explanation. Further investigation into the service context or connection history is required to resolve ambiguity.",
+  "limitations": [
+   "No historical context for this connection beyond the single SF event.",
+   "Lack of authentication failure logs or repeated connection attempts to confirm brute-force intent."
+  ],
+  "recommended_response": "Monitor for repeated connections or authentication failures on the same endpoint. If this is part of a larger pattern, escalate to investigate potential credential guessing or automated service abuse.",
+  "case_id": "C076452"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15465,
+  "completion_tokens": 1380,
+  "seconds": 34.38,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

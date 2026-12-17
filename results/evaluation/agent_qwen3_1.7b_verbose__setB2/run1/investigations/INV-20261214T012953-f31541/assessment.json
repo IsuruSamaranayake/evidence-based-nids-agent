@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T012953-f31541",
+ "case_id": "C093091",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high packet rate (1.395 packets per second) and a specific destination port (443) that aligns with brute-force attack characteristics.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established and Terminated), which is consistent with brute-force attacks that often use high packet rates and specific destination ports.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.dst_ip_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in the 'ssl' service and 'tcp' protocol, but the model predicts the traffic as 'bruteforce' with a high confidence score (0.9663).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_proto",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic and connection state (SF) are consistent with a brute-force attack, as indicated by the model's prediction and the presence of high packet rates and specific destination ports.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The traffic's characteristics, including the high packet rate, specific destination port (443), and the model's prediction of 'bruteforce', support the interpretation that the traffic is a brute-force attack.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate SSL/TLS connection with high packet rates, but the model's prediction of 'bruteforce' and the specific destination port (443) strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows characteristics consistent with a brute-force attack, but the model's prediction is based on a Random Forest classifier with high confidence (0.9663). However, the evidence does not provide direct proof of an attack, and the classification is based on the model's prediction rather than direct observation of the attack's effects. The traffic's behavior is within the normal range of benign reference flows, but the model's prediction indicates a potential attack. The classification is based on the model's prediction and the observed traffic characteristics, but the evidence is limited to the traffic data and the model's output, which may not fully capture the attack's impact or the attacker's intent.",
+  "limitations": [
+   "The evidence is limited to the traffic data and the model's prediction, which may not fully capture the attack's impact or the attacker's intent.",
+   "The model's prediction is based on a Random Forest classifier, which may not be the most accurate method for detecting brute-force attacks."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further attack, such as increased packet rates, repeated attempts to access specific ports, or changes in connection states. Consider implementing additional security measures to mitigate the risk of brute-force attacks, such as account lockouts, password complexity requirements, and multi-factor authentication.",
+  "case_id": "C093091"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22980,
+  "completion_tokens": 1352,
+  "seconds": 30.35,
+  "tool_seconds": 0.83
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

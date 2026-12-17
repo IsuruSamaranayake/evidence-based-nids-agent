@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T090341-5be664",
+ "case_id": "C116000",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web by the detector, with a score of 0.9995, indicating a strong likelihood of an attack mechanism.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, including a high packet ratio, large number of bytes sent, and specific HTTP features like HTTP GET and error status, which are commonly associated with attack vectors.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector's top class is web, with a margin of 0.9992, indicating a clear distinction from benign traffic.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an HTTP flood attack, as evidenced by the high score for the web class and the presence of multiple attack-related features such as HTTP GET requests and error status.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.explanation",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and detector classifications align with the MITRE ATT&CK T1499.002 attack vector, which involves service exhaustion through HTTP flooding.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with some anomalous characteristics, but the detector's high score and the presence of attack-related features strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be an HTTP flood attack, as the detector's top class is web with a clear margin of 0.9992. However, the exact nature of the attack is not fully determined due to the complexity of the traffic patterns and the potential for legitimate web traffic to exhibit similar characteristics. The evidence is consistent with an attack, but further analysis is needed to confirm the specific attack vector.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific attack vector or the nature of the traffic, making it difficult to determine the exact method used.",
+   "The traffic patterns are complex and may involve multiple layers of attack, which could affect the accuracy of the detector's classification."
+  ],
+  "recommended_response": "The traffic is highly likely to be an HTTP flood attack, as evidenced by the detector's top class and the presence of attack-related features. Further analysis is recommended to confirm the specific attack vector and to ensure that the traffic is not a legitimate web request with anomalous characteristics. The traffic is considered a high-severity attack due to the potential for service exhaustion and the impact on web applications.",
+  "detector_check": "conflicting",
+  "case_id": "C116000"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26080,
+  "completion_tokens": 978,
+  "seconds": 32.39,
+  "tool_seconds": 1.205
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

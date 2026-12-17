@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261215T001802-3b78f8",
+ "case_id": "C155770",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over DNS (port 53), which occurs in 0.5506 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet ratio (0.7692) and payload metrics (12 src_pkts, 10 dst_pkts, 40 src_bytes) fall within benign percentiles (E01.src_pkts, E01.dst_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "Zeek history 'ShADTadtFf' indicates a complete TCP handshake and benign DNS exchange (E01.history_flags).",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with normal DNS query behavior, consistent with benign activity (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights benign features like `service_dns` and `dst_port=53`, reinforcing benign classification (E03.shap_service_dns, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_service_dns",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests an attack mechanism (e.g., no HTTP errors, no unusual traffic patterns)."
+  ],
+  "uncertainty": "No conflicting evidence or missing data undermines the benign classification. The detector\u2019s score of 1.0 and SHAP contributions strongly support benign behavior.",
+  "limitations": [
+   "The analysis relies on historical benign reference flows and Zeek\u2019s connection state documentation, which may not capture all edge cases of benign DNS activity."
+  ],
+  "recommended_response": "No further investigation is required; the traffic is classified as benign.",
+  "case_id": "C155770"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14395,
+  "completion_tokens": 1061,
+  "seconds": 30.87,
+  "tool_seconds": 0.446
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

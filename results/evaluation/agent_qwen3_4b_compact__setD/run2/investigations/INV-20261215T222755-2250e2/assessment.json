@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T222755-2250e2",
+ "case_id": "C220096",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ occurs in 0.0004% of benign flows (E01.benign_share_conn_state) and is a strong indicator of probe activity (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 1685 is non-standard and matches probe behavior as seen in MITRE CAPEC-300 (E04.CAPEC-300#p1) and CAPEC-308 (E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a UDP port scan (MITRE CAPEC-300) where the target rejects connection attempts (REJ state) to identify open ports (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations are supported by the evidence"
+  ],
+  "uncertainty": "No conflicting evidence; the probe classification is well-supported by SHAP contributions (E03.shap_conn_state_REJ, E03.shap_duration, E03.shap_src_pkt_rate) and MITRE CAPEC-300 definitions (E04.CAPEC-300#p1). Confidence is high (99.32% model score).",
+  "limitations": [
+   "The flow duration (0.000143s) is extremely short, but this aligns with probe behavior as per MITRE CAPEC-300"
+  ],
+  "recommended_response": "Block port 1685 and monitor for further probe activity",
+  "case_id": "C220096"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13779,
+  "completion_tokens": 3103,
+  "seconds": 65.55,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261216T012001-cff668",
+ "case_id": "C135062",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.88% confidence (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "UDP traffic with 282 packets (above benign 95th percentile) and no responder (dst_pkts=0) indicates a flood attack (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "Connection state S0 (no reply) aligns with flood behavior (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) where attackers overwhelm bandwidth with UDP traffic (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows show low packet counts and responses (E01.src_pkts, E01.dst_pkts), but this case exceeds benign thresholds."
+  ],
+  "uncertainty": "No conflicting evidence; mechanism matches observed behavior (99.88% confidence).",
+  "limitations": [
+   "No direct response from target (dst_pkts=0) confirms flood behavior."
+  ],
+  "recommended_response": "Block UDP traffic to port 80 and monitor for sustained high packet rates.",
+  "case_id": "C135062"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19205,
+  "completion_tokens": 3525,
+  "seconds": 61.45,
+  "tool_seconds": 0.39
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

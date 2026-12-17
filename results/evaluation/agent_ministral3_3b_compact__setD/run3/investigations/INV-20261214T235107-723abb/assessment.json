@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T235107-723abb",
+ "case_id": "C027814",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state \"SF\", which is common in web traffic but also aligns with normal HTTP request/response cycles (E01.record, E01.benign_share_proto, E01.benign_share_service, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET method usage (E01.is_GET_mthd) and an HTTP status error (E01.http_status_error), both above the benign 95th percentile, suggesting an attempt to exploit a web vulnerability (E01.is_GET_mthd, E01.http_status_error).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights HTTP-specific features (e.g., `http_status_error`, `is_GET_mthd`, `files_total_bytes`) contributing significantly to the web-class prediction (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET request with an error status and file transfer activity strongly suggests a web exploitation attempt, such as Cross-Site Scripting (XSS) or a DoS attack targeting HTTP endpoints (E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes, E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP GET (E01.benign_share_service) is low (0.0343), but this does not negate the detector\u2019s confidence, as the model\u2019s SHAP values emphasize HTTP-specific features over general traffic patterns."
+  ],
+  "uncertainty": "No conflicting evidence exists to contradict the web-class prediction. However, the detector\u2019s confidence (0.9996) is based on model attribution rather than real-world causality, so while the traffic aligns with web exploitation patterns, the exact attack mechanism cannot be definitively determined from passive analysis alone.",
+  "limitations": [
+   "The model\u2019s SHAP analysis describes *model* behavior, not the actual attack vector. For example, the presence of HTTP GET and error statuses could indicate legitimate testing or a benign misconfiguration, though the high score suggests the detector prioritizes web traffic over other classes."
+  ],
+  "recommended_response": "Monitor for repeated or escalated web traffic on the same endpoint, as this may indicate persistent exploitation attempts. Consider implementing rate-limiting or WAF rules to mitigate potential XSS/DoS risks (E04.OWASP_XSS-1#p2, E04.CAPEC-469#p1).",
+  "case_id": "C027814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15098,
+  "completion_tokens": 1285,
+  "seconds": 33.28,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

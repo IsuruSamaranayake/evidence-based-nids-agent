@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T193856-3a4a84",
+ "case_id": "C147785",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection with a RST packet, which is observed in 4.04% of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow has a short duration (3.36 seconds) and low packet counts (10 source packets, 6 destination packets) within benign ranges (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low payload bytes (0) and short duration align with normal HTTPS connection termination (E01.src_bytes, E01.duration), and the RSTO state is consistent with benign flow termination (E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's flood prediction (E02.score_flood) may be a false positive due to the model's sensitivity to short-lived connections with RSTO states, which are common in benign traffic (E01.benign_share_conn_state)."
+  ],
+  "uncertainty": "The detector's high flood score (E02.score_flood) conflicts with the low traffic volume and RSTO state, but the evidence shows this is a typical benign flow termination pattern (E05.ZEEK-CONN-STATE-RSTO#p1). Confidence: high (95%).",
+  "limitations": [
+   "The model's flood prediction (E02.score_flood) may not account for the short duration and low packet counts in this context."
+  ],
+  "recommended_response": "No action required; this is a benign flow termination.",
+  "case_id": "C147785"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26422,
+  "completion_tokens": 5176,
+  "seconds": 99.57,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

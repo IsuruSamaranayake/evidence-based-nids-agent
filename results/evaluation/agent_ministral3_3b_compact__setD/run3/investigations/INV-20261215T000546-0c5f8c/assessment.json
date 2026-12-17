@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261215T000546-0c5f8c",
+ "case_id": "C075847",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 328.7 seconds exceeds the benign 95th percentile (225.4 seconds) and is highly anomalous for benign HTTP traffic.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The presence of `is_GET_mthd=1` indicates repeated HTTP GET requests, a common technique in service exhaustion flood attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The connection state `S1` (open but not terminated) aligns with persistent flood attempts, where connections remain active to sustain traffic volume.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `duration`, `src_pkts`, and `is_GET_mthd` as dominant features supporting the flood classification.",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high-volume, long-lived HTTP requests\u2014matches MITRE ATT&CK T1499.002 (Service Exhaustion Flood) and CAPEC-469 (HTTP DoS), where adversaries overwhelm targets with persistent requests.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.duration",
+     "E01.is_GET_mthd",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic is extremely rare on port 8000 (0% share in benign flows) and typically terminates quickly (median 0.279s). However, the detector\u2019s SHAP contributions and MITRE knowledge strongly outweigh this."
+  ],
+  "uncertainty": "None. The detector\u2019s confidence (0.9974) and supporting SHAP values (e.g., `duration`, `src_pkts`) are decisive. No conflicting evidence exists, and the traffic pattern aligns with documented flood mechanisms. The case is highly likely an attack, though a rare benign edge case (e.g., a long-lived idle connection) cannot be ruled out without additional context.",
+  "limitations": [
+   "The absence of HTTP errors (`http_status_error=0`) could theoretically suggest benign traffic, but this is outweighed by the anomalous duration and persistent connection state."
+  ],
+  "recommended_response": "Monitor for resource exhaustion (e.g., server CPU/memory spikes) and escalate if the connection persists or additional traffic patterns emerge. Consider blocking port 8000 if this is a recurring pattern.",
+  "case_id": "C075847"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15295,
+  "completion_tokens": 1312,
+  "seconds": 33.73,
+  "tool_seconds": 0.461
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

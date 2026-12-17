@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T231229-134e2e",
+ "case_id": "C140399",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection is a DNS query (service=",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established but not terminated) is consistent with normal DNS query/response behavior (E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet and byte counts (src_pkts=1, dst_pkts=1, src_bytes=60, dst_bytes=346) align with a single DNS query/response exchange, typical of benign DNS activity (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The presence of responder activity (`hist_resp_d`) and absence of HTTP errors (`http_status_error=0`) further supports benign classification (E01.history_flags, E03.shap_http_status_error).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.history_flags",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could theoretically be part of a DNS-based attack (e.g., DNS rebinding), but the model\u2019s strong benign prediction (0.8281) and low feature contributions for attack classes (E02.score_benign, E02.score_bruteforce) make this unlikely."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the model\u2019s SHAP contributions (E03.explanation) do not fully explain the *real-world* cause of the traffic\u2014only the model\u2019s probabilistic classification. The connection\u2019s behavior is consistent with benign DNS activity, but a single event alone cannot definitively rule out edge cases like DNS-based lateral movement.",
+  "limitations": [
+   "Single-event analysis may miss multi-stage or opportunistic attack patterns."
+  ],
+  "recommended_response": "Monitor for additional DNS traffic patterns or correlate with other network events to confirm benignity.",
+  "case_id": "C140399"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 22390,
+  "completion_tokens": 1132,
+  "seconds": 37.76,
+  "tool_seconds": 0.87
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

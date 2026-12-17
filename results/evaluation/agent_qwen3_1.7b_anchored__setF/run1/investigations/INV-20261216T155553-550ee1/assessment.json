@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T155553-550ee1",
+ "case_id": "C119774",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with web traffic, including high HTTP status error rate, GET method usage, and large file transfers, all of which are typical of web traffic patterns.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Normal establishment and termination), which aligns with the 'web' class profile in the detector's classification.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as 'web' with a score of 0.9996, while other classes like bruteforce and flood are predicted with negligible scores.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_bruteforce",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely an attack targeting web services, as the detector's prediction of 'web' is highly confident (score 0.9996) and the presence of high HTTP status error rate and GET method usage indicates a potential exploit.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E05.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic patterns are within the benign 5-95% range for web traffic, but the high confidence in the 'web' class prediction suggests a potential attack mechanism, such as a web application being targeted by a DoS attack.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E05.OWASP_XSS-1#p3",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high confidence in the 'web' class prediction and the presence of suspicious features (e.g., high HTTP status error rate) suggest an attack."
+  ],
+  "uncertainty": "The evidence is strong in favor of the 'web' class prediction, but the detector's margin between 'web' and 'benign' is extremely high (0.9993), indicating a very confident classification. However, the absence of clear evidence of a specific attack mechanism (e.g., brute force, flood, or probe) leaves the interpretation uncertain, but the detector's prediction is highly reliable.",
+  "limitations": [
+   "The evidence does not provide specific details about the nature of the attack, such as the method or target, which limits the ability to fully characterize the threat.",
+   "The detector's confidence in the 'web' class is extremely high, but this does not necessarily rule out the possibility of a more sophisticated attack."
+  ],
+  "recommended_response": "The traffic is classified as 'web' by the detector with a very high confidence score. The behavior is consistent with web traffic patterns, and there is no conflicting evidence. The detector's margin between 'web' and 'benign' is extremely high, indicating a very confident classification. The traffic is likely an attack targeting web services, and further analysis is recommended to confirm the nature of the attack.",
+  "detector_check": "consistent",
+  "case_id": "C119774"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 26033,
+  "completion_tokens": 1317,
+  "seconds": 34.14,
+  "tool_seconds": 1.212
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

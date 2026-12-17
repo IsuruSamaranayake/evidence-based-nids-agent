@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-20261215T001625-243b11",
+ "case_id": "C174361",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 7.323 seconds is within the benign 5-95% percentile range [0.000422, 225.4] and aligns with the benign median of 0.2791 seconds.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet ratio of 2.667 (responder/originator) exceeds the benign 95th percentile of 2.4, but the total packets (2 src, 8 dst) and low packet rate (0.2731 packets/sec) are consistent with benign activity.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called low/small but 'above benign 95th percentile'",
+     "src_pkt_rate: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state 'S1' (established but not terminated) is documented in Zeek as a common benign state, though the absence of a termination flag (e.g., SF) may warrant further inspection.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic pattern\u2014low packet volume, benign packet/byte ratios, and absence of sustained high-volume activity\u2014is consistent with benign TCP communication, particularly over HTTPS (port 443).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While MITRE ATT&CK T1499 (Service Exhaustion Flood) requires high-volume traffic to exhaust resources, the observed packet/byte metrics (2 src_pkts, 8 dst_pkts, 0 payload bytes) do not align with typical flood signatures.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

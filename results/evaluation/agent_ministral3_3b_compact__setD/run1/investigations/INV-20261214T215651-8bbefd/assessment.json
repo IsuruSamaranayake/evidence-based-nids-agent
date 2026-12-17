@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T215651-8bbefd",
+ "case_id": "C100818",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with a normal state 'SF' (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET method usage and a single transaction depth, aligning with web traffic characteristics (E01.is_GET_mthd, E01.http_trans_depth).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (e.g., src_pkts=12, src_bytes=138) fall within benign percentiles (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector\u2019s SHAP analysis suggests web classification due to HTTP GET and file transfer features (E03.shap_is_GET_mthd, E03.shap_files_total_bytes), but these alone do not inherently indicate malicious intent.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP error codes (e.g., `http_status_error=0` in benign flows) and the benign percentile for `files_total_bytes` (459 bytes) suggest this could be a benign file request rather than an attack.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign HTTP GET request for a small file or resource, given the low packet/byte volumes and normal connection state.",
+   "The detector\u2019s high confidence in 'web' classification may stem from misaligned SHAP contributions (e.g., `http_status_error=1` opposing benign classification)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector predicts 'web' with high confidence (E02.prediction), SHAP contributions (E03.explanation) and benign percentiles (E01.duration, E01.src_pkts) suggest benign behavior. Missing evidence includes explicit HTTP response codes or attack-specific patterns (e.g., OWASP XSS indicators). The decision is uncertain due to detector misalignment with real-world patterns.",
+  "limitations": [
+   "Lack of explicit HTTP response codes (e.g., 200 OK) in the evidence.",
+   "SHAP contributions do not align with typical attack signatures for web traffic."
+  ],
+  "recommended_response": "Further manual review is recommended to verify if this is a benign request or a false positive. Additional context (e.g., response codes, payload inspection) may clarify intent.",
+  "case_id": "C100818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20253,
+  "completion_tokens": 1709,
+  "seconds": 40.89,
+  "tool_seconds": 0.871
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

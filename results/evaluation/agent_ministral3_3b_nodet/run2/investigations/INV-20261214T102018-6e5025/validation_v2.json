@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T102018-6e5025",
+ "case_id": "C064512",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.3333,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `REJ` occurs in 83.45% of probe flows but only 0.0004% of benign flows (E01.class_profile_conn_state, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The destination port 12572 is atypical for benign traffic, which predominantly uses ports like 53, 443, 3478, 80, or 8080 (E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection duration (0.000132s) is below the 5th percentile for benign flows, and the packet ratio (0.5) is within benign range, but the single-packet nature aligns with a quick probe attempt (E01.duration, E01.src_pkts, E01.dst_pkts, E01.pkt_ratio_dst_src).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The Zeek history flags (`hist_orig_S`, `hist_resp_r`) indicate a TCP connection attempt followed by a rejection, consistent with a probe mechanism (E01.history_flags, E02.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The connection rejection (`REJ`) and atypical port (12572) strongly suggest a port-scanning probe attempt, as documented in MITRE CAPEC-300 (E03.CAPEC-300#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of sustained traffic or authentication attempts rules out brute-force or web-based attacks, which would exhibit longer-lived connections or HTTP activity (E01.class_profile_proto, E01.class_profile_service).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

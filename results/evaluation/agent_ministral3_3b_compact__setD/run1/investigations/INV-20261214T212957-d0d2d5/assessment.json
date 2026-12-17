@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T212957-d0d2d5",
+ "case_id": "C091531",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 19.42 seconds (E01.duration) exceeds the benign 5-95% range and aligns with sustained, malicious traffic patterns typical of a flood attack.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The high packet and byte counts (src_pkts=20, dst_bytes=483, src_bytes=200) (E01.src_pkts, E01.dst_bytes, E01.src_bytes) indicate resource-intensive traffic consistent with a service exhaustion attack.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_bytes",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (E01.record) indicates a connection that was established and terminated, which is common in flood attacks where repeated requests maintain active sessions.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic behavior, including high packet rates (src_pkt_rate=1.03) (E01.src_pkt_rate) and HTTP error status (http_status_error=1) (E01.http_status_error), strongly suggests a denial-of-service attack targeting HTTP services.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights features like duration, dst_bytes, and src_pkt_rate as primary contributors to the flood classification, reinforcing the likelihood of a malicious flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499#p7",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP (0.0343) (E01.benign_share_service) and the low probability of benign traffic in the detector\u2019s class profile (score_benign=0.004) (E02.score_benign) suggests that benign use is unlikely, but this does not rule out other attack types like probe or web traffic",
+   "The connection state 'SF' (E01.record) could theoretically be used in benign scenarios, but the combination of high packet/byte metrics and sustained duration (E01.duration, E01.src_pkts) makes other classifications less plausible."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong evidence alignment with flood attack characteristics. However, the absence of additional context (e.g., attacker intent, network topology) and the reliance on SHAP-based model attribution (E03.explanation) rather than direct behavioral confirmation of attack intent limits absolute certainty. The detector\u2019s confidence (0.9791) is exceptionally high but does not substitute for real-world validation.",
+  "limitations": [
+   "The assessment relies on the detector\u2019s classification confidence and SHAP feature contributions, which are model-based predictions rather than direct forensic evidence of attack intent.",
+   "No direct evidence of attacker intent or malicious payloads (e.g., OWASP XSS techniques) (E06.OWASP_XSS-1#p2, E06.OWASP_XSS-1#p3) is present, though this does not negate the flood classification."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation measures on the targeted HTTP service to prevent further service exhaustion. Monitor for additional flood patterns or escalation of attack behavior. Conduct a forensic review of the network traffic to validate the attack\u2019s impact and potential root cause.",
+  "case_id": "C091531"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20239,
+  "completion_tokens": 1774,
+  "seconds": 41.13,
+  "tool_seconds": 0.457
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

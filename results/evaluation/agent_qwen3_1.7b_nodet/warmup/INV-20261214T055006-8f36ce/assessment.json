@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261214T055006-8f36ce",
+ "case_id": "C032996",
+ "label": "warmup",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a high frequency of conn_state SF, which is associated with brute force attacks, as indicated by the class-profile evidence.",
+    "evidence_ids": [
+     "E05.class_profile_conn_state",
+     "E02.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high share of bruteforce class in the class-profile evidence, indicating potential brute force attempts.",
+    "evidence_ids": [
+     "E05.class_profile_proto",
+     "E05.class_profile_service",
+     "E05.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the class-profile evidence shows a high prevalence of the bruteforce class, and the conn_state SF indicates normal establishment and termination, which is typically used in brute force attacks.",
+    "evidence_ids": [
+     "E03.ATTACK-T1110.001#p1",
+     "E03.ATTACK-T1110#p1",
+     "E05.class_profile_proto",
+     "E05.class_profile_service",
+     "E05.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be legitimate if it is a legitimate SSL/TLS connection, but the high prevalence of bruteforce class and the conn_state SF suggest otherwise."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is indicative of a brute force attack, but there is no direct evidence of the specific attack vector or the exact method used. The class-profile evidence supports the conclusion, but the exact nature of the attack is not fully determined.",
+  "limitations": [
+   "The evidence is limited to the class-profile data and the connection duration, but there is no direct evidence of the specific attack vector or the exact method used."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Consider using additional tools to analyze the traffic and identify the specific attack vector.",
+  "case_id": "C032996"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 13963,
+  "completion_tokens": 742,
+  "seconds": 32.3,
+  "tool_seconds": 0.033
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

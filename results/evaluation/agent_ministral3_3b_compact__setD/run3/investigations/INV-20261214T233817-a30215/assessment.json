@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T233817-a30215",
+ "case_id": "C162181",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which is highly unusual for benign TCP traffic (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1453 packets per second exceeds the benign 95th percentile (1182.0 packets/s) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port (27853) is non-standard and does not align with common benign ports (e.g., 53, 443, 80) (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with port scanning techniques (CAPEC-300, CAPEC-308) where rapid connection attempts to non-standard ports are common (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9974) in the `probe` class is supported by SHAP analysis, particularly the contribution of `conn_state=REJ` and `src_pkt_rate` (E02.prediction, E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flooding could theoretically generate high packet rates, but lacks a specific target port or rejection state (E02.score_flood, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "None. The evidence is consistent across multiple sources (Zeek connection state, packet rate, port selection, and detector SHAP contributions), with no conflicting benign patterns observed. The decision is based on strong, corroborated indicators.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis explains the model\u2019s confidence but does not confirm the real-world intent behind the probing (e.g., whether it was malicious or a legitimate test)."
+  ],
+  "recommended_response": "Monitor the target port (27853) for further probing activity and investigate if this is part of a broader scanning campaign. Consider blocking the source IP if malicious intent is suspected.",
+  "case_id": "C162181"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14774,
+  "completion_tokens": 1136,
+  "seconds": 31.92,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261215T001833-398c0e",
+ "case_id": "C029956",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' indicates a normal, established, and terminated TCP connection, aligning with benign DNS traffic patterns (E01.record, E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet counts (6 src_pkts, 5 dst_pkts) and payload metrics (45 src_bytes, 255 dst_bytes) fall within the benign 5-95% percentile ranges for DNS traffic (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP activity (e.g., `is_GET_mthd=0`, `http_status_error=0`) and the benign share of DNS in training data (0.3994) support the benign classification (E01.is_GET_mthd, E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic is consistent with legitimate network activity, such as domain resolution queries, rather than an attack mechanism (E01.record, E01.class_profile_service).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP values highlight that benign features (e.g., `service_dns`, `dst_port=53`) dominate the prediction, reinforcing the absence of malicious intent (E03.shap_service_dns, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E03.shap_service_dns",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No contradictory evidence suggests alternative explanations such as a probe or flood attack, but further investigation of DNS query patterns (e.g., recursive queries, caching behavior) could provide additional context."
+  ],
+  "uncertainty": "The assessment is highly confident (1.0 detector score) due to strong alignment with benign metrics, but no exhaustive DNS query analysis was performed to rule out edge cases like misconfigured DNS resolvers. Missing evidence includes detailed query content or recursive query history.",
+  "limitations": [
+   "No HTTP or application-layer inspection of DNS query content (e.g., domain names, TTL settings)."
+  ],
+  "recommended_response": "Monitor for repeated or anomalous DNS traffic patterns (e.g., excessive recursive queries) and consider additional DNS-specific logging if this connection is part of a larger network segment.",
+  "case_id": "C029956"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 10990,
+  "completion_tokens": 1206,
+  "seconds": 30.11,
+  "tool_seconds": 0.457
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

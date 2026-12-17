@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261216T064410-9a0f95",
+ "case_id": "C094513",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ, consistent with probe attacks, as observed in the evidence.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.dst_pkts",
+     "E01.src_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The observed packet ratios and port details match the expected behavior of a probe attack, as predicted by the detector.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts a probe attack with a high confidence score (0.9969), supporting the conclusion of an attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic exhibits characteristics of a probe attack, including rejection responses, specific packet ratios, and a focus on a particular port (32662), which aligns with the behavior of probe attacks.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The low number of packets sent by the originator and the responder's packet ratio support the classification of this traffic as a probe attack, as indicated by the detector's prediction.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a probe attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is an attack (probe), but the exact nature of the attack (e.g., specific type or method) remains uncertain based on the available data. The detector's prediction is highly confident, but the absence of additional contextual information limits the depth of the analysis.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific type of probe attack, such as whether it is a SYN scan, a half-open scan, or a full-open scan.",
+   "The traffic does not include any indication of the target system or the specific service being scanned."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation or further activity. Consider implementing additional network monitoring or intrusion detection systems to detect and prevent potential attacks.",
+  "case_id": "C094513"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16585,
+  "completion_tokens": 1230,
+  "seconds": 28.06,
+  "tool_seconds": 0.644
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

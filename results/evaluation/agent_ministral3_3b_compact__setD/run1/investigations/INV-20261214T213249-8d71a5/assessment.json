@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T213249-8d71a5",
+ "case_id": "C177910",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP on port 80, a common target for flood attacks targeting web services (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'RSTRH' indicates the responder sent a SYN ACK followed by a RST, with no SYN from the originator, resembling a half-open connection or SYN flood attempt (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "Extremely high `src_bytes` (1.07 GB) and low `dst_bytes` (0) indicate an asymmetric flood where the attacker sends massive traffic without receiving replies (E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "Low `bytes_per_src_pkt` (40 bytes) is below the benign 5th percentile, suggesting unusually small packets, which may indicate fragmentation or malformed traffic (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) or T1499.002 (Service Exhaustion Flood), where attackers overwhelm network services (e.g., HTTP) with traffic to cause denial-of-service (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_src_pkt`, `hist_resp_r`, and `dst_port` as key features supporting the flood classification, reinforcing the likelihood of a DoS attack (E03.shap_bytes_per_src_pkt, E03.shap_hist_resp_r, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_hist_resp_r",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `RSTRH` state alone could theoretically indicate a legitimate half-open connection or a misbehaving client, but the extreme asymmetry in traffic volume and absence of reply traffic strongly suggest malicious intent (E05.ZEEK-CONN-STATE-RSTRH#p1)."
+  ],
+  "uncertainty": "Low uncertainty due to strong evidence alignment with flood attack mechanisms, but benign probability remains negligible (0.0001) and no direct evidence of legitimate interaction (e.g., HTTP requests/replies).",
+  "limitations": [
+   "The detector\u2019s classification relies on SHAP-based feature attribution, which describes model behavior rather than the real-world cause of the traffic (E03.explanation)."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on HTTP port 80 to mitigate potential DoS impact. Monitor for repeated SYN flood patterns and investigate responder logs for connection aborts.",
+  "case_id": "C177910"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15499,
+  "completion_tokens": 1746,
+  "seconds": 37.95,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

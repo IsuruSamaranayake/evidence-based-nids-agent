@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T203354-c81b09",
+ "case_id": "C146309",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP GET method usage (is_GET_mthd=1) with a value above the 95th percentile of benign flows (E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic has an HTTP error status (http_status_error=1) with a value above the 95th percentile of benign flows (E01.http_status_error).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows file transfers with 459 bytes (files_total_bytes=459) above the 95th percentile of benign flows (E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP error status and file transfers indicate a potential HTTP DoS attack (CAPEC-469) where the attacker floods the web application with requests (E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status could be a legitimate response from a web application (e.g., 404 Not Found), but the combination with file transfers suggests malicious activity."
+  ],
+  "uncertainty": "The connection state 'SF' (Synchronized) is consistent with normal web traffic, but the HTTP error status and file transfers are unusual for benign flows (E01.history_flags). The evidence does not confirm the attack's intent, but the high confidence score (0.9996) supports the web class prediction (E02.score_web).",
+  "limitations": [
+   "The connection state 'SF' is not fully explained by the available security knowledge (E01.history_flags)."
+  ],
+  "recommended_response": "Block the HTTP traffic to the target port 80 (E01.dst_port) to prevent further exploitation.",
+  "case_id": "C146309"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13654,
+  "completion_tokens": 3250,
+  "seconds": 66.58,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

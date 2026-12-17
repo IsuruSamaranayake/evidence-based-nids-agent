@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T230939-69c7dc",
+ "case_id": "C173044",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `S1` (established but not terminated) and the presence of `hist_resp_d` flags indicate sustained or high-volume network activity, which aligns with flood-like behaviour.",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The packet ratio (`dst_pkts/src_pkts = 2`) is elevated relative to benign flows (median 0.7059), though still within benign percentile bounds (92.7), suggesting a potential imbalance in traffic volume.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_dst_pkt` (52.0) and `dst_ip_bytes` (312) as significant contributors to the flood prediction, indicating abnormal traffic characteristics.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high packet ratio, sustained connection state, and abnormal traffic volume\u2014is consistent with **MITRE ATT&CK T1499.001 (OS Exhaustion Flood)** or **T1499.002 (Service Exhaustion Flood)**, where adversaries flood network resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.duration",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The lack of HTTP activity or error responses (`http_trans_depth = 0`, `http_status_error = 0`) suggests the flood may be non-HTTP-based (e.g., raw TCP/UDP traffic), but the sustained `S1` state and high packet ratio remain suspicious.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow shares for `proto=",
+   "tcp"
+  ],
+  "uncertainty": "The assessment is **borderline uncertain** due to conflicting evidence: while the detector\u2019s SHAP values and packet ratio support a flood classification, the connection duration, benign percentile ranges for packet counts, and lack of HTTP activity reduce confidence. The decision leans toward **attack (flood)** due to the detector\u2019s high score (0.5371) and alignment with MITRE ATT&CK flood mechanisms, but further investigation (e.g., deeper packet inspection or probe classification) is recommended to resolve ambiguity. The uncertainty stems from the absence of definitive attack indicators (e.g., repeated probes, server responses) and the benign occurrence of common ports (443) and connection states (S1).",
+  "limitations": [
+   "E01.src_bytes",
+   "E01.dst_bytes"
+  ],
+  "recommended_response": "Monitor the connection for further traffic patterns or escalate to a human analyst for deeper investigation if the flow persists or additional suspicious activity is detected.",
+  "case_id": "C173044"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15175,
+  "completion_tokens": 1368,
+  "seconds": 34.24,
+  "tool_seconds": 0.454
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

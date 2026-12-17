@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T214015-f0b738",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state) but is common in probe flows (0.8345 share, E01.class_profile_conn_state)",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1802 packets per second exceeds the benign 95th percentile (E01.src_pkt_rate) and aligns with the high-frequency scanning behavior of probes",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration of 0.00011 seconds is below the benign 5th percentile (E01.duration), indicating a rapid, targeted probe attempt",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques described in CAPEC-300 (port scanning) and CAPEC-308 (UDP scanning), where rapid packet bursts are used to determine open ports (E04.CAPEC-300#p1, E04.CAPEC-308#p2)",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `src_pkt_rate` and `conn_state_REJ` as key features supporting the probe classification, reinforcing the likelihood of a network probe (E03.shap_src_pkt_rate, E03.shap_conn_state_REJ)",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The use of port 1 is atypical for common probes (E01.class_profile_dst_port), which often target standard ports (e.g., 53, 80, 443). However, probes sometimes target arbitrary ports for discovery or testing."
+  ],
+  "uncertainty": "The port number (1) is unusual but not impossible for a probe targeting legacy or misconfigured services. The detector\u2019s strong confidence (0.8936) in the probe classification is high, but the lack of additional context (e.g., IP reputation, application-layer details) leaves minor ambiguity. The evidence is overwhelming but not definitive without further investigation.",
+  "limitations": [
+   "No additional context on the target IP or service availability beyond the port number (E01.dst_port=1).",
+   "No HTTP/TCP payload inspection to confirm probe intent (e.g., SYN packets)."
+  ],
+  "recommended_response": "Monitor the target IP for additional probe attempts or malicious activity. Investigate whether port 1 is a legitimate service or a misconfigured entry point. Consider blocking or rate-limiting traffic to port 1 if it is part of a known probe campaign.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15359,
+  "completion_tokens": 1254,
+  "seconds": 32.8,
+  "tool_seconds": 0.436
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

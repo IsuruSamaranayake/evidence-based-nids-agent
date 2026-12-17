@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T012832-5a74c5",
+ "case_id": "C173044",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with score 0.5371 (E02.score_flood) but the traffic shows minimal activity (2 source packets, 6 destination packets, 0 bytes) matching benign patterns (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows conflicting contributions: features like `dst_bytes=0` (E03.shap_dst_bytes) support flood, but `bytes_per_src_pkt=52.0` (E03.shap_bytes_per_src_pkt) opposes it.",
+    "evidence_ids": [
+     "E03.shap_dst_bytes",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state 'S1' (E05.ZEEK-CONN-STATE-S1#p1) indicates a normal established connection without termination, aligning with benign flows rather than flood attacks (which require high traffic volume).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet and byte counts (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes) are typical of benign flows, not flood attacks (which require high volume)."
+  ],
+  "uncertainty": "The model's prediction (flood) conflicts with observed traffic behavior (minimal activity), and the margin (0.07) is low. Evidence shows no clear attack mechanism (e.g., no payload bytes, low packet counts), but the detector's score is close to benign. Human review is required to resolve the discrepancy between model output and traffic characteristics.",
+  "limitations": [
+   "The model's prediction margin (0.07) is low, and the traffic shows minimal activity (0 bytes) inconsistent with flood mechanisms (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1)."
+  ],
+  "recommended_response": "Human review is required to determine if the low traffic volume is a benign flow or an attack (e.g., probe or brute force).",
+  "case_id": "C173044"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20874,
+  "completion_tokens": 4033,
+  "seconds": 68.01,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

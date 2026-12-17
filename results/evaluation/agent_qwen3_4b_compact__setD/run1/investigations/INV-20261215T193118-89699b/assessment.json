@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T193118-89699b",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 95.93% confidence (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "Zeek connection state RSTO indicates originator aborted the connection (E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "Port 22 (SSH) is a common target in flood attacks (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where high-volume traffic overwhelms SSH services (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; all features align with flood attack patterns (e.g., RSTO state, SSH port, high packet rate). Confidence: high (95.93% model score).",
+  "limitations": [
+   "No evidence of actual SSH authentication attempts (files_total_bytes=0)"
+  ],
+  "recommended_response": "Block SSH traffic from this source IP to prevent OS exhaustion.",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 25005,
+  "completion_tokens": 3621,
+  "seconds": 73.24,
+  "tool_seconds": 0.408
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

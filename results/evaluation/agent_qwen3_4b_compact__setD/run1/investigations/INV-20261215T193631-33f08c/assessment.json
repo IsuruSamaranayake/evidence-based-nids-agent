@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T193631-33f08c",
+ "case_id": "C091531",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with a score of 0.9791 (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "HTTP status errors (1) and high file transfer (301 bytes) align with HTTP flood attack patterns (E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "Prolonged connection duration (19.42s) exceeds benign median (0.2791s) and matches flood behavior (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE T1499.002 (HTTP flood) where high request volumes overwhelm servers (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence from other classes (bruteforce, probe, web scores <0.01) or benign thresholds; connection state SF is consistent with normal HTTP traffic (E05.ZEEK-CONN-STATE-SF#p1). High confidence (99.9% certainty).",
+  "limitations": [
+   "No evidence of connection termination (E05.ZEEK-CONN-STATE-REJ#p1) or abnormal state (E05.ZEEK-CONN-STATE-S1#p1)"
+  ],
+  "recommended_response": "Block HTTP traffic from this source to prevent server overload",
+  "case_id": "C091531"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20234,
+  "completion_tokens": 3569,
+  "seconds": 70.95,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

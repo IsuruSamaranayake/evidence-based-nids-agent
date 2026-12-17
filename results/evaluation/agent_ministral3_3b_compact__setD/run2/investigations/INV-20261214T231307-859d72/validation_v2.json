@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20261214T231307-859d72",
+ "case_id": "C141509",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The DNS traffic uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established and terminated) occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The duration of 0.000105 seconds is below the benign 5th percentile, but the model\u2019s SHAP analysis (E03.shap_dst_bytes, E03.shap_dst_ip_bytes) indicates benign influence from low payload bytes and balanced byte ratios.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic is consistent with legitimate DNS queries, as supported by the benign class profile for UDP DNS traffic (E01.class_profile_proto, E01.class_profile_service) and the absence of attack-specific patterns (e.g., repeated authentication attempts).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The extremely low packet rate (905 packets/sec) and short duration are likely benign anomalies, as they fall below benign medians but are not indicative of attack mechanisms like brute-force or flooding (E01.src_pkt_rate, E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

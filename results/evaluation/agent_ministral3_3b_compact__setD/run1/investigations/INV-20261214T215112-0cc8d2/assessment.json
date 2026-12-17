@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T215112-0cc8d2",
+ "case_id": "C060228",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state of SF, which occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.1446 seconds) falls within the benign 5-95% range [0.000422, 225.4] seconds (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The flow\u2019s packet metrics (12 originator packets, 10 responder packets) are within benign percentiles (src_pkts: 65.2%, dst_pkts: 64.0%) (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying the flow as web is supported by HTTP GET requests (`is_GET_mthd=1`) and HTTP error status responses (`http_status_error=1`), both above benign 95th percentiles (E01.is_GET_mthd, E01.http_status_error).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The connection state SF (normal establishment and termination) and benign packet volume align with typical web browsing activity, despite the presence of HTTP error responses and file transfer activity (files_total_bytes=459) (E01.files_total_bytes, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status (`http_status_error=1`) and file transfer activity (`files_total_bytes=459`) could indicate a legitimate error page or download, but the benign connection metrics and absence of malicious indicators (e.g., excessive packet bursts, port scanning) support benign classification.",
+   "The detector\u2019s prediction of web traffic is supported by the high share of HTTP web flows in training data (E01.class_profile_proto, E01.class_profile_service), but the presence of HTTP GET requests alone does not definitively exclude automated testing or benign misconfigurations."
+  ],
+  "uncertainty": "Low uncertainty. The benign connection state (SF), low packet volume, and absence of attack-like patterns (e.g., CAPEC-469 HTTP DoS indicators) strongly support benign classification. The detector\u2019s high confidence in web classification is justified by HTTP-specific features, but the error status and file transfer could theoretically represent benign activity.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis (E03.explanation) attributes high confidence to HTTP GET requests and error statuses, which may not fully distinguish between legitimate web interactions and automated testing or benign misconfigurations.",
+   "No exhaustive evidence against malicious intent was found, but the absence of definitive attack indicators (e.g., repeated connection attempts, port scanning) does not conclusively rule out potential benign misconfigurations."
+  ],
+  "recommended_response": "Monitor the flow for repeated or anomalous activity. If this is part of a larger dataset, further investigation into the source IP or context (e.g., user behavior or application logs) may clarify intent.",
+  "case_id": "C060228"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19414,
+  "completion_tokens": 2199,
+  "seconds": 44.26,
+  "tool_seconds": 0.437
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

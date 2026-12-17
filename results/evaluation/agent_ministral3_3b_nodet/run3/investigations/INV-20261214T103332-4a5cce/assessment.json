@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T103332-4a5cce",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' occurs in 83.45% of probe flows but only 0.0004% of benign flows (E01.class_profile_conn_state, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1830 packets per second exceeds the benign 95th percentile (1182.0 packets/sec) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 92 is not commonly associated with benign services (e.g., HTTP, SSH, or FTP) but is frequently targeted in port-scanning probes (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and connection rejection state strongly suggest a port-scanning probe, as described in MITRE CAPEC-300 (E03.CAPEC-300#p1) and MITRE ATT&CK T1046 (E03.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "If the server explicitly rejected the connection due to a firewall rule or rate-limiting policy, this could also be part of a probe, but this is less likely without additional context (E02.ZEEK-CONN-STATE-REJ#p1)."
+  ],
+  "uncertainty": "The assessment is highly confident in classifying this as a probe, but the exact motivation (e.g., targeted scan vs. automated probe) remains uncertain without further context or additional evidence about the port\u2019s significance or server behavior.",
+  "limitations": [
+   "No HTTP or application-layer traffic was observed, which could be expected in some probe types (e.g., SYN scans)."
+  ],
+  "recommended_response": "Monitor and log the port (92) for repeated scans, and consider blocking or restricting access if this behavior persists or escalates.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9639,
+  "completion_tokens": 1105,
+  "seconds": 28.04,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

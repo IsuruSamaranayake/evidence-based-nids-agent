@@ -1,0 +1,178 @@
+{
+ "investigation_id": "INV-20261214T225435-0f480d",
+ "case_id": "C031272",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 16,
+   "resolved": 16,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=\"http\") with a share of 0.0343 in benign reference flows (E01.benign_share_service).",
+   "evidence_ids": [
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated normally), consistent with 0.7175 of benign reference flows (E01.benign_share_conn_state) and Zeek documentation confirming SF as a normal state (E05.ZEEK-CONN-STATE-SF#p1).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E05.ZEEK-CONN-STATE-SF#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The HTTP transaction depth is 1, with a GET method (above benign 95th percentile at 1) and an HTTP error status (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error), alongside 459 bytes of file transfer activity (E01.files_total_bytes).",
+   "evidence_ids": [
+    "E01.http_trans_depth",
+    "E01.is_GET_mthd",
+    "E01.http_status_error",
+    "E01.files_total_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic pattern aligns with a single HTTP request/response cycle, likely a legitimate web interaction (e.g., file download, error handling), supported by the detector\u2019s SHAP values emphasizing HTTP-specific features (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+   "evidence_ids": [
+    "E04.OWASP_XSS-1#p2",
+    "E04.OWASP_XSS-1#p3",
+    "E03.shap_http_status_error",
+    "E03.shap_is_GET_mthd",
+    "E03.shap_files_total_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection metrics (duration 0.2643s, src_pkts=12, dst_pkts=10, src_bytes=142, dst_bytes=686) fall within benign 5-95% ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes), excluding attack patterns like CAPEC-469 HTTP flooding (E04.CAPEC-469#p1).",
+   "evidence_ids": [
+    "E04.CAPEC-469#p1",
+    "E01.duration",
+    "E01.src_pkts",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "142",
+    "686"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

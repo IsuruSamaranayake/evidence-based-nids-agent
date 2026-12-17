@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T222848-8c7e45",
+ "case_id": "C141077",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood attacks (0.1493 share) (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1662 packets per second exceeds the benign 95th percentile threshold of 1182 packets per second (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The mean bytes per source packet (40.0) is below the benign 5th percentile (46.87) (E01.bytes_per_src_pkt), indicating rapid, small-packet activity typical of flooding.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high packet volume, low payload bytes, and abrupt connection termination via `RSTO`\u2014matches the behavior of OS or service exhaustion floods (T1499, T1498) (E04.ATTACK-T1499.001, E04.ATTACK-T1498.001).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_src_pkt` (contribution 0.1078) and `pkt_ratio_dst_src` (contribution 0.0772) as key drivers for the flood classification (E03.shap_bytes_per_src_pkt, E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No benign flows exhibit this combination of high packet rate, low payload bytes, and `RSTO` state (E01.benign_share_proto, E01.benign_share_conn_state).",
+   "The service (`-`) and port (22) align with SSH flooding, a common flood vector (E01.class_profile_service, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "None. The evidence is consistent across multiple dimensions (packet rate, payload size, connection state, and detector SHAP contributions), with no benign patterns matching the observed traffic. The detector\u2019s high confidence (0.9986) further validates the classification.",
+  "limitations": [
+   "The absence of payload inspection data (e.g., HTTP traffic) may not capture additional flood indicators, but the observed TCP-based metrics are sufficient for this assessment."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation on the target service (port 22) to prevent further exhaustion. Monitor for repeated RSTO patterns and escalate if additional flooding occurs.",
+  "case_id": "C141077"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15094,
+  "completion_tokens": 1377,
+  "seconds": 34.25,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

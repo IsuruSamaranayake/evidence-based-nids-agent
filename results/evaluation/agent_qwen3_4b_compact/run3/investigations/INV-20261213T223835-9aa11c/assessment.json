@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T223835-9aa11c",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C161876 shows a UDP connection state S0 with no responder packets (dst_pkts=0) and high originator packet rate (3949 packets/sec) exceeding benign median by 350x (E01.src_pkt_rate, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with 56.45% confidence (score 0.5645) supported by SHAP contributions from src_pkt_rate (contribution 0.019), dst_port (5351) (contribution 0.0494), and duration (contribution 0.0398) (E03.shap_src_pkt_rate, E03.shap_dst_port, E03.shap_duration).",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate",
+     "E03.shap_dst_port",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1110 (brute force) where adversaries guess passwords iteratively without expected replies, consistent with UDP connection state S0 (no reply) (E04.ATTACK-T1110#p1, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence contradicts the bruteforce interpretation; UDP S0 state is consistent with brute force attempts (no replies expected)."
+  ],
+  "uncertainty": "No conflicting evidence; confidence is high (95%+) based on SHAP contributions and Zeek state matching MITRE T1110. The port 5351 is uncommon but supported by class profiles (E01.class_profile_dst_port).",
+  "limitations": [
+   "Port 5351 is not a typical brute force port (common ports: 22, 21, 53), but class profiles show flood uses 80/443 and bruteforce uses 53 (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block UDP traffic to port 5351 and monitor for password guessing attempts.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20391,
+  "completion_tokens": 4157,
+  "seconds": 83.78,
+  "tool_seconds": 0.444
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

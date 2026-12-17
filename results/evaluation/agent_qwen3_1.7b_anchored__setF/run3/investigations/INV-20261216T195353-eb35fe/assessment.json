@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T195353-eb35fe",
+ "case_id": "C206366",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior in all measured metrics, including packet rates, byte counts, and connection states, which are within the benign 5-95% range. The detector assigns the traffic to the 'web' class with a score of 0.9996, indicating a high confidence in the classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic involves a single HTTP GET request with an HTTP error status, which is above the benign 95th percentile, suggesting potential malicious intent.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector's top class is 'web' with a score of 0.9996, which is significantly higher than the 'benign' class score of 0.0003, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an HTTP DoS attack, as indicated by the detector's classification and the presence of an HTTP error status above the benign threshold.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E05.OWASP_XSS-1#p3",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic involves a single HTTP GET request with an HTTP error status, which is above the benign 95th percentile, suggesting potential malicious intent.",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the detector's confidence is not sufficiently high, but the strong score and the presence of an HTTP error status strongly support the attack classification."
+  ],
+  "uncertainty": "The traffic appears to be an HTTP DoS attack based on the detector's classification and the presence of an HTTP error status above the benign threshold. However, the detector's confidence is extremely high (score 0.9996), and the traffic metrics are within the benign 5-95% range. There is no conflicting evidence, so the decision is confident.",
+  "limitations": [
+   "The detector's confidence is extremely high, but there is no direct evidence of the attack's origin or the specific method used.",
+   "The traffic metrics are within the benign 5-95% range, which may indicate a false positive, but the detector's classification is strongly supported by the features and model scores."
+  ],
+  "recommended_response": "The traffic is classified as an attack (web) with high confidence. The detector's top class is 'web' with a score of 0.9996, and there is no conflicting evidence. The traffic involves an HTTP error status above the benign 95th percentile, which is a strong indicator of an attack. Further analysis may be required to confirm the attack's specifics, but the classification is confident based on the available evidence.",
+  "detector_check": "consistent",
+  "case_id": "C206366"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25461,
+  "completion_tokens": 1052,
+  "seconds": 32.69,
+  "tool_seconds": 1.198
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

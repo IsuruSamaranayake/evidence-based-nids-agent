@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T104308-1de233",
+ "case_id": "C213396",
+ "label": "diagnostic",
+ "config": "agent_ministral3_3b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection is a single UDP packet exchange (src_pkts=1, dst_pkts=1) on port 3478 (E01.dst_port), a common VoIP/STUN port, with benign percentile values for duration and packet counts (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic is consistent with benign UDP activity (proto=",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The low packet rate (src_pkt_rate=3.478 packets/sec) and minimal payload bytes (src_bytes=40, dst_bytes=32) suggest a non-flooding behavior, though the single-packet exchange does not rule out probing (E01.src_pkt_rate, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic could plausibly represent a benign VoIP/STUN query, but the lack of repeated packets or high-volume activity makes a direct flood attack unlikely (E01.src_pkts, E01.dst_pkts, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (single flow) and absence of HTTP indicators (E01.http_trans_depth, E01.is_GET_mthd) reduce probe likelihood, though port 3478\u2019s historical association with probes (E01.class_profile_dst_port) remains a minor factor.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.CAPEC-308#p1",
+     "E01.class_profile_dst_port",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign VoIP/STUN query (E01.dst_port=3478, E01.benign_share_proto)",
+   "Low-volume probe attempt (E01.src_pkt_rate, E01.class_profile_dst_port)"
+  ],
+  "uncertainty": "The assessment conflicts between benign probability (0.6006) and potential probe/flood mechanisms (E02.score_benign, E02.score_bruteforce, E02.score_flood). Missing evidence includes ICMP responses (E05.CAPEC-308#p2), repeated packets, or high-volume traffic patterns. **No definitive attack indicators exist**, and human review is recommended for resolution.",
+  "limitations": [
+   "UNAVAILABLE REQUIRED EVIDENCE: explain_prediction (tool unavailable)"
+  ],
+  "recommended_response": "Monitor for repeated or high-volume UDP traffic on port 3478; if no further activity occurs, classify as benign. If additional packets or anomalies emerge, re-evaluate with full evidence.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23874,
+  "completion_tokens": 1838,
+  "seconds": 42.42,
+  "tool_seconds": 0.155
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

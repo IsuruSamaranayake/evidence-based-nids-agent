@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261215T000256-cff6c1",
+ "case_id": "C218192",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood traffic (0.1493 share) (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 0.6186 s\u207b\u00b9`) is below the benign 5th percentile (11.45 s\u207b\u00b9) (E01.src_pkt_rate) and aligns with flood patterns (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The low payload bytes (`src_bytes = 0`, `dst_bytes = 0`) combined with high IP bytes per packet (`bytes_per_src_pkt = 44.8`, below the benign 5th percentile) suggest rapid, lightweight traffic typical of flooding (E01.src_bytes, E01.dst_bytes, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic characteristics strongly resemble **Service Exhaustion Floods** (e.g., T1499.002), where adversaries overwhelm network services with high-volume, low-payload traffic to exhaust resources (E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The `RSTO` connection state (aborted connection) may indicate a defensive termination or a failed flood attempt, where the originator\u2019s system rate-limited or terminated the connection (E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign percentile for duration (74.6%) and packet counts (within benign 5\u201395% range) alone do not definitively exclude benign activity, but the combination of `RSTO` state and low payload suggests a potential defensive or attack-related termination.",
+   "The detector\u2019s prediction is highly confident (0.9605), but the connection state and low payload may reflect a defensive response rather than a benign flow."
+  ],
+  "uncertainty": "The assessment is **highly confident** in classifying this as a flood due to the detector\u2019s prediction and key traffic patterns. However, the benign percentile for duration and packet counts alone do not fully rule out benign activity, and the `RSTO` state could indicate a defensive termination. Further context (e.g., flow duration, volume in a larger attack, or defensive logs) would strengthen the assessment.",
+  "limitations": [
+   "No HTTP activity (`http_trans_depth = 0`) excludes web-based flooding, but the absence of payload data alone does not rule out other flood types (e.g., SYN floods)."
+  ],
+  "recommended_response": "Monitor for additional flows with similar characteristics, investigate if this was part of a larger attack or defensive response, and consider enforcing rate limits or intrusion prevention measures to mitigate potential future flooding attempts.",
+  "case_id": "C218192"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11942,
+  "completion_tokens": 1604,
+  "seconds": 34.5,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

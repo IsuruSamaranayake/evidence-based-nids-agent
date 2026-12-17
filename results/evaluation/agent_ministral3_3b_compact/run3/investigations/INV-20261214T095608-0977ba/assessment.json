@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T095608-0977ba",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol with port 3478, which is commonly benign (e.g., VoIP/STUN) but also exploited in brute-force attacks on services like RTP or IMS (E01.class_profile_dst_port, E01.record).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The connection state is `SF` (established and terminated normally), which aligns with a short-lived credential guessing attempt typical of brute-force behavior (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low packet count (2 packets) and payload size (80 bytes total) suggest a rapid, automated probe rather than a sustained attack (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic could represent a brute-force attack on a service using UDP (e.g., T1110 Brute Force) if the port and connection pattern align with credential guessing attempts (E02.prediction, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "However, the absence of HTTP activity and benign port usage (3478 is common in legitimate UDP services) reduces confidence in a brute-force classification (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign UDP service probe (e.g., VoIP, STUN, or a legitimate port check) rather than an attack (E01.benign_share_proto, E01.benign_share_dst_port)."
+  ],
+  "uncertainty": "The decision is uncertain due to a small margin between benign (0.4537) and brute-force (0.4845) predictions (E02.score_benign, E02.score_bruteforce). The SHAP contributions do not strongly require an attack mechanism, and the benign reference shares for UDP and port 3478 (0.4369, 0.1256) suggest ambiguity. Further investigation is needed to confirm or refute the attack hypothesis.",
+  "limitations": [
+   "Lack of HTTP activity excludes web-based brute-forcing (E01.http_trans_depth).",
+   "UDP-only traffic is less likely to be a brute-force attack on typical web services (E01.class_profile_proto)."
+  ],
+  "recommended_response": "Monitor the connection for repeated attempts or escalation to a TCP-based service. If no further activity is observed, classify as benign; otherwise, investigate further for potential credential guessing or legitimate service probing.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19224,
+  "completion_tokens": 1438,
+  "seconds": 36.77,
+  "tool_seconds": 0.651
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

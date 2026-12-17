@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261216T000945-a53092",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C048047 exhibits a TCP connection with RSTO state (E05.ZEEK-CONN-STATE-RSTO#p1), indicating the originator aborted the connection after establishing it.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 95.93% confidence (E02.score_flood), supported by SHAP contributions from features like bytes_per_src_pkt (40.0) and dst_port 22 (E03.shap_bytes_per_src_pkt, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The dst_port 22 (SSH) is a common port for flood attacks in the training data (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where adversaries target OS resource limits through short-lived connections (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short connection duration (0.02438s) and low packet counts (4 src, 2 dst) could indicate a probe or brute force attempt (E01.duration, E01.src_pkts, E01.dst_pkts), but the detector's high flood confidence and SHAP features outweigh this possibility."
+  ],
+  "uncertainty": "The connection state RSTO is unusual for sustained flood attacks, but the model's high confidence and port 22 in flood's common ports support this as a small-scale OS exhaustion flood. Confidence: high (95.93% model score).",
+  "limitations": [
+   "The flow duration is very short, which may not align with typical flood attack patterns (E01.duration)."
+  ],
+  "recommended_response": "Block SSH (port 22) traffic from the source IP to prevent OS exhaustion attacks.",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19422,
+  "completion_tokens": 4024,
+  "seconds": 67.53,
+  "tool_seconds": 0.387
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

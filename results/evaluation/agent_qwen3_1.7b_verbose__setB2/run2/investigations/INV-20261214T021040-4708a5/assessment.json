@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T021040-4708a5",
+ "case_id": "C200019",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the model prediction score of 0.8502 and the SHAP attribution highlighting the dominance of the src_pkts and src_bytes features in supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_src_pkts",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, indicating a connection attempt seen, no reply, which aligns with the characteristics of brute force attacks where unauthorized attempts are made to gain access to a system.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, including a high src_pkt_rate and a non-zero dst_bytes, which are typical indicators of brute force attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the model prediction and SHAP attribution, which highlight the suspicious behavior of high packet rates and non-zero responder bytes.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce",
+     "E03.shap_src_pkts",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and the connection state S0 are indicative of unauthorized attempts to gain access to a system, which is a common characteristic of brute force attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model score and SHAP attribution make it less likely.",
+   "The traffic could be a legitimate internal communication, but the deviation from benign patterns and the connection state S0 make it more suspicious."
+  ],
+  "uncertainty": "The evidence is strong enough to conclude that the traffic is an attack, but the exact nature of the attack (e.g., specific method or target) is not fully determined. The model's confidence in the bruteforce class is high, but the evidence is not conclusive enough to rule out other potential attack vectors.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and the model's prediction, but no direct evidence of the attack's method or target is available.",
+   "The traffic is from a single source, which may limit the generalizability of the findings."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Monitor the source IP and packet rate for suspicious activity and consider deploying additional security measures to prevent unauthorized access.",
+  "case_id": "C200019"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37622,
+  "completion_tokens": 1013,
+  "seconds": 34.26,
+  "tool_seconds": 1.276
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

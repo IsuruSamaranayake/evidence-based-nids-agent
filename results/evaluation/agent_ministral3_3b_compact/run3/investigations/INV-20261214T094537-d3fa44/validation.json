@@ -1,0 +1,192 @@
+{
+ "investigation_id": "INV-20261214T094537-d3fa44",
+ "case_id": "C153890",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T094537-d3fa44-T05",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    },
+    {
+     "call_id": "INV-20261214T094537-d3fa44-T06",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 18,
+   "resolved": 18,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.4
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP over DNS (port 53) with a normal state 'SF' (established and terminated), matching 0.3994 of benign reference flows (E01.benign_share_service, E01.benign_share_conn_state, E01.class_profile_service, E01.class_profile_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_service",
+    "E01.benign_share_conn_state",
+    "E01.class_profile_service",
+    "E01.class_profile_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "53"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (0.003176 seconds) and packet/byte exchange (2 packets each way, 142/626 bytes) fall within the benign 5-95% percentile ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes, E01.dst_ip_bytes).",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_ip_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "626"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP analysis supports benign classification, with contributions from DNS port 53, conn_state SF, and absence of HTTP error flags (E03.shap_dst_port, E03.shap_conn_state_SF, E03.shap_http_status_error).",
+   "evidence_ids": [
+    "E03.shap_dst_port",
+    "E03.shap_conn_state_SF",
+    "E03.shap_http_status_error"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed DNS traffic is consistent with normal DNS query/response exchanges, not indicative of brute-force probing or flooding (E01.class_profile_dst_port, E01.class_profile_proto).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E01.class_profile_dst_port",
+    "E01.class_profile_proto"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s benign prediction (score 0.5531) is supported by the absence of attack-like patterns (e.g., repeated queries, high packet rates, or connection rejections) (E02.prediction, E03.explanation).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-SF#p1",
+    "E02.prediction",
+    "E03.explanation"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

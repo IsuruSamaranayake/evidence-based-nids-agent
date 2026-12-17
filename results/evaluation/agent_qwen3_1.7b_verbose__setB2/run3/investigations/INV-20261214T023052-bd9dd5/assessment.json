@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T023052-bd9dd5",
+ "case_id": "C139100",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as indicated by the model prediction and feature attribution analysis.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The connection state is in a rare state (RSTR), which is typically associated with a brute force attack due to the lack of prior knowledge of the password.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and a lack of file transfer, which are typical characteristics of brute force attacks targeting web services.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.is_file_transfered"
+    ]
+   },
+   {
+    "statement": "The traffic duration is significantly longer than the benign median, which is a strong indicator of an attack.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting web services, as indicated by the model prediction and feature attribution analysis.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The high probability of the traffic being a brute force attack, combined with the lack of prior knowledge of the password and the long connection duration, strongly supports the conclusion of an attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p2",
+     "E04.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence and feature attribution strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute force attack, but the exact nature of the attack (e.g., specific password guessing method) is not fully determined. The traffic duration and feature attribution provide strong support for the conclusion of an attack, but the lack of specific details about the attack method leaves some uncertainty regarding the exact attack vector.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user behavior data.",
+   "The model prediction is based on a single classifier and may not account for all possible attack vectors."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Monitor for unusual traffic patterns and consider deploying additional security measures such as rate limiting and account lockout policies.",
+  "case_id": "C139100"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 23528,
+  "completion_tokens": 2888,
+  "seconds": 41.79,
+  "tool_seconds": 0.674
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

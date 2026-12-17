@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T103857-762876",
+ "case_id": "C081479",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web by the detector, with a score of 0.9996, and is significantly different from benign traffic, with a margin of 0.9993.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are indicative of potential web application exploitation.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high volume of packets sent by the originator, with a packet ratio of 0.7692, and is associated with a web service, which is a common target for attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web application exploitation attack, as indicated by the detector's top class prediction and the presence of high-frequency HTTP GET and error responses.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows characteristics typical of a web application attack, including high packet ratios and frequent HTTP requests, which are commonly used in web-based attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high score and the presence of HTTP GET and error responses make this less likely.",
+   "The traffic could be a legitimate web service, but the high packet ratio and frequent HTTP requests are not typical of normal web traffic."
+  ],
+  "uncertainty": "The traffic is highly likely to be an attack, but the evidence is not conclusive. The detector's top class prediction is strong, but the evidence is limited in scope. The traffic shows characteristics of a web application exploitation attack, but the exact nature of the attack is not clear due to the limited evidence.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and some statistical measures, which may not be sufficient to confirm the attack.",
+   "The traffic is associated with a web service, but the exact nature of the attack is not clear."
+  ],
+  "recommended_response": "The traffic is highly likely to be an attack, and further analysis is recommended to confirm the nature of the attack. The detector's top class prediction is strong, but the evidence is limited in scope. The traffic shows characteristics of a web application exploitation attack, but the exact nature of the attack is not clear due to the limited evidence.",
+  "detector_check": "conflicting",
+  "case_id": "C081479"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26183,
+  "completion_tokens": 964,
+  "seconds": 32.32,
+  "tool_seconds": 1.198
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

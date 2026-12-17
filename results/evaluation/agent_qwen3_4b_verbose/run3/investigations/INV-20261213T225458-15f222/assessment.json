@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T225458-15f222",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C163795 is a single DNS UDP query (port 53) with conn_state SF, which is a standard benign behavior as indicated by E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow has low packet counts (1 packet each direction) and short duration (0.0023s), consistent with typical DNS queries as shown by E01.duration and E01.src_pkts.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches normal DNS query behavior, not a brute force attack, as bruteforce requires multiple iterative attempts (per MITRE T1110), which is absent here.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector misclassified a benign DNS query as bruteforce due to feature similarities with attack patterns, but the actual traffic is normal."
+  ],
+  "uncertainty": "The model's prediction of bruteforce (score 0.7214) conflicts with the observed traffic characteristics (single DNS query), but the evidence confirms benign behavior; confidence is high (95%) based on E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+  "limitations": [
+   "The model's definition of bruteforce may not account for single DNS queries, leading to false positives."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 30058,
+  "completion_tokens": 5139,
+  "seconds": 109.85,
+  "tool_seconds": 0.47
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

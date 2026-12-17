@@ -1,0 +1,69 @@
+{
+ "investigation_id": "INV-20261215T000404-17be2b",
+ "case_id": "C212813",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is statistically more common in flooding attacks (0.4324 share in training data) compared to benign flows (0.4369 share).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration of 286.2 seconds exceeds the benign 95th percentile (225.4 seconds) and is far above the benign median (0.2791 seconds).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection exhibits an extremely high packet volume (126 packets) and payload (79,000 bytes), both above the benign 95th percentile for both metrics.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The Zeek connection state is `S0`, indicating a connection attempt without a response, which is characteristic of a flooding or probing attack rather than a benign connection.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with the MITRE CAPEC-486 definition of a UDP flood attack, where adversaries overwhelm network bandwidth by sending high-volume UDP packets to a target.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high packet volume, lack of responder packets (`dst_pkts=0`), and UDP protocol usage strongly suggest a denial-of-service (DoS) attack targeting network resources.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T193639-23d04a",
+ "case_id": "C047818",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe (score 0.9971) as detected by the classifier, with the detector's top class being probe.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which aligns with the probe class detection.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, including a low packet ratio and unusual IP byte counts, which are consistent with probe activity.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the detector's high confidence score and the presence of characteristic probe behaviors such as REJ connection states and unusual packet ratios.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe class detection is supported by the Zeek connection state REJ and the abnormal packet ratios, which are typical indicators of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a flood attack, but the high score for the probe class and the specific detection of REJ connection states make the probe interpretation more likely.",
+   "The traffic could be a bruteforce attack, but the low score for the bruteforce class and the presence of probe-specific features make the probe interpretation more accurate."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the detector's top class is probe with a high confidence score (0.9971). However, the presence of some flood and bruteforce features does not fully rule out these possibilities, and further analysis is recommended to confirm the exact attack type.",
+  "limitations": [
+   "The evidence is limited to the detector's top class, and there is no direct evidence of the exact attack mechanism.",
+   "The traffic is from a single connection, and there is no evidence of multiple connections or persistent attacks."
+  ],
+  "recommended_response": "Human review is recommended to confirm the attack type and to ensure that the detection is accurate. Further analysis should be conducted to verify the exact nature of the attack and to confirm the presence of any additional malicious activities.",
+  "detector_check": "conflicting",
+  "case_id": "C047818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24955,
+  "completion_tokens": 939,
+  "seconds": 31.0,
+  "tool_seconds": 0.63
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

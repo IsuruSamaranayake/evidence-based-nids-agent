@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261214T223246-93490b",
+ "case_id": "C147785",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` indicates the originator aborted the connection with a RST packet, which is characteristic of flood attacks where the target\u2019s resources are overwhelmed and connections are terminated abruptly.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 2.975 packets/sec`) is below the benign 5th percentile (37.3 percentile) and aligns with rapid, high-volume traffic generation typical of flooding mechanisms.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low `bytes_per_src_pkt` value (44.8 bytes) is below the benign 5th percentile, suggesting small, frequent packets\u2014common in flooding attacks such as SYN or UDP floods.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The destination port `443` is commonly targeted in service exhaustion floods, particularly against web services.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_bytes",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high packet rate, small packet sizes, and connection termination via RST\u2014is consistent with a **Direct Network Flood (MITRE ATT&CK T1498.001)** targeting port 443, where the attacker overwhelms the target\u2019s resources with stateless traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `hist_resp_d`, `bytes_per_dst_pkt`, and `dst_port` as key contributors to the flood classification, reinforcing the likelihood of a DoS attack mechanism.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Brute-force attacks could theoretically involve rapid connections, but the observed `RSTO` state and lack of HTTP activity make this less likely.",
+   "Probe activity is typically characterized by shorter-lived connections and often involves non-fatal connection states (e.g., S1), not abrupt termination."
+  ],
+  "uncertainty": "Minimal, as the evidence strongly supports a flood attack. However, the absence of HTTP activity and the benign percentile for some features (e.g., `dst_bytes`) could theoretically suggest a stateless flood rather than a service-specific attack. The model\u2019s confidence (0.8157) is high, but real-world causality remains inferred from the detector\u2019s SHAP analysis rather than direct packet inspection.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis attributes flood classification to model features rather than the real-world cause of the traffic.",
+   "No payload inspection was performed, so the absence of HTTP activity could indicate a non-HTTP flood (e.g., UDP) rather than a web-specific attack."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on port 443 to mitigate potential DoS impacts. Monitor for repeated RSTO states and correlate with other network traffic anomalies to confirm sustained flooding activity.",
+  "case_id": "C147785"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11982,
+  "completion_tokens": 1614,
+  "seconds": 34.4,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

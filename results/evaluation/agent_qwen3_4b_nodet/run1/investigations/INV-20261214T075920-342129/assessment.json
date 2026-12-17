@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T075920-342129",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state REJ occurs in 83.45% of probe class flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Source packet rate of 1830 pps exceeds benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow exhibits characteristics of a port scan attack (CAPEC-300) due to rapid TCP traffic and REJ state, supported by E02.CAPEC-300#p1 and E02.ATTACK-T1046#p1.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; all indicators align with probe class behavior (E01.class_profile_dst_port, E01.class_profile_service). Confidence: 95%.",
+  "limitations": [
+   "No HTTP traffic observed (E01.http_trans_depth), ruling out web class"
+  ],
+  "recommended_response": "Block port 92 and monitor for further probe activity",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 2,
+  "prompt_tokens": 11478,
+  "completion_tokens": 2621,
+  "seconds": 47.59,
+  "tool_seconds": 0.013
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T124818-8d1230",
+ "case_id": "C012641",
+ "label": "diagnostic",
+ "config": "agent_ministral3_3b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 721.9 seconds exceeds the benign 95th percentile of 225.4 seconds (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator sent 142 packets, which is above the benign 95th percentile of 132 packets (E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state 'OTH' (no SYN packet detected) suggests midstream traffic, which is uncommon for benign flows (E06.ZEEK-CONN-STATE-OTH#p1).",
+    "evidence_ids": [
+     "E06.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The long duration and high packet volume align with MITRE ATT&CK T1499 (Endpoint Denial of Service) techniques, such as OS or Service Exhaustion Floods (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The absence of payload bytes (E01.src_bytes) and benign-like packet rate (E01.src_pkts) suggest the traffic may be benign noise or an incomplete attack attempt.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E01.src_bytes",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The 'unknown_transport' protocol and service='-' could indicate benign background traffic or misidentified legitimate services.",
+   "The low packet rate (0.1967 packets/sec) is within benign percentiles, but the high packet volume alone is insufficient to rule out a flood attack definitively."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting signals: while the duration and packet volume suggest a potential flood attack, the lack of payload activity and benign packet rate raise doubts. The detector\u2019s confidence (0.4211 for benign vs. 0.3571 for bruteforce) is marginal, and the 'unknown_transport' and conn_state='OTH' may indicate incomplete or benign noise. **Human review is required** to resolve ambiguity.",
+  "limitations": [
+   "UNAVAILABLE REQUIRED EVIDENCE: explain_prediction (tool disabled by configuration)"
+  ],
+  "recommended_response": "Conduct manual inspection of the connection logs and packet captures to verify if this is a legitimate long-lived connection, a partial flood attempt, or benign noise. Consider cross-referencing with internal monitoring systems for additional context.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 28855,
+  "completion_tokens": 1835,
+  "seconds": 44.95,
+  "tool_seconds": 0.068
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261214T095645-811c68",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (established and terminated), occurring in 0.7175 of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic consists of a single packet exchange (src_pkts=1, dst_pkts=1), within benign percentile ranges (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet rate (8.537 packets per second) and short duration (0.1161 seconds) align with benign, sporadic UDP communication rather than a flooding attack (E01.src_pkt_rate, E01.duration).",
+    "evidence_ids": [
+     "E05.ATTACK-T1498.001#p1",
+     "E05.CAPEC-486#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection port (3478) is commonly used for VoIP (e.g., Session Initiation Protocol), but this is not definitive evidence of benign intent (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the UDP protocol alone is rare in benign web traffic (E01.benign_share_proto). The detector\u2019s confidence (0.8677) is high, but the model\u2019s attribution (e.g., SHAP values) does not explain the UDP protocol\u2019s role in benign vs. attack classification. The absence of additional context (e.g., application-layer details) limits certainty.",
+  "limitations": [
+   "No HTTP/TCP traffic observed (E01.http_trans_depth, E01.is_GET_mthd)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated UDP traffic on port 3478, but no immediate action is required.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14904,
+  "completion_tokens": 902,
+  "seconds": 29.52,
+  "tool_seconds": 0.652
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

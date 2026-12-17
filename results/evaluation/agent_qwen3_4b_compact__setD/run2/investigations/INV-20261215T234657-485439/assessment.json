@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T234657-485439",
+ "case_id": "C029956",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The DNS traffic (port 53) with connection state SF is observed in 71.75% of benign flows according to E01.class_profile_conn_state and 39.94% of benign flows for DNS service per E01.class_profile_service, indicating normal network behavior for DNS queries.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The detector's Random Forest model predicts this flow as benign with 100% confidence (score 1.0) based on E02.prediction and E02.score_benign.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with standard DNS query behavior as SF connection state is common in DNS interactions (E01.class_profile_conn_state) and the flow's metrics fall within benign ranges (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate DNS query from a client to a DNS server, as the connection state SF (established) and port 53 are standard for DNS communication."
+  ],
+  "uncertainty": "No conflicting evidence found; all metrics align with benign patterns and the detector's prediction is consistent with known DNS behavior.",
+  "limitations": [
+   "No explain_prediction or retrieve_security_knowledge tool calls were made due to UNAVAILABLE evidence, but the existing evidence supports benign classification."
+  ],
+  "recommended_response": "No action required; this is a standard DNS query flow.",
+  "case_id": "C029956"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 21562,
+  "completion_tokens": 4705,
+  "seconds": 97.54,
+  "tool_seconds": 0.027
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

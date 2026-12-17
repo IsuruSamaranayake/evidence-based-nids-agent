@@ -1,0 +1,60 @@
+{
+ "investigation_id": "INV-20261214T225520-4b8c16",
+ "case_id": "C048022",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=80) with a normal state 'SF' (established and terminated), aligning with benign web traffic patterns.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet ratio (0.8) and packet/byte distribution (src_pkts=14, dst_pkts=12) are within benign 5-95% ranges, despite elevated payload bytes (src_bytes=142, dst_bytes=686).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The high SHAP contributions for `http_status_error` (1) and `files_total_bytes` (459) suggest a benign file transfer or error response, though above benign 95th percentiles.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic resembles a benign web request (e.g., file download, error page, or metadata query) rather than an attack, despite elevated payload metrics.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (0.9996) in the 'web' class is supported by the connection\u2019s TCP/HTTP profile and Zeek\u2019s SF state, despite `http_status_error` and `files_total_bytes` being rare in benign flows.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  }
+ ]
+}

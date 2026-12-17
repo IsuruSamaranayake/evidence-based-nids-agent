@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261216T230945-d6e7b8",
+ "case_id": "C151066",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as detected by the model with a score of 0.9996, which is significantly above the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are typical characteristics of web attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, indicating a potential web server interaction.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of bytes sent by the responder, which is consistent with web server interactions.",
+    "evidence_ids": [
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as indicated by the detector's top class prediction and the model's high confidence score.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including high HTTP GET requests and error responses, align with the behavior of a web attack, particularly a web server flood or brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web server interaction, but the high confidence score from the detector and the presence of HTTP error responses strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is consistent with a web attack, but the detector's confidence is extremely high, leaving little room for doubt. The traffic characteristics and the detector's prediction align strongly with an attack, making the assessment highly certain.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and does not provide direct evidence of the attack's nature.",
+   "The detector's confidence is based on model scores, which may not account for all factors in the real-world scenario."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence of the detector's classification and the potential for the traffic to be a web attack, despite the lack of direct evidence of the attack's specific mechanism.",
+  "detector_check": "conflicting",
+  "case_id": "C151066"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25546,
+  "completion_tokens": 900,
+  "seconds": 31.73,
+  "tool_seconds": 1.194
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

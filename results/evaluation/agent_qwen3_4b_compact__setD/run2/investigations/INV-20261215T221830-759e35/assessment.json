@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T221830-759e35",
+ "case_id": "C148689",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicted 'probe' with a score of 0.9933 (E02.score_probe).",
+    "evidence_ids": [
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "Connection state 'REJ' (reject) matches MITRE CAPEC-300 (Port Scanning) where probes receive rejected responses (E03.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow represents a port scan attack where the attacker probes open ports on a target system (E03.CAPEC-300#p1, E03.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic with port 1804 is rare (E01.class_profile_dst_port) but possible in IoT environments."
+  ],
+  "uncertainty": "No SHAP explanation available (E02.prediction not called) and the tool failed to explain the prediction (required evidence missing from ['explain_prediction']).",
+  "limitations": [
+   "No SHAP explanation available (E02.prediction not called)"
+  ],
+  "recommended_response": "Monitor for further activity and re-evaluate with explain_prediction.",
+  "case_id": "C148689"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 37015,
+  "completion_tokens": 5713,
+  "seconds": 120.32,
+  "tool_seconds": 0.024
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T231958-a9a4dd",
+ "case_id": "C060030",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP protocol, which occurs in 0.5506 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection is a DNS query in state SF, which occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration, packet counts, and payload bytes are all within the benign 5-95% percentile ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis attributes benign class support to features like DNS service, port 53, and low packet rate (E03.shap_service_dns, E03.shap_dst_port, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E03.shap_service_dns",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS query in TCP/SF state aligns with normal DNS resolution, not an attack mechanism (E01.record, E01.benign_share_service, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The absence of repeated queries, high packet rates, or error responses rules out brute-force, flooding, or probing (E01.src_pkt_rate, E01.pkt_ratio_dst_src, E01.class_profile_probe).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "DNS queries on port 53 are rare in probe attacks (0.0088 share in training data; E01.class_profile_dst_port), but probes sometimes use DNS for reconnaissance. However, the single, normal query does not fit a probing mechanism (E01.src_pkt_rate, E01.duration)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the model\u2019s SHAP explanation does not explicitly rule out *any* benign use case for DNS queries in TCP/SF state. The certainty is high (detector score 1.0; E02.prediction).",
+  "limitations": [
+   "No missing evidence; all required data (E01.*, E02.*, E03.*, E04.*) is available."
+  ],
+  "recommended_response": "No action required; the connection is benign and does not require further investigation.",
+  "case_id": "C060030"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18227,
+  "completion_tokens": 1371,
+  "seconds": 36.48,
+  "tool_seconds": 0.443
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

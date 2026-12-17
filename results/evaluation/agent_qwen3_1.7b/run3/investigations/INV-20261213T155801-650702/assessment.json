@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261213T155801-650702",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a benign connection state (SF) and is associated with a service of '-', which is common in benign reference flows.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as benign with a score of 0.6006, but the SHAP explanation shows conflicting contributions from features like 'service-' and 'conn_state_SF', indicating uncertainty.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_service_-",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic appears to be benign based on the detector's prediction and the SHAP explanation, but the lack of clear attack characteristics and conflicting class predictions suggest insufficient evidence to confirm an attack.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with unusual characteristics, but the lack of typical attack features (e.g., authentication, reply, or many packets) makes this less likely.",
+   "The service and port are not typical for benign traffic, but the connection state and packet rates are within normal ranges for benign flows."
+  ],
+  "uncertainty": "The evidence is insufficient due to conflicting class predictions and the absence of clear attack characteristics. The SHAP explanation shows conflicting contributions, making it difficult to determine the true nature of the traffic.",
+  "limitations": [
+   "The evidence does not provide clear attack characteristics or typical attack features.",
+   "The service and port are not typical for benign traffic, but the connection state and packet rates are within normal ranges for benign flows."
+  ],
+  "recommended_response": "Further analysis is required to confirm the traffic's nature. Additional evidence such as packet captures, network logs, or additional traffic samples would help clarify the situation.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 3,
+  "tool_calls": 4,
+  "prompt_tokens": 7756,
+  "completion_tokens": 768,
+  "seconds": 20.8,
+  "tool_seconds": 0.444
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

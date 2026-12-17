@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-20261213T164758-c1f6db",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP protocol, destination port 5351, and a short connection duration, consistent with a brute force attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.dst_bytes",
+     "E01.src_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic profile shows normal levels of packets and bytes, but the model predicts an attack, indicating potential brute force attempts.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows no signs of authentication or authorization mechanisms, which are required for a successful brute force attack.",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The model predicts 'bruteforce' with a confidence score of 0.5645, supported by the observed traffic profile and feature contributions.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic profile and model prediction indicate a potential brute force attack, as the traffic shows normal levels of packets and bytes but lacks authentication mechanisms.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p2",
+     "E02.score_bruteforce",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The lack of authentication mechanisms weakens the evidence for a successful brute force attack, but the traffic profile fits the characteristics of a brute force attack.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E01.hist_len",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, but the lack of authentication mechanisms and the model prediction of 'bruteforce' raises concerns about the attack's feasibility."
+  ],
+  "uncertainty": "The evidence is sufficient to support the model prediction of 'bruteforce', but the absence of authentication mechanisms weakens the evidence for a successful brute force attack. The traffic profile fits the characteristics of a brute force attack, but the lack of authentication mechanisms raises questions about the attack's feasibility. The decision is based on the observed traffic profile and model prediction, but the absence of authentication mechanisms introduces uncertainty about the attack's validity.",
+  "limitations": [
+   "The evidence does not show any signs of authentication or authorization mechanisms, which are required for a successful brute force attack.",
+   "The traffic profile fits the characteristics of a brute force attack, but the lack of authentication mechanisms weakens the evidence for a successful brute force attack."
+  ],
+  "recommended_response": "Implement additional authentication mechanisms and monitor for unusual traffic patterns. Conduct a thorough analysis of the authentication and authorization processes to confirm the attack's feasibility.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 23250,
+  "completion_tokens": 1509,
+  "seconds": 31.42,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

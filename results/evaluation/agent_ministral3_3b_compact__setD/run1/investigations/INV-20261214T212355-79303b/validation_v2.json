@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-20261214T212355-79303b",
+ "case_id": "C000541",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state is rejected (`REJ`), indicating the target explicitly declined the flood attempt (E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 12,770 packets per second is far above the benign 95th percentile (E01.src_pkt_rate), suggesting a sustained high-volume attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low packet ratio (0.1333) aligns with a flood mechanism where the attacker overwhelms the target with rapid, one-sided traffic (E01.pkt_ratio_dst_src).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic characteristics strongly resemble a **Direct Network Flood** (MITRE ATT&CK T1498.001), where adversaries send excessive TCP traffic to overwhelm a target and cause denial-of-service.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (score 0.9672) in the flood class is supported by SHAP feature contributions, particularly the extreme packet rate and rejected connection state (E02.prediction, E03.shap_src_pkt_rate, E03.shap_conn_state_SF).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

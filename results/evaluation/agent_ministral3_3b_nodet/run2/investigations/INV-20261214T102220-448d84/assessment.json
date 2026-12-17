@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261214T102220-448d84",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with a connection state of SF, aligning with the web-class profile share of 0.987 for protocol and 0.9946 for connection state (E01.class_profile_proto, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port is 80, which is overwhelmingly common in web traffic (class profile share of 0.9814) and aligns with the benign 5-95% range for dst_port (E01.class_profile_dst_port, E01.duration).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow\u2019s benign percentile for `http_trans_depth` (96.4) and `is_GET_mthd` (98.4) suggests a single HTTP request, which could indicate a web probe or benign activity (E01.http_trans_depth, E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign web request (e.g., a single GET request to a web service) or a low-volume web probe, but lacks definitive indicators of malicious activity such as repeated failed attempts or excessive traffic (E01.src_pkt_rate, E01.duration).",
+   "The absence of HTTP error status codes in benign flows (median 0) and the presence of `http_status_error` (above 95th percentile) could imply a probe or misconfigured benign request (E01.http_status_error)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the flow aligns with web traffic characteristics, the benign percentile for `http_trans_depth` and `is_GET_mthd` suggests a single request, which could be benign or a low-effort probe. Missing evidence includes repeated failed attempts, unusual payloads, or flood patterns, which are common in attacks. The assessment is uncertain due to insufficient differentiation from benign web activity.",
+  "limitations": [
+   "E01.files_total_bytes = 459 (above benign 95th percentile) but no file transfer metadata or context to confirm malicious intent."
+  ],
+  "recommended_response": "Further investigation with additional context (e.g., application-layer inspection, user behavior analysis, or correlation with other flows) is recommended before classifying this as benign or malicious.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9875,
+  "completion_tokens": 1120,
+  "seconds": 28.45,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T202910-69781c",
+ "case_id": "C019984",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C019984 exhibits HTTP service (port 80) with connection state SF, which is consistent with normal HTTP traffic patterns as per E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow has an HTTP error status (1) and file transfer (459 bytes) both above benign thresholds, indicating potential web application attack behavior as per E01.http_status_error and E01.files_total_bytes.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high confidence prediction of web (0.9996) aligns with HTTP DoS (CAPEC-469) and XSS prevention mechanisms, supported by E02.prediction, E03.shap_http_status_error, and E04.CAPEC-469#p1.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is normal, but the HTTP error status and file transfer indicate potential web application attack behavior."
+  ],
+  "uncertainty": "The flow's HTTP error status and file transfer are consistent with web attacks, but the connection state SF is benign. The model's confidence is high, so uncertainty is low (95% confidence).",
+  "limitations": [
+   "The flow's history string 'ShADadfF' is not fully explained by the evidence."
+  ],
+  "recommended_response": "Block HTTP traffic with error status codes and file transfers exceeding 400 bytes to prevent web application attacks.",
+  "case_id": "C019984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13978,
+  "completion_tokens": 3069,
+  "seconds": 64.17,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

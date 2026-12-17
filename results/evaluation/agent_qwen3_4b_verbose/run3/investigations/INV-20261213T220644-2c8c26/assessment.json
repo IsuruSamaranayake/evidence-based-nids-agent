@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T220644-2c8c26",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow uses TCP service FTP (port 21) with connection state SF, as evidenced by E01.record and E01.class_profile_service",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The flow exhibits features consistent with brute force attacks including service_ftp=1, hist_resp_d=1, and dst_port=21, as evidenced by E03.shap_service_ftp, E03.shap_hist_resp_d, and E03.shap_dst_port",
+    "evidence_ids": [
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords for FTP accounts, as supported by E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment) could indicate a legitimate FTP session, but the SHAP features suggest failed login attempts"
+  ],
+  "uncertainty": "The flow shows low byte counts (23 src_bytes, 76 dst_bytes) which may indicate a single failed attempt rather than sustained brute force; however, the model's 100% confidence and MITRE ATT&CK alignment confirm this is a password guessing attack (E02.prediction, E03.explanation). Confidence: high (95% certainty).",
+  "limitations": [
+   "The flow lacks explicit login failure indicators beyond hist_resp_d"
+  ],
+  "recommended_response": "Block FTP access for this IP address and implement password complexity policies",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 17736,
+  "completion_tokens": 3016,
+  "seconds": 66.38,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261213T165212-86f19c",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high src_pkt_rate of 24020.0 packets per second, which is above the benign 95th percentile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Start-Stop), which is normal for a simple connection, but the traffic characteristics align with a brute-force attack, as evidenced by the high packet rates and low byte counts.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high ratio of responder packets to originator packets (pkt_ratio_dst_src = 0.7059), which is consistent with a brute-force attack where the attacker is trying to guess passwords.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high byte ratio of responder bytes to originator bytes (byte_ratio_dst_src = 0.6331), which is consistent with a brute-force attack where the attacker is trying to guess passwords.",
+    "evidence_ids": [
+     "E01.byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the high packet rates, low byte counts, and the connection state SF, which aligns with the mechanism of brute-force password guessing.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including the high src_pkt_rate and low dst_bytes, are within the benign 5-95% range but show deviations that are consistent with a brute-force attack, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, but the high packet rates and low byte counts, along with the connection state SF, are inconsistent with normal use.",
+   "The traffic could be a legitimate normal use case, but the high packet rates and low byte counts, along with the connection state SF, are inconsistent with normal use."
+  ],
+  "uncertainty": "The traffic characteristics are within the benign 5-95% range, but the high src_pkt_rate and low dst_bytes are deviations that are consistent with a brute-force attack. However, the evidence is not conclusive, and further analysis is needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user accounts.",
+   "The traffic characteristics are within the benign 5-95% range, but the deviations are significant and may indicate an attack."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the exact nature of the attack, including network logs, user accounts, and potential evidence of the attacker's intent.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46030,
+  "completion_tokens": 1437,
+  "seconds": 40.06,
+  "tool_seconds": 0.822
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20261214T225023-aae3f6",
+ "case_id": "C077225",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 0,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service='http') with a normal state 'SF' (E01.record, E05.ZEEK-CONN-STATE-SF#p1), indicating a completed HTTP transaction rather than an attack attempt.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The flow exceeds benign percentiles for HTTP GET method usage (98.4th percentile, E01.is_GET_mthd) and file transfer activity (97.7th percentile, E01.files_total_bytes), aligning with web traffic characteristics.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s high confidence (0.9996) in classifying the traffic as 'web' is supported by SHAP values for HTTP status errors, GET method, and file transfers (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTP GET method, file transfer activity, and HTTP status error are consistent with legitimate web browsing or resource retrieval, rather than an attack mechanism like brute-force or flooding.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the traffic exceeds benign percentiles for certain metrics, the connection state 'SF' and high detector confidence (0.9996) for 'web' suggest this is a benign web interaction, not an attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "http_trans_depth: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

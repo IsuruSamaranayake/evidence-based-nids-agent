@@ -1,0 +1,58 @@
+{
+ "investigation_id": "INV-20261214T095535-2a153b",
+ "case_id": "C163795",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol and DNS service, which aligns with E01.record and E01.benign_share_proto (0.4369) and E01.benign_share_service (0.3994) in benign reference flows.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established and terminated) is consistent with normal DNS queries, as documented in E05.ZEEK-CONN-STATE-SF#p1, and does not indicate an ongoing or rejected connection.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The packet rate (303.0 packets per second) is extremely high but falls within the benign 5-95% range (0.1212\u20131182.0) per E01.src_pkt_rate, and the duration (0.0023s) is also within benign bounds (0.000422\u2013225.4s) per E01.duration.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "duration: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic does not exhibit characteristics of brute-force attacks (e.g., repeated credential guessing) as described in E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1, since it lacks authentication service interactions or repeated login attempts.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s prediction of 'bruteforce' (score 0.7214) is driven by high packet rate and low connection duration, but these features alone do not necessarily indicate malicious intent, as benign DNS queries can also exhibit extreme rates in rare cases.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

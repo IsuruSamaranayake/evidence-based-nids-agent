@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261212T074322-860e86",
+ "case_id": "C123460",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of packets sent by the originator (src_pkts=33) and a significant share of benign reference flows (class_profile_proto: 0.5506, class_profile_service: -, class_profile_conn_state: 0.7175).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Zeek Conn::Info: SF), indicating a normal establishment and termination process, but the traffic shows characteristics of a brute-force attack (e.g., high src_pkt_rate=22270, high src_bytes=290, and high pkt_ratio_dst_src=0.7059).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as it shows high packet rates, large amounts of source bytes, and a high ratio of responder packets to source packets, which are typical characteristics of brute-force attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic also shows a high share of benign reference flows (class_profile_proto: 0.5506, class_profile_service: -), but the attack characteristics (e.g., high src_pkt_rate, high src_bytes) are not typical of benign traffic, indicating a potential attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high src_pkt_rate and src_bytes, along with the high pkt_ratio_dst_src, are strong indicators of a brute-force attack.",
+   "The traffic could be a legitimate probe, but the high src_pkt_rate and src_bytes, along with the high pkt_ratio_dst_src, are not typical of legitimate probes."
+  ],
+  "uncertainty": "The traffic shows characteristics of a brute-force attack, but the exact nature of the attack is uncertain due to the high share of benign reference flows.",
+  "limitations": [
+   "The traffic could be a false positive, but the high src_pkt_rate and src_bytes, along with the high pkt_ratio_dst_src, are strong indicators of a brute-force attack.",
+   "The traffic could be a legitimate probe, but the high src_pkt_rate and src_bytes, along with the high pkt_ratio_dst_src, are not typical of legitimate probes."
+  ],
+  "recommended_response": "Further analysis is needed to confirm the nature of the traffic. If the traffic is confirmed to be a brute-force attack, mitigation strategies such as rate limiting, IP blocking, or network segmentation should be considered.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 8,
+  "prompt_tokens": 28067,
+  "completion_tokens": 1104,
+  "seconds": 345.0,
+  "tool_seconds": 5.21
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

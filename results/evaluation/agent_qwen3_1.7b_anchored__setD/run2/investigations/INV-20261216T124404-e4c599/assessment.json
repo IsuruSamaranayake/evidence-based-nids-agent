@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T124404-e4c599",
+ "case_id": "C206075",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9974, which is significantly above the threshold of 0.3 for the detector's top class.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate from the source, with a src_pkt_rate of 1295.0, which is above the benign 95th percentile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high ratio of responder packets to source packets, with a pkt_ratio_dst_src of 0.6667, which is within the benign 5-95% range but shows a deviation from the normal behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the associated evidence. The high score and deviation from normal behavior suggest potential exploitation of a service or application.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the source, which is above the benign 95th percentile, indicating potential malicious activity. This is further supported by the Zeek connection state being REJ, which is a common indicator of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it falls within the benign 5-95% range for several metrics, including src_pkts, dst_pkts, and bytes_per_src_pkt.",
+   "The traffic could be a legitimate network discovery or service enumeration attempt, as indicated by the Zeek connection state and the presence of historical events."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a probe attack, as indicated by the detector's top class prediction and the associated evidence. However, the traffic falls within the benign 5-95% range for several metrics, which introduces uncertainty about the nature of the traffic. The Zeek connection state being REJ is a strong indicator of a probe attack, but the presence of historical events and the high packet rate from the source adds to the uncertainty. The decision is based on the detector's top class prediction, but further analysis is recommended to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic falls within the benign 5-95% range for several metrics, which introduces uncertainty about the nature of the traffic.",
+   "The Zeek connection state being REJ is a strong indicator of a probe attack, but the presence of historical events and the high packet rate from the source adds to the uncertainty."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic, as the traffic shows a high probability of being a probe attack, but the presence of historical events and the high packet rate from the source introduces uncertainty about the nature of the traffic. The traffic falls within the benign 5-95% range for several metrics, which introduces uncertainty about the nature of the traffic. The Zeek connection state being REJ is a strong indicator of a probe attack, but the presence of historical events and the high packet rate from the source adds to the uncertainty. The decision is based on the detector's top class prediction, but further analysis is recommended to confirm the nature of the traffic.",
+  "detector_check": "conflicting",
+  "case_id": "C206075"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25035,
+  "completion_tokens": 1179,
+  "seconds": 32.58,
+  "tool_seconds": 0.633
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

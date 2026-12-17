@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261216T192037-9428c6",
+ "case_id": "C186797",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's top class prediction with a score of 1.0 and the SHAP attribution highlighting multiple features supporting this classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_dst_port",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Secure Forwarding), which is typically associated with normal establishment and termination, but the traffic shows a high frequency of packets and bytes sent by the responder, indicating potential unauthorized access attempts.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets and bytes sent by the responder, which is consistent with brute force attacks where attackers attempt to guess passwords through repeated attempts.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting the SSH service, as the detector's top class prediction confirms this, and the SHAP attribution highlights multiple features (e.g., dst_port, hist_resp_d, bytes_per_dst_pkt, service_ssh) that support this classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets and bytes sent by the responder, which is consistent with brute force attacks where attackers attempt to guess passwords through repeated attempts. The high packet rate and the presence of multiple features supporting the brute force class further solidf",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate SSH connection with unusual parameters, but the high packet rate and the presence of multiple features supporting the brute force class make this less likely.",
+   "The traffic could be a legitimate SSH connection with a high packet rate, but the high frequency of packets and bytes sent by the responder and the presence of multiple features supporting the brute force class make this less likely."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a brute force attack, but there is some uncertainty regarding the exact nature of the attack. The evidence is consistent with a brute force attack, but there is no direct evidence of the specific method used. The traffic could be a legitimate SSH connection with unusual parameters, but the high packet rate and the presence of multiple features supporting the brute force class make this less likely.",
+  "limitations": [
+   "The evidence is consistent with a brute force attack, but there is no direct evidence of the specific method used.",
+   "The traffic could be a legitimate SSH connection with unusual parameters, but the high packet rate and the presence of multiple features supporting the brute force class make this less likely."
+  ],
+  "recommended_response": "The traffic is likely a brute force attack targeting the SSH service. The evidence is consistent with this classification, and the high packet rate and the presence of multiple features supporting the brute force class make this less likely. However, there is some uncertainty regarding the exact nature of the attack. The traffic could be a legitimate SSH connection with unusual parameters, but the high packet rate and the presence of multiple features supporting the brute force class make this less likely. The traffic should be investigated further to confirm the nature of the attack and to determine if it is a legitimate SSH connection or a brute force attack.",
+  "detector_check": "conflicting",
+  "case_id": "C186797"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30883,
+  "completion_tokens": 1224,
+  "seconds": 36.08,
+  "tool_seconds": 1.209
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

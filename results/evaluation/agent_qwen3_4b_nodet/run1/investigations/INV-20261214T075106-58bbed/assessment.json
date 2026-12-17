@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261214T075106-58bbed",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "C100183 shows UDP traffic on port 3478 with connection state SF (normal establishment and termination) as per E02.ZEEK-CONN-STATE-SF#p1 and E01.class_profile_dst_port",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "All traffic metrics (duration 0.1232s, 2 packets each direction, 136/120 bytes) fall within benign 5-95% ranges as per E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes, E01.dst_ip_bytes",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow is benign as UDP port 3478 is common in O-RAN testbeds (benign share 12.56%) and connection state SF indicates normal signaling traffic without attack indicators",
+    "evidence_ids": [
+     "E03.CAPEC-66#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port 3478 is used for SIP signaling in 5G O-RAN testbeds, which is a legitimate benign use case"
+  ],
+  "uncertainty": "No conflicts in evidence; 99.46% web class association for SF is overridden by UDP protocol (not HTTP) and O-RAN context. Confidence: high (95%+).",
+  "limitations": [
+   "No HTTP traffic observed to rule out web attacks"
+  ],
+  "recommended_response": "Monitor for additional UDP traffic on port 3478 in O-RAN environments",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17633,
+  "completion_tokens": 3743,
+  "seconds": 62.99,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

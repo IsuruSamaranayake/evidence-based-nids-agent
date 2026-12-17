@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261214T213501-cd2f9b",
+ "case_id": "C156739",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection duration (0.000292 seconds) and packet rate (25540 packets per second) are below and above the benign 5-95% percentile ranges, respectively, but these metrics alone do not definitively distinguish between benign and malicious traffic (E01.duration, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established but not terminated) aligns with benign TCP traffic, as it occurs in 71.75% of benign reference flows, but the high packet rate contradicts typical benign activity (E01.benign_share_conn_state, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate (25540 pps) could theoretically indicate brute-force probing, as it exceeds the benign 95th percentile, but the absence of HTTP errors or file transfers weakens this attribution (E01.src_pkt_rate, E01.http_status_error).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' and low payload bytes (290 src_bytes, 127 dst_bytes) suggest a brief, possibly legitimate interaction, but the extreme packet rate remains unexplained (E01.src_bytes, E01.dst_bytes, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "Conflicting evidence from both benign and bruteforce SHAP contributions (0.2781 vs. 0.5412) and overlapping feature contributions (e.g., `hist_resp_d`, `src_bytes`) leaves no definitive mechanism to classify this flow. The detector\u2019s model lacks clarity on why such a short-lived, high-rate connection would be benign or malicious. A human review is required to resolve ambiguity.",
+  "limitations": [
+   "The model\u2019s SHAP values do not provide actionable insights into the real-world cause of the traffic (e.g., repeated authentication attempts or legitimate API calls). The connection state 'SF' alone is insufficient to rule out brute-force probing without additional context (E05.ZEEK-CONN-STATE-SF#p1,"
+  ],
+  "recommended_response": "Further investigation is needed to determine if this flow represents a legitimate system interaction or an anomalous brute-force attempt. Consider monitoring for repeated connections from the same source IP or additional context (e.g., application-layer behavior) to validate the classification.",
+  "case_id": "C156739"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20311,
+  "completion_tokens": 1406,
+  "seconds": 38.38,
+  "tool_seconds": 0.895
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

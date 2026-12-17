@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T231931-84c928",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.98% confidence (E02.prediction), but the traffic shows only 8 packets (duration 0.1051s) and 0 responder bytes (E01.dst_bytes).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "HTTP transaction depth is 1 (single request) and connection state is RSTR (responder reset), which aligns with normal HTTP termination (E01.http_trans_depth, E06.ZEEK-CONN-STATE-RSTR#p1).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E06.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low traffic volume (8 packets) contradicts flood attack characteristics (high-volume HTTP floods), so this is not a service exhaustion flood (E05.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.002#p2",
+     "E01.dst_bytes",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high confidence may stem from HTTP service (E01.service) and connection state RSTR (E06.ZEEK-CONN-STATE-RSTR#p1), but the traffic volume is too low for flood (E01.src_pkts, E01.dst_pkts)."
+  ],
+  "uncertainty": "The traffic volume (8 packets) is below flood attack thresholds (E05.ATTACK-T1499.002#p2), but the detector's prediction (E02.prediction) conflicts with real-world behavior. The connection state RSTR is normal termination (E06.ZEEK-CONN-STATE-RSTR#p1), not attack behavior. Confidence: low (evidence contradicts prediction).",
+  "limitations": [
+   "The detector's model may have false positives for HTTP GET flows (E01.is_GET_mthd).",
+   "The SHAP explanation (E03.shap_is_GET_mthd) shows HTTP GET supports flood, but low traffic volume contradicts flood mechanics."
+  ],
+  "recommended_response": "Review with human input to confirm if this is a false positive or a low-volume HTTP request.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 20433,
+  "completion_tokens": 4090,
+  "seconds": 90.25,
+  "tool_seconds": 0.414
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

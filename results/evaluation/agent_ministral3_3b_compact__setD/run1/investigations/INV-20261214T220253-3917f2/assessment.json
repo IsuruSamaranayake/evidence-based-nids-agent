@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T220253-3917f2",
+ "case_id": "C023671",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is a common target for flooding attacks due to its lack of stateful acknowledgments and susceptibility to bandwidth exhaustion (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E04.CAPEC-486#p1"
+    ]
+   },
+   {
+    "statement": "The connection state is `S0`, indicating a connection attempt without a reply, which is characteristic of a flood attack where the attacker sends packets without waiting for acknowledgments (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The extremely low `bytes_per_src_pkt` (28.0) is below the 5th percentile for benign flows, indicating a pattern of rapid, small packets typical of a flooding mechanism (E01.bytes_per_src_pkt, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `src_pkts` (55 packets) and `duration` (124.9 seconds) as significant contributors to the flood classification, reinforcing the high confidence score (E01.src_pkts, E01.duration, E03.shap_src_pkts, E03.shap_duration).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.duration",
+     "E03.shap_src_pkts",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic behavior aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries exploit UDP\u2019s stateless nature to overwhelm bandwidth and state tables, reducing availability (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The absence of responder packets (`dst_pkts = 0`) and the high volume of originator packets (`src_pkts = 55`) strongly suggests a one-way flood attack, where the attacker\u2019s goal is to consume resources without interaction (E01.src_pkts, E01.dst_pkts, E03.shap_bytes_per_dst_pkt).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign share for `conn_state=",
+   "S0"
+  ],
+  "uncertainty": "The benign share for `conn_state=",
+  "limitations": [
+   "E01.class_profile_conn_state"
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on port 80 to mitigate potential DoS impact. Conduct further investigation to validate if this is a legitimate service or a targeted flood attack.",
+  "case_id": "C023671"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19686,
+  "completion_tokens": 2553,
+  "seconds": 48.41,
+  "tool_seconds": 0.444
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

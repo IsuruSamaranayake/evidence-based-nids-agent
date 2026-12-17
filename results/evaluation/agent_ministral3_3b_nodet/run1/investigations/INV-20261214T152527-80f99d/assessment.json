@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T152527-80f99d",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection has a source-finish (SF) state, occurring in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration of 0.03535 seconds falls within the benign 5-95% range [0.000422, 225.4] seconds (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is commonly used for STUN/TURN services, which are typically benign (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic does not exhibit characteristics of a UDP flood attack, as the packet count (2 packets) and byte rates are well below typical DoS thresholds (E01.src_pkts, E01.dst_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The SF connection state indicates a legitimate, fully established and terminated exchange, not indicative of a probe or scan attempt (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "If this were a probe, it would likely involve repeated UDP datagrams or ICMP responses (e.g., port unreachable), which are not observed (E01.pkt_ratio_dst_src, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the flow lacks detailed metadata (e.g., payload inspection, ICMP responses) that could confirm benignity definitively. The packet count and duration are consistent with benign STUN/TURN traffic, but further context (e.g., application-layer inspection) would strengthen the assessment.",
+  "limitations": [
+   "No HTTP or application-layer inspection data available (E01.http_trans_depth, E01.files_total_bytes)."
+  ],
+  "recommended_response": "Monitor for repeated or sustained UDP traffic on port 3478, but no immediate action is required based on this single flow.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10317,
+  "completion_tokens": 1116,
+  "seconds": 29.8,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

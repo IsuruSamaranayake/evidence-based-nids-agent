@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261214T092355-5b0216",
+ "case_id": "C084354",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) aligns with benign flows, occurring in 71.75% of benign reference connections (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The UDP protocol usage (43.69% share in benign flows) and low packet/byte counts (2 packets, 80 total bytes) are consistent with benign traffic (E01.benign_share_proto, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic lacks indicators of denial-of-service (DoS) or flooding mechanisms, such as high-volume UDP packets or OS exhaustion (T1499.001, CAPEC-486). The benign SHAP contributions (e.g., duration, packet rate) outweigh any conflicting features (e.g., port 3478).",
+    "evidence_ids": [
+     "E05.ATTACK-T1498.001#p1",
+     "E05.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate",
+     "E03.shap_duration",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 3478 (common in probes/floods) and service '-' (unknown) slightly oppose benign classification (-0.0212 SHAP contribution), but these features are shared across benign, bruteforce, and flood classes (E01.class_profile_service, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The decision is uncertain due to conflicting signals: while the connection state and low volume strongly support benignity, the port 3478 and service ambiguity could theoretically align with probing or flooding. The detector\u2019s weak confidence (0.5677 vs. 0.3135 for *bruteforce*) and missing evidence of state table overflow or reply exhaustion (e.g., CAPEC-486) reduce certainty. Further investigation of the service/port context or additional traffic history would improve resolution.",
+  "limitations": [
+   "No HTTP activity or file transfers (E01.http_trans_depth, E01.files_total_bytes) excludes web-related attacks.",
+   "No evidence of connection rejection (conn_state_REJ=0) or lingering states (S1=0) contradicts attack-like patterns (E04.ZEEK-CONN-STATE-SF#p1, E04.ZEEK-CONN-STATE-S1#p1)."
+  ],
+  "recommended_response": "Monitor the connection for extended activity or additional traffic patterns. If no further anomalies emerge, classify as benign with a low-risk assessment.",
+  "case_id": "C084354"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11811,
+  "completion_tokens": 1285,
+  "seconds": 31.16,
+  "tool_seconds": 0.672
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

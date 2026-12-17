@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T091733-192fde",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ`, indicating a TCP SYN scan rejection, a common probe technique (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 883.4 packets per second is abnormally high for benign traffic, aligning with scanning behavior (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 12572 is non-standard and rarely used in benign flows, supporting probe activity (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state=REJ` and `src_pkt_rate` as dominant features contributing to the probe classification (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and ATT&CK T1046 (Network Service Discovery), where adversaries use rapid, isolated TCP probes to enumerate open ports (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign share of TCP connections (`proto=",
+   "` occurs in 0.5506 of benign flows) and the absence of UDP activity could theoretically suggest benign noise, but the detector\u2019s SHAP and high confidence score (0.9971) outweigh this (E01.benign_share_proto, E02.prediction)."
+  ],
+  "uncertainty": "Minimal, but the port 12572 is non-standard and lacks historical benign context. The detector\u2019s SHAP analysis is strong, but real-world port scanning may involve additional techniques (e.g., UDP probes) not captured here (E01.class_profile_dst_port, E04.CAPEC-308#p2).",
+  "limitations": [
+   "The evidence is limited to TCP-only activity, whereas probes may also use UDP (E01.src_pkt_rate, E04.CAPEC-308#p2)."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for further scanning activity. Investigate if this port (12572) is a known target for reconnaissance or if it corresponds to a misconfigured service.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11482,
+  "completion_tokens": 1235,
+  "seconds": 30.99,
+  "tool_seconds": 0.788
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

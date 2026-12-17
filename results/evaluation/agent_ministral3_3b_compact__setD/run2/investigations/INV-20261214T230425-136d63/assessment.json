@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T230425-136d63",
+ "case_id": "C080149",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) and is only 0.0404 in benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration of 39.24 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and falls within the benign 5-95% range, but the sustained nature aligns with flood patterns.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The low packet rate of 0.2039 packets per second (E01.src_pkt_rate) and high `bytes_per_src_pkt` of 43.0 (E01.bytes_per_src_pkt) are below the benign 5th percentile (3.1) and support flood-like behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "SHAP analysis attributes the model\u2019s flood prediction (0.9803) to features like `duration`, `conn_state_SF`, and `src_pkt_rate` (E03.shap_duration, E03.shap_conn_state_SF, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E03.shap_conn_state_SF",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1498.001 (Direct Network Flood), where sustained or abnormal TCP traffic can exhaust system resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The `RSTO` connection state suggests the originator terminated the connection abruptly, a tactic often used in flood attacks to avoid detection or to simulate a DoS condition.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The absence of HTTP activity (e.g., `http_trans_depth=0`) could imply the flood targeted non-HTTP services (e.g., DNS, TCP), but the extreme duration and rare `RSTO` state strongly favor a deliberate flood mechanism.",
+   "No malicious protocol/service (`service="
+  ],
+  "uncertainty": "Conflicting evidence includes the benign percentile for packet counts (`src_pkts` and `dst_pkts`), which are within range, but the **extreme duration (39.24s)** and **low packet rate (0.2039 packets/sec)** strongly override this. The model\u2019s high confidence (0.9803) in flood aligns with SHAP contributions for `duration`, `conn_state`, and `src_pkt_rate`, but the **lack of HTTP activity** and **abrupt termination (`RSTO`)** suggest a targeted DoS rather than a generic flood. **Certainty: 95% confident in flood classification, with residual uncertainty due to atypical benign percentile for packet counts.**",
+  "limitations": [
+   "No additional context on the target service or attacker intent beyond TCP exhaustion."
+  ],
+  "recommended_response": "Investigate whether this traffic targeted a specific service (e.g., DNS, web) or a broader network segment. Correlate with other logs (e.g., firewall logs, SIEM alerts) to confirm DoS impact and rule out benign anomalies.",
+  "case_id": "C080149"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15172,
+  "completion_tokens": 1484,
+  "seconds": 35.25,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

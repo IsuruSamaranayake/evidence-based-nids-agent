@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T152458-a10862",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits a single-packet UDP/DNS exchange with a connection state of SF, aligning with both benign DNS queries and targeted UDP-based probe scans.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The low packet and byte counts (1 packet each side, 53/153 payload bytes) are within the benign 5-95% range, but the class profile suggests a higher likelihood of probe activity (0.1257) compared to other classes.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow\u2019s UDP/DNS characteristics and single-packet nature are consistent with a probe attempt (e.g., UDP port scanning), as documented in CAPEC-308 and CAPEC-300.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-300#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "However, the benign class profile shares for UDP/DNS with SF (0.4369/0.3994) and low packet rates (303 packets/sec) make a definitive attack classification uncertain.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign DNS query (e.g., name resolution) or a low-volume probe attempt, but insufficient context (e.g., response patterns, authentication) prevents ruling out either."
+  ],
+  "uncertainty": "The evidence conflicts between benign and probe classifications due to overlapping characteristics (e.g., UDP/DNS, SF state). Missing evidence includes response behavior, payload inspection, or additional packet interactions. The assessment is **moderately uncertain** (60% confidence) due to reliance on single-packet observations and class profile probabilities alone.",
+  "limitations": [
+   "UNAVAILABLE: No response payloads or HTTP headers were captured (E01.http_trans_depth=0).",
+   "UNAVAILABLE: No evidence of repeated attempts or multi-packet interactions (E01.src_pkt_rate=303 is high but not definitive for flooding)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated UDP/DNS activity (e.g., multiple SF connections to port 53) or correlate with other network traffic (e.g., TCP-based authentication attempts). If no further interactions occur, classify as benign with caution.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9701,
+  "completion_tokens": 1153,
+  "seconds": 29.29,
+  "tool_seconds": 0.037
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

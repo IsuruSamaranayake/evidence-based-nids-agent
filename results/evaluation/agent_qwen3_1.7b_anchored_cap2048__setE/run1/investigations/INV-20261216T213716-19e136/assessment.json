@@ -1,0 +1,107 @@
+{
+ "investigation_id": "INV-20261216T213716-19e136",
+ "case_id": "C083556",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a RSTO connection state, with a high share of benign reference flows and normal traffic characteristics.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration is within the normal range for benign traffic, with a 71.2% percentile within the 5-95% range.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.dst_pkts",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a responder/originator packet ratio of 0.625, consistent with normal traffic patterns.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as benign with a score of 0.7984, consistent with the observed traffic characteristics.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with normal web traffic, as indicated by the detector's prediction and the normal traffic characteristics observed.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows and normal traffic patterns, which supports the conclusion that the traffic is not an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as the detector's prediction is high, but the traffic characteristics are consistent with normal web traffic."
+  ],
+  "uncertainty": "The traffic characteristics are consistent with normal web traffic, but the detector's prediction is high, which could indicate a false positive. However, the traffic characteristics are within the normal range, and there is no evidence of an attack. The decision is based on the detector's prediction and the observed traffic characteristics, which are consistent with normal web traffic.",
+  "limitations": [
+   "The detector's prediction is based on the model's confidence, which may not account for all possible attack vectors.",
+   "The traffic characteristics are consistent with normal web traffic, but the detector's prediction is high, which could indicate a false positive."
+  ],
+  "recommended_response": "The traffic is consistent with normal web traffic and is predicted as benign. The detector's prediction is high, but the traffic characteristics are within the normal range, and there is no evidence of an attack. The decision is based on the detector's prediction and the observed traffic characteristics, which are consistent with normal web traffic.",
+  "detector_check": "consistent",
+  "case_id": "C083556"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30025,
+  "completion_tokens": 1074,
+  "seconds": 35.07,
+  "tool_seconds": 1.22
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

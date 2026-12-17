@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T000751-d99865",
+ "case_id": "C023359",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C023359 exhibits UDP protocol with connection state S0 (no reply) and destination port 80, as evidenced by E01.record and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.89% confidence, supported by SHAP contributions from features including bytes_per_src_pkt (28.0), dst_port (80), and hist_resp_d (0), as evidenced by E02.prediction and E03.shap_bytes_per_src_pkt.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) attack patterns, as evidenced by E04.ATTACK-T1498.001#p1 and E04.CAPEC-486#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (src_pkts=28) and zero responder packets (dst_pkts=0) could indicate a benign UDP probe, but the connection state S0 and high detector confidence rule this out."
+  ],
+  "uncertainty": "The flow shows no responder packets (dst_pkts=0), which is unusual for typical flood attacks but consistent with the connection state S0. The model's high confidence (0.9989) and SHAP contributions strongly support flood classification with 95% certainty.",
+  "limitations": [
+   "The detector's prediction is based on model behavior, not real-world attack characteristics."
+  ],
+  "recommended_response": "Block UDP traffic to port 80 and monitor for additional connection attempts to prevent potential DoS.",
+  "case_id": "C023359"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13551,
+  "completion_tokens": 2740,
+  "seconds": 50.16,
+  "tool_seconds": 0.487
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

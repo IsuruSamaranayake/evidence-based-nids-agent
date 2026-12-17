@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T231944-127e27",
+ "case_id": "C100183",
+ "label": "diagnostic",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with score 0.5056 (E02.score_bruteforce), but the traffic shows only 2 packets over 0.1232 seconds (E01.src_pkts, E01.duration) inconsistent with typical brute force patterns.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E01.src_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "Port 3478 (SIP/VoIP) is uncommon for brute force attacks (E01.class_profile_dst_port), and the connection state 'SF' indicates a short-lived session (E01.conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.hist_len",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with benign VoIP communication (E01.benign_share_proto, E01.benign_share_service) rather than brute force (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count and short duration suggest a false positive from the detector's model, which may misclassify normal VoIP traffic as brute force."
+  ],
+  "uncertainty": "The detector's score (0.5056) is close to benign (0.4466), and the traffic metrics fall within benign ranges (E01.duration, E01.src_pkts). The port 3478 is typically used for SIP in VoIP, not brute force attacks. Confidence is high that this is benign but insufficient evidence to confirm the detector's prediction without additional context (e.g., user activity or attack patterns).",
+  "limitations": [
+   "The explain_prediction tool is unavailable (E02.prediction), so no SHAP values were retrieved for this flow."
+  ],
+  "recommended_response": "Human review required to confirm if this is a legitimate VoIP session or a false positive.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 4,
+  "prompt_tokens": 41571,
+  "completion_tokens": 6261,
+  "seconds": 129.17,
+  "tool_seconds": 0.022
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

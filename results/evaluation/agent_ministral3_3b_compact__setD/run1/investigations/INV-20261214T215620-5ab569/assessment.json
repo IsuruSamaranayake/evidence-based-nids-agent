@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T215620-5ab569",
+ "case_id": "C146309",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF' (established and terminated), matching typical benign web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits HTTP GET method usage (E01.is_GET_mthd=1) and HTTP transaction depth of 1 (E01.http_trans_depth=1), which are common in benign web interactions.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET request and file transfer activity (E01.files_total_bytes=459) aligns with benign web browsing, where users retrieve resources or initiate file downloads.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.files_total_bytes",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high detector confidence (0.9996) for the 'web' class is driven by HTTP-specific features (e.g., HTTP error status, GET method), which could also occur in legitimate web activity.",
+   "The benign reference dataset excludes flows with HTTP error statuses and file transfers, but this case exhibits both, suggesting potential ambiguity in benign vs. attack classification."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector strongly predicts 'web,' the presence of HTTP error statuses and file transfers deviates from typical benign HTTP flows. Missing evidence includes the absence of repeated requests or scanning patterns (common in probes/bruteforce). The assessment is **moderately uncertain** due to reliance on model-driven features rather than direct attack indicators.",
+  "limitations": [
+   "E01.http_status_error",
+   "E01.files_total_bytes"
+  ],
+  "recommended_response": "Further manual inspection is recommended to verify if this is a legitimate web request (e.g., file download, API call) or an anomaly. If benign, no action is required; if suspicious, investigate further for potential misclassification.",
+  "case_id": "C146309"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15143,
+  "completion_tokens": 1041,
+  "seconds": 31.01,
+  "tool_seconds": 0.434
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

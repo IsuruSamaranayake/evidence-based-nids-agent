@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T211234-89a86e",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with a score of 0.5181 (E02.score_flood) and benign with 0.4815 (E02.score_benign), indicating a low confidence margin of 0.0366 (E02.score_flood - E02.score_benign).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows features like hist_resp_d (E03.shap_hist_resp_d), bytes_per_dst_pkt (E03.shap_bytes_per_dst_pkt), and conn_state_SF (E03.shap_conn_state_SF) support flood classification, while bytes_per_src_pkt (E03.shap_bytes_per_src_pkt) opposes it (E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_conn_state_SF",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The predicted flood class aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood) as they involve high-volume traffic overwhelming system resources (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low confidence margin (0.0366) suggests the traffic could be benign, as the model is uncertain between flood and benign classes (E02.score_flood - E02.score_benign)."
+  ],
+  "uncertainty": "The evidence shows conflicting contributions from features (e.g., bytes_per_src_pkt opposes flood) and low confidence margin (0.0366) indicate insufficient evidence to confirm flood. The connection state (REJ) is a potential flood indicator but requires further validation (E03.shap_conn_state_REJ). Confidence level: low (70% certainty).",
+  "limitations": [
+   "The SHAP analysis does not explicitly confirm the connection state (REJ) as a flood indicator without additional evidence (E03.shap_conn_state_REJ).",
+   "The detector's margin is below the threshold for high confidence (0.6), making the classification uncertain (E02.score_flood - E02.score_benign)."
+  ],
+  "recommended_response": "Further investigation into connection state and traffic volume is required to confirm flood behavior.",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 29279,
+  "completion_tokens": 5587,
+  "seconds": 116.86,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261213T172154-8712db",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP GET requests with a high probability of being benign, as the features like `is_GET_mthd` and `http_trans_depth` are within the benign 5-95% range.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The connection state is `SF`, which is consistent with normal establishment and termination, and the traffic pattern is typical of web traffic.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic is within the benign reference range for several features, including `src_bytes`, `dst_bytes`, and `duration`, suggesting that the behavior is normal and not indicative of an attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with normal web traffic, as the features are within the benign reference range and the connection state is `SF`.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic pattern is typical of web application traffic, as the features like `is_GET_mthd` and `http_status_error` are above the benign 95th percentile, but the overall behavior is within the benign reference range.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, as the features are within the benign reference range and the connection state is `SF`.",
+   "The traffic could be a normal web application interaction, as the features are consistent with web traffic patterns."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively classify the case as an attack. While the traffic is within the benign reference range for several features, the behavior is not conclusive enough to determine if it is an attack. The connection state and traffic pattern are consistent with normal web traffic, but the detector's prediction is high confidence, which may indicate a potential attack. Further analysis is required to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and class profile data, which may not capture all possible attack patterns.",
+   "The traffic is within the benign reference range for several features, but the behavior is not conclusive enough to determine if it is an attack."
+  ],
+  "recommended_response": "Further analysis is required to confirm the nature of the traffic. The traffic is consistent with normal web traffic, but the detector's prediction is high confidence, which may indicate a potential attack. Additional evidence is needed to determine if the traffic is an attack.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 31143,
+  "completion_tokens": 1304,
+  "seconds": 34.2,
+  "tool_seconds": 0.866
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

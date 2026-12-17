@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T052455-365beb",
+ "case_id": "C032996",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of SSL/TCP connections in the SF (Established) state, indicating active connection attempts.",
+    "evidence_ids": [
+     "E04.record",
+     "E04.benign_share_proto",
+     "E04.benign_share_service",
+     "E04.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant presence of SSL/TCP connections in the SF state, which is consistent with a web-based attack targeting vulnerable systems.",
+    "evidence_ids": [
+     "E04.class_profile_proto",
+     "E04.class_profile_service",
+     "E04.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, specifically a brute-force attack, as indicated by the high frequency of SSL/TCP connections in the SF state and the presence of common web traffic patterns.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p2",
+     "E04.duration",
+     "E04.src_bytes",
+     "E04.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic patterns observed are indicative of a probe attack, as the connection state is in the SF (Established) state, which is typical for probe attacks that attempt to identify vulnerabilities or service availability.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E04.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be legitimate if it is part of a normal web traffic pattern, but the high frequency of SSL/TCP connections in the SF state and the presence of common web traffic patterns suggest it is not normal.",
+   "The traffic could be part of a legitimate web service, but the high frequency of SSL/TCP connections in the SF state and the presence of common web traffic patterns suggest it is not normal."
+  ],
+  "uncertainty": "The traffic patterns observed are consistent with a web-based attack, specifically a brute-force attack, as indicated by the high frequency of SSL/TCP connections in the SF state and the presence of common web traffic patterns. However, the exact nature of the attack is uncertain due to the lack of additional evidence, such as specific attack vectors or payloads, and the potential for false positives in the traffic analysis.",
+  "limitations": [
+   "The traffic analysis is limited to the observed traffic and does not account for potential false positives or legitimate traffic that may have been misclassified.",
+   "The analysis does not account for the possibility that the traffic could be part of a legitimate web service, although the high frequency of SSL/TCP connections in the SF state and the presence of common web traffic patterns suggest it is not normal."
+  ],
+  "recommended_response": "Further investigation is recommended to confirm the nature of the traffic and to determine if it is part of a legitimate web service or a potential attack. Additional evidence, such as specific attack vectors or payloads, would be needed to confirm the attack type.",
+  "case_id": "C032996"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 11581,
+  "completion_tokens": 1930,
+  "seconds": 32.15,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

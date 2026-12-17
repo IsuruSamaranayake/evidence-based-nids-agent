@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T223959-811608",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state S0 (no reply) observed in this flow matches Zeek's definition of a connection attempt without response (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits characteristics of password guessing attacks as defined by MITRE ATT&CK T1110 (brute force) where adversaries attempt multiple credentials without prior knowledge (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1110.001 (password guessing) where adversaries attempt multiple credentials without response, supported by the connection state S0 and non-standard port 5351 (E04.ATTACK-T1110.001#p1, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a legitimate system scan if the target service is misconfigured, but the connection state S0 and non-standard port 5351 are inconsistent with normal use patterns."
+  ],
+  "uncertainty": "No conflicting evidence; the connection state S0 and MITRE T1110 definitions provide strong alignment with the observed traffic. Confidence: high (95%).",
+  "limitations": [
+   "The flow duration (1.3e-05 seconds) suggests a single attempt rather than sustained brute force activity, but the model's SHAP analysis indicates this is part of a pattern."
+  ],
+  "recommended_response": "Block port 5351 and implement credential protection measures to prevent password guessing attacks.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 29400,
+  "completion_tokens": 4665,
+  "seconds": 99.58,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

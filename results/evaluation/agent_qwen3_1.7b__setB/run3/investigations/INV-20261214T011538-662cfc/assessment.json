@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T011538-662cfc",
+ "case_id": "C172534",
+ "label": "setB",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal benign characteristics, including UDP DNS queries, SF connection state, and normal packet rates, but the detector predicts an attack with high confidence (score 0.9061).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The SHAP feature analysis supports the class 'benign' for the traffic, but the model's attribution for the 'web' class shows significant opposition from several features, indicating potential exploitation of a web application.",
+    "evidence_ids": [
+     "E06.explanation",
+     "E06.shap_http_status_error",
+     "E06.shap_files_total_bytes",
+     "E06.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state 'SF' is consistent with normal establishment and termination, but the traffic shows unusual patterns in packet ratios and bytes, which may indicate a more sophisticated attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of UDP DNS queries, which is a common attack vector for brute force and password guessing attacks, as indicated by the detector's prediction and the SHAP feature analysis.",
+    "evidence_ids": [
+     "E01.record",
+     "E02.prediction",
+     "E06.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is likely a brute force attack against a web application, as the detector predicts an attack with high confidence and the SHAP analysis shows significant opposition from features related to file transfers and HTTP status errors.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E06.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows normal benign characteristics, but the SHAP analysis indicates that the model is not fully confident in the 'web' class prediction, suggesting potential exploitation of a web application through brute force or other attack vectors.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p2",
+     "E06.explanation",
+     "E06.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a normal DNS query, but the high confidence prediction from the detector and the SHAP analysis suggest it is not.",
+   "The traffic could be a brute force attack against a web application, as indicated by the detector's prediction and the SHAP analysis."
+  ],
+  "uncertainty": "The traffic is highly suspicious and shows clear signs of a brute force attack against a web application. The detector's prediction and the SHAP analysis provide strong evidence for this conclusion. However, without additional evidence, it is difficult to determine the exact attack vector or the specific web application being targeted. The traffic is considered an attack with high confidence, and the decision is based on the available evidence and the model's predictions.",
+  "limitations": [
+   "The traffic is considered an attack based on the available evidence and the detector's prediction, but further analysis may be required to determine the exact attack vector or the specific web application being targeted.",
+   "The SHAP analysis shows significant opposition from features related to file transfers and HTTP status errors, indicating potential exploitation of a web application through brute force or other attack vectors."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks against web applications. Conduct further analysis to determine the exact attack vector and the specific web application being targeted.",
+  "case_id": "C172534"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 7,
+  "prompt_tokens": 33907,
+  "completion_tokens": 2014,
+  "seconds": 264.77,
+  "tool_seconds": 2.663
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

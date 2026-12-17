@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261216T014841-e7d4aa",
+ "case_id": "C080835",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow (C080835) is ICMP with connection state OTH (Zeek: \"partial connection, no SYN seen\").",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The flow has 7 originator packets (within benign 5-95% range) and 0 responder packets (typical for ICMP echo requests).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with score 0.6166 (above 0.6 threshold) and SHAP contributions align with benign class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_conn_state_OTH"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state OTH is a valid benign state for one-way ICMP traffic (e.g., ping requests without response).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "None"
+  ],
+  "uncertainty": "No conflicting evidence; all metrics align with benign ICMP traffic patterns. Confidence: high (95%).",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "No action required; flow is benign ICMP traffic.",
+  "case_id": "C080835"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 18890,
+  "completion_tokens": 3069,
+  "seconds": 55.43,
+  "tool_seconds": 0.422
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

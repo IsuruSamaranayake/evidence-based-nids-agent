@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T101504-f59c53",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly employed in port-scanning techniques (CAPEC-300, CAPEC-308).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is frequently associated with UDP-based scanning tools and probes in the training data.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates a normal bidirectional exchange, consistent with probes that do not require persistent sessions.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow's protocol and port distribution align more closely with probe flows than benign or flood traffic in the class-profile data.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP connection to port 3478 is consistent with techniques described in CAPEC-300 (Port Scanning) and CAPEC-308 (UDP Scan), where adversaries send datagrams to determine port availability.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p1",
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "While the small packet/byte counts (2 packets, 80 src_bytes) could be benign, the protocol, port, and connection state strongly suggest probing activity, as UDP scans often involve brief, non-persistent interactions.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p2",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet/byte counts and absence of HTTP activity could also be explained by benign UDP-based services (e.g., STUN), but the port and protocol distribution strongly favor probing.",
+   "No explicit ICMP responses were captured, which could be due to capture gaps or lack of response (e.g., port closed/filtered), but the Zeek history flags (`hist_orig_D`, `hist_resp_d`) indicate a bidirectional exchange typical of probes."
+  ],
+  "uncertainty": "The assessment is moderately certain, as the evidence strongly supports probing behavior, but the absence of ICMP responses and the benign percentile overlap for packet counts introduce minor ambiguity. Additional context (e.g., ICMP logs or deeper packet inspection) would improve confidence.",
+  "limitations": [
+   "UNAVAILABLE: ICMP response data for this connection (potential missing evidence for definitive probe classification)."
+  ],
+  "recommended_response": "Monitor for repeated UDP scans to port 3478 or other suspicious ports. Investigate if this is part of a larger scanning campaign or if it correlates with other anomalous traffic.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9777,
+  "completion_tokens": 1224,
+  "seconds": 29.26,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

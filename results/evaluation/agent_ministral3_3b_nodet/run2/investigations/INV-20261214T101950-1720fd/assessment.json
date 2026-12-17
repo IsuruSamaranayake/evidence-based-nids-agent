@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T101950-1720fd",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' and port 1783 align with common TCP SYN scan techniques, where an adversary tests open ports before exploitation.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The flow's duration (8e-05 seconds) and minimal packet/byte counts (1 packet, 44 IP bytes) are consistent with a brief, targeted probe rather than a sustained attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The class profile indicates 'conn_state=REJ' occurs in 0.8345 of probe flows, far exceeding benign flows (0.0004), reinforcing the probe hypothesis.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed REJ state and port 1783 strongly suggest a port-scanning attempt (MITRE CAPEC-300), where an adversary evaluates open ports for potential exploitation.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E01.record",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "While the flow lacks high traffic volume, the brief REJ state and port 1783 are indicative of a reconnaissance phase (MITRE ATT&CK T1046) rather than a DoS attack.",
+    "evidence_ids": [
+     "E02.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Brute-force attempts (MITRE ATT&CK T1082) are less likely due to the single REJ state and lack of repeated connection attempts.",
+   "Flooding attacks (MITRE ATT&CK T1499) are ruled out by the minimal packet/byte counts and short duration."
+  ],
+  "uncertainty": "The decision relies on the port (1783) and class profile alignment, but no additional context (e.g., IP reputation, historical scans) is available to confirm the adversary\u2019s intent. The brief nature of the flow could also indicate a legitimate service check, though this is unlikely given the low benign probability (0.0004 for REJ state).",
+  "limitations": [
+   "EVIDENCE_UNAVAILABLE: No historical context or IP reputation data for this connection attempt."
+  ],
+  "recommended_response": "Monitor the target port (1783) for repeated scanning activity. If no further probes occur, the event may be benign; otherwise, investigate potential port-scanning behavior.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10153,
+  "completion_tokens": 1106,
+  "seconds": 28.62,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

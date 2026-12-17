@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T221218-e0fdc5",
+ "case_id": "C099424",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto), which is common in UDP flood attacks (E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection duration of 286.1 seconds exceeds the benign 95th percentile (E01.duration), indicating sustained high-volume activity.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The connection state is S0 (E01.record, E05.ZEEK-CONN-STATE-S0#p1), indicating a connection attempt without a responder reply, typical of a flood attempt.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The originator sent 63 packets (E01.src_pkts) and 41,264 IP bytes (E01.src_ip_bytes), far exceeding benign 5-95% ranges, supporting a high-volume attack.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with a **UDP Flood** attack (CAPEC-486#p1), where adversaries overwhelm network resources with high-volume UDP packets.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.src_ip_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The absence of a responder reply (conn_state S0) suggests a stateless flooding attempt, designed to bypass response mechanisms.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests benign or other attack classes (e.g., probe or web traffic).",
+   "The detector\u2019s SHAP analysis (E03.shap_duration, E03.shap_src_pkts) strongly supports flood classification."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s confidence (0.9962) is extremely high. The absence of a responder reply (S0) and sustained high-volume UDP traffic are definitive indicators of a flood attack.",
+  "limitations": [
+   "The model\u2019s SHAP attribution describes model behavior, not the real-world cause of the traffic (E03.explanation)."
+  ],
+  "recommended_response": "Isolate the source IP to mitigate potential DoS impact, monitor for sustained flooding, and investigate if this is part of a larger attack campaign.",
+  "case_id": "C099424"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14770,
+  "completion_tokens": 998,
+  "seconds": 30.46,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

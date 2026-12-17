@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T232614-2fc747",
+ "case_id": "C020581",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established but not terminated) aligns with benign traffic, per E05.ZEEK-CONN-STATE-SF#p1, despite the high packet rate.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits an atypically high packet rate (22270 packets/sec) for benign flows, exceeding the benign 95th percentile (11.45 packets/sec) per E01.src_pkt_rate.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The responder packet ratio (0.7059) and low payload bytes (127) suggest a one-sided, potentially aggressive interaction, though benign flows can also exhibit such patterns per E01.pkt_ratio_dst_src and E01.dst_bytes.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and atypical connection state are consistent with brute-force attempts, as described in MITRE ATT&CK T1110 (E04.ATTACK-T1110#p1), where adversaries rapidly attempt credentials.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP error responses or file transfers (E01.http_status_error, E01.files_total_bytes) weakens the benign classification, as benign flows often include such interactions.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could also represent a legitimate high-throughput service (e.g., a specialized API or monitoring tool) that does not align with typical benign patterns.",
+   "The model\u2019s prediction may be influenced by the absence of server-side authentication responses, which are common in brute-force detection but not definitive proof."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the high packet rate and connection state support a brute-force classification (E02.prediction, E03.shap_src_pkt_rate), the lack of HTTP interactions or server replies (E01.http_trans_depth, E01.http_status_error) weakens the case. The model\u2019s SHAP analysis (E03.shap_bytes_per_src_pkt) highlights `src_pkt_rate` as a strong contributor, but real-world context (e.g., authentication attempts) is missing. **Assessment certainty: 60%**, due to incomplete behavioral evidence.",
+  "limitations": [
+   "Lack of observed authentication interactions (e.g., failed logins or server replies) prevents definitive attribution to brute-force or benign use.",
+   "The connection duration (0.000482s) is within benign percentiles (E01.duration), but this does not rule out rapid, high-volume attacks."
+  ],
+  "recommended_response": "Further investigation is required to confirm the traffic\u2019s intent. Consider monitoring for additional authentication attempts (e.g., repeated HTTP requests) or correlating with other systems (e.g., authentication logs) to validate the classification.",
+  "case_id": "C020581"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20228,
+  "completion_tokens": 1461,
+  "seconds": 39.04,
+  "tool_seconds": 0.915
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

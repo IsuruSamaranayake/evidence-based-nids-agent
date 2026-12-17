@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T100725-5c7554",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' occurs in 83.45% of probe flows in the class-profile evidence (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 1783 is commonly associated with non-standard services in probe scans, such as MQTT or STOMP, and does not align with typical benign traffic (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The flow exhibits a single packet sent by the originator followed by a rejection, which is characteristic of a SYN-based port scan (E01.record, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The duration of the connection (8e-05 seconds) is below the 5th percentile for benign flows, suggesting a transient, non-legitimate interaction (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed connection rejection and single-packet behavior aligns with port scanning techniques (CAPEC-300, ATTACK-T1046), where an adversary tests open ports for potential exploitation.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks (e.g., OS Exhaustion Flood, ATTACK-T1499.001) could theoretically result in a REJ state, but they typically involve repeated or sustained traffic patterns, which are absent here (E01.src_pkt_rate, E01.duration)."
+  ],
+  "uncertainty": "Minimal, as the evidence strongly supports a probe classification. However, the lack of additional context (e.g., IP reputation, user activity) prevents full certainty. The port 1783 could be a legitimate but uncommon service, but its rarity in benign traffic (E01.class_profile_dst_port) increases suspicion.",
+  "limitations": [
+   "No ICMP errors (since this is a TCP connection), limiting UDP scan detection capabilities."
+  ],
+  "recommended_response": "Monitor the target port 1783 for repeated or escalated scanning activity. Consider blocking or rate-limiting traffic to this port if it is part of a known vulnerable service.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10223,
+  "completion_tokens": 1144,
+  "seconds": 28.9,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

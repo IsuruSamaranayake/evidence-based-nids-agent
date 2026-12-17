@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261213T203327-c82ca4",
+ "case_id": "C153890",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal characteristics of a DNS query, with the connection state being SF, and the packet ratios and byte counts within the benign 5-95% range.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic involves a single DNS query from an unknown source to a known destination port 53, with the responder sending 2 packets and 626 IP bytes, which are within the benign 5-95% range.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is predicted as benign by the Random Forest model with a score of 0.5531, but the model also flags the traffic as potentially malicious with a score of 0.3081 for bruteforce and 0.1345 for flood.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_bruteforce",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as potentially malicious by the CAPEC-66 detection mechanism, which identifies the attack as SQL injection, although the evidence is unavailable for confirmation.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is suspicious due to the high probability of being associated with a brute-force attack, as indicated by the model's score for bruteforce, and the lack of normal behavior indicators such as HTTP transaction depth or error status.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, as the connection state is SF and the packet ratios and byte counts are within the benign 5-95% range."
+  ],
+  "uncertainty": "The traffic is classified as potentially malicious due to the high score for bruteforce and the lack of normal behavior indicators, but the evidence for the attack is unavailable. The model's prediction is not definitive, and further analysis is required to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence for the attack is unavailable, making it impossible to confirm the presence of an attack mechanism.",
+   "The model's prediction is not definitive, and further analysis is required to confirm the nature of the traffic."
+  ],
+  "recommended_response": "Further analysis is required to confirm the presence of an attack mechanism. The traffic is classified as potentially malicious due to the high score for bruteforce and the lack of normal behavior indicators, but the evidence for the attack is unavailable.",
+  "case_id": "C153890"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 17917,
+  "completion_tokens": 1566,
+  "seconds": 32.04,
+  "tool_seconds": 0.023
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T220414-e070a8",
+ "case_id": "C218192",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `RSTO` occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) despite being rare in benign flows (0.0404 share, E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration of 16.16 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and aligns with flood attack patterns.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low packet rate (0.6186 packets per second, E01.src_pkt_rate) and zero payload bytes (E01.src_bytes, E01.dst_bytes) suggest a flood mechanism involving rapid, minimal-payload packets.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'",
+     "dst_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) or T1498.001 (Direct Network Flood) due to the combination of rapid connection resets and sustained connection duration.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The SHAP analysis attributes high confidence to features like `hist_resp_d`, `bytes_per_dst_pkt`, and `duration` supporting the flood classification (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt, E03.shap_duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

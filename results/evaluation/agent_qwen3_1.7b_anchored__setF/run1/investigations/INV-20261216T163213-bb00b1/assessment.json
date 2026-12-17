@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T163213-bb00b1",
+ "case_id": "C119057",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class (0.9961) with a margin of 0.9943, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The detector's top class is flood, supported by multiple features including duration, src_pkts, and dst_port, which are all above the benign 95th percentile.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is S0, indicating a connection attempt seen, which aligns with the flood attack pattern of sending a high volume of UDP packets.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as evidenced by the high score for the flood class and the presence of multiple features above the benign 95th percentile.",
+    "evidence_ids": [
+     "E06.CAPEC-486#p1",
+     "E06.ATTACK-T1499.001#p1",
+     "E02.score_flood",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The flood attack mechanism is confirmed by the detector's top class prediction and the Zeek connection state S0, which indicates a connection attempt seen, a common characteristic of flood attacks.",
+    "evidence_ids": [
+     "E06.CAPEC-486#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.score_flood",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score for the flood class and the Zeek connection state S0 strongly support the flood attack hypothesis."
+  ],
+  "uncertainty": "The evidence is consistent with a flood attack, but the detector's top class is flood, which is a strong indicator of an attack. However, the evidence is not conclusive enough to definitively rule out other possibilities, such as a false positive or a legitimate flood of UDP packets. The high score for the flood class and the presence of multiple features above the benign 95th percentile strongly support the flood attack hypothesis, but further analysis is needed to confirm the attack's intent and scope.",
+  "limitations": [
+   "The evidence is limited to the traffic observed, and there is no direct evidence of the attack's intent or the number of affected systems.",
+   "The detector's top class is flood, but the evidence does not provide information about the attack's impact or the number of affected systems."
+  ],
+  "recommended_response": "The traffic is consistent with a UDP flood attack, as evidenced by the high score for the flood class and the presence of multiple features above the benign 95th percentile. The Zeek connection state S0 indicates a connection attempt seen, a common characteristic of flood attacks. Further analysis is needed to confirm the attack's intent and the number of affected systems. The decision is attack, and the suspected class is flood. The evidence is sufficient to support the attack hypothesis, but further analysis is needed to confirm the attack's intent and the number of affected systems.",
+  "detector_check": "conflicting",
+  "case_id": "C119057"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20694,
+  "completion_tokens": 1033,
+  "seconds": 29.7,
+  "tool_seconds": 0.664
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

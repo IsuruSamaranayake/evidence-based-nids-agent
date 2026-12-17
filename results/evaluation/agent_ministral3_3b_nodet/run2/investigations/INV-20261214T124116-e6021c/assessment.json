@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T124116-e6021c",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The UDP traffic with a destination port of 3478 occurs in 0.4369 of benign reference flows but also in 0.1256 of benign flows and 0.1154 of brute-force flows, indicating it is a common port for both benign and malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' occurs in 0.7175 of benign reference flows but also in 0.8829 of brute-force flows, suggesting it is a common state for both benign and potentially malicious UDP connections.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The low packet and byte counts (2 packets, 136 src bytes, 120 dst bytes) are within the benign 5-95% percentile ranges, but the lack of HTTP activity excludes web traffic classification.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic with port 3478 could be indicative of a probe attempt (CAPEC-300/308) given its common use in port scanning, though no ICMP response is captured in this evidence.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign percentile ranges for packet and byte counts suggest a legitimate UDP exchange, but the port 3478 and SF state raise suspicion for probe activity.",
+   "Further evidence, such as ICMP responses or additional packet details, would be required to confirm or refute malicious intent."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: benign percentile ranges for packet/byte metrics align with normal activity, but the UDP port 3478 and SF state are commonly associated with probe attempts. Additional context or deeper inspection is needed to resolve ambiguity.",
+  "limitations": [
+   "No ICMP responses captured in this evidence to confirm or deny port status (e.g., 'Port Unreachable').",
+   "UDP flood or DoS attempts would require significantly higher packet volumes, which are not observed here."
+  ],
+  "recommended_response": "Monitor the port 3478 for additional traffic patterns or correlate with other network events. If no further suspicious activity is detected, classify as benign; otherwise, investigate further.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10450,
+  "completion_tokens": 1201,
+  "seconds": 29.46,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

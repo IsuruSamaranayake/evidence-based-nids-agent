@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T180501-360276",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the class profile showing 'bruteforce' with a score of 1.0 and a significant share of training flows in that class.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_flood",
+     "E02.score_probe",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Synchronization-Final), which is typical for a normal establishment and termination process, but the traffic also shows characteristics of a brute force attack, such as a high packet ratio and byte ratio, and a low HTTP status error.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.byte_ratio_dst_src",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting a FTP service, as indicated by the class profile and the detection score. The high probability of the attack and the presence of typical brute force characteristics (e.g., high packet ratio, low HTTP status error) support this.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the class profile and detection score strongly suggest it is a brute force attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a brute force attack, given the class profile and detection score. However, the exact nature of the attack (e.g., specific credentials or method) is not determined due to the lack of additional evidence. The traffic is not considered to be a benign or insufficient evidence case.",
+  "limitations": [
+   "The traffic is not fully characterized due to the lack of additional evidence, such as specific credentials or a detailed attack method."
+  ],
+  "recommended_response": "Implement monitoring and mitigation for brute force attacks on FTP services, including rate limiting and account lockout policies.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37520,
+  "completion_tokens": 2792,
+  "seconds": 48.61,
+  "tool_seconds": 0.817
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

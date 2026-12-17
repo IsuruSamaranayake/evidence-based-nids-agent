@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261214T225732-ddb5dd",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF', which is typical for web browsing and file transfers.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow includes HTTP GET requests, HTTP status errors, and file transfer activity (459 bytes total), which are atypical for benign traffic but common in web-based attacks like XSS or file downloads.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The presence of HTTP GET requests with status errors and file transfer activity suggests a potential cross-site scripting (XSS) or file upload attack, where malicious scripts or files are being exchanged.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP (0.0343) and HTTP GET requests (98.4th percentile) suggests this traffic is atypical for benign use, but no definitive evidence rules out legitimate web activity (e.g., API calls or script execution)."
+  ],
+  "uncertainty": "Low uncertainty due to high detector confidence (0.9996) and strong alignment of HTTP GET, status errors, and file transfer activity with web-based attack patterns. However, the absence of additional context (e.g., user behavior or application logs) leaves minor ambiguity regarding whether this is a benign web interaction or an attack.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis attributes the classification to HTTP features (e.g., `http_status_error`, `files_total_bytes`), but these alone do not confirm malicious intent\u2014only that the traffic resembles web activity."
+  ],
+  "recommended_response": "Monitor for repeated or escalated web interactions involving file transfers or script execution. Investigate if this flow is part of a larger pattern (e.g., multiple requests from the same IP) or if it correlates with suspicious user activity.",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15062,
+  "completion_tokens": 992,
+  "seconds": 30.33,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

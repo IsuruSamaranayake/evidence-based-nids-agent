@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261213T203513-0de54b",
+ "case_id": "C100183",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a brute force attack, as evidenced by the prediction model (score 0.5056) and the connection state analysis.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets sent by the responder, which is a common characteristic of brute force attacks, as supported by the packet ratio analysis.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as bruteforce with a high confidence score from the prediction model, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the prediction model and the connection state analysis. This attack is likely aimed at gaining unauthorized access to accounts by guessing passwords.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, as it does not exhibit any signs of malicious intent or anomalous behavior."
+  ],
+  "uncertainty": "The traffic is classified as a brute force attack based on the prediction model and connection state analysis, but the evidence is limited to the traffic characteristics and the prediction model. The absence of additional evidence, such as logs or network traffic analysis, may affect the certainty of the conclusion.",
+  "limitations": [
+   "The prediction model's confidence score is not calibrated, and the evidence is limited to the traffic characteristics and the prediction model.",
+   "The traffic is classified as a brute force attack based on the prediction model and connection state analysis, but the evidence is not sufficient to confirm the attack definitively."
+  ],
+  "recommended_response": "Implement additional network monitoring and intrusion detection systems to detect and prevent brute force attacks. Conduct further analysis to confirm the attack and take appropriate action based on the findings.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 26479,
+  "completion_tokens": 1505,
+  "seconds": 36.5,
+  "tool_seconds": 0.022
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T195630-c2f7d9",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits a high source packet rate (3949.0 packets per second) which is above the 95th percentile of benign flows (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.5645 (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The flow's connection state is S0 (E01.conn_state) which indicates a newly established connection with no data sent yet, consistent with initial brute force attempts.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords systematically, as the high packet rate suggests rapid credential testing (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow uses UDP (E01.proto) which is less common for brute force attacks, but the high packet rate and specific port (5351) suggest targeted credential guessing."
+  ],
+  "uncertainty": "The connection state S0 is consistent with initial brute force attempts, but the absence of responder traffic (dst_pkts=0) could indicate a UDP-based attack that does not require response (E01.dst_pkts). Confidence is high due to the detector's prediction and SHAP contributions (E03.shap_src_pkt_rate).",
+  "limitations": [
+   "The flow's service is unspecified (E01.service) and port 5351 is not a standard service port for credential guessing, which may indicate a specific attack vector."
+  ],
+  "recommended_response": "Block UDP traffic to port 5351 and monitor for subsequent authentication attempts.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 14176,
+  "completion_tokens": 3593,
+  "seconds": 73.6,
+  "tool_seconds": 0.443
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

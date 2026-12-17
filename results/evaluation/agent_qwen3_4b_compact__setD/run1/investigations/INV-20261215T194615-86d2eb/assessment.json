@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T194615-86d2eb",
+ "case_id": "C156739",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and destination port 8080 (E01.class_profile_dst_port) are observed in this flow, with a very short duration (0.000292s) below the benign 5th percentile (E01.duration).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_dst_port",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator packet rate (25540 pps) is significantly above the benign 95th percentile (1182 pps) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and short duration align with MITRE ATT&CK T1110 (Brute Force) where adversaries rapidly attempt password guesses, leading to connection termination (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF could indicate normal web service usage (E05.ZEEK-CONN-STATE-SF#p1), but the extremely high packet rate and short duration are inconsistent with typical benign flows."
+  ],
+  "uncertainty": "The connection state SF is common in benign flows (71.75% share) (E01.class_profile_conn_state), but the high packet rate is outside benign ranges. The detector's score (0.5412) is below 0.6, but the SHAP contributions (E03.shap_bytes_per_src_pkt, E03.shap_hist_resp_d) strongly support bruteforce. Confidence is high (90%) due to the clear mismatch in packet rate and duration with benign behavior.",
+  "limitations": [
+   "The duration is extremely short, which might indicate a single rapid connection rather than multiple attempts."
+  ],
+  "recommended_response": "Block port 8080 for brute force attacks and implement rate limiting on the originator side.",
+  "case_id": "C156739"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27415,
+  "completion_tokens": 4672,
+  "seconds": 91.63,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

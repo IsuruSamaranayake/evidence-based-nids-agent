@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T222051-f6a4e8",
+ "case_id": "C060030",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over DNS (port 53) with a state of SF, which aligns with E01.benign_share_proto and E01.benign_share_service, occurring in 55.06% and 39.94% of benign reference flows, respectively.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.05739 seconds) and packet counts (12 src_pkts, 10 dst_pkts) fall within benign percentiles (65.2% and 64.0% for src_pkts and dst_pkts, respectively), per E01.duration and E01.src_pkts.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "Zeek\u2019s Conn::Info confirms SF is a normal TCP connection state, matching E01.benign_share_conn_state (71.75% benign share) and E04.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows strong benign contributions from DNS service (0.0651), port 53 (0.0588), and low packet rates (0.0509), per E03.shap_service_dns and E03.shap_bytes_per_src_pkt.",
+    "evidence_ids": [
+     "E03.shap_service_dns",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "DNS traffic with SF state and low payload activity is consistent with normal DNS resolution, supported by E01.class_profile_service and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s 1.0 benign score (E02.prediction) and SHAP contributions (E03.explanation) exclude attack-like patterns, reinforcing benign classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence exists for an attack mechanism; the flow\u2019s attributes are fully consistent with benign DNS activity."
+  ],
+  "uncertainty": "No conflicting evidence or missing data undermines the benign assessment. The detector\u2019s confidence (1.0) and Zeek\u2019s SF state validation provide strong certainty.",
+  "limitations": [
+   "The analysis relies on historical benign reference flows (E01.benign_share_proto, E01.benign_share_service) and SHAP attribution (E03.shap_service_dns), which may not capture edge cases."
+  ],
+  "recommended_response": "No further action is required; the connection is benign.",
+  "case_id": "C060030"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14303,
+  "completion_tokens": 1128,
+  "seconds": 31.42,
+  "tool_seconds": 0.467
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

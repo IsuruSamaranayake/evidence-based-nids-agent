@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T211718-934704",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state REJ occurs in 0.0004% of benign flows (E01.benign_share_conn_state) but is a strong indicator of probe activity (E03.shap_conn_state_REJ).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The short duration (0.000132s) and high packet rate (883.4 packets/sec) align with rapid port scanning (E01.duration, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE CAPEC-300 (port scanning) where REJ states indicate closed ports being probed (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; the detector's 0.9971 confidence and 0.995 margin confirm high certainty (E02.prediction).",
+  "limitations": [
+   "No evidence of actual service discovery or exploitation"
+  ],
+  "recommended_response": "Block port 12572 and monitor for further probes",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 16445,
+  "completion_tokens": 2435,
+  "seconds": 55.86,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

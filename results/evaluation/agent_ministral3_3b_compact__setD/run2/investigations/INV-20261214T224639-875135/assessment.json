@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261214T224639-875135",
+ "case_id": "C105683",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is common in port-scanning activities (E01.class_profile_proto, E04.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The packet rate of 2000 packets per second exceeds the benign 95th percentile threshold (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is S0 (connection attempt without reply), which is typical for probing attempts (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic with no replies and an unusually high packet rate strongly aligns with port-scanning techniques (CAPEC-308), where an adversary tests open ports by sending datagrams and awaiting responses (E04.CAPEC-308#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign UDP-only flows are rare at this packet rate and on port 57676, which is not a common service port (E01.class_profile_dst_port, E01.benign_share_dst_port)."
+  ],
+  "uncertainty": "Minimal, as the detector\u2019s prediction (0.9974) and SHAP analysis strongly favor probe behavior, despite the lack of definitive reply evidence. The high rate and unusual port further reduce benign likelihood.",
+  "limitations": [
+   "The absence of an ICMP response (or any reply) could theoretically allow benign activity (e.g., some UDP services may not respond), but the combination of high rate and unusual port strongly supports probe activity."
+  ],
+  "recommended_response": "Monitor for further probing attempts, investigate potential open ports on the target system, and consider blocking or restricting traffic to the unusual port (57676) if it is not a legitimate service.",
+  "case_id": "C105683"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19040,
+  "completion_tokens": 1415,
+  "seconds": 37.24,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

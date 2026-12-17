@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-20261212T082902-3a60f8",
+ "case_id": "C174002",
+ "label": "dev",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics of a UDP flood attack.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The traffic is consistent with a flood class profile, with high confidence in the model's prediction.",
+    "evidence_ids": [
+     "E06.class_profile_proto",
+     "E06.class_profile_service",
+     "E06.class_profile_conn_state",
+     "E06.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high volume of UDP packets (128 packets) and is associated with a closed port (80), typical of a flood attack.",
+    "evidence_ids": [
+     "E06.src_pkts",
+     "E06.dst_port",
+     "E06.duration"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a flood based on the model's prediction and the class profile analysis.",
+    "evidence_ids": [
+     "E07.explanation",
+     "E07.shap_bytes_per_src_pkt",
+     "E07.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic is indicative of a potential UDP flood attack, which can overwhelm a target system and cause denial of service.",
+    "evidence_ids": [
+     "E08.CAPEC-300#p1",
+     "E08.CAPEC-308#p1",
+     "E06.class_profile_proto",
+     "E06.class_profile_service",
+     "E06.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic is highly suspicious and requires immediate mitigation to prevent potential disruption or DoS.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E06.src_pkts",
+     "E06.dst_port",
+     "E06.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign and part of normal network activity.",
+   "The traffic could be a false positive, with the model's prediction being overly confident."
+  ],
+  "uncertainty": "The traffic is highly suspicious and requires immediate mitigation to prevent potential disruption or DoS. The model's prediction is highly confident, and the class profile analysis supports the classification of this traffic as a flood attack.",
+  "limitations": [
+   "The model's prediction is based on the class profile and may not account for all possible scenarios.",
+   "The traffic could be a false positive, and further analysis is needed to confirm the attack."
+  ],
+  "recommended_response": "Implement mitigation strategies to prevent UDP flooding, such as rate limiting, packet filtering, and network segmentation. Monitor network traffic for anomalies and take immediate action to prevent potential disruption or DoS.",
+  "case_id": "C174002"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 8,
+  "prompt_tokens": 27910,
+  "completion_tokens": 1525,
+  "seconds": 447.01,
+  "tool_seconds": 4.149
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

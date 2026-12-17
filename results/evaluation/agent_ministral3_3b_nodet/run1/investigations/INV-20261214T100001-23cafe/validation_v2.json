@@ -1,0 +1,47 @@
+{
+ "investigation_id": "INV-20261214T100001-23cafe",
+ "case_id": "C216642",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP and DNS, which are common protocols in both benign and attack traffic, but the port 5353 is non-standard and uncommon in benign DNS flows (class profile share: 0.021).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (16.01 seconds) and packet counts (7 src_pkts, 0 dst_pkts) are within benign percentiles but the packet rate (0.4372 packets/sec) is unusually low for benign flows (median 11.45 packets/sec).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with potential UDP-based scanning or probing activities (e.g., CAPEC-308#p1, ATTACK-T1499.002#p1), where an adversary may test for open UDP ports on a target system.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) and benign HTTP status codes (E01.http_status_error) make web-based or brute-force attacks unlikely, but the non-standard port (5353) could indicate a targeted probe.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

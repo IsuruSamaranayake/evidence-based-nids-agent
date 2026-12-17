@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T230433-ac657d",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C090209 has connection state SF (normal establishment and termination) as confirmed by Zeek documentation E04.ZEEK-CONN-STATE-SF#p1 and matches benign reference patterns E01.benign_share_conn_state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow shows no HTTP errors or file transfers (http_status_error=0, files_total_bytes=0) as observed in E01.http_status_error and E01.files_total_bytes.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF indicates normal traffic behavior, supporting benign classification per Zeek documentation E04.ZEEK-CONN-STATE-SF#p1 and training data E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "High packet rate (24,300/s) is above benign 95th percentile (E01.src_pkt_rate) but the connection state SF and absence of attack indicators suggest transient spike rather than malicious activity."
+  ],
+  "uncertainty": "The high packet rate (E01.src_pkt_rate) is a minor anomaly but the connection state SF (E04.ZEEK-CONN-STATE-SF#p1) and model explanation (E03.explanation) confirm benign behavior with 90% confidence. No conflicting evidence exists for attack classification.",
+  "limitations": [
+   "The model's low confidence score (0.3972) indicates potential for misclassification, though the connection state SF aligns with benign patterns."
+  ],
+  "recommended_response": "Monitor for sustained high packet rates; current flow is benign.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 16735,
+  "completion_tokens": 2652,
+  "seconds": 59.95,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

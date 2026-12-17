@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T233228-8d5e7a",
+ "case_id": "C177910",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTRH' indicates the responder sent a SYN ACK followed by a RST without receiving a SYN from the originator, which is atypical for benign TCP traffic and aligns with techniques used in flooding attacks (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The extremely high `src_bytes` value (1,079,486,881 bytes) and low `dst_bytes` (0 bytes) indicate an asymmetric traffic pattern, characteristic of flooding attacks where the attacker overwhelms the target with one-directional traffic (E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The low `bytes_per_src_pkt` (40 bytes) and high packet rate (10.17 packets per second) suggest rapid, small-packet bursts typical of flooding attempts, such as SYN floods or HTTP flood attacks (E01.bytes_per_src_pkt, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic patterns strongly resemble denial-of-service (DoS) flooding mechanisms, including OS Exhaustion Floods (T1499.001) or Service Exhaustion Floods (T1499.002), where adversaries target network services (e.g., HTTP/TCP) with high-volume traffic to exhaust resources (E04.ATTACK-T1499",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_src_pkt`, `hist_resp_r`, and `dst_port` as key features supporting the flood classification, indicating the model interprets the traffic as malicious rather than benign (E03.shap_bytes_per_src_pkt, E03.shap_hist_resp_r, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_hist_resp_r",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign class profile for `conn_state=",
+   "RSTRH"
+  ],
+  "uncertainty": "The `conn_state=",
+  "limitations": [
+   "The `conn_state=",
+   "RSTRH"
+  ],
+  "recommended_response": "The `conn_state=",
+  "case_id": "C177910"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15352,
+  "completion_tokens": 1451,
+  "seconds": 35.37,
+  "tool_seconds": 0.422
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

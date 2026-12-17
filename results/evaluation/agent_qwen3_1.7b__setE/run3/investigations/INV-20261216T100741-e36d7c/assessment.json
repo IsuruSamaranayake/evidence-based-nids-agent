@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261216T100741-e36d7c",
+ "case_id": "C071794",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a brute force attack, including a connection state of 'SF' and a high packet rate, which are typical for such attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a bruteforce attack with a score of 0.5233, supporting the classification.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic profile aligns with the class profile for 'bruteforce', showing a high occurrence of 'proto=udp' and 'service=dns' in the training flows.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The SHAP attribution analysis highlights the contribution of features like 'bytes_per_src_pkt' and 'hist_resp_d' to the class prediction for 'bruteforce'.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the detector's prediction and the traffic profile matching the 'bruteforce' class in the training data.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The attack mechanism involves systematically guessing passwords, which is a common technique used in brute force attacks. The observed behavior, including DNS queries and connection state synchronization, supports this interpretation.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E05.ATTACK-T1110#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query with a high packet rate, but the profile and connection state do not align with normal DNS traffic.",
+   "The traffic could be a legitimate session with a high packet rate, but the profile and connection state do not align with normal session traffic."
+  ],
+  "uncertainty": "The evidence is insufficient to confirm a definitive attack due to potential ambiguity in the attack mechanism and lack of clear indicators of a real attack (e.g., no authentication or reply from the server). The detector's prediction is based on a model that may not account for all real-world scenarios, and the traffic profile is consistent with 'bruteforce' but lacks clear indicators of a real attack. The connection state 'SF' is typical for brute force attacks, but the absence of clear indicators of a real attack makes the classification uncertain.",
+  "limitations": [
+   "The evidence is insufficient to confirm a definitive attack due to potential ambiguity in the attack mechanism and lack of clear indicators of a real attack.",
+   "The detector's prediction is based on a model that may not account for all real-world scenarios."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of authentication or server response to confirm if the attack is real. If no such signs are present, the traffic is likely a brute force attack.",
+  "case_id": "C071794"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16719,
+  "completion_tokens": 1311,
+  "seconds": 28.91,
+  "tool_seconds": 0.655
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

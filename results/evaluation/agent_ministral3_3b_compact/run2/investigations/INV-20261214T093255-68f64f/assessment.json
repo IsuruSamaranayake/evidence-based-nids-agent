@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T093255-68f64f",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol with port 3478, which occurs in 0.4369 of benign reference flows (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (established and terminated), occurring in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (17.35 packets per second) falls within the benign percentile range (53.7%) and is consistent with low-volume UDP traffic (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with benign UDP communication patterns, such as peer-to-peer or VoIP services, rather than an attack mechanism (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The low packet and byte counts, combined with the benign connection state 'SF', suggest this is not indicative of a DoS or flood attack (E01.src_pkt_rate, E01.duration, E01.src_bytes).",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet rate (17.35 pps) and benign connection state 'SF' could theoretically be misinterpreted as a low-volume benign UDP session, but no evidence contradicts the benign classification beyond the detector\u2019s margin of error."
+  ],
+  "uncertainty": "The assessment is **highly confident** (detector score 0.8396 for benign) due to strong alignment with benign UDP traffic characteristics. However, the absence of high-volume or suspicious activity (e.g., repeated probes, excessive packet rates) does not rule out a benign UDP session with low activity, but no evidence suggests an attack mechanism. The detector\u2019s confidence is supported by SHAP values favoring benign features (E03.explanation).",
+  "limitations": [
+   "The detector\u2019s classification relies on historical benign training data, which may not capture all benign UDP use cases. The absence of high-volume or malicious patterns does not definitively exclude benign activity, but the evidence strongly supports benign classification."
+  ],
+  "recommended_response": "Monitor the connection for unusual activity (e.g., sudden spikes in packet rate or repeated probes) and consider logging the benign UDP session for future reference. No immediate mitigation is required.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19752,
+  "completion_tokens": 1332,
+  "seconds": 36.73,
+  "tool_seconds": 0.676
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

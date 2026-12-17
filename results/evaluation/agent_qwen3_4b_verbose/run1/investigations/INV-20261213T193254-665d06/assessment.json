@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T193254-665d06",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E01.conn_state) with a duration of 23.28 seconds (E01.duration) is observed in a flow that has minimal payload bytes (src_bytes=0, dst_bytes=0) but a relatively high packet count (src_pkts=16, dst_pkts=12).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with a confidence score of 0.9824 (E02.score_flood) based on features including a long duration (E03.shap_duration), low bytes per packet (E03.shap_bytes_per_dst_pkt), and connection state RSTO (E03.shap_conn_state_SF).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) as the long duration and RSTO state may indicate an attempt to exhaust system resources through prolonged TCP connections (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.duration",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low traffic volume (bytes=0) suggests this may not be a typical flood attack, but the RSTO state and long duration could indicate a slow DoS attack targeting the OS (E04.ATTACK-T1499.001#p1)."
+  ],
+  "uncertainty": "The low payload bytes (E01.src_bytes) and minimal traffic volume contradict typical flood attack characteristics, but the model's high confidence in flood (E02.score_flood) and RSTO state (E01.conn_state) suggest this is a potential OS exhaustion flood. Confidence level: high (80% certainty).",
+  "limitations": [
+   "The flow has zero payload bytes (E01.src_bytes), which is unusual for a flood attack that typically involves high traffic volume."
+  ],
+  "recommended_response": "Investigate the source of the RSTO state and verify if this is a legitimate connection termination or an attempt to exhaust OS resources (E04.ATTACK-T1499.001#p1).",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 23975,
+  "completion_tokens": 4501,
+  "seconds": 115.18,
+  "tool_seconds": 0.547
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

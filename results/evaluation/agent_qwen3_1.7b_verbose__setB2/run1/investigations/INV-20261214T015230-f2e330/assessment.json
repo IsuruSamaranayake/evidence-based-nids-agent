@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T015230-f2e330",
+ "case_id": "C202732",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits non-zero packets and bytes sent by the originator, consistent with brute force attack characteristics.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, indicating a connection attempt seen, no reply, which is typical of brute force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the MITRE ATT&CK T1110.001 (Brute Force) attack mechanism, as evidenced by the non-zero packets and bytes sent by the originator, and the connection state S0.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a brute force attack based on the model's prediction and the evidence from the Zeek connection state, which supports the attack mechanism.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a brute force attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude the traffic is a brute force attack, but the model's prediction is based on the training data and may not account for all possible scenarios. The connection state S0 is consistent with brute force attacks, but further analysis could confirm the exact attack mechanism.",
+  "limitations": [
+   "The model's prediction is based on training data and may not account for all possible attack vectors.",
+   "The Zeek connection state S0 is consistent with brute force attacks, but further analysis could confirm the exact attack mechanism."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor the traffic for signs of repeated login attempts and adjust authentication policies to reduce the risk of account lockouts.",
+  "case_id": "C202732"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 44913,
+  "completion_tokens": 1099,
+  "seconds": 37.44,
+  "tool_seconds": 1.224
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

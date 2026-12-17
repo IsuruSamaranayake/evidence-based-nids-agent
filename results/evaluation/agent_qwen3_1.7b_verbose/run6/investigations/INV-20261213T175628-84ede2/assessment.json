@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261213T175628-84ede2",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic is classified as benign by the prediction model, but the SHAP attribution highlights specific features that support the benign classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic involves a responder with a low number of packets (1 pkt) and a low number of bytes (32 bytes) sent, which is within the normal range for benign traffic.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is associated with a low probability of being a brute force or flood attack, with scores of 0.1062 and 0.019 respectively, indicating a low likelihood of malicious intent.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic is associated with a high probability of being a web attack, with a score of 0.0037, indicating a potential risk of web-based attacks.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is classified as benign by the prediction model, but the SHAP attribution suggests that the traffic may be a web-based attack due to the high score for the web class and the low probability of being a brute force or flood attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p3",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may be a web-based attack due to the high score for the web class and the low probability of being a brute force or flood attack.",
+   "The traffic may be normal traffic due to the within benign 5-95% range for various metrics such as src_bytes, dst_bytes, and pkt_ratio_dst_src."
+  ],
+  "uncertainty": "The traffic is classified as benign by the prediction model, but the SHAP attribution suggests that the traffic may be a web-based attack. However, the evidence is limited, and the traffic is not clearly classified as an attack. The traffic is within the normal range for benign traffic, but the low probability of being a brute force or flood attack does not fully confirm the nature of the traffic. The evidence is insufficient to definitively determine the nature of the traffic.",
+  "limitations": [
+   "The traffic is classified as benign by the prediction model, but the SHAP attribution suggests that the traffic may be a web-based attack.",
+   "The traffic is within the normal range for benign traffic, but the low probability of being a brute force or flood attack does not fully confirm the nature of the traffic."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm the nature of the traffic. The traffic may be a web-based attack, and additional evidence is needed to confirm this.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 26194,
+  "completion_tokens": 2815,
+  "seconds": 42.36,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

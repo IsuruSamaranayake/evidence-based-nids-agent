@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T224309-440e7c",
+ "case_id": "C027814",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C027814 exhibits HTTP service (E01.service) with a connection state of SF (E01.conn_state) which is consistent with normal web traffic patterns as per Zeek documentation (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow contains an HTTP error status (E01.http_status_error) and HTTP GET method (E01.is_GET_mthd) which are features associated with web traffic in the detector's training data (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP error status (E01.http_status_error) and HTTP GET method (E01.is_GET_mthd) align with the web class as defined in the detector's training data (E01.class_profile_service), indicating potential cross-site scripting (XSS) vulnerability exploitation (E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a normal web request with an error status (e.g., 404) that is benign, but the detector's high confidence (E02.score_web) and SHAP explanation (E03.shap_http_status_error) suggest it is exploiting a vulnerability."
+  ],
+  "uncertainty": "The flow's HTTP error status (E01.http_status_error) is uncommon in benign traffic (E01.http_status_error) but consistent with web attacks; the detector's high confidence (E02.score_web) reduces uncertainty to low.",
+  "limitations": [
+   "The detector's web class may include both benign and malicious web traffic, but the SHAP features indicate potential XSS exploitation (E03.shap_http_status_error)."
+  ],
+  "recommended_response": "Block HTTP requests with error status codes (E01.http_status_error) to prevent XSS attacks (E04.OWASP_XSS-1#p2).",
+  "case_id": "C027814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20859,
+  "completion_tokens": 4121,
+  "seconds": 88.72,
+  "tool_seconds": 0.424
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

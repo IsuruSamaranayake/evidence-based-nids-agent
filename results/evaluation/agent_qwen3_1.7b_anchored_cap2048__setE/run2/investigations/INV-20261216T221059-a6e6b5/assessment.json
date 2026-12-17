@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T221059-a6e6b5",
+ "case_id": "C204988",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9974, which is significantly above the threshold of 0.3 for classification.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a strong correlation with probe attacks, as evidenced by the detector's top class prediction and the SHAP attribution analysis, which highlights multiple features supporting the probe class.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the SHAP attribution analysis, which highlights multiple features supporting the probe class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The probe attack is likely to exploit a vulnerability in the target system, as indicated by the detector's top class prediction and the presence of specific features such as high packet rates and unusual IP byte counts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it is within the benign 5-95% range for several metrics, including packet rate, IP bytes, and transaction depth.",
+   "The traffic could be a legitimate network discovery attempt, as indicated by the Zeek connection state and the presence of historical flags."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as evidenced by the detector's top class prediction and the SHAP attribution analysis. However, the presence of benign metrics and the lack of clear signs of a malicious intent make it difficult to definitively confirm the attack. The decision is based on the detector's top class prediction, which is significantly above the threshold of 0.3 for classification. The evidence is consistent with a probe attack, but further analysis is recommended to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic is within the benign 5-95% range for several metrics, which could indicate a false positive.",
+   "The evidence is consistent with a probe attack, but further analysis is recommended to confirm the nature of the traffic."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic, as the evidence is consistent with a probe attack but the presence of benign metrics makes it difficult to definitively confirm the attack. Further analysis is required to determine if the traffic is a false positive or a legitimate network discovery attempt.",
+  "detector_check": "conflicting",
+  "case_id": "C204988"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25011,
+  "completion_tokens": 995,
+  "seconds": 31.47,
+  "tool_seconds": 0.628
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T080105-733cf6",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The HTTP status error (1) indicates a failed request, which is above the benign 95th percentile (0) as per E01.http_status_error.",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth (1) is above the benign 95th percentile (0) as per E01.http_trans_depth.",
+    "evidence_ids": [
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP status error and transaction depth anomalies suggest a web attack, specifically a failed login attempt (bruteforce), supported by E01.class_profile_service and E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (normal establishment and termination) is common in benign flows (71.75%) but also prevalent in bruteforce attacks (88.29%) as per E01.class_profile_conn_state."
+  ],
+  "uncertainty": "The HTTP status error (1) is a strong indicator of an attack, but the connection state 'SF' is normal, which could be benign. The evidence suggests a web attack (bruteforce) with high confidence (95%+).",
+  "limitations": [
+   "The flow's packet counts are within benign ranges (src_pkts=12, dst_pkts=10), which may indicate a low-impact attack."
+  ],
+  "recommended_response": "Block the source IP for 10 minutes to mitigate potential brute force attacks.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17495,
+  "completion_tokens": 4012,
+  "seconds": 66.37,
+  "tool_seconds": 0.016
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

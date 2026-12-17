@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T215930-d1827a",
+ "case_id": "C105906",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTO' (aborted by originator) indicates a rapid, non-interactive flood attempt, as observed in E01.record and E05.ZEEK-CONN-STATE-RSTO#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "High packet counts (14 src_pkts, 10 dst_pkts) and low payload bytes (src_bytes = 0, dst_bytes = 0) align with a flood mechanism, per E01.src_pkts, E01.dst_pkts, and E01.src_bytes",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights sustained packet volume and rate (src_pkt_rate = 1.035) as strong indicators of flooding, supported by E03.shap_src_pkt_rate and E03.shap_duration",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern fits MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where excessive TCP traffic overwhelms network services, per E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1499.002#p1",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The model\u2019s high confidence (score 0.9402 for flood) is reinforced by the low benign probability (0.0592) and SHAP contributions, despite benign overlap for port 443 (E01.class_profile_dst_port)",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference includes RSTO connections (E01.benign_share_conn_state) and port 443 usage (E01.class_profile_dst_port), but the model\u2019s SHAP contributions and high score (0.9402) outweigh these overlaps."
+  ],
+  "uncertainty": "Minimal, as the detector\u2019s SHAP contributions and MITRE ATT&CK alignment strongly favor a flood attack. However, the benign overlap for port 443 and connection state RSTO could theoretically obscure intent if additional context (e.g., context-aware rules) were available.",
+  "limitations": [
+   "The model\u2019s classification relies on statistical patterns rather than real-world attack intent, and no HTTP activity (E01.http_trans_depth) contradicts the flood hypothesis but does not rule out other attack vectors."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on the target service (e.g., port 443) to mitigate potential DoS from sustained flood traffic. Monitor for repeated RSTO connections and escalate if patterns persist.",
+  "case_id": "C105906"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15083,
+  "completion_tokens": 1332,
+  "seconds": 33.71,
+  "tool_seconds": 0.462
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

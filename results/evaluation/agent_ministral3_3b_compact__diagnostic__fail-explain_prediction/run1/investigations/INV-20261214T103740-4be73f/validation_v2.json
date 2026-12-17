@@ -1,0 +1,52 @@
+{
+ "investigation_id": "INV-20261214T103740-4be73f",
+ "case_id": "C216642",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection is in state S0, which is rare in attack classes like flood (0.4019) but occurs in 0.0862 of benign flows (E01.benign_share_conn_state).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The flow lacks responder packets (dst_pkts = 0) and has minimal originator traffic (src_pkts = 7, src_bytes = 3912), aligning with benign DNS queries (E01.dst_pkts, E01.src_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The absence of responder traffic and benign packet metrics (E01.src_pkts, E01.dst_pkts) suggest a legitimate DNS query rather than a flood or probe, but the uncommon port 5353 (E01.class_profile_dst_port) could indicate a targeted probe attempt.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

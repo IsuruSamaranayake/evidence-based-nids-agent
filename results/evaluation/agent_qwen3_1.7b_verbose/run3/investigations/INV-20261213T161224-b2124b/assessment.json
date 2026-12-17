@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T161224-b2124b",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high number of packets and bytes sent, which aligns with the behavior of a brute-force attack, as evidenced by the elevated src_pkt_rate and dst_pkts values.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Stateful), indicating a normal establishment and termination process, but the traffic profile shows significant deviations from the benign reference range, suggesting an attack.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic is within the benign reference range for most features, but the packet and byte counts are significantly higher than the benign median, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_dst_pkt",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as indicated by the predicted class and the model's attribution to specific features like src_bytes and bytes_per_dst_pkt.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The high packet and byte counts, along with the SF connection state, suggest that the traffic is not a normal user interaction but rather an attempt to gain unauthorized access to a system.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service being undefined could be a red herring, but the traffic profile still shows significant deviations from the benign reference range, making it unlikely to be a normal user interaction."
+  ],
+  "uncertainty": "The traffic profile shows significant deviations from the benign reference range, but the service being undefined could be a red herring. However, the model's attribution to specific features like src_bytes and bytes_per_dst_pkt strongly supports the conclusion of a brute-force attack. The decision is based on the model's prediction and the traffic profile, with the service being undefined being a potential confounding factor but not sufficient to negate the attack classification.",
+  "limitations": [
+   "The service being undefined could be a red herring, but the traffic profile still shows significant deviations from the benign reference range, making it unlikely to be a normal user interaction."
+  ],
+  "recommended_response": "Monitor the traffic for any further anomalies and consider implementing additional security measures to mitigate potential threats.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46383,
+  "completion_tokens": 1306,
+  "seconds": 38.95,
+  "tool_seconds": 0.844
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "investigation_id": "INV-20261213T172642-fa0fa8",
+ "case_id": "C163795",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits UDP DNS queries with conn_state SF, which is consistent with a normal establishment and termination of a connection, but the high frequency of bruteforce-like features (e.g., src_bytes=53, bytes_per_dst_pkt=181) suggests potential brute force password guessing.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "bytes_per_dst_pkt: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high probability of being classified as bruteforce (score 0.7214) by the Random Forest model, with SHAP feature attributions supporting the classification through multiple relevant features.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek history flags indicate a responder-only connection, which is consistent with a brute force attack where the attacker systematically guesses passwords.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute force attack on a DNS service, as evidenced by the high probability of being classified as bruteforce, the presence of repeated packet patterns (src_bytes=53, bytes_per_dst_pkt=181), and the Zeek history flags indicating a responder-only connection.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic's characteristics align with MITRE ATT&CK T1110.001, which describes password guessing attacks, particularly brute force attacks, where adversaries systematically guess passwords without prior knowledge.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

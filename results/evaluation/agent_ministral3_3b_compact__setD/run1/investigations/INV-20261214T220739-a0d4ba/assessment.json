@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T220739-a0d4ba",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with a `conn_state=",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (75.38 packets/sec) exceeds the benign median (11.45 packets/sec) and is within the benign 5-95% range, but the high volume of HTTP GET requests (`is_GET_mthd=1`) strongly supports a flood attempt, as per E03.shap_is_GET_mthd.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `src_ip_bytes=808` and `dst_bytes=0` as significant contributors to the flood classification, indicating minimal server response and rapid connection termination, per E03.shap_src_ip_bytes and E03.shap_dst_bytes.",
+    "evidence_ids": [
+     "E01.src_ip_bytes",
+     "E01.dst_bytes",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where rapid HTTP GET requests overwhelm a server, per E04.ATTACK-T1499.002#p2.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.is_GET_mthd",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The `conn_state=",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign ranges for most connection metrics (e.g., duration, packet counts) and the lack of server payload (`dst_bytes=0`) suggest potential benign activity, but the high packet rate and HTTP GET volume are atypical for benign HTTP traffic."
+  ],
+  "uncertainty": "The assessment is **highly confident** in a flood classification due to the detector\u2019s SHAP analysis and MITRE ATT&CK alignment, but the benign ranges for some metrics and the absence of server replies introduce **moderate uncertainty**. A human review is recommended to validate the connection state (`RSTR`) and server response behavior, as E01.dst_bytes=0 may indicate a DoS-induced termination rather than benign activity. The detector\u2019s confidence (0.9998) is exceptionally high, but real-world validation is critical to confirm the attack mechanism.",
+  "limitations": [
+   "E01.dst_bytes=0 may indicate benign activity if the server terminated the connection gracefully, though this contradicts the high packet rate and flood classification."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation for HTTP traffic on port 8080 to prevent potential service exhaustion. Monitor for repeated similar patterns to confirm sustained attack behavior.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15152,
+  "completion_tokens": 1322,
+  "seconds": 33.93,
+  "tool_seconds": 0.443
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261216T102356-bfd47e",
+ "case_id": "C094513",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a 'REJ' connection state, which is consistent with port scanning as observed in the CAPEC-300 evidence.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic uses TCP protocol and has a low packet ratio (0.25), which is typical of port scanning activities.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a probe with a high confidence score (0.9969), aligning with the CAPEC-300 and ATT&CK T1046 classifications.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic has a low number of packets sent by the originator (7 packets) and a high number of packets sent by the responder (2 packets), which is characteristic of port scanning activities.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's prediction and the CAPEC-300 and ATT&CK T1046 classifications.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The 'REJ' connection state and the low packet ratio support the classification of the traffic as a probe attack, which is a common method for determining the state of ports on a target.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the detector's prediction is not accurate, but the evidence supports the classification as a probe attack.",
+   "The traffic could be a legitimate network discovery process, but the 'REJ' connection state and the low packet ratio do not align with normal network discovery behavior."
+  ],
+  "uncertainty": "The evidence is sufficient to classify the traffic as a probe attack, but the detector's prediction is highly confident, and the CAPEC-300 and ATT&CK T1046 classifications provide strong support. However, the traffic could be a false positive if the detector's prediction is not accurate. The 'REJ' connection state and the low packet ratio are consistent with port scanning, but the exact nature of the attack cannot be determined without further analysis.",
+  "limitations": [
+   "The evidence does not provide information about the specific target or the attacker's intent.",
+   "The traffic could be a legitimate network discovery process, but the 'REJ' connection state and the low packet ratio do not align with normal network discovery behavior."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent probe attacks. Conduct further analysis to determine the specific attack vector and intent.",
+  "case_id": "C094513"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16419,
+  "completion_tokens": 1234,
+  "seconds": 28.22,
+  "tool_seconds": 0.635
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

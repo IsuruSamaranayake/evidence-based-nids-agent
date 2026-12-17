@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261216T064207-123591",
+ "case_id": "C152326",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9971, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a strong correlation with probe attacks, as evidenced by the detector's top class prediction and the supporting features like conn_state_REJ, dst_port, and src_pkt_rate.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the detector's top class prediction and the associated features that support this classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by a high packet ratio and a rejection state, which aligns with the observed traffic patterns and the detector's confidence in the probe class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high score and the presence of probe-specific features make this less likely.",
+   "The traffic could be a legitimate probe for service discovery, as indicated by the Zeek connection state and the associated features."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the detector's top class prediction is strong and the associated features strongly support this classification. However, the absence of clear signs of malicious intent or additional attack vectors makes the classification uncertain but highly probable.",
+  "limitations": [
+   "The traffic may be a false positive, but the detector's high score and the presence of probe-specific features make this less likely.",
+   "The traffic could be a legitimate probe for service discovery, as indicated by the Zeek connection state and the associated features."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the probe attack classification and the presence of conflicting evidence from the Zeek connection state and the detector's top class prediction.",
+  "detector_check": "conflicting",
+  "case_id": "C152326"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24961,
+  "completion_tokens": 868,
+  "seconds": 30.25,
+  "tool_seconds": 0.636
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

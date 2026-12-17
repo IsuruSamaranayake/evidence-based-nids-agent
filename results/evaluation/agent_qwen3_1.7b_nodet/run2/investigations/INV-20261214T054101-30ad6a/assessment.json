@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T054101-30ad6a",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of UDP packets with conn_state SF, which is consistent with a probe attack targeting web services.",
+    "evidence_ids": [
+     "E04.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant share of benign reference flows with UDP packets, indicating potential exploitation of a vulnerability in web services.",
+    "evidence_ids": [
+     "E04.benign_share_proto",
+     "E04.benign_share_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack targeting web services, leveraging UDP packets with conn_state SF to gather information about open ports and services.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E02.OWASP_XSS-1#p3",
+     "E04.class_profile_proto",
+     "E04.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The high frequency of UDP packets with conn_state SF and the presence of benign reference flows suggest that the traffic is not indicative of a malicious attack but rather a normal probe activity.",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p3",
+     "E02.CAPEC-66#p1",
+     "E04.benign_share_conn_state",
+     "E04.benign_share_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive due to benign reference flows.",
+   "The traffic could be a normal probe activity targeting web services."
+  ],
+  "uncertainty": "The traffic is consistent with a probe attack targeting web services, but the presence of benign reference flows and the high frequency of UDP packets with conn_state SF makes it difficult to definitively determine if the traffic is malicious. Further analysis is required to confirm if the traffic is indicative of a specific attack mechanism.",
+  "limitations": [
+   "The traffic is consistent with a probe attack targeting web services, but the presence of benign reference flows and the high frequency of UDP packets with conn_state SF makes it difficult to definitively determine if the traffic is malicious.",
+   "The traffic could be a false positive due to benign reference flows."
+  ],
+  "recommended_response": "Further analysis is required to confirm if the traffic is indicative of a specific attack mechanism. If the traffic is confirmed to be malicious, additional mitigation measures should be implemented.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 11470,
+  "completion_tokens": 1783,
+  "seconds": 30.86,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

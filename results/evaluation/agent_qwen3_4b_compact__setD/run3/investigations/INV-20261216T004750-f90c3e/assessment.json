@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261216T004750-f90c3e",
+ "case_id": "C132805",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP error status (1) and file transfers (459 bytes), both above benign percentiles (97.7th for files and 98.4th for HTTP errors).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 99.96% confidence, supported by SHAP contributions from HTTP error status (1), GET method (1), and file transfers (459 bytes).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E05.shap_http_status_error",
+     "E05.shap_is_GET_mthd",
+     "E05.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status and file transfers indicate a potential XSS attack, as described in OWASP Cross Site Scripting Prevention Cheat Sheet (E03.OWASP_XSS-1#p2, E03.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E03.OWASP_XSS-1#p2",
+     "E03.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (normal) could indicate legitimate HTTP interactions, but the error status and file transfers are inconsistent with benign flows."
+  ],
+  "uncertainty": "No conflicting evidence; the HTTP error status and file transfers align with XSS attack patterns as per OWASP documentation. Confidence: high (99.96% detector score).",
+  "limitations": [
+   "The SHAP analysis describes model behavior, not the real-world cause of the traffic."
+  ],
+  "recommended_response": "Block the flow to prevent potential XSS exploitation.",
+  "case_id": "C132805"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27148,
+  "completion_tokens": 4004,
+  "seconds": 69.47,
+  "tool_seconds": 0.41
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

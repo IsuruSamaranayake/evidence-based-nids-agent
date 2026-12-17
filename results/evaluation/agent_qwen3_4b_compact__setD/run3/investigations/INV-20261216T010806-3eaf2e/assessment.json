@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T010806-3eaf2e",
+ "case_id": "C105906",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C105906 exhibits a TCP connection state of RSTO with a duration of 13.52 seconds, as documented in E01.record and E01.duration.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector predicts a flood attack with 94.02% confidence, supported by SHAP contributions from features including duration (contribution 0.0718), hist_resp_d (contribution 0.0681), and bytes_per_dst_pkt (contribution 0.0626), as per E02.prediction and E03.shap_duration.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where adversaries overwhelm system resources through high-volume traffic, as evidenced by E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1499.002#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low traffic volume (0 bytes sent by both sides) and short duration may indicate a benign connection, but the SHAP model's high confidence in flood classification suggests an attack mechanism."
+  ],
+  "uncertainty": "The observed traffic volume is below typical benign thresholds (e.g., bytes_per_src_pkt below 5th percentile), but the detector's high confidence and MITRE ATT&CK alignment indicate a high likelihood of an OS or service exhaustion flood attack. The decision is certain based on the model's evidence and attack knowledge.",
+  "limitations": [
+   "The flow has minimal traffic (0 bytes), which may not fully represent a traditional flood attack, but the model's SHAP contributions and MITRE ATT&CK alignment support the classification."
+  ],
+  "recommended_response": "Block the connection and monitor for further traffic patterns to confirm if this is a sustained flood attack.",
+  "case_id": "C105906"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13655,
+  "completion_tokens": 3297,
+  "seconds": 56.17,
+  "tool_seconds": 0.404
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

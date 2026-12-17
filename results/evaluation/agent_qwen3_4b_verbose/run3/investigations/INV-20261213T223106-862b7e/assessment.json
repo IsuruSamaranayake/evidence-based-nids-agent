@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T223106-862b7e",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a connection attempt was rejected by the server, consistent with port scanning behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The extremely short duration (8e-05 seconds) falls below the 5th percentile of benign flows (E01.duration), indicating non-standard traffic patterns.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) where REJ states indicate closed ports, supported by E04.CAPEC-300#p1 and E04.CAPEC-308#p2.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist; benign flows have significantly longer durations and higher packet counts."
+  ],
+  "uncertainty": "No conflicting evidence; all features align with probe behavior. Confidence: high (99.71% prediction score).",
+  "limitations": [
+   "No additional context on the target system or network environment."
+  ],
+  "recommended_response": "Block port 1783 (E01.class_profile_dst_port) to prevent further scanning attempts.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 29708,
+  "completion_tokens": 4610,
+  "seconds": 99.55,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

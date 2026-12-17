@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T102145-e1f346",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with a destination port of 80, which aligns with the high share of HTTP traffic in web attack class profiles (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The HTTP GET method and presence of an HTTP error status (E01.is_GET_mthd, E01.http_status_error) and file transfer bytes (E01.files_total_bytes) exceed benign thresholds and are atypical for benign HTTP traffic.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' and history flags indicate an HTTP request-response cycle, consistent with web traffic, while the class profile shows 'SF' occurs in 99.46% of web attack flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration, packet counts, and byte counts are mostly within benign ranges, but the HTTP error status and file transfer behavior suggest anomalous activity (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP GET method combined with an error status and file transfer bytes strongly suggests a potential **Cross-Site Scripting (XSS) attack** or **HTTP-based denial-of-service (DoS) attack**, as supported by OWASP XSS prevention techniques (E02.OWASP_XSS-1#p2, E02.OWASP_XSS-1#p3) and CAPEC-469 (E03.",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The high probability of HTTP traffic in web attacks (98.13%) and the atypical HTTP error status and file transfer behavior make this flow suspicious for a web exploit (E01.class_profile_service).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.CAPEC-300#p1",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe activity could be ruled out due to the TCP-based HTTP nature of the connection, which is atypical for passive port scanning (CAPEC-300, CAPEC-308) (E01.class_profile_service, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The benign reference does not fully capture the HTTP error status and file transfer behavior, and while the evidence strongly suggests a web attack, further investigation is needed to confirm the exact attack type (e.g., XSS vs. DoS). The lack of additional context or deeper packet inspection limits full certainty.",
+  "limitations": [
+   "Insufficient evidence for deeper classification of the attack type (e.g., XSS, DoS, or other web exploit).",
+   "Benign reference data does not fully account for HTTP error status and file transfer anomalies."
+  ],
+  "recommended_response": "Monitor for further anomalous HTTP activity, conduct a deeper inspection of the HTTP request/response payloads, and consider deploying additional security controls (e.g., WAF rules for XSS/DoS detection).",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 10402,
+  "completion_tokens": 1771,
+  "seconds": 34.55,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

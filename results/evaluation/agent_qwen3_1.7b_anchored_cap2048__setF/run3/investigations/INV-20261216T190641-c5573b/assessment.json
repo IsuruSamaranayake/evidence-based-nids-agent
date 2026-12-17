@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T190641-c5573b",
+ "case_id": "C063630",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class (0.9975) as predicted by the detector, with the detector's top class being flood, indicating a potential attack.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio (0.2) with responder packets, and the connection state is RSTO, which is consistent with a flood attack pattern.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of packets sent by the responder (dst_pkts=2) and a low number of packets sent by the originator (src_pkts=9), which is typical of a flood attack.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as indicated by the detector's top class prediction and the high score for the flood class. The high packet ratio and connection state RSTO further support this interpretation.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The traffic shows characteristics of a flood attack, including a high number of responder packets and a low number of originator packets, which are typical of such attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high score for the flood class and the high packet ratio strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows characteristics consistent with a flood attack, but the evidence is limited to the detector's classification and the Zeek connection state. There is no direct evidence of the attack's origin or the specific method used, making the assessment somewhat uncertain.",
+  "limitations": [
+   "The evidence is primarily based on the detector's classification and Zeek connection state, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Human review is recommended due to conflicting evidence and the high score for the flood class, which indicates a potential attack. Further analysis is needed to confirm the attack's nature and origin.",
+  "detector_check": "conflicting",
+  "case_id": "C063630"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20775,
+  "completion_tokens": 854,
+  "seconds": 28.37,
+  "tool_seconds": 0.628
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

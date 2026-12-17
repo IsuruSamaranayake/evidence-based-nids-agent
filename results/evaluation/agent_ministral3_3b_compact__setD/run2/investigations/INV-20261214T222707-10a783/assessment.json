@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T222707-10a783",
+ "case_id": "C020686",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection is a single DNS query exchange (conn_state='SF') occurring in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.003294 seconds) and packet counts (1 packet each way) are within the benign 5-95% percentile ranges (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with a single, fast DNS query rather than an attack, supported by the benign SHAP contributions for duration, packet rate, and connection state (E03.shap_duration, E03.shap_src_pkt_rate, E03.shap_conn_state_SF).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_SF"
+    ]
+   },
+   {
+    "statement": "The high packet rate (232.9 packets/sec) is likely due to the short duration and the nature of DNS queries, not indicative of an attack like brute-force or flooding (E01.src_pkt_rate, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could theoretically be misinterpreted as a probe attempt, but the model\u2019s SHAP values and benign class profile for DNS queries (E01.class_profile_service) strongly refute this."
+  ],
+  "uncertainty": "No conflicting evidence exists; the model\u2019s benign prediction (score 0.8139) and SHAP contributions are consistent with a single benign DNS query. However, the extremely short duration and high packet rate could theoretically be misclassified if the model\u2019s training data did not include sufficiently varied DNS query patterns.",
+  "limitations": [
+   "The model\u2019s SHAP values describe model behavior, not real-world causality, so while the explanation is strong, it does not definitively prove benign intent."
+  ],
+  "recommended_response": "Monitor for repeated or prolonged DNS activity; this single event is benign but could be part of a larger pattern.",
+  "case_id": "C020686"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18158,
+  "completion_tokens": 1368,
+  "seconds": 36.46,
+  "tool_seconds": 0.433
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

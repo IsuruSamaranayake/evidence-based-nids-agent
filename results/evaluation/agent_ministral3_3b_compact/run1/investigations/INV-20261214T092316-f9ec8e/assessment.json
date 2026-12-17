@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T092316-f9ec8e",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP with a conn_state of SF, which is common in both benign and flood traffic flows, as indicated by E01.benign_share_conn_state and E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The originator exhibits an abnormally high packet rate of 24,300 packets per second, which exceeds the benign 95th percentile (1182.0 packets/sec) as per E01.src_pkt_rate, suggesting potential network exhaustion behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1498.001 (Direct Network Flood), where adversaries flood network resources to cause denial-of-service, supported by E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1498.001#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "Despite the high packet rate, the connection duration is extremely short (0.000358 seconds), which is below the benign 5th percentile (0.000422 seconds) as per E01.duration, reducing the likelihood of sustained flooding.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could be a benign micro-service call with a brief, high-frequency exchange, given the benign percentile for most other metrics (e.g., E01.src_pkts, E01.dst_pkts, E01.src_ip_bytes).",
+   "The undefined service (`-`) and port 8080, while common in benign and flood traffic, do not definitively classify the flow, as per E01.class_profile_service and E01.class_profile_dst_port."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the high packet rate strongly suggests a potential flood attempt, the short duration and benign percentile for most other metrics raise doubts about sustained malicious activity. Additional context or human review is required to resolve ambiguity.",
+  "limitations": [
+   "The model\u2019s SHAP explanations (e.g., E03.shap_http_trans_depth, E03.shap_service_-) do not definitively support or refute the classification due to opposing contributions.",
+   "The absence of HTTP methods (e.g., `GET`) reduces suspicion of web-related flooding, but the high packet rate remains a critical but ambiguous indicator."
+  ],
+  "recommended_response": "Further investigation is recommended to determine whether this is a benign micro-service interaction or a low-volume flood attempt. Consider monitoring for repeated or escalated traffic patterns or conducting a manual inspection of the connection context.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24435,
+  "completion_tokens": 1309,
+  "seconds": 39.13,
+  "tool_seconds": 1.23
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

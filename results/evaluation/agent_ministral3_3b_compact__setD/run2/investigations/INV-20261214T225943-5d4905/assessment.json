@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T225943-5d4905",
+ "case_id": "C013918",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP with port 443, which aligns with the Zeek history flags `hist_orig_S` and `hist_resp_h` (E01.history_flags), commonly associated with HTTPS traffic.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The connection duration of 16.07 seconds is within the benign 5-95% range ([0.000422, 225.4] seconds) (E01.duration), despite the detector\u2019s SHAP analysis suggesting it supports the flood class.",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet rate (0.2489 packets/sec) and absence of HTTP transaction depth (E01.http_trans_depth) contradict typical flood behaviors, such as those described in MITRE ATT&CK T1499.001 (E04.ATTACK-T1499.001#p1) or T1498.001 (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The benign percentile for packet ratio (2.4) is 94.9%, indicating the traffic does not exhibit the high asymmetry often seen in flood attacks (E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state `S1` (E05.ZEEK-CONN-STATE-S1#p1) is consistent with a legitimate HTTPS connection, though it does not rule out a probe attempt. However, the SHAP analysis for probe class (E06.explanation) shows opposing contributions for key features like duration and packet rate.",
+   "The detector\u2019s prediction of flood (E02.prediction) may be influenced by the port 443 and connection state, but the actual traffic volume and behavior do not align with documented flood patterns."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the detector flags the traffic as a flood, the observed packet rate, duration, and absence of HTTP activity contradict typical flood behaviors. The case lacks definitive evidence to classify as benign or malicious, necessitating human review for resolution.",
+  "limitations": [
+   "Lack of HTTP payload inspection data (E01.http_trans_depth, E01.files_total_bytes)",
+   "Insufficient contextual metadata for broader network analysis"
+  ],
+  "recommended_response": "Further investigation required to determine if this is a false positive or a legitimate but atypical connection. Consider reviewing the full HTTP payload and correlating with other network events.",
+  "case_id": "C013918"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20268,
+  "completion_tokens": 1638,
+  "seconds": 40.25,
+  "tool_seconds": 0.841
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

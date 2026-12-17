@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T012849-8ae8c7",
+ "case_id": "C114934",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits UDP protocol usage, connection state SF, and packet rates and byte counts consistent with brute-force attack behavior.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_dst_pkt",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as bruteforce, with a model score of 0.5945 and a SHAP attribution that supports the class bruteforce.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state SF and the presence of hist_resp_d flags in the history support the detection of a brute-force attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the mechanism of brute-force attacks, where adversaries systematically guess passwords through repeated attempts.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including UDP protocol, connection state SF, and packet rates, are consistent with the behavior of a brute-force attack.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.bytes_per_src_pkt",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model score and SHAP attribution strongly support the bruteforce classification."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute-force attack, but the model's confidence is not fully calibrated. The traffic characteristics are within the expected range for brute-force attacks, but the absence of HTTP transaction depth and error status could slightly reduce confidence. However, the evidence is sufficient to conclude the traffic is an attack.",
+  "limitations": [
+   "The model's confidence is not fully calibrated, and the absence of HTTP transaction depth could slightly reduce confidence.",
+   "The traffic could be a false positive, but the evidence is strong and consistent with a brute-force attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor UDP traffic and connection states for suspicious activity. Consider using additional detection methods to confirm the attack.",
+  "case_id": "C114934"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38386,
+  "completion_tokens": 1348,
+  "seconds": 37.3,
+  "tool_seconds": 1.264
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

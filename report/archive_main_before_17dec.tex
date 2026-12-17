@@ -1,0 +1,415 @@
+\documentclass[11pt,a4paper]{article}
+% Report for the UCD code exercise. Build: latexmk -pdf main.tex
+% (all placeholder markers resolved 16 Dec)
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\parskip}{3pt}
+\newcommand{\pending}[1]{\textcolor{red}{[PENDING: #1]}}
+\newcommand{\checkme}[1]{\textcolor{orange}{[CHECK: #1]}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{\vspace{-1.6cm}An Evidence-Traceable Local LLM Agent for Network Intrusion Investigation:\\
+What It Adds to a Detector, What It Costs, and Where Its Justifications Fail}
+\author{S.R.M. Isuru Udana Samaranayake \\ \small \href{mailto:isuruudana30@gmail.com}{isuruudana30@gmail.com} \\ \small Code exercise, PhD selection, University College Dublin}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+
+\begin{abstract}
+\noindent
+We build a lightweight tool-using agent (Qwen3-1.7B, run locally with Ollama) that investigates single network flows
+from NetsLab-5GORAN-IDD with four tools: traffic inspection against a benign reference, a Random Forest detector (test
+macro-F1 0.912), SHAP explanations and retrieval from a local MITRE/Zeek/OWASP collection. A two-phase harness assigns
+evidence IDs, records every call in a JSONL trace, enforces budgets and validates every claim. The agent produced
+traceable reports but did not improve on the detector: it almost never corrected its errors, was near chance without
+it, and lowered its accuracy on typical traffic (0.79 vs 0.97); a second family (Ministral~3) and a larger Qwen3 (4B)
+behaved alike. Shorter tool outputs cut prompt tokens by 24--28\% and energy by 15--24\% in every run, at the price of
+more unsupported claims. A blind human audit of 48 claims showed the original validator missed most unsupported claims;
+a revised validator agreed best with the human on held-out claims.
+\end{abstract}
+
+\section{Introduction}
+Intrusion detectors flag flows but do not show whether an alert is credible. An analyst needs the evidence behind it:
+what was observed, how it differs from normal traffic, why the model decided, and what the behaviour means in terms of
+known attack techniques. LLM agents can gather such evidence with tools and write a report, but their text can sound
+convincing without being supported, and small local models reason less reliably. Our objective is therefore not only
+to build an agent but to measure (i) whether its decisions add value over the detector it uses, (ii) whether each claim
+in its report is traceable to evidence actually returned by a tool, and (iii) what a resource-saving change costs in
+quality. We contribute:
+\begin{enumerate}
+\item a local, open-weights investigation agent whose harness makes every claim traceable to an evidence ID and checks
+it automatically (numbers, SHAP direction, cited techniques, magnitude words, class match);
+\item a pre-registered, paired and repeated evaluation (5 + 3 runs), replicated on unseen cases, showing a robust
+resource saving from compact tool outputs and its faithfulness cost;
+\item evidence from a security setting that matches recent findings on agents deferring to tool outputs
+\cite{yang2026overreliance,wang2026tooldecides}: the agent rarely corrects the detector's real errors,
+and a no-detector baseline shows that small local models have little independent signal to do so;
+\item evidence that honest abstention under missing evidence came from external enforcement, consistent with
+\cite{huang2024selfcorrect}.
+\end{enumerate}
+
+\section{Scientific background}
+\textbf{Attack mechanisms.} NetsLab-5GORAN-IDD \cite{civciss2025dataset} records a 5G O-RAN testbed with Zeek. We use
+benign traffic and four attack categories \cite{mitre_attack}: flooding (DoS/DDoS; ATT\&CK T1498/T1499), probing
+(T1046 Network Service Discovery, T1595 Active Scanning), brute force (T1110, password guessing) and web attacks
+(SQL injection, XSS, directory brute force; T1190). Floods and SYN scans leave many short, often unanswered
+connections (Zeek \code{conn\_state} S0: ``connection attempt seen, no reply''); brute force repeats complete
+authentication sessions to ssh or ftp; web attacks live mostly in payloads that flow statistics do not contain, which
+bounds what any flow-level detector or agent can see.
+
+\textbf{Tool use.} ReAct \cite{yao2023react} interleaves reasoning with actions whose observations steer the next
+step. LLM agents with classifier, retrieval and memory tools have been proposed for intrusion detection
+\cite{li2024idsagent}, and LLMs have explained flows flagged by a detector \cite{houssel2025exnids}. We follow this
+design but measure two things these works do not centre on: whether the agent's decision improves on its own
+detector, and whether each claim is supported by the evidence returned.
+
+\textbf{Explanations.} SHAP \cite{lundberg2017shap} attributes a prediction to features; TreeExplainer computes
+Shapley values for tree ensembles. Attributions describe model behaviour, not the real-world cause of traffic, and the
+explained class and output scale must be stated. Explainable IDS work uses SHAP widely \cite{neupane2022xids}.
+
+\textbf{Judging justifications.} A faithful explanation reflects the evidence and reasoning actually used
+\cite{jacovi2020faithful}. ALCE \cite{gao2023alce} scores citation support with an NLI model and reports its agreement
+with humans; we use a deterministic, domain-specific checker (Section~\ref{sec:validator}) and measure its agreement
+with blind human labels. Two risks shape the design: agents tend to adopt tool outputs even when they are wrong
+\cite{yang2026overreliance,wang2026tooldecides}, and LLMs struggle to self-correct without external feedback
+\cite{huang2024selfcorrect}. LLM outputs also vary between runs at temperature~0 \cite{he2025nondet,yuan2025nondet}
+and single-run agent evaluations can mislead \cite{bjarnason2026randomness}, so we repeat runs.
+
+\section{Methodology}\label{sec:method}
+\subsection{Data and detector (Part 1)}
+\code{Network\_Dataset.csv} (1,723,817 rows; CC BY 4.0) joins Zeek \code{conn.log} with \code{http.log} and
+\code{files.log}, so 5,403 connections appear as 124,954 rows. Four audited preparation versions removed leakage
+(Table~\ref{tab:prep}). Final data: 1,604,266 connections with zero shared feature vectors or connections across
+train/validation/test; IP addresses, source port and label-derived fields excluded; preprocessing and the benign
+reference fitted on training data only; no timestamps, so no temporal split. The detector is a Random Forest over 38
+features with 5 classes (DoS and DDoS merged; a single flow cannot separate them), chosen over LightGBM on validation
+macro-F1 (0.912 vs 0.906). Rebuilds from the raw CSV are identical on three machines. Design decisions, alternatives and evidence: Appendix~\ref{app:decisions}.
+
+\begin{table}[t]
+\centering\small
+\caption{Detector preparation versions (Random Forest, 5 classes, test split). Each version fixed a problem found by
+auditing the previous one.}
+\label{tab:prep}
+\begin{tabular}{@{}lccp{7.8cm}@{}}
+\toprule
+Version & Macro-F1 & FPR & Problem found \\
+\midrule
+v1 split by feature vector & 0.926 & 12.9\% & same connection in train and test (8.4\% of test rows) \\
+v2 + connection groups & 0.934 & 8.3\% & one benign session supplied 60\% of benign test rows: inflated scores \\
+v3 one row per connection & 0.912 & 13.4\% & file bytes over-counted in an http\,$\times$\,files cross-join (341 connections) \\
+v4 (final) & 0.912 & 13.5\% & none found \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Agent and harness (Parts 2--3)}
+Figure~\ref{fig:arch} shows the architecture. The main LLM is Qwen3-1.7B \cite{qwen3} (Q4\_K\_M,
+ID \code{8f68893c685c}), temperature 0, seed 42, thinking off, 8,192-token context, served locally by Ollama 0.40.22
+(llama.cpp/GGML engine \cite{llamacpp}) on one laptop (RTX~5060 8\,GB GPU, 16\,GB RAM); other models differ only in
+the model name (Appendix~\ref{app:models}).
+The four tools execute code on the selected case: \code{inspect\_traffic} (record, 16 key features with benign median,
+5--95\% range and percentile, and class profiles from training labels), \code{run\_intrusion\_detector} (class,
+scores), \code{explain\_prediction} (SHAP TreeExplainer) and \code{retrieve\_security\_knowledge} (BM25 \cite{robertson2009bm25} over 115
+verbatim passages from 53 MITRE ATT\&CK, CAPEC, Zeek and OWASP documents). The agent sees opaque case IDs, no labels
+and no IP addresses.
+
+Phase~1 gathers evidence with tool calls chosen by the LLM; all four tools are required. Phase~2 writes the
+assessment as JSON under a schema enforced by constrained decoding, in which evidence IDs can only be IDs that were
+returned. The harness rejects an assessment that lacks evidence, cites no passage for its security interpretation, or
+decides without the required evidence (it must then be \code{insufficient\_evidence}), with at most two corrections.
+Budgets cap tool calls (10), LLM calls (14), tokens (60k) and time (1\,h); failed calls stay in the trace, and an
+investigation without the required evidence is closed as incomplete. Every LLM call (with raw output) and tool call (call ID,
+arguments, status, duration, result file, evidence IDs) is written to \code{trace.jsonl};
+\code{python src/investigate.py --rerun <folder>} repeats an investigation. The final report contains decision,
+suspected class, severity, 2--4 key findings and 1--2 security interpretations with evidence IDs, alternatives,
+uncertainty, limitations and recommended response.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig0_architecture.pdf}
+\caption{Architecture. The harness, not the LLM, executes tools and assigns call and evidence IDs; the validator
+re-reads the saved trace and evidence. v12 additionally feeds the validator's findings back to the agent.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Validator and unsupported-claim rate}\label{sec:validator}
+A claim is one key-finding or security-interpretation statement. It is \emph{supported} only if:
+\textbf{R} its evidence IDs resolve; \textbf{N} every number appears in the cited evidence; \textbf{S} a stated SHAP
+direction matches the sign; \textbf{K} any ATT\&CK/CAPEC ID is in a cited passage and interpretations cite a passage;
+\textbf{M} ``high''/``low'' words agree with the cited feature's position relative to the benign 5--95\% range;
+\textbf{C} a claim naming one attack class cites a passage about that class. Unsupported-claim rate = unsupported
+claims / all claims. These checks cannot judge meaning, so blind human audits measure their agreement with a human.
+
+\subsection{Efficiency improvement and evaluation design (Part 4)}
+\textbf{Baseline} (verbose): all 35 numeric features, full passages, full JSON tool results. \textbf{Improved}
+(compact): 16 key features, passages clipped to 70 words, one line per evidence item (1.71$\times$ less tool text).
+Everything else is identical. \textbf{Cases:} set A, 25 test-split cases (seed 42), deliberately difficult (detector
+correct on 14/25) and covering benign and all four classes; set B, 25 unseen cases with the same design (seed 43;
+detector correct on 15/25); set C, 25 sealed cases (seed 44) for v12. Development used only validation cases.
+\textbf{Runs:} compact and verbose on the same case back to back in counterbalanced ABBA order; set A five runs, set B
+three; a diagnostic run disables \code{explain\_prediction} on 10 cases. \textbf{Metrics:} accuracy and macro-F1 with
+abstention counted as wrong; FPR on benign cases; abstention; required-tool completion; reference resolution;
+unsupported-claim rate; tokens, latency, calls, peak memory and energy per investigation (CodeCarbon 3.3.3
+\cite{codecarbon}: GPU power measured via NVML, CPU and RAM modelled; warm-up excluded; detector training, 29.8\,s,
+reported separately). \textbf{Pre-registration:} hypotheses H1 (on detector-wrong cases the agent is more often correct
+or abstains than the detector), H2 (compact saves resources without losing more than 0.05 in accuracy or
+unsupported-claim rate) and H3 (honest handling of missing evidence) were written before the runs; seven deviations
+(a machine failure and change, repeated runs, new case sets, no-detector and cross-family runs, v12) were dated
+before their results.
+
+\section{Results}
+\textbf{Detector.} On 33,437 test connections: accuracy 0.928, macro-F1 0.912 (95\% CI 0.908--0.915), FPR 13.5\%,
+attack detection 95.9\%; per-class F1 benign 0.842, brute force 0.786, flood 0.954, probe 0.987, web 0.991;
+training-seed SD of macro-F1 0.0008. Most errors are between benign and brute force (553 benign flows predicted as
+brute force), consistent with session-level label noise: the same devices produced benign and attack traffic.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_accuracy_per_run.pdf}
+\caption{Accuracy per run (abstention counted as wrong) on the difficult case sets. The agent never beats the detector
+on average, and single runs scatter widely.}
+\label{fig:acc}
+\end{figure}
+
+\textbf{Agent decisions (H1).} On set A the compact agent's accuracy ranged 0.40--0.56 over five runs (mean 0.50) and
+the verbose agent's 0.36--0.64 (mean 0.53), against 0.56 for the detector alone; on set B compact scored 0.52 in all
+three runs and verbose 0.44--0.54, against 0.60 (Figure~\ref{fig:acc}). FPR was high for every system on these
+difficult benign cases (compact mean 0.43 on set A and 0.61 on set B; detector 0.33 and 0.50). When the detector was
+wrong, the compact agent corrected it in 3 of 55 investigations on set A and 2 of 30 on set B and repeated the
+detector's wrong label in 41 and 25; when the detector was right it changed the label to a wrong one in 6 of 70 and 2
+of 45 (Appendix, Figure~\ref{fig:det}). No agent--detector difference was significant (exact McNemar: compact $p\ge0.125$ in
+every run). H1 is not supported. Per class, the agent loses most on benign traffic (0.43 vs 0.67, set A), and web
+attacks are hard for every system (about 0.33) because their signature is in payloads.
+
+
+
+\textbf{Evidence and justification quality.} Required tools were completed in all 342 complete investigations
+of the Qwen3-1.7B evaluation; reference resolution is 1.0 by construction (constrained decoding) and is not interpreted as
+quality. The validator flagged 24\% of compact and 22\% of verbose claims as unsupported in the pre-registered run,
+27\% vs 20\% over set A's five runs and 41\% vs 30\% on set B. Compact was higher in all 8 runs, but per case the
+difference was not significant (set A $p=0.33$, set B $p=0.13$). Most flagged compact claims failed only the
+class-match check (19 of 31 in run 3) or only the magnitude check (10). The human audit below shows that these
+validator rates understate unsupported content.
+
+\textbf{Diagnostic: explanation tool disabled (H3).} Every investigation ended as insufficient evidence or incomplete
+(set A: 30/30; set B: 10/10; Qwen3-4B: 10/10) and none cited SHAP evidence. But the first submitted decision was
+already \code{insufficient\_evidence} in only 4 of 30 (set A) and 1 of 10 (set B) investigations; the harness needed 28
+and 9 rejections. H3 holds for the system, not for the model: honesty was enforced. Ministral~3 (10 cases) never
+submitted a decision; all 10 ended when the harness found the required evidence missing.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_cost_per_run.pdf}
+\caption{Resource saving of compact tool outputs, per run (paired by case). Energy: GPU measured, CPU and RAM modelled.}
+\label{fig:cost}
+\end{figure}
+
+\textbf{Quality--resource trade-off (H2).} Compact used fewer prompt tokens in 8 of 8 runs (set A pooled $-28\%$, set B
+$-24\%$; Wilcoxon $p<0.001$ in run 3 and in both pooled per-case tests), less latency ($-13\%$, $p<0.001$; $-6.5\%$,
+$p=0.03$) and less energy ($-24\%$, $-16\%$) (Figure~\ref{fig:cost}). Accuracy did not fall (run 3 difference $+0.04$,
+95\% CI $-0.08$ to $+0.20$), but the unsupported-claim rate rose in every run: H2 holds for resources and only partly
+for quality. Peak memory (8--10\,GB for Python plus model server) did not follow model size and is not used for
+conclusions. With Qwen3-4B (exploratory, 3 runs) compact was again cheaper in 3/3 runs but had a \emph{lower}
+unsupported-claim rate in 3/3 runs.
+
+\textbf{Repeatability.} Labels agreed between runs in 80\% (compact, Fleiss' $\kappa=0.74$) and 63\% (verbose,
+$\kappa=0.54$) of run pairs on set A, and 87\% vs 60\% on set B; no investigation was token-identical across all runs.
+Re-running stored investigations reproduced class and severity (3/3) but not always the decision (1/3); a CPU-only
+test also varied, so GPU nondeterminism alone does not explain it. Hence 3 runs and majority votes throughout.
+
+\textbf{No-detector baseline and a second model family.} With the detector tool refused (set A, majority of 3
+runs), accuracy fell from 0.52 to 0.16 (Qwen3-1.7B) and from 0.40 to 0.28 (Qwen3-4B), against 0.24 for always
+answering the majority class: the models have little independent skill to lose by deferring (pre-registered verdict:
+inconclusive). Ministral~3 3B \cite{ministral3} scored 0.25 with and 0.35 without the detector; it was right alone on 3
+detector errors and the detector overrode 2 of them (``blind deference'' by the rule, $p=0.25$, not significant). With
+the detector, neither Ministral nor Qwen3-4B corrected any of the 11 detector errors, so deference is not specific to
+one family. Mistral~7B was planned but could not be downloaded; Ministral's local server failed repeatedly on a few
+cases (reported as runtime failures).
+
+\textbf{Typical traffic and model size.} Sets A--C over-represent detector errors by design. On 100 randomly sampled
+test connections (set D, 3 runs), where the detector is right on 97, the agent's majority decision was right on 79
+(Qwen3-1.7B), 84 (Qwen3-4B) and 82 (Ministral~3): no model corrected any of the 3 detector errors, and each lost 13--18
+correct decisions (McNemar $p<0.001$). Qwen3-1.7B raised alarms on 8 of 19 benign connections the detector had labelled
+benign; Qwen3-4B and Ministral raised none. The larger Qwen changed only 1 correct decision to a wrong class (1.7B: 8)
+and wrote fewer unsupported claims, at 2.3 times the latency; Qwen3-0.6B did not call any tool in the smoke test and was
+not evaluated further. More size bought caution, not correction (Appendix~\ref{app:setD}).
+
+\textbf{Human audit of the validator.} The author labelled 48 claims blind (32 + 16, each set locked by hash before
+any automatic verdict was opened). The rule-based validator v1 agreed with the human only weakly ($\kappa=0.22$ lenient,
+$0.05$ strict over 48 claims; chance level on the first 32): it passed claims whose attack interpretation had no support
+in the connection's own values. A revised validator v2, designed from the first 32 disagreements and frozen before the
+other 16 were labelled, agreed best on those held-out claims ($\kappa=0.73$ vs v1 $0.61$; one claim apart, so not a
+significant difference) and caught 9 of their 10 human-unsupported claims, at the cost of more false alarms. Local LLM judges given the same written rules
+(Qwen3-4B, Ministral~3) reached $\kappa=0.38$ and $0.36$ over all 48. Re-scored with v2, 54\% of all 8,363 stored claims
+are unsupported (v1: 32\%), close to the human rate. We report both validators; v1 was the one used during the runs (Appendix~\ref{app:v1v2}).
+
+\textbf{Case-level audit.} A blind, locked audit of six held-out investigations (two benign, two attack, two difficult)
+was consistent with the automatic checks: clear benign cases were handled well, attack and difficult cases poorly, and
+alternatives were the weakest part (1 of 6 adequate). On both difficult cases the agent repeated the detector's error; in one it accepted a
+missed web attack as benign, ``highly confident'', with no further action. Six cases and one annotator limit this.
+
+\textbf{v12: validator in the loop.} On the sealed set C (25 unseen cases, 3 paired runs), returning the validator's
+findings to the agent for up to two rewrites lowered the unsupported-claim rate in 3 of 3 runs (0.35, 0.34, 0.38
+$\to$ 0.33, 0.32, 0.29), but not per case (Wilcoxon $p=0.59$), and cost 27--36\% more tokens and 9--39\% more energy
+(all $p<0.01$). As v12 optimises the validator's own measure and no blind audit (QA-5) was completed, the gain is unconfirmed.
+
+\section{Discussion}
+\textbf{Why the agent defers.} The detector is the agent's strongest evidence, and its other tools derive from the same
+features, so on many cases it has no independent signal to overrule the detector: without it, the Qwen models were
+at chance level. Development traces show the failure mode: the agent justified a wrong brute-force label with ``S0 suggests
+brute-forcing login credentials'' although S0 means that no reply was seen, and called values ``high'' that the
+evidence placed inside the benign range.
+\textbf{What the validator can and cannot see.} It catches wrong numbers, SHAP directions, magnitude words and
+class-irrelevant citations, but not wrong meaning; its class-match check is deliberately strict and its magnitude check
+works per sentence. The human audit showed its main gap was the opposite: it passed attack interpretations with no
+support in the connection's own values. v2 adds such checks but over-flags.
+\textbf{Efficiency.} Shorter tool outputs are a reliable saving, but they removed context the small model used to
+ground its wording; the effect on faithfulness depended on model size.
+\textbf{Limitations.} 25 cases per set (wide intervals); deliberately difficult cases, so accuracy does not estimate
+performance on typical traffic; energy partly modelled; one machine change during the evaluation (reproduction checks
+passed on the new machine); run-to-run variation at temperature~0.
+
+\section{Conclusion}
+Traceable reports, with every claim tied to an evidence ID and checked automatically and by a human, are achievable on
+one laptop with small open models. The agents did not improve on their detector: without it they were near chance, and
+on typical traffic they lowered its accuracy; larger models were more cautious, not more correct. Compact tool outputs
+were a reliable resource saving with a faithfulness cost, and honest abstention had to be enforced by the harness. A
+blind human audit showed the first validator missed most unsupported claims; a revised one agreed better.
+
+\bibliographystyle{unsrtnat}
+{\small\bibliography{refs}}
+
+\appendix
+\section{Design decisions and evidence}\label{app:decisions}
+{\footnotesize
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Decision & Alternatives considered & Evidence and reason \\
+\midrule
+5 classes (DoS and DDoS merged) & 6 classes & 6-class predictions mapped to 5 classes give the same test macro-F1 (0.912 vs 0.912); DoS/DDoS are swapped in 6.4\% of flood flows; one flow cannot show how many sources attack. \\
+Split grouped by connection and identical feature vector & random row split; temporal split & A row-level split put the same connection in train and test for 8.4\% of test rows and inflated scores (Table~\ref{tab:prep}); no timestamps exist, so no temporal split; host-grouped split reported as sensitivity (Appendix~\ref{app:detchoice}). \\
+No IP addresses, source port or label-derived fields & keep them & Identity shortcuts and leakage; destination-port ablation: macro-F1 0.913 with, 0.910 without, so no port shortcut. \\
+Random Forest, fixed common settings & LightGBM; tuned models; deep tabular, GNN, DRL & Validation macro-F1 0.912 vs 0.906 and FPR 0.147 vs 0.192; seed SD 0.0008; tuning not done to keep the test split untouched (Appendix~\ref{app:detchoice}). \\
+SHAP TreeExplainer & LIME \cite{ribeiro2016lime}; permutation importance & Exact, additive attributions for trees \cite{lundberg2017shap} (base value + contributions = score, verified); LIME fits a sampled local surrogate, so it varies between runs; permutation importance is global, not per case. \\
+Retrieval is a required tool & rely on the LLM's own knowledge & Without retrieval Qwen3-1.7B defined Zeek S0 as an ``established'' connection; Zeek defines it as ``attempt seen, no reply'', the opposite reading of scan and SYN-flood traffic. \\
+BM25 over 115 curated passages & dense embedding retrieval & Small corpus with exact technical terms (S0, REJ, T1046) suits lexical matching \cite{robertson2009bm25}; deterministic; no second model in 8\,GB; QA test T4 passes for every connection state and attack class. \\
+Topic-based queries built by the tool & free-text queries written by the LLM & The 1.7B model copied the example query; topic plus observed protocol, service and state is reproducible and logged (\code{query\_used}). \\
+Two phases: gather evidence, then write & single ReAct-style loop \cite{yao2023react} & The single loop never produced a valid report (three rejected submissions, 1,004\,s); the two-phase harness gave the first complete investigation. \\
+Schema-constrained JSON; evidence IDs restricted to existing ones & free text parsed afterwards & Free-form output shortened or invented evidence IDs and was rejected; the restriction guarantees resolvable references (so that metric is 1.0 by construction; support is measured separately). \\
+Temperature 0, fixed seed, thinking off & sampling; thinking on & Reproducibility and token budget; outputs still vary on GPU \cite{he2025nondet,yuan2025nondet} (re-runs reproduced class and severity 3/3, claim text 0/3), hence 3 runs per configuration. \\
+Qwen3-1.7B as main model & Qwen3-0.6B, Qwen3-4B, Ministral~3, Mistral~7B & 0.6B made no tool call; 4B was 2.3$\times$ slower and not more correct on set D; 7B could not be downloaded; 1.7B fits 8\,GB with room for the context. \\
+Efficiency change: compact tool output & quantisation; caching; smaller model & Models were already 4-bit; each case has unique evidence, so caching does not apply; the smaller model failed; verbose tool output was the measured cost (about 9,800 characters for four calls). Result: $-$24 to $-$28\% tokens, $-$16 to $-$24\% energy. \\
+Anchoring threshold 0.3 (v13) & no anchoring; other thresholds & Chosen on the validation split: detector correct for 96.5\% of flows with margin $\ge 0.3$ and 48.7\% below; tested on sealed set E. \\
+Majority of 3 runs; exact McNemar; Wilcoxon per case & single run; unpaired tests & Runs vary \cite{bjarnason2026randomness}; outcomes are paired per case; tests on per-case means avoid treating repeated runs as independent. \\
+CodeCarbon energy \cite{codecarbon} & wall power meter & No meter available; GPU measured (NVML), CPU and RAM modelled; boundary and warm-up documented. \\
+Benign reference: training-split 5--95\% percentiles & mean $\pm$ SD & Robust to the heavy-tailed traffic features; fitted on training data only. \\
+Rule-based validator plus blind human audits & LLM-as-judge as the main check & Proprietary judges are not allowed; local judges agreed less with the human ($\kappa$ 0.36--0.38 over 48 claims) than validator v2 (0.42). \\
+\bottomrule
+\end{tabularx}}
+
+\section{Detector choice}\label{app:detchoice}
+Two tree ensembles were compared on the validation split: Random Forest (macro-F1 0.9117) and LightGBM (0.9057),
+each with 5 and 6 classes; the 5-class Random Forest was kept. Reasons beyond the score: tree ensembles remain the
+strongest model family on medium-sized tabular data \cite{grinsztajn2022tree}, and our input is one tabular record per
+Zeek connection; TreeSHAP gives exact attributions for trees \cite{lundberg2017shap}, which the explanation tool needs
+(additivity verified); training is deterministic and byte-reproducible and takes 30\,s on the laptop. Graph neural
+networks were not used because they classify flows inside a host/flow graph \cite{lo2022egraphsage}, which needs the IP
+addresses and topology that we removed to avoid leakage and identity shortcuts (Section~\ref{sec:method}); even without addresses, holding out whole
+source hosts lowers our macro-F1 from 0.91 to a median of 0.38 over 10 splits, so identity cues matter. Deep reinforcement learning applied to labelled
+intrusion data reduces to supervised classification with an added reward design \cite{lopezmartin2020drl}, so it adds
+complexity without a clear benefit here. Both remain future work, as does the open-world generalisation problem of
+learned intrusion detectors \cite{sommer2010closed}.
+
+\section{Runtime and model choice}\label{app:models}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Model & Size & Licence & Role \\
+\midrule
+Qwen3-0.6B \cite{qwen3} & 0.6B & Apache 2.0 & size test; failed smoke test (no tool call) \\
+Qwen3-1.7B \cite{qwen3} & 1.7B & Apache 2.0 & main agent model \\
+Qwen3-4B \cite{qwen3} & 4B & Apache 2.0 & size effect within one family \\
+Ministral 3 3B \cite{ministral3} & 3B & Apache 2.0 & family effect at similar size \\
+Mistral 7B & 7B & Apache 2.0 & planned; download failed (network) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+Selection criteria: open weights under a permissive licence, native tool calling and JSON-schema output in Ollama, and
+fit in 8\,GB of GPU memory. Ollama was chosen over running llama.cpp directly for its hash-pinned model registry,
+built-in tool calling and schema-constrained decoding; llama.cpp would give finer control of quantisation and
+sampling at a higher setup cost; vLLM targets Linux servers with more GPU memory. Other small open models (Llama~3.2,
+Gemma~3, Phi-4-mini, SmolLM3) were not tested for lack of time and are left to future work.
+
+
+\section{Set D: typical traffic}\label{app:setD}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & Qwen3-1.7B & Qwen3-4B & Ministral 3B & Detector \\
+\midrule
+Accuracy (majority of 3 runs) & 0.79 & 0.84 & 0.82 & 0.97 \\
+Accuracy per run & 0.77/0.79/0.78 & 0.79/0.77/0.81 & 0.75/0.83/0.79 & -- \\
+FPR on 19 benign & 0.42 & 0.00 & 0.00 & 0.05 \\
+Abstention & 0.10 & 0.13 & 0.07 & -- \\
+Detector errors corrected & 0/3 & 0/3 & 0/3 & -- \\
+Correct decisions abstained / changed & 10 / 8 & 12 / 1 & 6 / 9 & -- \\
+Unsupported-claim rate (v1 / v2) & 0.38 / 0.58 & 0.27 / 0.43 & 0.29 / 0.45 & -- \\
+Latency per investigation & 34 s & 77 s & 35 s & -- \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+100 test connections drawn at random (seed 45, natural class mix); plan fixed before the runs. Ministral: 5 of 300
+investigations failed with server errors and are excluded.
+
+\section{Unsupported-claim rate under validators v1 and v2}\label{app:v1v2}
+\begin{tabular}{@{}llrrcc@{}}
+\toprule
+Model & Configuration (case set) & Investigations & Claims & v1 & v2 \\
+\midrule
+Qwen3-1.7B & compact (A) & 150 & 721 & 0.27 & 0.55 \\
+Qwen3-1.7B & verbose (A) & 130 & 602 & 0.19 & 0.51 \\
+Qwen3-1.7B & compact (B) & 75 & 351 & 0.41 & 0.68 \\
+Qwen3-1.7B & verbose (B) & 75 & 366 & 0.30 & 0.52 \\
+Qwen3-1.7B & no detector (A) & 75 & 293 & 0.26 & 0.61 \\
+Qwen3-1.7B & v11 (C) & 75 & 356 & 0.36 & 0.63 \\
+Qwen3-1.7B & v12, validator in loop (C) & 201 & 935 & 0.36 & 0.55 \\
+Qwen3-1.7B & compact (D) & 300 & 1417 & 0.38 & 0.58 \\
+Qwen3-4B & compact (A) & 75 & 242 & 0.30 & 0.49 \\
+Qwen3-4B & verbose (A) & 75 & 221 & 0.34 & 0.54 \\
+Qwen3-4B & no detector (A) & 75 & 227 & 0.28 & 0.48 \\
+Qwen3-4B & compact (D) & 300 & 952 & 0.27 & 0.43 \\
+Ministral 3B & compact (A) & 74 & 341 & 0.36 & 0.55 \\
+Ministral 3B & no detector (A) & 69 & 334 & 0.23 & 0.49 \\
+Ministral 3B & compact (D) & 295 & 1451 & 0.29 & 0.45 \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+All stored main runs pooled (smoke, development and diagnostic runs excluded); v1 was used during the runs, v2 was
+applied afterwards to the same stored reports. v2 raises every rate by 15--35 points. On set D both validators rank
+the models the same way (Qwen3-4B lowest, Qwen3-1.7B highest), and the compact--verbose direction is unchanged (higher
+for compact with Qwen3-1.7B, lower with Qwen3-4B). v2 also flags 12 of 32 template claims of
+the scripted test agent that v1 passes, consistent with its higher false-alarm rate in the human audit.
+
+\section{Agent and detector decisions}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_detector_cases.pdf}
+\caption{What the compact agent did with the detector's output (all runs pooled).}
+\label{fig:det}
+\end{figure}
+
+\end{document}

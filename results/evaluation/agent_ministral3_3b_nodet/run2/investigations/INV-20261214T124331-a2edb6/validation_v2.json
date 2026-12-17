@@ -1,0 +1,49 @@
+{
+ "investigation_id": "INV-20261214T124331-a2edb6",
+ "case_id": "C084354",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow exhibits UDP traffic with a source-finish (SF) connection state, which occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The destination port 3478 is common in benign flows (occurring in 0.1256 of benign reference flows) and aligns with known benign protocols like STUN/TURN (E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow\u2019s low packet/byte counts (2 packets, 80 bytes total) and benign percentile ranges (E01.src_pkts, E01.src_bytes) suggest it is unlikely to be a volumetric attack (CAPEC-486, ATTACK-T1498.001).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the UDP port (3478) and SF state align with probe-like behavior (highest share in probe class: 0.9862 for conn_state=SF, 0.1257 for proto=udp) (E01.class_profile_proto, E01.class_profile_conn_state), the absence of ICMP responses (expected in a UDP scan) weakens this hypothesis.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

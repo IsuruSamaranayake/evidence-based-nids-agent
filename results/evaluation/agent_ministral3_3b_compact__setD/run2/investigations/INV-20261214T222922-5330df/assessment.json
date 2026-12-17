@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T222922-5330df",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection exhibits a TCP RSTO state with a duration of 0.02438 seconds, which is shorter than the benign median of 0.2791 seconds (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The packet ratio of 0.4 (dst_pkts/(src_pkts+1)) is within the benign 5-95% range, but the bytes-per-source-packet ratio of 40.0 is below the benign 5th percentile (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection involves port 22, which is commonly targeted in flood and probe attacks, but the traffic volume (src_pkts=4, src_bytes=0) does not align with typical flood patterns (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet and byte counts, combined with the abrupt termination (RSTO), suggest a benign or abortive connection rather than a sustained flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "While port 22 is a common target for DoS attacks, the absence of high-volume traffic or malicious packet patterns (e.g., SYN floods) makes a flood classification uncertain.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could represent a benign client aborting a short-lived SSH session or a probe attempt (e.g., SYN scan) that terminated abruptly.",
+   "The detector\u2019s high flood score (0.9593) is driven by extreme byte-per-packet ratios and connection state, but these features alone are insufficient to confirm a flood attack."
+  ],
+  "uncertainty": "The assessment conflicts between the detector\u2019s high flood prediction (0.9593) and the low-volume, benign-like traffic characteristics (e.g., src_pkts=4, src_bytes=0). Missing evidence includes sustained traffic patterns, payload inspection, or additional probe indicators (e.g., SYN packets). Human review is recommended to resolve ambiguity.",
+  "limitations": [
+   "Lack of sustained high-volume traffic or malicious packet patterns (e.g., SYN floods, ICMP floods).",
+   "RSTO state alone does not definitively indicate flooding; benign aborts are also possible."
+  ],
+  "recommended_response": "Further investigation is required to confirm if this is a benign abort or a misclassified probe. Consider reviewing the full packet payload, additional connection history, or manual inspection of the SSH session context.",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15358,
+  "completion_tokens": 1593,
+  "seconds": 36.11,
+  "tool_seconds": 0.426
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

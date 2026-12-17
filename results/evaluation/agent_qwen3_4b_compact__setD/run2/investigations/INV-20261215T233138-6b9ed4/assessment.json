@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T233138-6b9ed4",
+ "case_id": "C033933",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state S0 (no reply) observed in E05.ZEEK-CONN-STATE-S0#p1 indicates a connection attempt without response, consistent with flood attack behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector's high flood prediction score of 0.9962 (E02.score_flood) with significant contributions from duration (286.9s), source packets (63), and source bytes (41264) aligns with flood characteristics.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) mechanisms, as evidenced by the high volume of UDP traffic (E01.proto) targeting port 22 without expected responses (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 22 (SSH) is typically TCP, but the UDP protocol (E01.record) suggests a misconfigured service or a UDP-based SSH attack vector, which is less common but possible in flood scenarios."
+  ],
+  "uncertainty": "The port 22 usage with UDP is atypical for SSH, but the detector's strong flood prediction and connection state S0 support the attack classification with high confidence (99.62% probability).",
+  "limitations": [
+   "The absence of responder packets (dst_pkts=0) may indicate a legitimate service, but the high volume and duration align with flood behavior."
+  ],
+  "recommended_response": "Block UDP traffic to port 22 and implement rate limiting for high-volume connections to mitigate potential flood attacks.",
+  "case_id": "C033933"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14126,
+  "completion_tokens": 2989,
+  "seconds": 64.28,
+  "tool_seconds": 0.409
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

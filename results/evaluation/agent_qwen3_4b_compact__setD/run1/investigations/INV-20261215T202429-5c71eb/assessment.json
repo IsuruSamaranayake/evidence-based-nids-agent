@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T202429-5c71eb",
+ "case_id": "C027814",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C027814 has a connection state of SF (normal establishment and termination) as per E05.ZEEK-CONN-STATE-SF#p1, but the detector predicts web with 99.96% confidence based on HTTP error status (E01.http_status_error=1), GET method usage (E01.is_GET_mthd=1), and file transfers (E01.files_total_",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth is 1 (E01.http_trans_depth=1) and the flow shows file transfers of 459 bytes (E01.files_total_bytes=459), which aligns with web attack patterns as indicated by the OWASP XSS prevention cheat sheet (E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.files_total_bytes",
+     "E04.OWASP_XSS-1#p2"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The presence of HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) indicates a potential web attack vector, specifically cross-site scripting (XSS) exploitation, as described in the OWASP XSS prevention cheat sheet (E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a legitimate web traffic with a 404 error page, but the high confidence in web class (E02.score_web=0.9996) and SHAP contributions (E03.shap_http_status_error, E03.shap_files_total_bytes) suggest it is more likely an attack than benign traffic."
+  ],
+  "uncertainty": "The flow shows a single HTTP transaction with error status and file transfers, which could be a legitimate 404 response. However, the detector's high confidence (E02.score_web=0.9996) and SHAP features (E03.shap_http_status_error, E03.shap_files_total_bytes) indicate it is more likely an attack than benign traffic. The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) confirms normal connection behavior, which is consistent with web attacks rather than floods or probes (E05.ZEEK-CONN-STATE-REJ#p1, E05.ZEEK-CONN-STATE-S1#p1).",
+  "limitations": [
+   "The flow has a single HTTP transaction (E01.http_trans_depth=1), which is less common in web attacks but could be part of a specific attack pattern."
+  ],
+  "recommended_response": "Investigate the HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) to determine if they are part of a cross-site scripting (XSS) attack or a legitimate web traffic error.",
+  "case_id": "C027814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14695,
+  "completion_tokens": 3698,
+  "seconds": 74.64,
+  "tool_seconds": 0.427
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

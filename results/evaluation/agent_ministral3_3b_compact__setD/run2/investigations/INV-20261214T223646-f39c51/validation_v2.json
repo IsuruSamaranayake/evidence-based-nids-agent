@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-20261214T223646-f39c51",
+ "case_id": "C124357",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 1.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SF' (established but not terminated) aligns with repeated credential attempts during a brute-force attack on an SSL service, as per Zeek Conn::Info documentation (E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet ratio of 1.556 (responder/originator packet ratio) indicates the server actively responds to each connection attempt, a hallmark of iterative credential guessing in brute-force attacks (E01.pkt_ratio_dst_src).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "High destination bytes (3891) and payload bytes (3891) suggest multiple authentication probes, consistent with the volume of repeated attempts in a brute-force attack (E01.dst_bytes, E01.dst_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_ip_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern\u2014high packet ratio, repeated connection attempts, and sustained duration\u2014matches MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where adversaries systematically test credentials (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

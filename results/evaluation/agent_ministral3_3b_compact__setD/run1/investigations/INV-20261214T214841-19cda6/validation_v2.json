@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T214841-19cda6",
+ "case_id": "C064660",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 0,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state \"SF\", which is consistent with a normal HTTP request/response exchange and aligns with benign traffic expectations (E01.record, E01.benign_share_proto, E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic exhibits a single HTTP transaction depth (http_trans_depth=1) and uses a GET method (is_GET_mthd=1), which are common benign behaviors in HTTP communication, despite the HTTP status error and file transfer metrics being rare in benign flows (E01.http_trans_depth, E01.is_GET_mthd, E01.ben",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights HTTP-specific features (e.g., http_status_error=1, files_total_bytes=459) contributing significantly to the web-class prediction, though these features are uncommon in benign flows (E03.shap_http_status_error, E03.shap_files_total_bytes, E01.benign_share_proto",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic pattern is consistent with a benign web interaction, such as a legitimate request (e.g., API call, file download) or a misconfigured server response, rather than an attack, given the single HTTP transaction and benign packet metrics (E01.src_pkts, E01.dst_pkts, E01.duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of sustained flooding or repeated connection attempts (e.g., src_pkt_rate=53.16 packets/sec, which is within benign range) rules out attack classes like flood or probe (E01.src_pkt_rate, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

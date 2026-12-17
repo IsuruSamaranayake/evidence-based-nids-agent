@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T225658-c08753",
+ "case_id": "C100818",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF' (established and terminated), which is common in benign web traffic.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection exhibits HTTP GET method usage (E01.is_GET_mthd=1) and an HTTP transaction depth of 1 (E01.http_trans_depth=1), both above benign 95th percentiles, indicating non-standard interaction patterns.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "High payload bytes (E01.files_total_bytes=459) and HTTP error status (E01.http_status_error=1) exceed benign medians, suggesting anomalous file transfer or error responses.",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.http_status_error",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) strongly associates HTTP-specific features (GET method, transaction depth, file transfer) with a web-classified attack, despite benign protocol/service usage.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The high byte counts and transaction depth (E01.src_bytes=138, E01.dst_bytes=686) suggest potential malicious payloads, such as those used in Cross-Site Scripting (XSS) or HTTP-based DoS attacks, though CAPEC-469 (HTTP DoS) requires sustained flooding.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign protocol/service usage (TCP/HTTP) and connection state 'SF' (E01.record, E01.benign_share_proto) could theoretically justify benign activity, but conflicting high payload metrics (E01.files_total_bytes, E01.http_status_error) undermine this."
+  ],
+  "uncertainty": "The evidence is **highly certain** that the traffic is malicious (attack decision), but the **specific attack mechanism** (e.g., XSS vs. HTTP DoS) is not definitively ruled out by CAPEC-469 alone. Missing evidence includes: (1) sustained flooding patterns for HTTP DoS, (2) direct XSS payload detection, and (3) contextual network behavior (e.g., other malicious flows). Further inspection of payload content or correlation with other events is required for precision.",
+  "limitations": [
+   "The model\u2019s SHAP explanation (E03.explanation) attributes the prediction to HTTP features, but real-world causality (e.g., malicious intent vs. benign misconfiguration) remains ambiguous."
+  ],
+  "recommended_response": "Investigate payload content for malicious scripts or anomalies (e.g., XSS patterns). If confirmed, classify as **XSS-related attack** (E04.OWASP_XSS-1#p2). Otherwise, flag for further review if benign misconfiguration is suspected.",
+  "case_id": "C100818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15137,
+  "completion_tokens": 1339,
+  "seconds": 33.72,
+  "tool_seconds": 0.448
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

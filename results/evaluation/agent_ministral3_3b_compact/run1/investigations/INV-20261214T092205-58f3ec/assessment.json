@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T092205-58f3ec",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows but also aligns with common ports like 3478 used in VoIP/STUN services, often targeted in brute-force attacks (E01.benign_share_proto, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates a normal establishment and termination, which could be consistent with a single failed login attempt rather than a sustained brute-force session (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The presence of responder packets (`hist_resp_d`) and payload bytes (`dst_bytes`, `bytes_per_dst_pkt`) slightly supports the model\u2019s prediction of bruteforce, as these features are more common in attack-like traffic than benign flows (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt, E03.shap_dst_pk",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP activity (no `GET` requests or file transfers) excludes web-based brute-forcing, but the low packet/byte counts (2 packets, 80 bytes total) are within benign ranges for UDP traffic (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could represent a legitimate VoIP/STUN service interaction or a single failed authentication attempt rather than a brute-force campaign.",
+   "The model\u2019s prediction relies on subtle features (e.g., responder packets) that may also occur in benign UDP traffic, particularly for non-HTTP services."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the model predicts bruteforce, the low packet/byte counts and single connection state suggest benign or non-attack behavior. Additional context (e.g., repeated failed attempts or higher payload volumes) would be required for a definitive conclusion.",
+  "limitations": [
+   "Lack of repeated connection attempts or high-volume traffic to confirm a brute-force pattern.",
+   "No HTTP activity excludes web-based brute-forcing, but UDP-based attacks (e.g., on VoIP/STUN) are plausible."
+  ],
+  "recommended_response": "Further investigation is recommended to determine if this is a legitimate connection or a single failed attempt. If part of a larger pattern, additional monitoring for repeated failed authentication attempts or increased traffic volume may be warranted.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15130,
+  "completion_tokens": 1276,
+  "seconds": 33.1,
+  "tool_seconds": 0.681
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

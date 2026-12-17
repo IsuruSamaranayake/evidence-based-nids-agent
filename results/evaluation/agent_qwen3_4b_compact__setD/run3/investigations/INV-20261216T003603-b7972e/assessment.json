@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T003603-b7972e",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with port scanning behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1876 packets per second) (E01.src_pkt_rate) and short duration (6.6e-05 seconds) (E01.duration) align with rapid port scanning patterns.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) attack patterns where adversaries scan for open ports using connection rejections.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The destination port 8583 is non-standard but may be used in 5G O-RAN testbeds (E01.class_profile_dst_port), though the detector's strong probe prediction (E02.score_probe) and SHAP contributions (E03.shap_dst_port) indicate malicious intent."
+  ],
+  "uncertainty": "The destination port 8583 is uncommon in probe traffic (E01.class_profile_dst_port), but the detector's high confidence (E02.score_probe) and SHAP contributions (E03.shap_dst_port) outweigh this anomaly. Confidence: high (99.74% model score).",
+  "limitations": [
+   "Port 8583 may be legitimate in specific network contexts (e.g., 5G O-RAN), but the connection state REJ and rapid scanning behavior strongly indicate malicious activity."
+  ],
+  "recommended_response": "Block port 8583 and monitor for further scanning attempts to prevent potential exploitation of open ports.",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13766,
+  "completion_tokens": 2893,
+  "seconds": 51.61,
+  "tool_seconds": 0.39
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T233746-f64fef",
+ "case_id": "C026565",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` occurs in only 0.0004 of benign reference flows but is common in probe traffic (0.8345 share), indicating a rejected connection attempt typical of port-scanning probes.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The `bytes_per_src_pkt` value of 44.0 is below the benign 5th percentile (46.87), suggesting rapid, small-packet activity that is characteristic of probe traffic.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The port number 21698 is not commonly used in benign traffic, whereas probes often target non-standard ports to evade detection.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The TCP connection history `SrR` (originator initiates, responder rejects) is strongly associated with probe activity, as opposed to benign flows.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port-scanning techniques (CAPEC-300), where an adversary sends connection attempts to determine open ports on a target system.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The high detector confidence (0.9969) for the probe class, supported by SHAP contributions (e.g., `REJ` state and small-packet activity), strongly suggests malicious intent.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No benign traffic shares this combination of `REJ`, port 21698, and small-packet activity, making alternative explanations unlikely."
+  ],
+  "uncertainty": "The assessment is highly confident (99.69% detector score) but relies on the model\u2019s attribution of SHAP features, which describe model behavior rather than real-world causality. No conflicting benign evidence exists, but the port 21698\u2019s rarity in benign traffic could be an anomaly rather than a probe-specific trait.",
+  "limitations": [
+   "The detector\u2019s SHAP explanations are model-based and do not confirm the real-world cause of the traffic."
+  ],
+  "recommended_response": "Monitor the target port (21698) for further suspicious activity, as this may indicate an ongoing port-scanning campaign. Consider blocking or restricting access to the port if it is part of a known vulnerable service.",
+  "case_id": "C026565"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11486,
+  "completion_tokens": 1204,
+  "seconds": 30.37,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

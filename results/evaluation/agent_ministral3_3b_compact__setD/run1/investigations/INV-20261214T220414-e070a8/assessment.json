@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T220414-e070a8",
+ "case_id": "C218192",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) despite being rare in benign flows (0.0404 share, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration of 16.16 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and aligns with flood attack patterns.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The low packet rate (0.6186 packets per second, E01.src_pkt_rate) and zero payload bytes (E01.src_bytes, E01.dst_bytes) suggest a flood mechanism involving rapid, minimal-payload packets.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) or T1498.001 (Direct Network Flood) due to the combination of rapid connection resets and sustained connection duration.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.duration",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis attributes high confidence to features like `hist_resp_d`, `bytes_per_dst_pkt`, and `duration` supporting the flood classification (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt, E03.shap_duration).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state `RSTO` alone could theoretically indicate a benign RST reset (E05.ZEEK-CONN-STATE-RSTO#p1), but the detector\u2019s high confidence in flood classification (0.9605, E02.prediction) and supporting SHAP values outweigh this ambiguity.",
+   "Low packet counts (10 packets each way, E01.src_pkts, E01.dst_pkts) suggest this may not be a classic SYN flood but could represent a variant or a benign interaction with a delayed reset."
+  ],
+  "uncertainty": "The decision is supported by strong evidence but relies on the detector\u2019s classification, which may not account for all flood variants (e.g., SYN flood variants or benign RST resets). Additional context (e.g., packet payload inspection or connection attempt patterns) would improve confidence.",
+  "limitations": [
+   "No HTTP activity or file transfers (E01.http_trans_depth, E01.files_total_bytes) excludes web-related flood mechanisms.",
+   "Missing evidence for exhaustion patterns (e.g., repeated connection attempts or TCP retransmissions) that would further validate a flood attack."
+  ],
+  "recommended_response": "Monitor for repeated similar interactions or investigate if this is part of a larger flood campaign. Consider validating with deeper packet inspection or correlation with other network events.",
+  "case_id": "C218192"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15214,
+  "completion_tokens": 1469,
+  "seconds": 35.18,
+  "tool_seconds": 0.455
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

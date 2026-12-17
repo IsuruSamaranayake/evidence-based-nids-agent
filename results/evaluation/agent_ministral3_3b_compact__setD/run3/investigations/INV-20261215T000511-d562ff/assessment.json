@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261215T000511-d562ff",
+ "case_id": "C033967",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is commonly targeted in UDP flooding attacks (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E04.CAPEC-486#p1"
+    ]
+   },
+   {
+    "statement": "The connection state is 'S0' (attempt seen, no reply), indicating a one-way packet flood where the responder does not acknowledge packets (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The packet metrics (40 packets, 1120 bytes sent by originator, 0 bytes received by responder) are far outside benign ranges and strongly suggest a high-volume, non-interactive flood (E01.src_pkts, E01.src_ip_bytes, E01.dst_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_ip_bytes",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The `bytes_per_src_pkt` value (28.0) is below the 5th percentile for benign flows, indicating small, frequent packets typical of a flood attack (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic on port 80 with no response and high packet volume aligns with a **Direct Network Flood (MITRE ATT&CK T1498.001)** or **UDP Flood (CAPEC-486)**, where adversaries overwhelm bandwidth to cause a denial-of-service (DoS) (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist for the observed traffic pattern, as benign flows do not exhibit UDP traffic on port 80 with `S0` state and extreme packet metrics (E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E01.class_profile_proto)."
+  ],
+  "uncertainty": "No conflicting evidence or missing data undermines the flood classification. The detector\u2019s high confidence (0.9989) and the extreme deviation from benign metrics (e.g., `src_pkts`, `bytes_per_src_pkt`) provide strong certainty in this assessment.",
+  "limitations": [
+   "The model\u2019s SHAP attribution describes *model behavior* rather than the real-world cause of the traffic, so while the metrics strongly suggest a flood, the specific attacker intent (e.g., DoS vs. reconnaissance) cannot be definitively determined from passive network analysis alone."
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on port 80 to mitigate potential DoS impact. Monitor for repeated or escalated flooding attempts and investigate if this is part of a larger attack campaign.",
+  "case_id": "C033967"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15103,
+  "completion_tokens": 1509,
+  "seconds": 35.55,
+  "tool_seconds": 0.439
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

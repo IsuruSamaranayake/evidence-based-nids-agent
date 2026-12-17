@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T092947-6d281a",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol with port 3478, which is commonly associated with VoIP/STUN services but also occasionally targeted in credential guessing attacks (E01.class_profile_dst_port, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1110#p1"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates normal establishment and termination, which is typical for benign bidirectional traffic but also aligns with repeated connection attempts in brute-force scenarios (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet/byte counts (2 packets, 80 bytes total) are atypical for high-effort brute-force attempts, which typically involve many repeated connection attempts (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The bidirectional traffic (history flags `hist_orig_D` and `hist_resp_d`) is common in brute-force attempts but also occurs in benign bidirectional communication (E01.history_flags).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent benign VoIP/STUN activity, a low-effort credential probing attempt, or a legitimate but infrequent connection.",
+   "The detector\u2019s prediction of 'bruteforce' is influenced by SHAP features (e.g., `bytes_per_dst_pkt`, `pkt_ratio_dst_src`) that are not definitive for attack classification (E03.shap_bytes_per_dst_pkt, E03.shap_pkt_ratio_dst_src)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the connection state and bidirectional traffic align with brute-force patterns, the low packet/byte counts and UDP protocol suggest benign or low-effort activity. Additional context (e.g., application-layer inspection, user behavior, or network topology) is required for a definitive classification.",
+  "limitations": [
+   "Lack of HTTP activity rules out web-based credential guessing (E01.http_trans_depth, E01.is_GET_mthd).",
+   "UDP protocol is less common for authentication brute-forcing compared to TCP (E01.class_profile_proto)."
+  ],
+  "recommended_response": "Conduct further investigation with application-layer analysis (e.g., inspect payloads or use a deeper packet inspection tool) to determine if this is a benign VoIP/STUN connection or a low-effort probe attempt. If repeated or suspicious, correlate with user activity logs or other network traffic.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15152,
+  "completion_tokens": 1289,
+  "seconds": 33.28,
+  "tool_seconds": 0.692
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261216T000401-9e4810",
+ "case_id": "C120509",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C120509 shows HTTP service on port 8080 with connection state RSTR (responder reset).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 0.9999 confidence based on HTTP GET (is_GET_mthd=1) and transaction depth=1.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE T1499.002 (HTTP flood) where a single HTTP request with reset can overwhelm a web server in specific testbed configurations.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.record",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Low packet counts (8) and zero responder payload (dst_bytes=0) suggest a non-standard flood pattern, but the model's training data for flood includes HTTP (0.1021 share) and RSTR aligns with attack behavior in this context."
+  ],
+  "uncertainty": "The low packet count and zero responder payload are atypical for traditional HTTP floods, but the detector's high confidence and O-RAN testbed context support flood as the most likely interpretation. Confidence: high (90%+).",
+  "limitations": [
+   "The flow's low volume (8 packets) may not align with typical flood attack volume, but the model's training data for flood includes HTTP (0.1021 share) and RSTR aligns with attack patterns in this specific testbed."
+  ],
+  "recommended_response": "Monitor for additional HTTP requests on port 8080 and investigate if the reset is part of a coordinated attack pattern.",
+  "case_id": "C120509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20744,
+  "completion_tokens": 3566,
+  "seconds": 61.97,
+  "tool_seconds": 0.407
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

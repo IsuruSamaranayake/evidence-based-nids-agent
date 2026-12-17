@@ -1,0 +1,64 @@
+{
+ "investigation_id": "INV-20261215T000950-5af050",
+ "case_id": "C165933",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 4,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks due to its stateless nature (E01.class_profile_proto, E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (286.2 seconds) exceeds the benign 95th percentile (225.4 seconds) and involves a high volume of packets (126 packets) and bytes (82,528 bytes) sent by the originator (E01.duration, E01.src_pkts, E01.src_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state is 'S0' (connection attempt seen, no reply), which is characteristic of an attacker initiating traffic without receiving a response, typical in direct network flooding (E05.ZEEK-CONN-STATE-S0#p1, E03.shap_conn_state_SF).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to cause a denial-of-service by consuming network bandwidth (E04.ATTACK-T1498.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high volume of UDP traffic and lack of responder interaction (pkt_ratio_dst_src = 0) suggest a deliberate attempt to overwhelm the target system, consistent with UDP flood attacks (E01.pkt_ratio_dst_src, E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

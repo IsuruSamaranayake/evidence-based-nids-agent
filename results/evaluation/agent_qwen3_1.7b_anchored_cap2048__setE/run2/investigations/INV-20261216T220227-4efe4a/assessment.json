@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T220227-4efe4a",
+ "case_id": "C169824",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9962, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a strong correlation with probe attacks, as evidenced by the Zeek connection state being REJ and the presence of a high number of packets sent by the responder.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a low packet rate and a high number of bytes sent by the originator, which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics that are commonly associated with probe attacks, such as a high packet ratio and a low packet rate, which are typical of probing activities.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a probe attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a probe attack, but there is no direct evidence of the specific attack mechanism. The detector's top class prediction is highly confident, but the exact nature of the attack remains unclear due to the lack of additional evidence.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and Zeek connection state, which may not capture all aspects of the traffic."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class prediction and the Zeek connection state, which may indicate a false positive or a more complex attack mechanism that requires further analysis.",
+  "detector_check": "conflicting",
+  "case_id": "C169824"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26237,
+  "completion_tokens": 884,
+  "seconds": 31.93,
+  "tool_seconds": 1.181
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

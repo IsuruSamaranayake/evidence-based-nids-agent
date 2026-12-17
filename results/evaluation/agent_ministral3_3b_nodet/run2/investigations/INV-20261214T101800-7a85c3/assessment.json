@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T101800-7a85c3",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits UDP traffic with a destination port of 3478, which aligns with STUN/ICE protocols commonly used in benign VoIP and real-time communication applications (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (half-open) occurs in 71.75% of benign flows and 99.46% of probe flows, but only 7.45% of flood flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Low packet counts (2 packets each direction) and minimal payload bytes (80 src, 64 dst) suggest a low-effort or benign interaction rather than a large-scale attack (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP activity (no GET methods or file transfers) excludes web-based attack patterns (E01.http_trans_depth, E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow\u2019s UDP nature and destination port 3478 are consistent with benign VoIP/real-time communication but could also indicate a low-effort probe for open UDP ports (E01.class_profile_proto, E02.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The lack of ICMP responses (no port-unreachable messages) and the benign profile for port 3478 make a direct UDP scan unlikely to be malicious (E01.pkt_ratio_dst_src, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p2",
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign UDP-based application (e.g., VoIP) or a low-effort probe for open UDP ports, but insufficient data excludes definitive classification.",
+   "The lack of sustained traffic or ICMP responses makes flooding or DoS attacks improbable (E01.duration, E01.src_pkt_rate, E03.CAPEC-486#p1)."
+  ],
+  "uncertainty": "The evidence is ambiguous due to conflicting benign and probe profiles for UDP traffic with port 3478 and low packet counts. Missing ICMP responses and no HTTP activity further reduce confidence in an attack classification. A human review is required to resolve ambiguity.",
+  "limitations": [
+   "UNAVAILABLE: No ICMP responses or port-unreachable messages to confirm port status (required for CAPEC-308).",
+   "UNAVAILABLE: No sustained or high-volume traffic to confirm flooding (required for CAPEC-486)."
+  ],
+  "recommended_response": "Monitor the flow for additional traffic patterns or confirm with a human analyst to rule out benign activity or probe behavior.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9928,
+  "completion_tokens": 1253,
+  "seconds": 29.74,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

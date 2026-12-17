@@ -1,0 +1,45 @@
+{
+ "investigation_id": "INV-20261214T091434-b8a7cc",
+ "case_id": "C198818",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 0,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.25,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood attacks (0.1493 share in training flows, E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The duration of 23.28 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and falls within the benign 5-95% range, but the high packet rate (0.6873 packets per second, E01.src_pkt_rate) and low payload bytes (0 bytes, E01.src_bytes) suggest rapid, non-productive traffic typical of a D",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where adversaries overwhelm a target with network traffic to cause a denial-of-service (DoS) attack (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis highlights that the model strongly associates this flow with the flood class due to features like `src_pkt_rate`, `duration`, and `conn_state` (E03.shap_src_pkt_rate, E03.shap_duration, E03.shap_conn_state_SF).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

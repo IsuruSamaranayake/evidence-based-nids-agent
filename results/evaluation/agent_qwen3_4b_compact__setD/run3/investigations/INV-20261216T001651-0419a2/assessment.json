@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T001651-0419a2",
+ "case_id": "C147785",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (originator aborted) is observed in flow C147785, as evidenced by E05.ZEEK-CONN-STATE-RSTO#p1 and E01.conn_state=\"RSTO\" (E01.record).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with a confidence score of 0.8157, supported by features including high packet rate (2.975 packets per second) and duration (3.36 seconds), as evidenced by E02.score_flood and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where the originator terminates the connection after sending a flood, as supported by E04.ATTACK-T1499.001#p1 and E05.ZEEK-CONN-STATE-RSTO#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.record",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The zero payload bytes (src_bytes=0, dst_bytes=0) could indicate a non-data flood (e.g., SYN flood), but the RSTO state and packet rate suggest a targeted OS exhaustion flood rather than a typical SYN flood."
+  ],
+  "uncertainty": "The zero payload bytes (src_bytes=0, dst_bytes=0) is unusual for a flood attack, but the model's high confidence in flood (0.8157) and SHAP contributions support this classification. The connection state RSTO is consistent with an OS exhaustion flood where the attacker terminates the connection after exhausting resources. Confidence: high (90% certainty).",
+  "limitations": [
+   "The flow has zero payload bytes, which is atypical for most flood attacks but may indicate a specific type of flood (e.g., SYN flood)."
+  ],
+  "recommended_response": "Block the source IP address and monitor for further connection attempts to prevent OS exhaustion.",
+  "case_id": "C147785"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14003,
+  "completion_tokens": 3019,
+  "seconds": 53.42,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

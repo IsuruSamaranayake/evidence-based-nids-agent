@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261213T165324-7580a2",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits UDP packets to DNS port 53 with low packet and byte counts, aligning with brute-force password guessing.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' is consistent with brute-force attacks, indicating normal establishment and termination.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows low packet and byte rates, which is typical of brute-force attacks that attempt to guess login credentials without prior knowledge.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the characteristics of a brute-force attack, as indicated by the model's prediction and the evidence from the Zeek connection state.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E06.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic does not show signs of other attack types, and the model's margin is clear, supporting the conclusion of a brute-force attack.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E06.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the low packet and byte counts, along with the connection state 'SF', strongly suggest it is a brute-force attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, but the traffic does not show any signs of other attack types, and the model's margin is clear. The conclusion is that the traffic is a brute-force attack, and there is no conflicting evidence to suggest otherwise.",
+  "limitations": [
+   "The evidence is limited to the traffic observed, and there is no additional evidence to confirm the attack's impact or duration."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor DNS traffic for suspicious patterns and consider implementing rate limiting or account lockout policies to mitigate the risk of brute-force attacks.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38320,
+  "completion_tokens": 1166,
+  "seconds": 36.01,
+  "tool_seconds": 0.863
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

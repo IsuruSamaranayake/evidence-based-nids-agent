@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261215T000438-dd260f",
+ "case_id": "C135062",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection exhibits an extremely high number of packets sent by the originator (282 packets) exceeding the benign 95th percentile (E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state 'S0' indicates a persistent connection attempt without a response, typical of a flooding attempt (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a UDP flood attack, where adversaries send a high volume of packets to consume network bandwidth and disrupt service availability (E04.CAPEC-486#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic is unlikely due to the extreme packet volume and UDP directionality, which are atypical for normal operations (E01.src_pkts, E01.class_profile_proto)."
+  ],
+  "uncertainty": "No conflicting evidence was found, but the extremely high packet volume and UDP directionality remain atypical for benign traffic. The model\u2019s confidence (0.9988) is exceptionally high, but real-world validation would require additional context (e.g., target system behavior).",
+  "limitations": [
+   "No responder packets or replies were observed (E01.dst_pkts, E01.dst_bytes), which is consistent with a flood but could also indicate a misconfigured or unreachable target."
+  ],
+  "recommended_response": "Investigate the target system for signs of network congestion, resource exhaustion, or service degradation. Monitor for repeated UDP traffic to the same port (80) and consider blocking or rate-limiting the source IP if confirmed malicious.",
+  "case_id": "C135062"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15030,
+  "completion_tokens": 1197,
+  "seconds": 32.53,
+  "tool_seconds": 0.455
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

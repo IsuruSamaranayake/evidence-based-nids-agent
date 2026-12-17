@@ -1,0 +1,185 @@
+{
+ "tag": "scripted__diagselftest__fail-explain_prediction",
+ "repeat": 1,
+ "environment": {
+  "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+  "processor": "x86_64",
+  "python": "3.10.12",
+  "cpu_count": 4,
+  "config": {
+   "detector_model": "models/detector_5class_rf.joblib",
+   "detector_metrics": "results/detector/5class_rf/metrics.json",
+   "knowledge": "knowledge/passages.jsonl",
+   "case_splits": [
+    "test",
+    "val"
+   ],
+   "backend": "scripted",
+   "endpoint": "http://localhost:11434",
+   "think": false,
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 4096,
+   "max_tokens_per_call": 1024,
+   "llm_timeout_s": 600,
+   "required_tools": [
+    "inspect_traffic",
+    "run_intrusion_detector",
+    "explain_prediction",
+    "retrieve_security_knowledge"
+   ],
+   "limits": {
+    "max_tool_calls": 10,
+    "max_llm_calls": 14,
+    "max_total_tokens": 60000,
+    "max_seconds": 1800,
+    "max_corrections": 2,
+    "max_calls_per_tool": {
+     "retrieve_security_knowledge": 3,
+     "explain_prediction": 2,
+     "inspect_traffic": 2,
+     "run_intrusion_detector": 1
+    }
+   },
+   "show_addresses": false,
+   "tool_output": "compact",
+   "knowledge_top_k": 3,
+   "fail_tools": [
+    "explain_prediction"
+   ],
+   "_comment": "Baseline and improved configurations differ ONLY in 'model' (and 'name'). Limits: 10 evidence-tool calls, 14 LLM calls, 60k tokens, 1800 s per investigation. Context window 4096 tokens (fits the 8 GB laptop; the 2-phase harness keeps prompts below ~3.5k tokens).",
+   "name": "scripted",
+   "model": "none"
+  },
+  "toolbox_setup_seconds": 4.32
+ },
+ "summary": {
+  "agent": {
+   "n": 2,
+   "accuracy": 0.0,
+   "macro_f1": 0.0,
+   "coverage": 0.0,
+   "abstention_rate": 1.0,
+   "selective_accuracy": null,
+   "binary_accuracy": 0.0,
+   "fpr": 0.0,
+   "benign_abstained": 1,
+   "missed_attacks": 0
+  },
+  "detector_only": {
+   "n": 2,
+   "accuracy": 0.5,
+   "macro_f1": 0.13333333333333333,
+   "coverage": 1.0,
+   "abstention_rate": 0.0,
+   "selective_accuracy": 0.5,
+   "binary_accuracy": 0.5,
+   "fpr": 1.0,
+   "benign_abstained": 0,
+   "missed_attacks": 0
+  },
+  "evidence": {
+   "all_required_tools_completed": 0.0,
+   "incomplete_rate": 1.0,
+   "reference_resolution_rate": null,
+   "unsupported_claim_rate": null,
+   "valid_investigations": 0.0
+  },
+  "resources_per_investigation": {
+   "latency_s": {
+    "mean": 0.98,
+    "sd": 0.3252691193458118,
+    "n": 2
+   },
+   "tool_seconds": {
+    "mean": 0.134,
+    "sd": 0.057982756057296886,
+    "n": 2
+   },
+   "llm_calls": {
+    "mean": 10,
+    "sd": 0.0,
+    "n": 2
+   },
+   "tool_calls": {
+    "mean": 4,
+    "sd": 0.0,
+    "n": 2
+   },
+   "prompt_tokens": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 2
+   },
+   "completion_tokens": {
+    "mean": 0,
+    "sd": 0.0,
+    "n": 2
+   },
+   "peak_mem_mb": {
+    "mean": 816.9,
+    "sd": 6.50538238691627,
+    "n": 2
+   },
+   "energy_kwh": {
+    "mean": 3.59906412456811e-06,
+    "sd": 1.1817811693730789e-06,
+    "n": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "C123460",
+   "group": "benign predicted bruteforce (label-noise pattern)",
+   "label5": "benign",
+   "attack_type": "benign",
+   "detector_pred": "bruteforce",
+   "agent_label": "abstain",
+   "decision": "insufficient_evidence",
+   "suspected_class": "none",
+   "status": "incomplete",
+   "investigation_id": "INV-20261212T140913-2fa492",
+   "valid": false,
+   "required_tools_ok": false,
+   "refs_cited": 0,
+   "refs_resolved": 0,
+   "claims": 0,
+   "unsupported_claims": 0,
+   "latency_s": 0.75,
+   "tool_seconds": 0.093,
+   "llm_calls": 10,
+   "tool_calls": 4,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "peak_mem_mb": 812.3,
+   "energy_kwh": 2.763418645825838e-06
+  },
+  {
+   "case_id": "C031164",
+   "group": "bruteforce on an SSH/FTP service, correct, clear margin",
+   "label5": "bruteforce",
+   "attack_type": "ftp",
+   "detector_pred": "bruteforce",
+   "agent_label": "abstain",
+   "decision": "insufficient_evidence",
+   "suspected_class": "none",
+   "status": "incomplete",
+   "investigation_id": "INV-20261212T140914-a465aa",
+   "valid": false,
+   "required_tools_ok": false,
+   "refs_cited": 0,
+   "refs_resolved": 0,
+   "claims": 0,
+   "unsupported_claims": 0,
+   "latency_s": 1.21,
+   "tool_seconds": 0.175,
+   "llm_calls": 10,
+   "tool_calls": 4,
+   "prompt_tokens": 0,
+   "completion_tokens": 0,
+   "peak_mem_mb": 821.5,
+   "energy_kwh": 4.434709603310382e-06
+  }
+ ]
+}

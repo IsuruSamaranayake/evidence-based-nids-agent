@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T172642-fa0fa8",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP DNS queries with conn_state SF, which is consistent with a normal establishment and termination of a connection, but the high frequency of bruteforce-like features (e.g., src_bytes=53, bytes_per_dst_pkt=181) suggests potential brute force password guessing.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as bruteforce (score 0.7214) by the Random Forest model, with SHAP feature attributions supporting the classification through multiple relevant features.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags indicate a responder-only connection, which is consistent with a brute force attack where the attacker systematically guesses passwords.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack on a DNS service, as evidenced by the high probability of being classified as bruteforce, the presence of repeated packet patterns (src_bytes=53, bytes_per_dst_pkt=181), and the Zeek history flags indicating a responder-only connection.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic's characteristics align with MITRE ATT&CK T1110.001, which describes password guessing attacks, particularly brute force attacks, where adversaries systematically guess passwords without prior knowledge.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query with a normal connection state, but the high frequency of bruteforce-like features and the responder-only connection flags strongly suggest an attack."
+  ],
+  "uncertainty": "While the traffic shows strong indicators of a brute force attack, the evidence is not conclusive due to the presence of benign reference flows and the potential for normal DNS queries. The model's confidence in the bruteforce classification is high, but the absence of additional evidence (e.g., password hashes, account lockouts) makes the determination uncertain.",
+  "limitations": [
+   "The evidence is limited to network traffic analysis and does not include password hashes or account lockout policies, which are critical for confirming an attack.",
+   "The Zeek history flags are indicative but not definitive proof of an attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks on DNS services. Consider deploying additional security measures such as rate limiting and account lockout policies.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37519,
+  "completion_tokens": 2637,
+  "seconds": 46.77,
+  "tool_seconds": 0.857
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

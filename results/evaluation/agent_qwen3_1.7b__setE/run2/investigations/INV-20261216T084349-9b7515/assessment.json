@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T084349-9b7515",
+ "case_id": "C168395",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek detection and the model's prediction score of 0.9974 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), which is a common indicator of probe attacks, as supported by Zeek's Conn::Info and the model's attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet rates and IP byte counts that deviate from benign patterns, further supporting the probe classification.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes",
+     "E01.dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack targeting network services, as indicated by the Zeek detection, model prediction, and anomalous traffic characteristics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the high model confidence score and the anomalous traffic patterns, which are typical of probe attacks targeting network services.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E05.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence and Zeek detection strongly support the probe classification.",
+   "The traffic could be a legitimate network service discovery attempt, but the anomalous traffic patterns and Zeek detection contradict this."
+  ],
+  "uncertainty": "The traffic is highly likely a probe attack, but the evidence is not conclusive due to the presence of benign traffic patterns and the potential for false positives. The Zeek detection and model prediction are strong indicators, but the absence of clear signs of exploitation or service discovery makes the classification uncertain.",
+  "limitations": [
+   "The traffic patterns are within benign ranges, which could make the classification ambiguous.",
+   "The evidence is limited to Zeek detection and model prediction, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and block probe attacks. Conduct further analysis to confirm the attack's intent and impact.",
+  "case_id": "C168395"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24118,
+  "completion_tokens": 905,
+  "seconds": 30.51,
+  "tool_seconds": 0.633
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,150 @@
+{
+ "investigation_id": "INV-20261214T102248-991fce",
+ "case_id": "C196773",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 4,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 14,
+   "resolved": 14,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.25
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state **S1** indicates an established but incomplete TCP/SSL connection, with no recorded termination, suggesting potential data transfer or an ongoing interaction rather than a benign handshake alone.",
+   "evidence_ids": [
+    "E01.record",
+    "E04.ZEEK-CONN-STATE-S1#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The high payload byte counts (18154 src_ip_bytes, 12296 dst_ip_bytes) and low packet rate (0.4299 src_pkt_rate) are atypical for a typical benign SSL handshake, which generally exhibits higher packet activity and lower byte counts per packet.",
+   "evidence_ids": [
+    "E01.src_ip_bytes",
+    "E01.dst_ip_bytes",
+    "E01.src_pkt_rate",
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The low packet rate and high byte counts are inconsistent with typical probe activity (e.g., CAPEC-300, T1046), which would exhibit rapid, repetitive packet exchanges.",
+   "evidence_ids": [
+    "E02.CAPEC-300#p1",
+    "E02.ATTACK-T1046#p1",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the connection state **S1** could theoretically be part of a probe or flood attempt (e.g., T1499), the absence of typical flood patterns (e.g., sustained traffic bursts) and the lack of ICMP responses (e.g., CAPEC-308) make this unlikely.",
+   "evidence_ids": [
+    "E03.ATTACK-T1499.001#p1",
+    "E03.ATTACK-T1499.002#p1",
+    "E01.src_pkt_rate",
+    "E01.duration",
+    "E01.hist_len"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [
+    "CAPEC-308"
+   ],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": false,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

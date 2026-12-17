@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261213T202950-f4f42c",
+ "case_id": "C198818",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits an RSTO connection state, which is characteristic of a flood attack, as it indicates an aborted connection from the originator.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The observed service is '-', which is common in flood attacks, and the port 443 is a typical target for such attacks.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts a flood attack with a high score (0.9824), and the packet and byte counts are within the benign reference range, but the RSTO connection state is unusual for benign traffic.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed RSTO connection state and the presence of a flood attack prediction suggest a potential denial-of-service (DoS) attack targeting the operating system or network services, as indicated by the detector's classification.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1499.001#p1",
+     "E02.prediction",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow's packet and byte counts are within the benign reference range, but the RSTO connection state is unusual for benign traffic, which may indicate an attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1499.001#p1",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a false positive, but the high prediction score and the RSTO connection state strongly support a flood attack."
+  ],
+  "uncertainty": "The flow's RSTO connection state is unusual for benign traffic, but the detector's prediction is based on the class profile for 'flood', which includes 'RSTO' as a common connection state. However, the observed service is '-', which is not typical for a 'flood' attack, making the classification uncertain but strongly suggestive of an attack.",
+  "limitations": [
+   "The tool's prediction is based on the class profile for 'flood', but the observed service is '-', which is not typical for a 'flood' attack, leading to uncertainty."
+  ],
+  "recommended_response": "Monitor the traffic for any anomalies and consider further analysis to confirm the attack's nature.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 27697,
+  "completion_tokens": 2214,
+  "seconds": 41.75,
+  "tool_seconds": 0.041
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T021515-111297",
+ "case_id": "C076425",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a long duration (150.0 s) and low source packet rate (0.04001 pkt/s), which are typical characteristics of brute-force attacks.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a brute-force attack, as indicated by the Random Forest model prediction with a score of 0.6962 and SHAP attribution supporting the class 'bruteforce'.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_src_bytes",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the low source packet rate, long duration, and specific byte counts, which are typical of password guessing attempts.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic does not show signs of a legitimate web application interaction, and the features like `src_bytes` and `src_pkt_rate` are within the normal range for brute-force attacks.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.src_bytes",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence and SHAP attribution strongly support the 'bruteforce' classification."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a brute-force attack, but the exact nature of the attack (e.g., whether it is an offline attack or an interactive one) is not fully determined. The traffic does not show signs of a legitimate web application interaction, which further supports the conclusion of an attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user accounts."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Consider using additional authentication mechanisms and rate limiting to mitigate the risk.",
+  "case_id": "C076425"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38474,
+  "completion_tokens": 1195,
+  "seconds": 36.66,
+  "tool_seconds": 1.265
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

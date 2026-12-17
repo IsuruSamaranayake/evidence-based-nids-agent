@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T234952-d1b4e5",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a normal state 'SF' (established and terminated), consistent with benign web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.1491s), packet counts (6 src_pkts, 5 dst_pkts), and payload sizes (138 src_bytes, 686 dst_bytes) fall within benign 5-95% ranges.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP GET method (`is_GET_mthd=1`) and error status (`http_status_error=1`) are rare in benign flows but align with web activity, supported by the detector\u2019s SHAP values (e.g., `shap_is_GET_mthd=0.1009`).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score=0.9996) in classifying this as 'web' is driven by HTTP-specific features, but no attack mechanisms (e.g., flooding, probing) are detected.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent automated web requests (e.g., web scraping or bot activity), but no evidence of malicious intent (e.g., data exfiltration, DoS) is present.",
+   "The high `files_total_bytes` (459) and `http_trans_depth` (1) suggest file transfer activity, which may be benign (e.g., downloading a small file)."
+  ],
+  "uncertainty": "The detector\u2019s classification relies on HTTP-specific features, but benign web activity can include unusual patterns (e.g., repeated requests). No conflicting evidence of an attack exists, but further investigation is recommended if this flow recurs or exhibits suspicious behavior.",
+  "limitations": [
+   "The absence of attack signatures (e.g., unusual packet rates, SYN floods) does not rule out benign web activity. The detector\u2019s SHAP values indicate strong reliance on HTTP GET/error status codes, which may not capture all attack vectors.",
+   "Missing evidence for `missed_bytes=0` and `hist_len=8` (normal Zeek history flags) supports benign traffic, but no exhaustive audit of all traffic patterns was conducted."
+  ],
+  "recommended_response": "Monitor the flow for repeated or anomalous HTTP requests (e.g., unusual payloads, high request volumes) but do not flag it as an attack unless further investigation confirms malicious intent. If this is part of a larger web traffic pattern, consider normalizing it as benign web activity.",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19050,
+  "completion_tokens": 1841,
+  "seconds": 41.02,
+  "tool_seconds": 0.427
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

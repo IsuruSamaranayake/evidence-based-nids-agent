@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T093928-e6300f",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 3478, which is commonly associated with VoIP/STUN services but also targeted in brute-force attacks on services like RTP or SIP.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (established and terminated normally), which aligns with repeated connection attempts often observed in brute-force probing.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis indicates that features like `hist_resp_d` and low packet/byte ratios (e.g., `dst_bytes=64`, `bytes_per_dst_pkt=60`) are slightly more common in brute-force flows than benign ones.",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic could be indicative of a brute-force attack targeting a service running on port 3478, such as a VoIP or STUN service, based on MITRE ATT&CK T1110 (Brute Force).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "However, the low packet/byte counts (2 packets, 80 bytes total) fall within benign ranges for UDP traffic on this port, and the absence of HTTP activity suggests this is not web-based brute-forcing.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could also be a benign UDP connection to a VoIP/STUN service, given the port and protocol usage.",
+   "The connection may represent a legitimate probe or diagnostic query rather than an attack."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the connection state and SHAP features slightly favor brute-force, the low packet/byte counts and benign protocol usage do not definitively confirm an attack. Additional context (e.g., temporal patterns, correlation with other flows) would improve confidence.",
+  "limitations": [
+   "The detector\u2019s prediction margin (0.0308) is small, and the observed traffic fits benign profiles for UDP/3478.",
+   "Lack of repeated failed attempts or high failure rates in this single connection limits confidence in a brute-force classification."
+  ],
+  "recommended_response": "Further investigation is recommended, including correlation with other flows or temporal analysis to determine if this is part of a larger attack pattern. If this is a single benign probe, no action is required. If part of a larger pattern, escalate for further review.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15281,
+  "completion_tokens": 1377,
+  "seconds": 34.21,
+  "tool_seconds": 0.654
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

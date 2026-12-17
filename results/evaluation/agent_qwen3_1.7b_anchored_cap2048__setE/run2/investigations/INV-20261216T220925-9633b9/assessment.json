@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T220925-9633b9",
+ "case_id": "C125710",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as detected by the classifier with a score of 0.9974, which is significantly above the benign threshold of 0.0001.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), which is a common indicator of probe attacks, as supported by Zeek's connection state evidence (E04.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate and a skewed packet ratio, which are typical characteristics of probe attacks, as indicated by the SHAP attribution analysis (E03.explanation).",
+    "evidence_ids": [
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as it matches the classifier's top class (probe) with a high confidence score, and exhibits characteristics consistent with probe attacks such as high packet rates and rejected connection states.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is not a typical web or flood attack, as the class profile analysis shows that the traffic is more likely to be a probe attack, with a high score in the probe class and low scores in other classes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it is within the normal range of packet rates and connection states for benign traffic.",
+   "The traffic could be a legitimate probe attack, as it matches the classifier's top class and exhibits characteristics consistent with probe attacks."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the classifier's top class (probe) has a high confidence score, and the evidence supports this conclusion. However, the traffic is within the normal range of packet rates and connection states for benign traffic, which could suggest a false positive. The evidence is consistent with a probe attack, but the traffic could be a false positive.",
+  "limitations": [
+   "The traffic is within the normal range of packet rates and connection states for benign traffic, which could suggest a false positive.",
+   "The evidence is consistent with a probe attack, but the traffic could be a false positive."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class (probe) and the benign traffic characteristics. The traffic is highly likely to be a probe attack, but further analysis is needed to confirm the nature of the traffic and rule out false positives.",
+  "detector_check": "conflicting",
+  "case_id": "C125710"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25016,
+  "completion_tokens": 992,
+  "seconds": 31.54,
+  "tool_seconds": 0.633
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

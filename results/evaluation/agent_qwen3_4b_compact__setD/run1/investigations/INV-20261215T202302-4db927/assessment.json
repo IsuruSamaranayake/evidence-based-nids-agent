@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T202302-4db927",
+ "case_id": "C060228",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C060228 exhibits HTTP service on port 80 with connection state SF, as documented in E01.record and E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow contains HTTP error status (1) and file transfers (459 bytes), which are features associated with web attacks per the SHAP explanation in E03.shap_http_status_error and E03.shap_files_total_bytes.",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The web class prediction (score 0.9996) aligns with OWASP XSS prevention techniques and HTTP DoS mechanisms as described in E04.OWASP_XSS-1#p2 and E04.CAPEC-469#p1, indicating potential cross-site scripting or HTTP flood behavior.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is normal for web traffic (E05.ZEEK-CONN-STATE-SF#p1), but the HTTP error status and file transfers suggest an attack rather than benign web activity."
+  ],
+  "uncertainty": "The flow's HTTP error status and file transfers are consistent with web attacks, but the low packet counts (src_pkts=12, dst_pkts=10) and short duration (0.1446s) could indicate a legitimate web interaction; however, the model's high confidence (0.9996) and SHAP contributions strongly support the web attack classification.",
+  "limitations": [
+   "The detector's web class may not distinguish between benign web traffic and malicious web attacks without additional context."
+  ],
+  "recommended_response": "Monitor for further HTTP errors and file transfers to confirm the attack pattern; implement OWASP XSS prevention measures as per E04.OWASP_XSS-1#p2.",
+  "case_id": "C060228"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20108,
+  "completion_tokens": 4254,
+  "seconds": 86.23,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

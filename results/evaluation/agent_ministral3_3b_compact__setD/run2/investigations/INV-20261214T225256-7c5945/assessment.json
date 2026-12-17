@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T225256-7c5945",
+ "case_id": "C004394",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF' (normal HTTP connection initiation), aligning with the web class profile (E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The presence of HTTP error status (E01.http_status_error) and file transfer activity (459 bytes in E01.files_total_bytes) suggests a non-benign interaction, such as a web request with an error response or a file download.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern is consistent with a web-related attack, such as a Cross-Site Scripting (XSS) attempt or a file transfer exploit, given the high SHAP contributions for HTTP error status and file transfer features (E03.shap_http_status_error, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying this flow as 'web' despite benign HTTP flows being rare (0.0343 share) suggests a likely malicious interaction, though benign web traffic with error responses or file transfers is possible.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E02.prediction",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign web traffic with an error response or file transfer (e.g., a legitimate download with an unexpected HTTP error)."
+  ],
+  "uncertainty": "The uncertainty lies in distinguishing between a malicious web interaction (e.g., XSS or file transfer exploit) and a benign one with anomalous behavior (e.g., an error response or file transfer). While the detector\u2019s prediction is strong, the absence of repeated connection attempts or sustained flooding (which would better fit a flood attack) reduces confidence in a purely malicious intent. Additional context or deeper inspection of payloads would improve certainty.",
+  "limitations": [
+   "The decision relies on SHAP-based feature attribution, which describes model behavior rather than real-world causality. No payload inspection or deeper protocol analysis was performed."
+  ],
+  "recommended_response": "Monitor the connection for further anomalous activity, especially if the error status or file transfer is unexpected. Consider isolating the source IP or blocking if repeated suspicious interactions are detected.",
+  "case_id": "C004394"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15148,
+  "completion_tokens": 1174,
+  "seconds": 32.23,
+  "tool_seconds": 0.434
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

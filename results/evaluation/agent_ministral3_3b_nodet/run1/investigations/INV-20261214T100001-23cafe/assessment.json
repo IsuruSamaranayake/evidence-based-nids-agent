@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T100001-23cafe",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP and DNS, which are common protocols in both benign and attack traffic, but the port 5353 is non-standard and uncommon in benign DNS flows (class profile share: 0.021).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (16.01 seconds) and packet counts (7 src_pkts, 0 dst_pkts) are within benign percentiles but the packet rate (0.4372 packets/sec) is unusually low for benign flows (median 11.45 packets/sec).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with potential UDP-based scanning or probing activities (e.g., CAPEC-308#p1, ATTACK-T1499.002#p1), where an adversary may test for open UDP ports on a target system.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E03.ATTACK-T1499.002#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The lack of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) and benign HTTP status codes (E01.http_status_error) make web-based or brute-force attacks unlikely, but the non-standard port (5353) could indicate a targeted probe.",
+    "evidence_ids": [
+     "E03.ATTACK-T1499#p1",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could also be a benign DNS query to a non-standard port (e.g., a custom DNS service), but this is highly unusual given the low packet rate and lack of replies.",
+   "If the target is a DNS server, this could be a lightweight probe to test for open UDP ports on DNS (e.g., CAPEC-486#p1)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the protocol and port align with attack classes (e.g., UDP scans), the benign percentile ranges for packet counts and duration do not strongly support malicious intent. Missing evidence includes the target\u2019s response behavior (e.g., replies or errors) and correlation with other flows. Further investigation is required to resolve ambiguity.",
+  "limitations": [
+   "E01.missed_bytes = 0 (UNAVAILABLE for deeper analysis of packet loss or retransmissions)",
+   "No additional context on the target system or surrounding traffic"
+  ],
+  "recommended_response": "Monitor the flow for repeated or escalated activity. If this is part of a larger UDP scan or flood, consider blocking the source IP or adjusting firewall rules for UDP port 5353. If benign, no immediate action is required, but further investigation into the target\u2019s response behavior is advised.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10510,
+  "completion_tokens": 1492,
+  "seconds": 32.0,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

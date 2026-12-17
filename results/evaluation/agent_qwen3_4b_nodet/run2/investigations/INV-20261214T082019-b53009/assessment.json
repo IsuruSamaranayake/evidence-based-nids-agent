@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T082019-b53009",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C213396 shows UDP service \"-\" with 98.62% share in probe class profiles (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "Port 3478 is a common target in probe class training flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with UDP scanning (CAPEC-308) where adversaries send datagrams to check port status (E02.CAPEC-308#p1, E02.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce has 88.29% share for connection state \"SF\" but service \"-\" is 98.62% in probe (E01.class_profile_service)."
+  ],
+  "uncertainty": "Low packet counts (1 each direction) suggest a quick probe scan, but the single packet may be a valid UDP scan (E02.CAPEC-308#p2). Confidence: high (95%).",
+  "limitations": [
+   "No HTTP traffic observed (http_trans_depth=0) rules out web class (E01.http_trans_depth)."
+  ],
+  "recommended_response": "Block UDP port 3478 for probe traffic (E01.class_profile_dst_port).",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16477,
+  "completion_tokens": 3140,
+  "seconds": 56.23,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

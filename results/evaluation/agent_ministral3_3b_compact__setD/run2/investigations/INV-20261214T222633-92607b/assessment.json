@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T222633-92607b",
+ "case_id": "C120509",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with a `conn_state=",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (192 packets per second) exceeds the benign median (11.45 packets per second) and is within the benign 5-95% range, but the high volume aligns with flood-like behavior, supported by `src_pkts=8` and `src_pkts_rate=192.0`, `E01.src_pkt_rate`",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The `is_GET_mthd=1` (HTTP GET request) and `http_trans_depth=1` (single HTTP transaction) are strong SHAP contributors to the flood prediction, `E03.shap_is_GET_mthd`, `E03.shap_http_trans_depth`",
+    "evidence_ids": [
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with **Service Exhaustion Flood (T1499.002)** where an adversary overwhelms a server with repeated HTTP requests, `E04.ATTACK-T1499.002#p2`",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.src_pkt_rate",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The `conn_state=",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E01.record",
+     "E03.shap_conn_state_RSTR"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `dst_bytes=0` (no payload bytes) and benign ranges for `duration` and `src_pkts` suggest the server may have terminated connections early, potentially as a defensive measure rather than an attack. However, the high packet rate and HTTP GET volume strongly support a flood classification."
+  ],
+  "uncertainty": "The assessment is **moderately uncertain** due to conflicting evidence: while the packet rate and HTTP GET volume strongly support a flood classification, the lack of server replies and benign ranges for connection duration and packet counts introduce ambiguity. A human review of the server\u2019s response behavior would be beneficial to confirm if this was a defensive termination or part of an attack.",
+  "limitations": [
+   "The `conn_state=",
+   "p1"
+  ],
+  "recommended_response": "Further investigation is recommended to determine if the server\u2019s early termination (`RSTR`) was part of a defensive mitigation strategy or if it was a legitimate benign flow. Collecting additional context (e.g., server logs, application-level responses) would strengthen the assessment.",
+  "case_id": "C120509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15234,
+  "completion_tokens": 1319,
+  "seconds": 33.58,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261215T214800-e8889e",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator aborted the connection, which aligns with flood attack patterns where high-volume traffic exhausts system resources.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The destination port 22 (SSH) is highly unusual in benign traffic (E01.class_profile_dst_port) with 0.0% benign share, supporting flood classification as SSH ports are targeted in OS exhaustion floods (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1499.001#p1"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows strong contributions from bytes_per_src_pkt (40.0) and dst_port (22) to flood prediction (E03.shap_bytes_per_src_pkt, E03.shap_dst_port), consistent with high-volume traffic patterns in flood attacks.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches MITRE T1499.001 (OS exhaustion flood) where adversaries target SSH (port 22) to overwhelm system resources via high-volume connections (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No significant evidence supports benign or other attack classes (bruteforce, probe, web) given the low benign shares for port 22 (0.0%) and RSTO (0.0404%)."
+  ],
+  "uncertainty": "The connection state RSTO is uncommon in benign flows (0.0404% share) but aligns with flood mechanisms; no conflicting evidence exists for other classes. Confidence is high (95.93% model score).",
+  "limitations": [
+   "The model's prediction score (0.9593) is high but not 100%, though SHAP contributions confirm strong flood indicators."
+  ],
+  "recommended_response": "Block port 22 traffic to mitigate SSH exhaustion attacks (E04.ATTACK-T1499.001#p1).",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 25827,
+  "completion_tokens": 4446,
+  "seconds": 93.44,
+  "tool_seconds": 0.406
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

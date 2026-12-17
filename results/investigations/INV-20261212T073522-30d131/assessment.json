@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261212T073522-30d131",
+ "case_id": "C031164",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the bruteforce class, with the intrusion detector predicting it with a confidence of 1.0, and the SHAP explanation highlights specific features (dst_port=21, service_ftp, hist_resp_d, src_bytes=25) that support this classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Normal establishment and termination), which aligns with the behavior of a brute-force attack, but the high traffic volume and pattern may indicate an attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The observed service (ftp) and destination port (21) are typical for brute-force attacks, and the high score for the bruteforce class suggests a potential attack, despite the normal packet and byte counts.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the high score from the intrusion detector and the SHAP explanation highlighting specific attack-related features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state being SF (Normal establishment and termination) is consistent with normal traffic, but the high traffic volume and pattern may indicate an attack, as the SHAP explanation highlights attack-specific features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign if the high score for the bruteforce class is due to a false positive in the intrusion detector.",
+   "The traffic could be a legitimate FTP session with a high volume of packets and bytes, but the SHAP explanation highlights attack-specific features that may indicate an attack."
+  ],
+  "uncertainty": "The intrusion detector's prediction of bruteforce is highly confident, but the normal packet and byte counts may suggest a false positive. The SHAP explanation highlights specific attack-related features, but the high score could be due to a false positive in the intrusion detector. The connection state being SF is consistent with normal traffic, but the high traffic volume and pattern may indicate an attack.",
+  "limitations": [
+   "The intrusion detector's prediction may be a false positive, and the SHAP explanation may not account for all factors.",
+   "The normal packet and byte counts may not fully reflect the attack's behavior."
+  ],
+  "recommended_response": "Monitor the traffic for any changes in pattern or volume, and consider further analysis to confirm the attack's nature.",
+  "case_id": "C031164"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 20064,
+  "completion_tokens": 1234,
+  "seconds": 434.39,
+  "tool_seconds": 5.68
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

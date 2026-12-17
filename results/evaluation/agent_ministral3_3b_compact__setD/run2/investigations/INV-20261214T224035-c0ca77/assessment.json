@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T224035-c0ca77",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1802 packets per second exceeds the benign 95th percentile (1182.0 packets/sec) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration of 0.00011 seconds is below the benign 5th percentile (0.000422 seconds) (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and MITRE ATT&CK T1046 (Network Service Discovery), where rapid connection attempts are used to probe for open ports (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `REJ` indicates the target explicitly rejected the connection attempt, a common behavior in port scanning probes (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The extremely high packet rate could theoretically be explained by a legitimate but unusually aggressive application, but no supporting benign context exists for port 1 or rapid TCP REJ attempts (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence contradicts the probe classification, but the detector\u2019s prediction relies on probabilistic attribution (SHAP contributions) rather than direct causal evidence. The short duration and port 1 are atypical for benign traffic, but no exhaustive benign reference for port 1 scanning exists (E01.class_profile_dst_port).",
+  "limitations": [
+   "The detector\u2019s prediction is based on a Random Forest model, which interprets features probabilistically rather than confirming real-world intent (E03.explanation)."
+  ],
+  "recommended_response": "Investigate further to confirm the intent of the scanning activity, including correlation with other network events or user activity logs. Consider blocking or monitoring port 1 traffic if this is part of an ongoing probe campaign.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14907,
+  "completion_tokens": 1226,
+  "seconds": 32.56,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

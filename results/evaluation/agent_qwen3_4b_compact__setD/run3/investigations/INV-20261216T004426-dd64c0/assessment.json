@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T004426-dd64c0",
+ "case_id": "C105683",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits UDP protocol with service '-' and connection state 'S0', matching the characteristics of a UDP scan probe as predicted by the detector (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The flow shows 2 originator packets with 0 responder packets (dst_pkts = 0), indicating no response to UDP probes (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with MITRE CAPEC-308 (UDP scan) where attackers send UDP datagrams to check port status without expecting responses, as evidenced by the absence of responder packets (E03.CAPEC-308#p1, E03.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E03.CAPEC-308#p1",
+     "E03.CAPEC-308#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence exists; the flow's characteristics are consistent with UDP scanning (probe attack) and not benign traffic (e.g., benign flows show higher responder packet counts)."
+  ],
+  "uncertainty": "The explain_prediction tool was unavailable (E02.explain_prediction not called), so the detector's prediction cannot be validated against the actual attack mechanism. Certainty: 50% (based on E02.prediction score alone).",
+  "limitations": [
+   "The explain_prediction tool was unavailable (E02.explain_prediction not called), so the detector's prediction cannot be validated against the actual attack mechanism."
+  ],
+  "recommended_response": "Monitor for further traffic patterns and re-evaluate once explain_prediction is available.",
+  "case_id": "C105683"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 36725,
+  "completion_tokens": 6309,
+  "seconds": 100.37,
+  "tool_seconds": 0.033
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

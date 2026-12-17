@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261214T194846-07eea1",
+ "case_id": "C220096",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of REJ, which is consistent with probe attacks as described in MITRE ATT&CK T1046 and MITRE CAPEC-300.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic involves a probe to port 1685, with a high packet rate and a low packet ratio, which aligns with the characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic is predicted as a probe attack with a high confidence score (0.9932) by the detector, but the evidence is insufficient to definitively confirm an attack due to potential false positives.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the behavior of a probe attack, as indicated by the detector's prediction and the Zeek connection state REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, such as the high packet rate and the specific port used, are consistent with the mechanism of probe attacks, but the evidence is insufficient to definitively confirm an attack due to potential false positives.",
+    "evidence_ids": [
+     "E05.ATTACK-T1046#p1",
+     "E05.CAPEC-300#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive within the benign range, as the traffic characteristics are within the normal range of benign traffic.",
+   "The traffic could be a legitimate probe to a service, as the traffic is within the normal range of benign traffic and the connection state is REJ."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm an attack due to potential false positives in the probe class. The traffic characteristics are within the normal range of benign traffic, making the evidence conflicting. The detector's prediction is strong, but the evidence does not conclusively prove an attack.",
+  "limitations": [
+   "The evidence is insufficient to definitively confirm an attack due to potential false positives in the probe class.",
+   "The traffic characteristics are within the normal range of benign traffic, making the evidence conflicting."
+  ],
+  "recommended_response": "Monitor the traffic for any changes in behavior, and consider further analysis to confirm the nature of the traffic.",
+  "case_id": "C220096"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16138,
+  "completion_tokens": 1262,
+  "seconds": 29.05,
+  "tool_seconds": 0.484
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

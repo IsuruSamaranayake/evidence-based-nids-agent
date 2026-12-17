@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T083255-19b316",
+ "case_id": "C192302",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9974, which is significantly above the threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), and the traffic shows a high packet rate, which is consistent with probe attacks that attempt to scan for open ports.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high proportion of benign reference flows, but the detector assigns it to the probe class with strong confidence.",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as it involves a high packet rate and a rejected connection state, which are typical characteristics of port scanning activities.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-308#p2",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic is not a typical benign activity, as it shows a high deviation from the normal traffic patterns, and the detector assigns it to the probe class with strong confidence.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-308#p2",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score from the detector and the presence of a rejected connection state make this less likely.",
+   "The traffic could be a legitimate probe attempt, but the high deviation from normal traffic patterns and the strong classifier confidence make this more likely to be an attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as the detector assigns it to the probe class with strong confidence. However, the presence of a high packet rate and the rejected connection state makes it difficult to determine if it is a legitimate probe or a false positive. Further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic may be a false positive, but the high score from the detector and the presence of a rejected connection state make this less likely.",
+   "The traffic may be a legitimate probe attempt, but the high deviation from normal traffic patterns and the strong classifier confidence make this more likely to be an attack."
+  ],
+  "recommended_response": "The traffic is likely a probe attack. Further analysis is needed to confirm the nature of the traffic. The detector's high confidence in the probe class suggests that the traffic is not benign and may be an attack. However, the presence of a high packet rate and the rejected connection state makes it difficult to determine if it is a legitimate probe or a false positive. A human review is recommended to confirm the nature of the traffic and to determine if it is an attack or a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C192302"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24998,
+  "completion_tokens": 987,
+  "seconds": 31.02,
+  "tool_seconds": 0.637
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

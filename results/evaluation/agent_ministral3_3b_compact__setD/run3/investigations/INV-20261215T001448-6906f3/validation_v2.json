@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261215T001448-6906f3",
+ "case_id": "C190608",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'RSTO' indicates a benign HTTPS termination, as it reflects an originator-initiated RST packet sent after a full TLS handshake (E01.record, E04.ZEEK-CONN-STATE-RSTO#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (e.g., 22 src packets, 5006 src bytes) fall within the benign 5\u201395% percentile ranges for TCP/SSL traffic (E01.src_pkts, E01.src_bytes, E01.src_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights benign features like `dst_bytes=5995` and `bytes_per_dst_pkt=899.9` as dominant contributors to the benign prediction (E03.shap_dst_bytes, E03.shap_bytes_per_dst_pkt).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed RSTO termination aligns with normal HTTPS client behavior (e.g., browser closing a session), rather than an attack mechanism like connection flooding or brute-force probing (E01.class_profile_conn_state, E04.ZEEK-CONN-STATE-RSTO#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high benign score (0.8213) and low attack scores (e.g., bruteforce 0.0921) suggest the traffic is consistent with benign HTTPS traffic rather than malicious activity (E02.prediction, E02.score_benign).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261214T010722-84c10a",
+ "case_id": "C139100",
+ "label": "setB",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of brute force attack, as indicated by the model prediction with a score of 0.5348 and the SHAP feature importance values supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_dst_bytes",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The connection state is in RSTR (Reset), which is a common indicator of brute force attacks, as the responder sent a RST to the originator.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the connection state is in RSTR, and the traffic characteristics align with the behavior of brute force attacks, including high packet rates and specific port usage.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate connection with unusual characteristics, but the high probability of brute force attack and the specific features (e.g., RSTR, high packet rates, and specific port usage) strongly suggest an attack."
+  ],
+  "uncertainty": "While the traffic characteristics and model predictions strongly indicate a brute force attack, the exact nature of the attack (e.g., the specific method used) remains uncertain. The evidence is sufficient to conclude an attack, but further analysis would be needed to confirm the exact method and context of the attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user behavior data.",
+   "The model prediction is based on a limited dataset and may not account for all possible attack vectors."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the attack's nature and extent, and consider deploying network security solutions to mitigate potential threats.",
+  "case_id": "C139100"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46150,
+  "completion_tokens": 2835,
+  "seconds": 458.74,
+  "tool_seconds": 1.341
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

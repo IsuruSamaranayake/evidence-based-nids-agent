@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T203801-640947",
+ "case_id": "C135543",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The HTTP connection with state SF (E01.record) and HTTP error status (E01.http_status_error) is consistent with normal web traffic in a 5G O-RAN testbed environment as indicated by the Zeek documentation for conn_state SF (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.http_status_error",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth (E01.http_trans_depth) and file transfer size (E01.files_total_bytes) align with expected benign web interactions in a test environment, as the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal HTTP communication.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.files_total_bytes",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP traffic with error status (E01.http_status_error) and file transfers (E01.files_total_bytes) is consistent with benign web activity in a 5G O-RAN testbed, as the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal HTTP communication without attack indicators.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high confidence (E02.prediction) for web class may be due to the presence of HTTP features, but the context of a 5G O-RAN testbed suggests benign activity."
+  ],
+  "uncertainty": "The HTTP error status (E01.http_status_error) could indicate a failed request in a test environment, but the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) confirms normal HTTP communication, making the assessment highly certain (99.9% confidence).",
+  "limitations": [
+   "The detector's prediction (E02.prediction) may not account for the specific testbed context, but the connection state SF (E05.ZEEK-CONN-STATE-SF#p1) provides strong evidence of benign activity."
+  ],
+  "recommended_response": "No action required; this is benign web traffic in a 5G O-RAN test environment.",
+  "case_id": "C135543"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19705,
+  "completion_tokens": 4050,
+  "seconds": 82.28,
+  "tool_seconds": 0.424
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

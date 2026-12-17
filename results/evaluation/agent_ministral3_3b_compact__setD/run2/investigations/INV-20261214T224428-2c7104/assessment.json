@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T224428-2c7104",
+ "case_id": "C055351",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1) occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 956 packets per second (E01.src_pkt_rate) is far above the benign median of 11.45 packets per second (E01.src_pkt_rate, E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The duration of 4.6e-05 seconds (E01.duration) is below the 5th percentile for benign flows (E01.duration, E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques (CAPEC-300#p1, ATTACK-T1046#p1), where rapid, rejected connection attempts are common.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The high packet rate and extremely short duration suggest stealthy scanning behavior, where attackers minimize detection by rapidly probing closed ports (E01.src_pkt_rate, E01.duration, E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks could also result in rejected connections, but they typically involve more persistent or repeated traffic patterns (E04.CAPEC-300#p1).",
+   "Bruteforce attacks are less likely given the uncommon port 5903 and the high packet rate (E01.src_pkt_rate, E01.dst_port, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s classification is based on model attribution (SHAP values, E03.explanation), not real-world causality. The extremely low duration and high packet rate are strong but not definitive alone. The port 5903 is uncommon in benign flows but not inherently malicious.",
+  "limitations": [
+   "Model SHAP values describe feature contributions, not the actual cause of the traffic.",
+   "No historical context on the target\u2019s open ports or firewall rules."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for additional scanning activity. Consider blocking port 5903 if it is not a legitimate service.",
+  "case_id": "C055351"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14813,
+  "completion_tokens": 1254,
+  "seconds": 32.8,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

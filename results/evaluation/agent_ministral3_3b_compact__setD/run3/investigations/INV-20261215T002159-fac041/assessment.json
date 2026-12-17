@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261215T002159-fac041",
+ "case_id": "C027668",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (establishment and termination) matches the benign reference flow share of 0.7175, per E01.benign_share_conn_state and E04.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 0.07337 packets per second is below the benign 5th percentile (0.1212 pkts/sec) per E01.src_pkt_rate, despite the duration exceeding the benign 95th percentile (817.7s).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP traffic on port 443, with a benign-like packet/byte distribution and no HTTP methods, aligns with legitimate HTTPS communication, supported by E01.class_profile_dst_port and E01.class_profile_proto.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (e.g., contributions from conn_state SF, dst_port 443, and benign HTTP status error) strongly supports benign classification, per E03.shap_dst_port and E03.shap_http_status_error.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_dst_port",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The duration slightly exceeds the benign 95th percentile (817.7s), but no other flood-like metrics (e.g., bursty traffic, high packet rate) are present, per E01.duration and E01.src_pkt_rate."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong alignment of connection state, packet/byte metrics, and SHAP contributions with benign classification. The detector\u2019s benign score (0.693) is higher than all other classes, but the duration anomaly could theoretically be misinterpreted as a benign outlier if not cross-referenced with packet rate.",
+  "limitations": [
+   "The duration metric alone does not definitively rule out benign traffic, as some legitimate HTTPS connections may have longer durations. However, the combination of low packet rate and benign SHAP contributions mitigates this risk."
+  ],
+  "recommended_response": "No immediate response required. Monitor for repeated or anomalous patterns if this connection recurs.",
+  "case_id": "C027668"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18238,
+  "completion_tokens": 1259,
+  "seconds": 35.55,
+  "tool_seconds": 0.466
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

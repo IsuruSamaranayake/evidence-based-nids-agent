@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261212T063236-2832b2",
+ "case_id": "C123460",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's prediction score of 0.6048 and the explanation model's attribution to specific features like bytes_per_src_pkt and src_bytes.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, with the originator sending a large number of packets and the responder receiving a high volume of packets, which is consistent with a brute force attack.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high packet rate and a specific destination port (8080), which aligns with the behavior of brute force attacks targeting common services.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_bytes",
+     "E01.dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the detector's prediction and the explanation model's attribution to specific features.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.003#p1",
+     "E04.ATTACK-T1499.003#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics that are typical of brute force attacks, including high packet rates and specific destination ports, which are known to be exploited in such attacks.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.003#p1",
+     "E04.CAPEC-49#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web traffic, as it is within the benign 5-95% range for several metrics.",
+   "The traffic could be a legitimate application exhaustion flood, as it involves a high packet rate and specific destination port, which is consistent with the behavior of such attacks."
+  ],
+  "uncertainty": "The traffic is highly likely to be a brute force attack, as evidenced by the detector's prediction and the explanation model's attribution to specific features. However, the traffic could also be a legitimate application exhaustion flood, which is a different type of attack. The evidence is sufficient to determine the attack type, but further analysis is needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The traffic could be a legitimate application exhaustion flood, which is a different type of attack.",
+   "The traffic could be a legitimate web traffic, as it is within the benign 5-95% range for several metrics."
+  ],
+  "recommended_response": "Implement a rate limiting mechanism on the destination port (8080) to prevent excessive traffic. Monitor the traffic for any signs of a brute force attack and consider deploying a more sophisticated detection mechanism to confirm the attack type.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 16431,
+  "completion_tokens": 1037,
+  "seconds": 429.17,
+  "tool_seconds": 37.703
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

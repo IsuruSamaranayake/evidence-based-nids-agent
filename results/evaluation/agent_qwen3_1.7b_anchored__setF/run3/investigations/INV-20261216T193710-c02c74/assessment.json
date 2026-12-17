@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261216T193710-c02c74",
+ "case_id": "C047818",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9971, which is significantly above the threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator, with a packet ratio of 0.5, which is consistent with probe attacks that often involve a high number of packets from the originator.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the classifier's high confidence score and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including the high packet rate and the Zeek connection state, align with the behavior of probe attacks that are often used to enumerate services on remote hosts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high classifier score and Zeek connection state strongly support a probe attack."
+  ],
+  "uncertainty": "The traffic characteristics are consistent with a probe attack, but there is no direct evidence of the specific attack vector or the target system. The classifier's high confidence score suggests a strong likelihood of an attack, but further analysis is needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence does not provide direct proof of the attack vector or the target system, only the classification and connection state."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the attack and to determine the specific attack vector and target system involved. The high classifier score and Zeek connection state strongly suggest a probe attack, but further analysis is needed to confirm the exact nature of the attack and the target system involved.",
+  "detector_check": "conflicting",
+  "case_id": "C047818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24932,
+  "completion_tokens": 883,
+  "seconds": 30.54,
+  "tool_seconds": 0.632
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

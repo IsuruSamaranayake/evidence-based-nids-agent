@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T085416-607deb",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ occurs in 0.04% of benign flows but 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow duration (0.000132s) is below the 5th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The REJ state indicates a port scan attempt, as probe attacks use REJ to reject connection attempts (E02.CAPEC-300#p1, E03.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E03.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 12572 is uncommon but typical for random port scans in probe attacks (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence; REJ state is highly specific to probe attacks (83.45% share), and the short duration aligns with probe behavior. Confidence: high.",
+  "limitations": [
+   "Port 12572 is not in standard ports for any class, but probe attacks scan random ports."
+  ],
+  "recommended_response": "Block port 12572 and monitor for additional scan attempts.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17081,
+  "completion_tokens": 3748,
+  "seconds": 62.77,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

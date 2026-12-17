@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261215T221120-dc81fc",
+ "case_id": "C020294",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts probe with 99.74% confidence (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "Connection state REJ (rejected) aligns with port scanning behavior (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "Short duration (0.000514s) and low byte counts (src_bytes=0, dst_bytes=0) match probe characteristics (E01.duration, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits port scanning behavior consistent with MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) attack mechanisms (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; model confidence (99.74%) and SHAP contributions (e.g., REJ state, packet rate) confirm probe behavior (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "Block port 4737 and monitor for further scanning attempts.",
+  "case_id": "C020294"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20902,
+  "completion_tokens": 3964,
+  "seconds": 83.99,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

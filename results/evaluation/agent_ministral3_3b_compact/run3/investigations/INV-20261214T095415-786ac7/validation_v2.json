@@ -1,0 +1,54 @@
+{
+ "investigation_id": "INV-20261214T095415-786ac7",
+ "case_id": "C196773",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over SSL on port 443, which aligns with benign HTTPS traffic (E01.benign_share_proto, E01.benign_share_service, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (139.6 seconds) is unusually long for benign flows (93.2% percentile), suggesting sustained activity (E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The sustained duration and packet volume could indicate a potential denial-of-service (DoS) attack targeting SSL/TLS services, such as an SSL renegotiation attack (T1499.002), but the presence of responder flags (E01.history_flags) complicates this interpretation.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The low packet rate (0.4299 packets/sec) is atypical for benign flows (20.2% percentile) and may indicate a non-standard or malicious pattern, though it does not definitively rule out benignity.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

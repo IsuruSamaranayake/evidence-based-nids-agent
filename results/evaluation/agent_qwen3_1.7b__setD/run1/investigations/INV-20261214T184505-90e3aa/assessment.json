@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T184505-90e3aa",
+ "case_id": "C206075",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek Conn::Info logs showing a connection attempt rejected (E04.ZEEK-CONN-STATE-REJ#p1) and the random forest prediction with a score of 0.9974 (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, including a very low share of benign reference flows for the destination port (16993) and a high src_pkt_rate (1295.0) compared to the benign median (11.45) (E01.duration, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high packet ratio (0.6667) from the responder to the originator, with a very low dst_pkts share in benign reference flows (0.0004), indicating potential reconnaissance or probing activity (E01.pkt_ratio_dst_src, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a probe attack, as indicated by the Zeek logs and the random forest prediction with a high score (E02.prediction). The probe behavior is further supported by the high src_pkt_rate and the low share of benign reference flows for the destination port (E01.bj",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may also be a flood attack, but the high score for the probe class and the specific pattern of the destination port (16993) strongly support the probe classification."
+  ],
+  "uncertainty": "The evidence is strong but not definitive. The probe classification is supported by multiple evidence IDs, including Zeek logs and random forest prediction, but the exact nature of the attack is not fully clear due to the low share of benign reference flows for the destination port. The traffic may also be a flood attack, but the high score for the probe class and the specific pattern of the destination port (16993) strongly support the probe classification. The uncertainty lies in the exact nature of the attack and the potential for other attack types, such as flood attacks, to be present in the traffic. The evidence is sufficient to determine the attack type, but the exact mechanism is not fully clear due to the low share of benign reference flows for the destination port (E01.benign_share_conn_state).",
+  "limitations": [
+   "The traffic may be a flood attack, but the high score for the probe class and the specific pattern of the destination port (16993) strongly support the probe classification."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and block probe attacks. Monitor the traffic for any unusual patterns and ensure that the network is protected against potential reconnaissance or probing activities.",
+  "case_id": "C206075"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24107,
+  "completion_tokens": 1060,
+  "seconds": 32.59,
+  "tool_seconds": 0.474
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

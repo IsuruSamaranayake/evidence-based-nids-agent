@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T080514-5765df",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow uses UDP DNS (service=\"dns\", port 53) with connection state \"SF\" as observed in E01.record and E01.class_profile_service.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "All metrics (src_pkts=1, dst_pkts=1, low byte counts) fall within benign 5-95% ranges per E01.duration and E01.src_bytes.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "Connection state \"SF\" indicates normal UDP connection termination (per Zeek documentation E02.ZEEK-CONN-STATE-SF#p1), consistent with benign DNS queries.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Class profiles show higher bruteforce prevalence for \"SF\" (88.29%) but security knowledge confirms \"SF\" is normal for benign flows (E02.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "Class profiles indicate higher bruteforce likelihood for \"SF\" (88.29% vs. 71.75% benign), but Zeek documentation confirms \"SF\" is normal. This conflict is resolved by security knowledge, so assessment is highly certain (95% confidence).",
+  "limitations": [
+   "Class profiles may have been misaligned with Zeek state definitions"
+  ],
+  "recommended_response": "No action required; flow is benign DNS query.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 16462,
+  "completion_tokens": 3496,
+  "seconds": 59.62,
+  "tool_seconds": 0.014
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

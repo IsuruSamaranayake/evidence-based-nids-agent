@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261214T221430-cb1320",
+ "case_id": "C190608",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'RSTO' indicates the originator abruptly terminated the TCP session, which is uncommon for long-lived HTTPS traffic but aligns with benign client behavior (e.g., closing a short-lived session).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic metrics\u2014duration (4.337s), packet counts (22 src, 14 dst), and payload bytes (2039 src, 5995 dst)\u2014are within the benign 5-95% percentile ranges for HTTPS flows.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights benign features like `dst_bytes` (5995) and `bytes_per_dst_pkt` (899.9) as dominant contributors to the benign prediction (0.8213), despite the RSTO state.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The abrupt termination (`RSTO`) is most likely benign, as it could represent a client closing a short-lived HTTPS session (e.g., during a quick authentication or data exchange).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The low packet/byte volumes and absence of probing/flooding behavior exclude attack-like patterns (e.g., brute-force or web exploitation).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

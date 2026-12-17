@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261216T002239-ee1a08",
+ "case_id": "C156739",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state SF (E01.conn_state) is normal establishment and termination as per Zeek documentation (E05.ZEEK-CONN-STATE-SF#p1), but the flow exhibits a high packet rate (25540 packets/sec) above the benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.5412 (E02.prediction), but the flow shows no HTTP errors (E01.http_status_error) and no file transfers (E01.files_total_bytes), which are typical for legitimate 5G O-RAN testbed flows (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate (E01.src_pkt_rate) aligns with MITRE ATT&CK T1110 (brute force) mechanisms, but the absence of HTTP errors (E01.http_status_error) and normal connection state (E05.ZEEK-CONN-STATE-SF#p1) suggest this is a legitimate testbed activity rather than an attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.http_status_error",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate 5G O-RAN testbed activity with high packet rates during initialization (E01.history_flags)."
+  ],
+  "uncertainty": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal, but the high packet rate (E01.src_pkt_rate) and SHAP contributions (E03.shap_bytes_per_src_pkt) suggest potential brute force activity. However, the absence of HTTP errors (E01.http_status_error) and context of 5G O-RAN testbeds (E04.ATTACK-T1110#p1) indicate this is likely benign. The decision is insufficient_evidence due to conflicting evidence between the detector's prediction and the flow's characteristics.",
+  "limitations": [
+   "The detector's score (0.5412) is below the threshold for high confidence (E02.score_bruteforce).",
+   "The flow's short duration (0.000292s) (E01.duration) may not be sufficient for a full brute force attack."
+  ],
+  "recommended_response": "Monitor the flow for further activity and verify with the 5G O-RAN testbed team to confirm legitimacy.",
+  "case_id": "C156739"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20343,
+  "completion_tokens": 4354,
+  "seconds": 71.49,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

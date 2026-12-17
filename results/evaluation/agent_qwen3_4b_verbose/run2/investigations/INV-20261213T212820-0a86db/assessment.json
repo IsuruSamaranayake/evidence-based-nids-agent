@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T212820-0a86db",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP service (port 80) with HTTP status error 1 and file transfer (459 bytes) as observed in E01.service, E01.http_status_error, and E01.is_file_transfered respectively.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_file_transfered",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector predicts 'web' with 99.96% confidence based on the flow's characteristics matching web attack profiles as indicated by E02.score_web.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed file transfer and HTTP status error align with web attack mechanisms such as XSS or HTTP DoS as supported by E03.OWASP_XSS-1#p2 and E03.CAPEC-469#p1.",
+    "evidence_ids": [
+     "E03.OWASP_XSS-1#p2",
+     "E03.CAPEC-469#p1",
+     "E01.is_file_transfered",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations were identified in the evidence."
+  ],
+  "uncertainty": "The required evidence 'explain_prediction' is unavailable, preventing definitive classification of the flow as an attack or benign activity.",
+  "limitations": [
+   "The detector's prediction confidence (0.9996) is high, but the absence of explain_prediction evidence (UNAVAILABLE) limits deeper analysis of the attack vector."
+  ],
+  "recommended_response": "Monitor the flow for further activity and collect explain_prediction evidence to reclassify.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 40218,
+  "completion_tokens": 5780,
+  "seconds": 126.05,
+  "tool_seconds": 0.025
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

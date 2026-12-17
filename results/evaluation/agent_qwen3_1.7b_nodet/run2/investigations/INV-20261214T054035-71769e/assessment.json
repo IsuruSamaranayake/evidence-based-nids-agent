@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T054035-71769e",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits UDP port 3478 with a high frequency of benign reference flows, indicating potential port scanning or brute force attempts.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is SF, which is typical for normal establishment and termination, but the high frequency of bruteforce and flood classes in the class profile suggests malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack on UDP port 3478, as the class profile shows a high prevalence of bruteforce and flood classes, and the connection state is SF.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The high packet ratio (0.6667) and the low packet rate (16.1) suggest a targeted attack, as brute force attacks typically involve a high packet ratio and low packet rate.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the class profile and connection state strongly suggest malicious activity.",
+   "The high packet ratio and low packet rate are typical of brute force attacks, which often involve a high number of packets sent to a single port."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is a brute force attack on UDP port 3478. The class profile and connection state provide strong support for this conclusion. However, without additional evidence, it is not possible to determine the exact nature of the attack or whether it is a false positive.",
+  "limitations": [
+   "The evidence is limited to the class profile and connection state, and there is no direct evidence of the attack's success or the attacker's intent.",
+   "The traffic could be a false positive, but the class profile and connection state provide strong support for a brute force attack."
+  ],
+  "recommended_response": "Implement a firewall rule to block UDP port 3478 and monitor for further suspicious activity. Conduct a full network scan to confirm the presence of the attack and take appropriate action based on the findings.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13380,
+  "completion_tokens": 808,
+  "seconds": 25.05,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

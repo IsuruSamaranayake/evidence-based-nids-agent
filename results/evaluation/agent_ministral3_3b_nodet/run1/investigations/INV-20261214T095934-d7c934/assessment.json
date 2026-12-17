@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261214T095934-d7c934",
+ "case_id": "C032996",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over SSL (proto=\"tcp\", service=\"ssl\", dst_port=443), which occurs in 55.06% of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (half-open), occurring in 71.75% of benign flows (E01.benign_share_conn_state), despite being more common in brute-force (88.29%) and web (99.46%) classes (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet and byte volumes (44 src_pkts, 60 dst_pkts, 22,382 dst_bytes) are within benign ranges but exceed typical probe activity, which often involves fewer packets (median 6 src_pkts, E01.src_pkts).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic resembles benign SSL activity but lacks definitive anomalies such as repeated port scans (E03.CAPEC-300#p1) or HTTP artifacts (E01.http_trans_depth=0, E01.is_GET_mthd=0).",
+   "The connection duration (169.0s) is within benign 5-95% range (E01.duration), but high packet rates (0.2603 pkts/s) are atypical for benign flows (median 11.45 pkts/s, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the connection resembles benign SSL traffic (E01.record, E01.benign_share_proto), the packet/byte volumes and duration are unusually high for benign flows but insufficient to confirm an attack. Further context (e.g., historical patterns, user behavior) is missing (UNAVAILABLE).",
+  "limitations": [
+   "UNAVAILABLE"
+  ],
+  "recommended_response": "Monitor for repeated or anomalous SSL traffic patterns. If no further suspicious activity is observed, classify as benign with caution.",
+  "case_id": "C032996"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9858,
+  "completion_tokens": 945,
+  "seconds": 26.36,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

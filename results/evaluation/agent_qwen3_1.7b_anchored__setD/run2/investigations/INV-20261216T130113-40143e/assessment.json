@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T130113-40143e",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the web class (0.9996) and a low score for the benign class (0.0003), with a significant margin of 0.9993, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high HTTP GET method (is_GET_mthd=1) and an HTTP error status (http_status_error=1), which are typical indicators of a web-based attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high frequency of HTTP transaction depth (http_trans_depth=1) and a large number of bytes sent by the originator (src_bytes=142), which are consistent with a web application being targeted.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, specifically a service exhaustion flood, as indicated by the detector's top class prediction and the presence of high HTTP GET and error status indicators.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p2",
+     "E06.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate=92.64) and a high number of bytes sent by the originator (src_bytes=142), which are typical characteristics of a service exhaustion flood attack.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p2",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high scores for the web class and the presence of HTTP GET and error status indicators strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is consistent with an attack, but there is no direct evidence of the specific attack mechanism. The traffic patterns are typical of a service exhaustion flood, but the exact nature of the attack is uncertain due to the lack of specific attack vectors or additional evidence.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and some statistical metrics, which may not fully capture the attack's characteristics.",
+   "The traffic patterns are consistent with a service exhaustion flood, but the exact attack mechanism is not confirmed."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class prediction and the observed traffic patterns. Further analysis is needed to confirm the attack mechanism and verify the presence of specific attack vectors or additional evidence to support the classification as an attack.",
+  "detector_check": "conflicting",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 21046,
+  "completion_tokens": 950,
+  "seconds": 29.17,
+  "tool_seconds": 0.621
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

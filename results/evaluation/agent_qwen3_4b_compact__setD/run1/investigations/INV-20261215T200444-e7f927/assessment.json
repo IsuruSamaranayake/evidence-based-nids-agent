@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T200444-e7f927",
+ "case_id": "C135286",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, which is observed in 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1738.0 packets per second, E01.src_pkt_rate) exceeds the 95th percentile of benign flows (E01.src_pkt_rate) and aligns with probe attack patterns.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of port scanning (CAPEC-300), where adversaries scan ports to identify open services (E04.CAPEC-300#p1), consistent with the REJ state and high packet rate.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations were found; all evidence points to probe attack behavior."
+  ],
+  "uncertainty": "No conflicting evidence exists; all metrics align with probe attack mechanisms (E04.CAPEC-300#p1, E05.ZEEK-CONN-STATE-REJ#p1). Confidence is high (99.74% prediction score).",
+  "limitations": [
+   "The flow duration (0.000151s) is extremely short, but this is consistent with probe attacks (E01.duration)."
+  ],
+  "recommended_response": "Block port scanning attempts and monitor for further probe activity.",
+  "case_id": "C135286"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20361,
+  "completion_tokens": 3381,
+  "seconds": 69.21,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

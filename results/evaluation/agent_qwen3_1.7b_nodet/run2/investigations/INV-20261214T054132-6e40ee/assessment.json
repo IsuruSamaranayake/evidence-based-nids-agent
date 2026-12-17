@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T054132-6e40ee",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow involves a TCP connection to port 443 (HTTPS), which is common in web traffic and matches the class profile of web traffic.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is RSTO, which is typical in web traffic where a client initiates a connection and aborts it.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior of a TCP connection to port 443 with RSTO state may indicate a potential attack, as RSTO is less common in benign traffic.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E03.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The class profile for web traffic shows that port 443 is common, supporting the web class, but the RSTO state is less typical in benign traffic, suggesting potential attack behavior.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E03.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The RSTO state could be a normal part of web traffic, such as when a client aborts a connection after a short period.",
+   "The packet and byte counts are within the benign range, indicating normal traffic behavior."
+  ],
+  "uncertainty": "The RSTO state is less common in benign traffic, suggesting potential attack behavior, but the observed behavior does not strongly support this. Further analysis is required to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is insufficient to definitively classify the flow as an attack.",
+   "The class profile for web traffic shows port 443 is common, but the RSTO state is less typical in benign traffic."
+  ],
+  "recommended_response": "Further analysis is required to confirm the nature of the traffic and determine if it constitutes an attack.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 10587,
+  "completion_tokens": 985,
+  "seconds": 23.5,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

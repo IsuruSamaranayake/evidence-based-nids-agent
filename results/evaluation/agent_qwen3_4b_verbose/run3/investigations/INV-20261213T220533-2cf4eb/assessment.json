@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T220533-2cf4eb",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is `SF` (normal establishment and termination) as per Zeek documentation, but the flow exhibits features consistent with brute force attacks including high responder byte ratios and repeated connection attempts.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_byte_ratio_dst_src",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The detector predicts `bruteforce` with 93.87% confidence, supported by SHAP contributions from features like `bytes_per_dst_pkt` (245.4) and `hist_resp_r` (1) indicating repeated authentication attempts.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_r"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords without prior knowledge, potentially triggering account lockouts if authentication failures exceed thresholds.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state `SF` (normal) suggests the attack has not yet triggered lockouts, but the high byte ratios and repeated attempts indicate ongoing brute force efforts."
+  ],
+  "uncertainty": "The connection state `SF` is normal, but the SHAP features indicate repeated attempts. The model's confidence is high, so this is likely a genuine brute force attack without lockouts yet.",
+  "limitations": [
+   "No direct evidence of failed logins or account lockouts in the flow data."
+  ],
+  "recommended_response": "Monitor for account lockouts and block the source IP after 5 failed authentication attempts.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 18186,
+  "completion_tokens": 3204,
+  "seconds": 70.0,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

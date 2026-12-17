@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T200029-71e49b",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts class web with 99.96% confidence (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP status error (1) and file transfer (459 bytes) consistent with web attack indicators (E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with HTTP DoS (CAPEC-469) where an attacker floods a web application with requests, indicated by the HTTP status error and file transfer (E04.CAPEC-469#p1, E01.http_status_error).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Legitimate web traffic with HTTP errors (e.g., 404) is possible, but the high file transfer (459 bytes) and HTTP status error suggest an attack attempt."
+  ],
+  "uncertainty": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal traffic, but the HTTP status error and file transfer are atypical for benign flows (E01.http_status_error, E01.files_total_bytes). The model's high confidence (99.96%) suggests this is a web attack, though the exact attack mechanism is not confirmed without more context.",
+  "limitations": [
+   "The model's prediction does not specify the exact attack type beyond 'web' (e.g., XSS vs. DoS)."
+  ],
+  "recommended_response": "Investigate the HTTP status error and file transfer to determine if this is a legitimate web error or an attack attempt (e.g., XSS or HTTP DoS).",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 25100,
+  "completion_tokens": 4484,
+  "seconds": 97.98,
+  "tool_seconds": 0.434
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

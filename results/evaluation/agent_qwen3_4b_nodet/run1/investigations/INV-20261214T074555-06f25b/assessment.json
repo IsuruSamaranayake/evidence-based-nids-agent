@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T074555-06f25b",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C216642 shows UDP DNS service with connection state S0 (no reply) and destination port 5353 (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "Connection state S0 (no reply) occurs in 40.19% of flood training flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1499.002's service exhaustion flood targeting DNS (E02.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E02.ATTACK-T1499.002#p1",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce (15.2% share for DNS service) is less likely due to S0 state dominance in flood (40.19%)",
+   "Probe (0.88% share for DNS service) is unlikely given no response (dst_pkts=0)"
+  ],
+  "uncertainty": "No conflicting evidence; 95% confidence in flood classification based on S0 state and DNS service profile (E01.class_profile_conn_state, E01.class_profile_service).",
+  "limitations": [
+   "Low packet count (7) may indicate benign traffic, but S0 state is flood-specific (E03.ZEEK-CONN-STATE-S0#p1)"
+  ],
+  "recommended_response": "Block UDP port 5353 and monitor DNS traffic for flood patterns",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17116,
+  "completion_tokens": 3631,
+  "seconds": 62.18,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

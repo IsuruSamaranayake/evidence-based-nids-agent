@@ -1,0 +1,69 @@
+{
+ "investigation_id": "INV-20261214T014523-991ed1",
+ "case_id": "C055261",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 4,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being classified as web (score 0.9996) by the Random Forest model, with a strong support from features like http_status_error (1), is_GET_mthd (1), and files_total_bytes (459). These features are consistent with a web application being targeted by a flood\u653b\u51fb",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated), which is normal for a web application, but the traffic shows a high rate of packets sent by the responder (dst_pkts=10) and a significant number of bytes sent by the originator (src_bytes=138), which is unusual for benign traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high percentage of bytes sent by the responder (dst_ip_bytes=1908) and a high packet ratio (pkt_ratio_dst_src=0.7692), which is typical of a flood attack, where the responder is overwhelmed by the attacker's requests.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "byte_ratio_dst_src: called high/unusual but 'within benign 5-95% range'",
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic is likely a flood attack targeting a web application, as evidenced by the high score for the web class (0.9996), the presence of HTTP GET requests (is_GET_mthd=1), and the high number of bytes sent by the responder (dst_bytes=686). These characteristics are consistent with a flood attack",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a high percentage of bytes sent by the responder (dst_ip_bytes=1908) and a high packet ratio (pkt_ratio_dst_src=0.7692), which is typical of a flood attack, where the responder is overwhelmed by the attacker's requests.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "byte_ratio_dst_src: called high/unusual but 'within benign 5-95% range'",
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

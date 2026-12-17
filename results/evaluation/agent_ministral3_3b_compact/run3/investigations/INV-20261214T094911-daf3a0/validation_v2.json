@@ -1,0 +1,66 @@
+{
+ "investigation_id": "INV-20261214T094911-daf3a0",
+ "case_id": "C213731",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP with `conn_state=\"RSTR\"` (responder sent a RST) and exhibits an abnormally high packet rate of 150.6 packets per second, exceeding benign thresholds (E01.src_pkt_rate, E01.prediction).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The absence of HTTP error statuses (`http_status_error=0`) and zero transferred file bytes (`files_total_bytes=0`) alongside a high `src_ip_bytes=806` and `dst_bytes=0` suggests a flood targeting server resources rather than legitimate activity (E01.src_bytes, E01.dst_bytes, E01.http_status_error).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'",
+     "http_status_error: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP analysis highlights `is_GET_mthd=1` and `http_trans_depth=1` as strong contributors to the flood classification, indicating repetitive, shallow HTTP requests typical of a denial-of-service attack (E03.shap_is_GET_mthd, E03.shap_http_trans_depth).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern\u2014rapid, repetitive HTTP GET requests with no response payloads\u2014matches MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where an adversary overwhelms a web server with high-volume requests to exhaust resources (E04.ATTACK-T1499.002#p2).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The `conn_state=\"RSTR\"` may indicate a defensive response (e.g., server terminating idle connections), but the high packet rate and lack of benign payloads strongly suggest an attack mechanism rather than normal traffic (E05.ZEEK-CONN-STATE-RSTR#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTR'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T181624-3f5550",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high src_pkt_rate of 3949.0 packets per second, which is above the benign 95th percentile, suggesting potential brute force attempts.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 5351 is commonly seen in benign flows, but the combination of high src_pkt_rate and specific dst_port aligns with the characteristics of a bruteforce attack.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts",
+     "E01.dst_ip_bytes",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts a bruteforce attack with a score of 0.5645, which is above the benign score of 0.2978, indicating a higher likelihood of an attack.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the high src_pkt_rate and the specific dst_port, which are common in bruteforce attacks.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.score_bruteforce",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "The evidence is insufficient to definitively confirm the attack due to the presence of benign traffic patterns and conflicting class probabilities.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate benign flow with unusual parameters, but the high src_pkt_rate and specific dst_port are not typical of benign traffic.",
+   "The traffic could be a probe or flood attack, but the detector's prediction is not clearly supported by the observed features."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm the attack due to the presence of benign traffic patterns and conflicting class probabilities. The detector's prediction is not clearly supported by the observed features, and the connection state and port are common in benign flows, making it difficult to determine the exact nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user behavior data.",
+   "The detector's prediction is based on a model that may not account for all possible attack vectors or network conditions."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further attack, and consider implementing additional security measures such as rate limiting, authentication, and access control to mitigate potential threats.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16548,
+  "completion_tokens": 1132,
+  "seconds": 29.07,
+  "tool_seconds": 0.581
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

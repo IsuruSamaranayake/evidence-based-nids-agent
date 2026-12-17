@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T002508-85e73c",
+ "case_id": "C124357",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C124357 exhibits a connection state of SF (normal establishment and termination) as documented in E05.ZEEK-CONN-STATE-SF#p1 and E01.conn_state=\"SF\" as observed in E01.record",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The flow shows high confidence (0.9919) for bruteforce classification with SHAP contributions from repeated server responses (hist_resp_r/d) and elevated packet ratios (1.556) as documented in E03.shap_hist_resp_r, E03.shap_hist_resp_d, E03.shap_pkt_ratio_dst_src",
+    "evidence_ids": [
+     "E03.shap_hist_resp_r",
+     "E03.shap_hist_resp_d",
+     "E03.shap_pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with MITRE ATT&CK T1110.001 password guessing attacks where adversaries systematically guess credentials, as documented in E04.ATTACK-T1110.001#p1 and E04.ATTACK-T1110#p1",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence observed; all features align with bruteforce behavior as documented in E03.shap_*, E04.ATTACK-T1110.001#p1, and E05.ZEEK-CONN-STATE-SF#p1. Confidence is high (0.9919) with no evidence of benign misclassification.",
+  "limitations": [
+   "No evidence of actual password compromise or account lockouts"
+  ],
+  "recommended_response": "Block port 443 for the source IP and implement rate limiting on web authentication services",
+  "case_id": "C124357"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19712,
+  "completion_tokens": 3681,
+  "seconds": 63.57,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

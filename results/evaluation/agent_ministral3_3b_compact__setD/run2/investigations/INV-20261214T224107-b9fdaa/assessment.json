@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T224107-b9fdaa",
+ "case_id": "C049393",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ`, indicating a rejected connection attempt, which is characteristic of port-scanning probes where the target explicitly denies access.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 1711 packets/sec`) is significantly above the benign 95th percentile, suggesting rapid, sporadic traffic typical of scanning activities.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The absence of payload bytes (`src_bytes = 0`, `dst_bytes = 0`) aligns with passive scanning techniques, such as SYN scans or SYN floods, where packets lack meaningful data.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The brief connection duration (`0.000169s`) is below the benign 5th percentile, indicating a transient, isolated event consistent with a scanning probe rather than a sustained communication.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern strongly resembles port-scanning behavior, as described in CAPEC-300 (Port Scanning) and MITRE ATT&CK T1046 (Network Service Discovery).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags (`hist_orig_S` and `hist_resp_r`) confirm that the connection was initiated by the originator and explicitly rejected by the target, reinforcing the probe hypothesis.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "While flood traffic could also exhibit high packet rates, the brief duration and rejected connection state (`REJ`) are more characteristic of scanning probes than persistent flooding."
+  ],
+  "uncertainty": "Minimal, as the detector\u2019s high confidence score (0.9973) and the alignment of multiple features (packet rate, connection state, absence of payloads) strongly support the classification. However, the lack of additional context (e.g., IP reputation, geolocation) prevents full certainty about the attacker\u2019s intent or the specific scanning technique used.",
+  "limitations": [
+   "The evidence relies on Zeek\u2019s connection state and packet rate metrics, which may not capture all nuances of scanning techniques (e.g., stealthy probes). No contextual metadata (e.g., IP reputation, user activity) was available to corroborate the classification."
+  ],
+  "recommended_response": "Monitor the target IP for repeated scanning attempts on other ports. Investigate whether this activity aligns with known scanning campaigns or internal misconfigurations. Consider blocking the source IP if it is part of a larger scanning pattern.",
+  "case_id": "C049393"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14938,
+  "completion_tokens": 1338,
+  "seconds": 33.66,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

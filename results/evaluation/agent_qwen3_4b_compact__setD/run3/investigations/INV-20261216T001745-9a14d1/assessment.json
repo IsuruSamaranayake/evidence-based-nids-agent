@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261216T001745-9a14d1",
+ "case_id": "C123721",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C123721 exhibits a duration of 142.6 seconds, significantly exceeding the benign median of 0.2791 seconds (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The connection state 'OTH' occurs in 0.028% of benign flows (E01.class_profile_conn_state), indicating unusual traffic behavior.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector's Random Forest model predicts flood with a confidence score of 0.7263, supported by SHAP contributions from duration, source packet rate, and connection state flags (E03.shap_duration, E03.shap_src_pkt_rate, E03.shap_hist_orig_R).",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_orig_R"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and T1499.001 (OS Exhaustion Flood), as the high-duration TCP traffic (142.6s) and elevated packet rates overwhelm system resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.001#p1",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'OTH' could indicate a legitimate long-lived connection (e.g., TLS handshake), but the SHAP analysis and MITRE alignment confirm it is part of a flood attack pattern."
+  ],
+  "uncertainty": "The connection state 'OTH' is rare in benign flows (0.028%), but the model's high confidence (0.7263) and MITRE alignment reduce uncertainty to low. No conflicting evidence exists for benign classification.",
+  "limitations": [
+   "The traffic does not show HTTP errors or file transfers (E01.http_status_error, E01.files_total_bytes), which could indicate a different attack type."
+  ],
+  "recommended_response": "Block the source IP and monitor for further traffic patterns consistent with OS exhaustion floods (T1499.001).",
+  "case_id": "C123721"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 27820,
+  "completion_tokens": 5603,
+  "seconds": 88.66,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

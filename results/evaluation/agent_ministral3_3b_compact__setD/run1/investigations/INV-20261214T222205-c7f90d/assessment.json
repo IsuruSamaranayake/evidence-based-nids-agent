@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T222205-c7f90d",
+ "case_id": "C146684",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 53 (DNS), which occurs in 40% of benign reference flows (E01.benign_share_proto, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (established and terminated normally), matching 71.75% of benign flows (E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (e.g., src_pkts=2, dst_pkts=2, src_bytes=86) fall within benign percentile ranges (E01.src_pkts, E01.dst_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic aligns with normal DNS query behavior, supported by the benign SHAP contributions (e.g., `hist_resp_d`, `dst_port=53`) and the model\u2019s high benign score (0.6176) (E03.shap_http_status_error, E03.shap_duration, E03.shap_dst_port, E02.score_benign).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_duration",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "While the packet rate (520.4 packets/sec) is unusually high, it does not necessarily indicate malicious activity\u2014it could reflect legitimate high-frequency DNS operations (e.g., cache invalidation or resolver optimization) (E01.src_pkt_rate, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could theoretically be misinterpreted as a potential attack, but the model\u2019s SHAP analysis and benign class profile strongly mitigate this concern (E03.shap_src_pkt_rate, E07.shap_src_pkt_rate)."
+  ],
+  "uncertainty": "Minimal uncertainty due to conflicting evidence: the high packet rate (520.4 packets/sec) is unusual but not definitively malicious, while other metrics (e.g., conn_state SF, benign SHAP contributions) strongly support benign classification. The model\u2019s benign prediction (0.6176) is confident, but the extreme rate could theoretically warrant further investigation if part of a larger pattern (E01.src_pkt_rate, E02.score_benign).",
+  "limitations": [
+   "No additional context on the source or destination context (e.g., IP reputation, geographic location) to fully validate the benign classification."
+  ],
+  "recommended_response": "Monitor the flow for repeated high-frequency DNS queries in the same session or context, but classify this single event as benign based on available evidence.",
+  "case_id": "C146684"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 22362,
+  "completion_tokens": 1384,
+  "seconds": 40.06,
+  "tool_seconds": 0.89
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

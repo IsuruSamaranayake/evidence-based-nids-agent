@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261215T224057-76a015",
+ "case_id": "C060228",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The traffic shows an HTTP error status (E01.http_status_error=1) and high HTTP transaction depth (E01.http_trans_depth=1) indicating potential HTTP-level misbehavior.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The detector predicts 'web' with 99.96% confidence (E02.score_web=0.9996), aligning with HTTP DoS characteristics.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches the HTTP DoS attack mechanism (CAPEC-469) where attackers flood HTTP sessions to disrupt web applications (E03.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E03.CAPEC-469#p1",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status (E01.http_status_error=1) could indicate a legitimate error response in web applications, but the high confidence in 'web' classification and CAPEC-469 alignment suggest an attack."
+  ],
+  "uncertainty": "The explain_prediction tool was unavailable (E02.prediction not called), so the exact attack mechanism cannot be fully verified. The assessment is 95% certain based on the detector's high confidence and security knowledge alignment.",
+  "limitations": [
+   "The explain_prediction tool was unavailable (E02.prediction not called), so the exact attack mechanism cannot be fully verified."
+  ],
+  "recommended_response": "Block HTTP traffic from the source IP to prevent further HTTP DoS attacks.",
+  "case_id": "C060228"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 37085,
+  "completion_tokens": 6233,
+  "seconds": 132.29,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

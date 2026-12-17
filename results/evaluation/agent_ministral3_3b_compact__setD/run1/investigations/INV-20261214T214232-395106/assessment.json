@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T214232-395106",
+ "case_id": "C046912",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ`, indicating a TCP connection attempt was rejected, which is characteristic of port-scanning probes.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1499 packets per second far exceeds the benign threshold of 11.45 packets per second, strongly suggesting automated scanning activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 33899 is atypical for benign traffic, as it does not align with common benign ports (e.g., 53, 443, 80) and is more commonly used in targeted scanning probes.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000334 seconds is below the benign 5th percentile, indicating a very brief, likely automated interaction typical of scanning probes.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and ATT&CK T1046 (Network Service Discovery), where adversaries use rapid TCP probes to enumerate open ports.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state=REJ`, `duration`, and `src_pkt_rate` as key features supporting the classification of this traffic as a probe.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations are supported by the evidence, as benign traffic does not exhibit such extreme packet rates, unusual ports, or rejected connection states."
+  ],
+  "uncertainty": "None. The evidence is consistent and unambiguous, with a detector confidence score of 0.9974 for the probe class versus 0.0001 for benign, leaving no room for doubt.",
+  "limitations": [
+   "The detector\u2019s classification is based on machine learning features, not the real-world cause of the traffic. While the model strongly predicts a probe, the actual scanning technique (e.g., SYN flood vs. SYN probe) remains undetermined."
+  ],
+  "recommended_response": "Monitor the target system for further scanning activity, especially on ports 33899 and others that may be vulnerable. Consider implementing rate-limiting or firewall rules to mitigate potential exploitation.",
+  "case_id": "C046912"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19353,
+  "completion_tokens": 1454,
+  "seconds": 38.04,
+  "tool_seconds": 0.433
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

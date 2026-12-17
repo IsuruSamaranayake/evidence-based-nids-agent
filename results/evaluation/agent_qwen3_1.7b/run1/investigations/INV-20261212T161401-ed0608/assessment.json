@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261212T161401-ed0608",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detection score of 1.0 from the Random Forest model and the strong support from multiple SHAP features (e.g., dst_port=21, service_ftp=1, hist_resp_d=1).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which is consistent with a normal establishment process, but the high traffic volume and repeated patterns suggest a potential brute force attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic is associated with the FTP service, which is a common target for brute force attacks, and the detection model confirms this with a high score.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting the FTP service, as indicated by the detection model and the SHAP attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   },
+   {
+    "statement": "The traffic is not a typical benign FTP connection, as the service share is 0.0 in benign reference flows, and the connection state is SF, which is typically associated with normal establishment.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP connection with a high volume of packets, but the detection model and SHAP attribution strongly suggest it is a brute force attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and indicates a brute force attack targeting the FTP service. The detection model and SHAP attribution provide strong evidence, but the exact nature of the attack (e.g., specific credentials or method) is not fully determined. The connection state is SF, which is typically associated with normal establishment, but the high traffic volume and repeated patterns suggest a potential brute force attack. The evidence is sufficient to conclude an attack, but further analysis may be needed to confirm the exact method used.",
+  "limitations": [
+   "The evidence does not provide specific details about the attack method or the exact credentials used, but it strongly indicates a brute force attack targeting the FTP service."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks on FTP services. Consider using additional authentication mechanisms and rate limiting to mitigate potential threats.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20045,
+  "completion_tokens": 954,
+  "seconds": 468.11,
+  "tool_seconds": 4.67
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "investigation_id": "INV-20261214T232034-708787",
+ "case_id": "C080835",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 7,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T232034-708787-T04",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 15,
+   "resolved": 15,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.5
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The ICMP traffic for record C080835 exhibits a connection state of 'OTH' (E01.record, E06.ZEEK-CONN-STATE-OTH#p1), which is consistent with non-TCP-based, midstream or partial connections.",
+   "evidence_ids": [
+    "E01.record",
+    "E06.ZEEK-CONN-STATE-OTH#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The duration of 18.43 seconds (E01.duration) and packet metrics (7 src_pkts, 0 dst_pkts) fall within benign reference ranges, despite a low src_pkt_rate (0.3798 packets per second) (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_pkt_rate).",
+   "evidence_ids": [
+    "E01.duration",
+    "E01.src_pkts",
+    "E01.dst_pkts",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "duration: called low/small but evidence says 'within benign 5-95% range'",
+    "src_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called low/small but evidence says 'within benign 5-95% range'",
+    "src_pkt_rate: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The absence of TCP activity and a server response (e.g., HTTP status errors or file transfers) makes a brute-force attack unlikely, despite SHAP values weakly supporting it (E07.shap_bytes_per_src_pkt, E07.shap_dst_port, E07.shap_conn_state_OTH).",
+   "evidence_ids": [
+    "E05.ATTACK-T1110#p1",
+    "E05.ATTACK-T1110.001#p2",
+    "E07.shap_bytes_per_src_pkt",
+    "E07.shap_dst_port",
+    "E07.shap_conn_state_OTH"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The benign probability (0.6166) from the Random Forest classifier (E02.prediction) is plausible, but the model\u2019s SHAP values do not strongly differentiate this flow from other benign ICMP traffic (E03.shap_duration, E03.shap_bytes_per_src_pkt).",
+   "evidence_ids": [
+    "E06.ZEEK-CONN-STATE-OTH#p1",
+    "E06.ZEEK-CONN-STATE-S1#p1",
+    "E03.shap_duration",
+    "E03.shap_bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.6166"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

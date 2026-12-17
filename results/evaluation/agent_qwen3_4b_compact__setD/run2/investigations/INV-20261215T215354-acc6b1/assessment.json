@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T215354-acc6b1",
+ "case_id": "C091531",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP service with connection state SF (E01.record), which is common in benign flows (71.75% share) but aligns with MITRE T1499.002 HTTP flood characteristics (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ATTACK-T1499.002#p2"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with high confidence (0.9791) supported by SHAP contributions from http_status_error (1) and files_total_bytes (301) (E03.shap_http_status_error, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP flood mechanism (MITRE T1499.002) involves overwhelming a web server with requests, which matches the observed http_status_error (1) and files_total_bytes (301) (E04.ATTACK-T1499.002#p2, E03.shap_http_status_error).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is typical for benign flows (71.75% share) but the flood class has a low share (0.0745) for SF (E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "The connection state SF is more common in benign flows than flood (71.75% vs 0.0745), but the SHAP features indicate HTTP flood behavior. Confidence is high due to strong detector prediction and specific attack knowledge.",
+  "limitations": [
+   "The flow's duration (19.42s) and packet counts are within benign ranges (E01.duration, E01.src_pkts, E01.dst_pkts)."
+  ],
+  "recommended_response": "Block HTTP traffic from this source IP to mitigate potential HTTP flood attacks.",
+  "case_id": "C091531"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20335,
+  "completion_tokens": 4336,
+  "seconds": 90.51,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

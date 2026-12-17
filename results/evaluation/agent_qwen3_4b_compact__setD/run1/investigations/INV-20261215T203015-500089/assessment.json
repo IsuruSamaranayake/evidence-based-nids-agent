@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T203015-500089",
+ "case_id": "C031272",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP flow C031272 has an HTTP error status (http_status_error=1) and is classified as web by the detector with 99.96% confidence (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET method usage (is_GET_mthd=1) and file transfers (files_total_bytes=459), both above benign percentiles (E01.is_GET_mthd, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with a web attack (XSS exploitation) as indicated by the HTTP error status and file transfers, supported by OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment) suggests it is not a DoS attack (CAPEC-469), but the HTTP error status indicates potential vulnerability exploitation (E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "The connection state SF is normal, so it is not a connection rejection (REJ) or incomplete connection (S1), but the HTTP error status could indicate a legitimate error response rather than malicious activity (E05.ZEEK-CONN-STATE-SF#p1). Confidence: high (99.96% model confidence).",
+  "limitations": [
+   "The SHAP explanation does not specify the exact error status code (e.g., 404 vs 500), which could affect the interpretation of the HTTP error status (E03.shap_http_status_error)."
+  ],
+  "recommended_response": "Block the HTTP flow with error status (4xx/5xx) to prevent potential XSS exploitation (E04.OWASP_XSS-1#p2).",
+  "case_id": "C031272"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18961,
+  "completion_tokens": 3937,
+  "seconds": 79.8,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

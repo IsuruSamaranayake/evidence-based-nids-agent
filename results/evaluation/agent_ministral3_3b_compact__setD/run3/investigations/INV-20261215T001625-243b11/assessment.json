@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261215T001625-243b11",
+ "case_id": "C174361",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 7.323 seconds is within the benign 5-95% percentile range [0.000422, 225.4] and aligns with the benign median of 0.2791 seconds.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The packet ratio of 2.667 (responder/originator) exceeds the benign 95th percentile of 2.4, but the total packets (2 src, 8 dst) and low packet rate (0.2731 packets/sec) are consistent with benign activity.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state 'S1' (established but not terminated) is documented in Zeek as a common benign state, though the absence of a termination flag (e.g., SF) may warrant further inspection.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern\u2014low packet volume, benign packet/byte ratios, and absence of sustained high-volume activity\u2014is consistent with benign TCP communication, particularly over HTTPS (port 443).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E05.ATTACK-T1499.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "While MITRE ATT&CK T1499 (Service Exhaustion Flood) requires high-volume traffic to exhaust resources, the observed packet/byte metrics (2 src_pkts, 8 dst_pkts, 0 payload bytes) do not align with typical flood signatures.",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.001#p1",
+     "E05.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The Zeek connection state 'S1' alone does not definitively exclude benign activity, as it could also represent a half-open connection in benign scenarios (e.g., partial handshake).",
+   "The detector\u2019s SHAP analysis (e.g., contribution from `pkt_ratio_dst_src`) supports benign classification, but the high ratio may reflect a benign anomaly (e.g., a single large response packet)."
+  ],
+  "uncertainty": "Minimal uncertainty exists due to conflicting evidence: while the packet ratio exceeds the benign 95th percentile, the overall traffic volume and payload metrics are consistent with benign activity. The absence of additional context (e.g., application-layer inspection) prevents ruling out edge cases like a single large response packet in a benign flow.",
+  "limitations": [
+   "No HTTP payload inspection (E01.http_trans_depth, E01.files_total_bytes) to confirm benign intent beyond TCP layer."
+  ],
+  "recommended_response": "Monitor for repeated or escalated activity; if no further anomalies arise, classify as benign. Consider deeper inspection (e.g., TLS handshake analysis) if the connection state persists beyond typical benign duration.",
+  "case_id": "C174361"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11598,
+  "completion_tokens": 1151,
+  "seconds": 29.82,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T223140-26e0cc",
+ "case_id": "C091531",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (proto=\"tcp\", service=\"http\") with a state of SF, which is consistent with normal HTTP traffic initiation and termination.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (19.42 seconds) exceeds the benign median (0.2791 seconds) and falls within the benign 5-95% percentile range, indicating prolonged interaction.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The packet and byte counts (src_pkts=20, dst_pkts=16, src_bytes=200, dst_bytes=483) are elevated compared to benign medians but remain within the benign 5-95% percentile ranges.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high volume of HTTP GET requests (is_GET_mthd=1) and the presence of HTTP status errors (http_status_error=1) suggest repeated, possibly malformed requests, indicative of a flood attack.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.ATTACK-T1499.002#p2",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The sustained packet rate (src_pkt_rate=1.03 packets/sec) and high byte counts (bytes_per_src_pkt=72.6) align with the characteristics of a Service Exhaustion Flood (MITRE T1499.002).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference allows for high packet counts and duration, but the combination of HTTP errors and sustained activity strongly suggests abnormal traffic rather than benign usage."
+  ],
+  "uncertainty": "Low",
+  "limitations": [
+   "No direct evidence of server-side resource exhaustion or denial-of-service confirmation, but the traffic patterns strongly support a flood attack mechanism."
+  ],
+  "recommended_response": "Monitor for server-side resource degradation or escalate to investigate potential DoS mitigation measures.",
+  "case_id": "C091531"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15342,
+  "completion_tokens": 1198,
+  "seconds": 32.42,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

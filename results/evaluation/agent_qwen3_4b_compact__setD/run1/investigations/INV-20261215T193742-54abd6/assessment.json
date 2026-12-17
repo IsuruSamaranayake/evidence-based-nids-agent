@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T193742-54abd6",
+ "case_id": "C179814",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (originator aborted) is observed in flow C179814, as evidenced by E05.ZEEK-CONN-STATE-RSTO#p1 and E01.conn_state=\"RSTO\".",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with a score of 0.8963, supported by high src_pkts (2494) and src_bytes (1294490), as evidenced by E02.score_flood and E03.shap_src_pkts.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high traffic volume (src_pkts and src_bytes) aligns with flood attack characteristics (MITRE ATT&CK T1499.001 and T1498.001), but the RSTO connection state indicates a terminated connection rather than an ongoing flood.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The RSTO state suggests a legitimate client-initiated connection termination, which is common in benign traffic (e.g., after a transaction), conflicting with the flood prediction."
+  ],
+  "uncertainty": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates a terminated connection, which is inconsistent with the flood attack mechanism (E04.ATTACK-T1498.001#p1). The model's high score for flood (E02.score_flood) is likely due to high traffic volume, but the RSTO state suggests benign behavior. The assessment is 80% certain that the flow is benign due to the RSTO state, but the model's prediction requires further context to confirm.",
+  "limitations": [
+   "The connection state RSTO is not typical for flood attacks (E04.ATTACK-T1498.001#p1), which usually involve ongoing traffic without termination."
+  ],
+  "recommended_response": "Further investigation into the client's behavior and traffic context is needed to confirm whether the high traffic volume is part of a legitimate transaction or an attack.",
+  "case_id": "C179814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19588,
+  "completion_tokens": 3701,
+  "seconds": 73.57,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

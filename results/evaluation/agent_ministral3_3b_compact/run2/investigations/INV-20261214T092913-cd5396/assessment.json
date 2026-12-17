@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T092913-cd5396",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses port 21 (FTP), which is a common target for brute-force attacks as documented in E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (established and terminated normally), which is consistent with repeated login attempts rather than a single connection or rejected attempt (as seen in E05.ZEEK-CONN-STATE-SF#p1 and E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis (E03.shap_dst_port, E03.shap_service_ftp) and model prediction (E02.prediction) strongly associate the traffic with the bruteforce class, despite FTP rarely occurring in benign flows (E01.benign_share_service).",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E02.prediction",
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The low payload bytes (E01.src_bytes, E01.dst_bytes) and packet ratio (E01.pkt_ratio_dst_src) are consistent with authentication attempts rather than data transfer or flooding.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where repeated login attempts to an FTP server are used to guess credentials.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection\u2019s benign reference percentile for FTP (E01.benign_share_service) is low, but the class profile (E01.class_profile_service) shows FTP is a common target for brute-force attacks, overriding benign assumptions.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.benign_share_service",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference excludes FTP entirely, but the model\u2019s training data (E01.class_profile_proto) and SHAP values (E03.shap_service_ftp) indicate FTP is a typical brute-force vector.",
+   "No evidence contradicts the connection state SF being consistent with repeated login attempts rather than a single data transfer or scan."
+  ],
+  "uncertainty": "The assessment is highly confident due to strong SHAP contributions (E03.shap_dst_port, E03.shap_service_ftp) and model prediction (E02.prediction), but the absence of packet-level authentication payloads (e.g., `USER`/`PASS` commands) could theoretically allow misclassification if the model relies on indirect indicators. No conflicting evidence exists.",
+  "limitations": [
+   "No explicit authentication protocol (e.g., FTP commands) captured in the packet capture."
+  ],
+  "recommended_response": "Monitor for repeated failed login attempts or escalate if the FTP server logs show credential guessing activity.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15070,
+  "completion_tokens": 1445,
+  "seconds": 34.5,
+  "tool_seconds": 0.639
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

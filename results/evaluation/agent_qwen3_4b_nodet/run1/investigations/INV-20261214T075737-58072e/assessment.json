@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T075737-58072e",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state REJ occurs in 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Destination port 1783 is non-standard and occurs in 0.04% of benign flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The REJ connection state indicates a probe attack (port scanning) as defined by MITRE CAPEC-300 and ATT&CK T1046 (E02.CAPEC-300#p1, E02.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce is unlikely due to absence of HTTP traffic (is_GET_mthd=0) and non-standard port (E01.class_profile_service)."
+  ],
+  "uncertainty": "No conflicting evidence; 99% confidence in probe classification based on REJ state and port scanning patterns (E03.ZEEK-CONN-STATE-REJ#p1).",
+  "limitations": [
+   "No HTTP traffic observed (is_GET_mthd=0) rules out web attacks (E01.is_GET_mthd)."
+  ],
+  "recommended_response": "Block port 1783 and monitor for further probe activity (E02.CAPEC-308#p2).",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16494,
+  "completion_tokens": 3124,
+  "seconds": 55.33,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

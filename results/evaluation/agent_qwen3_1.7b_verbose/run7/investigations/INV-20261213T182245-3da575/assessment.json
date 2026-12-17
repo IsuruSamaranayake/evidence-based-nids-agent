@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261213T182245-3da575",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed UDP traffic to port 53 (DNS) with a connection state of SF matches the behavior of a brute-force attack, as indicated by the model's prediction and the characteristics of the traffic.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_duration",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits low byte counts, a single packet ratio, and a low packet rate, which are typical characteristics of a brute-force attack, but these features are also common in benign traffic, making the classification ambiguous.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The model predicts 'bruteforce' with a high score, but the observed behavior does not strongly align with the characteristics of a brute-force attack, which typically involves more complex patterns (e.g., authentication, multiple packets, or a reply from the server).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute-force attack, as indicated by the model's prediction and the characteristics of the traffic, but the evidence is insufficient to conclusively determine the nature of the traffic.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic's behavior is within the benign reference range, suggesting it is not an attack, but the model's prediction of 'bruteforce' is strong, indicating potential for an attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query with a single packet, as the characteristics are within the benign reference range.",
+   "The traffic could be a legitimate DNS query with a single packet and a low packet rate, as the characteristics are within the benign reference range."
+  ],
+  "uncertainty": "The evidence is insufficient to conclusively determine whether the traffic is an attack. The model's prediction of 'bruteforce' is strong, but the observed behavior does not strongly align with the characteristics of a brute-force attack, which typically involves more complex patterns (e.g., authentication, multiple packets, or a reply from the server). The traffic's behavior is within the benign reference range, suggesting it is not an attack, but the evidence is insufficient to confirm the nature of the traffic. Further analysis is required to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is insufficient to conclusively determine whether the traffic is an attack.",
+   "The model's prediction of 'bruteforce' is strong, but the observed behavior does not strongly align with the characteristics of a brute-force attack."
+  ],
+  "recommended_response": "Further analysis is required to confirm the nature of the traffic. The traffic's behavior is within the benign reference range, suggesting it is not an attack, but the model's prediction of 'bruteforce' is strong, indicating potential for an attack. Additional evidence is needed to confirm the nature of the traffic.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 45918,
+  "completion_tokens": 1741,
+  "seconds": 44.23,
+  "tool_seconds": 0.86
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

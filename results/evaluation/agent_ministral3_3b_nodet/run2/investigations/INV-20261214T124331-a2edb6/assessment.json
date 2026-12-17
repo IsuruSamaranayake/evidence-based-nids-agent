@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T124331-a2edb6",
+ "case_id": "C084354",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits UDP traffic with a source-finish (SF) connection state, which occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is common in benign flows (occurring in 0.1256 of benign reference flows) and aligns with known benign protocols like STUN/TURN (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow\u2019s low packet/byte counts (2 packets, 80 bytes total) and benign percentile ranges (E01.src_pkts, E01.src_bytes) suggest it is unlikely to be a volumetric attack (CAPEC-486, ATTACK-T1498.001).",
+    "evidence_ids": [
+     "E03.CAPEC-486#p1",
+     "E03.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "While the UDP port (3478) and SF state align with probe-like behavior (highest share in probe class: 0.9862 for conn_state=SF, 0.1257 for proto=udp) (E01.class_profile_proto, E01.class_profile_conn_state), the absence of ICMP responses (expected in a UDP scan) weakens this hypothesis.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign UDP exchange (e.g., STUN/TURN for VoIP/IoT) given the benign percentile ranges for duration, packet counts, and bytes (E01.duration, E01.src_pkts, E01.src_bytes).",
+   "The lack of repeated attempts or high traffic volume makes a targeted probe or flood attack improbable."
+  ],
+  "uncertainty": "The evidence is **weakly suggestive of a probe** but lacks definitive indicators (e.g., ICMP responses, repeated scans, or high traffic volume). The benign reference class and low activity make a definitive classification uncertain. **Human review is recommended** to resolve ambiguity.",
+  "limitations": [
+   "Missing ICMP responses (expected in a UDP scan), E01.missed_bytes=0 (no capture gaps), E01.history_flags=hist_orig_D,hist_resp_d (direct exchange, no retransmissions)."
+  ],
+  "recommended_response": "Monitor for additional flows or correlate with other network activity. If no further suspicious behavior is observed, classify as benign.",
+  "case_id": "C084354"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10365,
+  "completion_tokens": 1202,
+  "seconds": 29.68,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

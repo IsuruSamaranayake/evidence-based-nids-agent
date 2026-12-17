@@ -1,0 +1,56 @@
+{
+ "investigation_id": "INV-20261214T235033-6e341d",
+ "case_id": "C060228",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 0,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=80) with a connection state of SF (established and terminated), consistent with benign web traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The flow\u2019s packet and byte metrics (src_pkts=12, dst_pkts=10, src_bytes=142, dst_bytes=686) fall within the benign 5-95% percentile ranges for HTTP traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s high confidence (0.9996) in the 'web' class is driven by HTTP-specific features like `is_GET_mthd=1` and `http_status_error=1`, though these alone do not confirm malicious intent.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic resembles benign web activity (e.g., file downloads, static requests) but may be misclassified due to the detector\u2019s reliance on HTTP-specific features rather than attack-specific patterns.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the connection state (SF) and low packet rate (src_pkt_rate=82.39) exclude high-impact attacks like HTTP flooding (CAPEC-469), the detector\u2019s web prediction could stem from benign HTTP interactions with high transaction depth or file transfers.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

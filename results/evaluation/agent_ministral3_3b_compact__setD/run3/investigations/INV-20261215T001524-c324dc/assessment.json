@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261215T001524-c324dc",
+ "case_id": "C222398",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established and terminated normally) aligns with benign traffic patterns, as confirmed by Zeek documentation (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low packet rate of 4.806 packets per second falls within the benign 5-95% range (0.1212\u20131182.0) and is significantly below the benign median of 11.45 (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The single-packet exchange (src_pkts=1, dst_pkts=1) is consistent with benign UDP communication, despite UDP\u2019s rarity in benign web traffic (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic does not exhibit characteristics of a UDP flood attack (T1498.001, CAPEC-486), which require high-volume, sustained traffic and unstable connection states (E05.ATTACK-T1498.001#p1, E05.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E05.ATTACK-T1498.001#p1",
+     "E05.CAPEC-486#p1",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The benign SHAP contributions (e.g., duration=0.2071, conn_state_SF=1) strongly support the model\u2019s benign prediction (E03.shap_duration, E03.shap_conn_state_SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E05.ATTACK-T1499.001#p1",
+     "E03.shap_duration",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet volume and single-packet exchange could plausibly represent a legitimate UDP-based service (e.g., STUN, DNS) or a rare benign UDP interaction, but no definitive benign use case is explicitly documented for dst_port=3478 (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The decision relies on the absence of attack-like patterns (e.g., no OS exhaustion or high-volume traffic) and the strong benign SHAP contributions. However, the port 3478\u2019s benign use case is not explicitly documented, and the detector\u2019s confidence (0.8778) is high but not absolute. No conflicting evidence for an attack exists, but the lack of a definitive benign use case for port 3478 introduces a minor uncertainty.",
+  "limitations": [
+   "No explicit benign reference for dst_port=3478 in training data (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Monitor for repeated or expanded UDP traffic on port 3478, as this could indicate a legitimate service evolution or a new attack vector. No immediate mitigation is required.",
+  "case_id": "C222398"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14924,
+  "completion_tokens": 1152,
+  "seconds": 31.77,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

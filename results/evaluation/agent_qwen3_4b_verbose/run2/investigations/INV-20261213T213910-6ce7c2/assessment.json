@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T213910-6ce7c2",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction', 'retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection shows a UDP DNS query (E01.record) with connection state SF (E01.record) and low duration (E01.duration) and packet counts (E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with 72.14% confidence (E02.prediction), but no security knowledge about bruteforce attacks was retrieved (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet count and short duration may indicate a legitimate DNS query (E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state), but the detector's prediction requires further context to confirm.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count and short duration could be a legitimate DNS query (E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state)."
+  ],
+  "uncertainty": "The detector predicts bruteforce (E02.prediction), but no security knowledge about bruteforce attacks was retrieved (E02.score_bruteforce), so the assessment is uncertain without additional context.",
+  "limitations": [
+   "No security knowledge about bruteforce attacks was retrieved (E02.score_bruteforce)."
+  ],
+  "recommended_response": "Call retrieve_security_knowledge with topic 'bruteforce' to check attack patterns (E02.prediction).",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 2,
+  "prompt_tokens": 30279,
+  "completion_tokens": 5005,
+  "seconds": 108.54,
+  "tool_seconds": 0.045
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

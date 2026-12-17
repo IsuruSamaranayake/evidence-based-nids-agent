@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T060159-2c611e",
+ "case_id": "C084354",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a connection state of SF, which is indicative of a normal establishment and termination process, but the high frequency of bruteforce class flows suggests potential brute force attacks.",
+    "evidence_ids": [
+     "E05.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high rate of bruteforce class flows, with the dst_port 3478 being the most common port in this class, which aligns with brute force attacks targeting common services.",
+    "evidence_ids": [
+     "E05.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting the service on port 3478, as evidenced by the high frequency of bruteforce class flows and the connection state SF.",
+    "evidence_ids": [
+     "E03.ATTACK-T1110.001#p2",
+     "E03.ATTACK-T1110#p1",
+     "E05.class_profile_conn_state",
+     "E05.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic pattern, including the high number of packets sent by the responder and the connection state SF, is consistent with a brute force attack, as these are typical characteristics of such attacks.",
+    "evidence_ids": [
+     "E03.ATTACK-T1110.001#p2",
+     "E03.ATTACK-T1110#p1",
+     "E05.benign_share_conn_state",
+     "E05.benign_share_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high frequency of bruteforce class flows and the connection state SF strongly support a brute force attack."
+  ],
+  "uncertainty": "While the traffic pattern and class profile evidence strongly suggest a brute force attack, the exact nature of the attack (e.g., specific service or method) is not fully determined. The evidence is sufficient to conclude an attack, but further analysis would be needed to confirm the exact method used.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as logs or network traffic from other sources.",
+   "The class profile evidence is based on a training set that may not fully represent all possible attack scenarios."
+  ],
+  "recommended_response": "Implement network segmentation to isolate the affected service, monitor for further suspicious activity, and consider deploying additional security measures such as intrusion detection systems or firewalls to prevent further unauthorized access.",
+  "case_id": "C084354"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 13899,
+  "completion_tokens": 869,
+  "seconds": 29.26,
+  "tool_seconds": 0.011
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

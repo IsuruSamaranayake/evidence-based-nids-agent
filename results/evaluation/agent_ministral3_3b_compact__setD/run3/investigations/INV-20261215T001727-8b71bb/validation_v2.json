@@ -1,0 +1,47 @@
+{
+ "investigation_id": "INV-20261215T001727-8b71bb",
+ "case_id": "C056431",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over DNS (port 53) with a connection state of SF, which aligns with normal DNS query/response exchanges (E01.record, E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E04.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet ratio (0.5714) and payload metrics (42 originator bytes, 0 responder bytes) are consistent with typical benign DNS traffic, despite being below the median values for benign flows (E01.pkt_ratio_dst_src, E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP contributions from features like `dst_port=53`, `conn_state_SF`, and `bytes_per_src_pkt` strongly support benign classification, despite low packet counts (6 originator packets) being within benign percentile ranges (E03.shap_dst_port, E03.shap_conn_state_SF, E03.shap_bytes_per_src_pkt).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed DNS traffic is consistent with normal DNS query/responses, likely representing a benign information-gathering activity (e.g., resolving domain names). The absence of repeated failed connections, excessive traffic, or scanning patterns rules out attack mechanisms like brute-force or DDoS",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

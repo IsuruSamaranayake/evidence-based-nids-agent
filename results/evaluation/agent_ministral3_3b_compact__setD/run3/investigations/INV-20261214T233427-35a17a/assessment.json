@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T233427-35a17a",
+ "case_id": "C156739",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP (E01.record, E01.benign_share_proto) and exhibits a connection state of SF (E01.record, E05.ZEEK-CONN-STATE-SF#p1), which is common in both benign and brute-force traffic.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (src_pkt_rate = 25540 pps, E01.src_pkt_rate) exceeds the benign 95th percentile (E01.src_pkt_rate), suggesting rapid, repetitive activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000292 s, E01.duration) is below the benign 5th percentile, indicating a very short-lived interaction.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The absence of file transfers (files_total_bytes = 0, E01.files_total_bytes) and HTTP errors (http_status_error = 0, E01.http_status_error) aligns with lightweight, possibly credential-guessing behavior.",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate and short-lived interactions are consistent with brute-force attempts (T1110, E04.ATTACK-T1110#p1), where attackers repeatedly initiate connections to guess credentials.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The lack of server-side response flags (e.g., `hist_resp_d` = 1, E01.history_flags) and benign-like byte counts (src_bytes = 290, dst_bytes = 127, E01.src_bytes, E01.dst_bytes) suggest the traffic may be benign or incomplete.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could represent a benign, high-frequency request (e.g., a single HTTP request with rapid retries for caching or load balancing).",
+   "The traffic may be part of a legitimate but unusual service interaction (e.g., a lightweight API polling mechanism)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the high packet rate and short duration strongly suggest brute-force behavior, the absence of server-side authentication failures and benign-like payload sizes create ambiguity. Additional server logs or deeper inspection of the destination service would be required to confirm or refute this as an attack.",
+  "limitations": [
+   "No server-side response data (e.g., connection rejections, rate-limiting) is available to validate repeated connection attempts.",
+   "The detector\u2019s prediction relies on machine learning attribution (SHAP values, E03.explanation), which does not confirm real-world causality."
+  ],
+  "recommended_response": "Conduct further investigation by checking server-side logs for authentication failures, rate-limiting, or connection rejections. If no evidence of repeated failed attempts is found, the traffic may be benign. If server logs confirm repeated connection attempts, correlate with other indicators (e.g., unusual ports, payload patterns) to confirm or rule out brute-force activity.",
+  "case_id": "C156739"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15497,
+  "completion_tokens": 1515,
+  "seconds": 35.6,
+  "tool_seconds": 0.46
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

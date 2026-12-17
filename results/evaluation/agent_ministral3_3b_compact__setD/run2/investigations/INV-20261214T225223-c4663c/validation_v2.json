@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261214T225223-c4663c",
+ "case_id": "C027814",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (E01.record, E01.benign_share_proto) with a high share of web-class flows (E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "HTTP GET requests (E01.is_GET_mthd) and error statuses (E01.http_status_error) exceed benign thresholds, indicating potential malicious payloads or exploit attempts.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek history string `ShADTadtfF` (E01.hist_len) and high file transfer activity (E01.files_total_bytes) suggest active HTTP interaction, common in web-based attacks.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "hist_len: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic aligns with web-class patterns but includes HTTP error responses and file transfer activity, which may indicate an exploit attempt (e.g., Cross-Site Scripting or HTTP-based DoS).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection state `SF` (E05.ZEEK-CONN-STATE-SF#p1) is normal but does not rule out malicious intent, as HTTP-based attacks often complete full connections.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T225833-c56cbc",
+ "case_id": "C121265",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a state of SF (E01.record, E01.benign_share_proto, E05.ZEEK-CONN-STATE-SF#p1), indicating a normal HTTP request/response exchange.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The connection exhibits unusually high packet counts (src_pkts=210, dst_pkts=210) and payload bytes (src_bytes=9553, dst_bytes=43954), exceeding the 95th percentile for benign HTTP traffic (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights HTTP GET requests (E03.shap_is_GET_mthd), HTTP transaction depth of 1 (E03.shap_http_trans_depth), and file transfer activity (files_total_bytes=274, E03.shap_is_file_transfered), strongly supporting a web-based attack classification.",
+    "evidence_ids": [
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth",
+     "E03.shap_is_file_transfered",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with web-based attack patterns, including file transfers and HTTP GET requests, which are common in XSS or web exploitation attempts (E03.shap_http_status_error, E03.shap_is_GET_mthd, E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The high packet and byte volumes, despite the benign median for duration and missed bytes, suggest a potential misclassification or a large-scale web-based attack (e.g., a file upload or XSS payload delivery).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet count (210 packets) could also indicate a legitimate large file transfer or a misconfigured web service, but the presence of HTTP status errors and file transfers strongly favors an attack mechanism."
+  ],
+  "uncertainty": "The decision is highly confident (detector score 0.9995), but the unusually high packet volume (above the 95th percentile for benign HTTP traffic) could indicate either a false positive or a targeted web-based attack. Further investigation into the context (e.g., user activity, application logs) is recommended to confirm the intent.",
+  "limitations": [
+   "The detector\u2019s web class profile may not account for flows with unusually high packet counts for HTTP traffic, potentially leading to misclassification."
+  ],
+  "recommended_response": "Monitor the connection for further suspicious activity, especially if this is part of a larger web-based attack campaign. Consider reviewing the detector\u2019s classification thresholds or adjusting the web class profile to better handle high-volume HTTP traffic.",
+  "case_id": "C121265"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15229,
+  "completion_tokens": 1473,
+  "seconds": 34.94,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

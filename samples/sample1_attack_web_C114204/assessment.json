@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261213T160834-909936",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal characteristics of a web request, with a high probability of being classified as web by the prediction model, and the SHAP attribution highlights the dominance of features like http_status_error, is_GET_mthd, and service_http in supporting the web class prediction.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_service_http"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and a non-zero HTTP status error, which are indicative of potential exploitation of web vulnerabilities, such as XSS, and are supported by the explanation model.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, and the use of HTTP GET and status error features strongly supports the web class prediction, which is inconsistent with the benign reference flows.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an attack targeting web applications, specifically exploiting vulnerabilities such as XSS, by sending malicious HTTP GET requests with non-zero status errors.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E04.CAPEC-469#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_service_http"
+    ]
+   },
+   {
+    "statement": "The traffic shows strong indicators of a web-based attack, including the use of HTTP GET requests and non-zero HTTP status errors, which are commonly associated with XSS vulnerabilities and are supported by both the prediction model and the SHAP attribution.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E04.CAPEC-469#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_service_http"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high probability of the web class prediction and the strong SHAP attribution make this less likely.",
+   "The traffic could be a legitimate web request, but the high packet ratio and non-zero HTTP status error features strongly support the web class prediction."
+  ],
+  "uncertainty": "The traffic shows strong indicators of a web-based attack, but the evidence is not conclusive. The SHAP attribution highlights the dominance of HTTP features, but the model's confidence is very high, making the decision to classify as an attack reasonable. However, the evidence is not sufficient to rule out a false positive, and further analysis is needed to confirm the attack's nature and severity.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the prediction model's confidence, but no additional evidence is available.",
+   "The SHAP attribution does not provide real-world cause information, only model behavior."
+  ],
+  "recommended_response": "Implement monitoring and mitigation for web-based attacks, including filtering HTTP GET requests with non-zero status errors and mitigating XSS vulnerabilities. Further analysis is recommended to confirm the attack's nature and severity.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25727,
+  "completion_tokens": 1094,
+  "seconds": 32.35,
+  "tool_seconds": 0.808
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

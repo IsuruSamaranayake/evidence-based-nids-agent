@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T213540-c9c5cb",
+ "case_id": "C007799",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on DNS port 53 (E01.record, E01.benign_share_proto, E01.benign_share_service), which is frequently targeted in credential guessing attacks (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E04.ATTACK-T1110#p1"
+    ]
+   },
+   {
+    "statement": "The connection state SF (E01.record, E05.ZEEK-CONN-STATE-SF#p1) indicates normal establishment and termination, but the high packet/byte metrics (E01.src_pkt_rate = 1.098, E01.src_bytes = 378) suggest repeated, non-benign activity patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a responder interaction (E01.history_flags = hist_resp_d) and a packet ratio (E01.pkt_ratio_dst_src = 0.8571), which are indicative of iterative credential probing typical of brute-force attempts (E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E01.pkt_ratio_dst_src",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The combination of UDP/DNS traffic, high packet/byte activity, and responder interaction strongly suggests credential guessing via brute-force (T1110) (E02.prediction, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The model\u2019s SHAP values (e.g., `src_pkt_rate`, `bytes_per_src_pkt`) indicate features that strongly support the classification of this traffic as bruteforce (E03.shap_src_pkt_rate, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign probability for this connection is low (E02.score_benign = 0.2015), despite the connection state SF being typically benign (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+   "While benign DNS traffic can involve repeated queries, the high packet/byte metrics and responder interaction (E01.src_pkt_rate, E01.history_flags) are atypical for benign activity."
+  ],
+  "uncertainty": "The assessment is **moderately high confidence** in the attack classification due to strong model predictions (E02.prediction) and MITRE ATT&CK alignment (E04.ATTACK-T1110#p1). However, without additional context such as IP reputation, authentication logs, or packet payloads, a definitive attribution remains uncertain. The benign connection state SF alone does not exclude legitimate but misconfigured services.",
+  "limitations": [
+   "No HTTP or payload data was captured (E01.http_trans_depth, E01.is_GET_mthd).",
+   "The model\u2019s SHAP values describe model attribution rather than real-world causality (E03.explanation)."
+  ],
+  "recommended_response": "Implement rate-limiting or account lockout policies for the source IP to mitigate potential credential guessing attempts. Monitor for additional brute-force activity and correlate with authentication logs for further investigation.",
+  "case_id": "C007799"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19548,
+  "completion_tokens": 2432,
+  "seconds": 46.71,
+  "tool_seconds": 0.479
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

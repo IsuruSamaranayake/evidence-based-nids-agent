@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T225155-9a54ce",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (E01.conn_state) indicates normal establishment and termination, but the high packet rate (24020 packets per second) (E01.src_pkt_rate) exceeds the benign 95th percentile, suggesting rapid traffic generation consistent with brute force attempts (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.5782 (E02.prediction), supported by SHAP contributions from features like bytes_per_dst_pkt (68.87) (E03.shap_bytes_per_dst_pkt) and hist_resp_d (1) (E03.shap_hist_resp_d), indicating iterative password guessing behavior (E04.ATTACK-T1110",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d",
+     "E04.ATTACK-T1110#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords iteratively without immediate authentication failures (E04.ATTACK-T1110#p1), as indicated by the high packet rate and specific feature contributions (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (E01.conn_state) is normal, but the high packet rate (E01.src_pkt_rate) suggests rapid traffic generation that could be a flood (E01.class_profile_flood), though the detector's top score for bruteforce (0.5782) is significantly higher than flood (0.0196)."
+  ],
+  "uncertainty": "The http_status_error (0) (E01.http_status_error) indicates no authentication errors, which may suggest the attack is not yet causing lockouts, but the model's SHAP contributions still support bruteforce as the primary mechanism (E03.shap_http_status_error). Confidence is high due to the clear margin between top and second class scores (0.2387).",
+  "limitations": [
+   "The service field is '-' (E01.service), which may indicate an unknown service, but the port 8080 (E01.dst_port) is commonly associated with web services (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Monitor for additional authentication failures and lockouts, as the attack may escalate to account lockouts (E04.ATTACK-T1110.001#p2).",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28874,
+  "completion_tokens": 4220,
+  "seconds": 91.26,
+  "tool_seconds": 0.468
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

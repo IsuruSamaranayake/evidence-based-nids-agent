@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261213T165431-71ae2e",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits characteristics consistent with a brute force attack, including a connection state of SF and specific packet statistics that align with known patterns of brute force attempts.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state SF is commonly associated with normal establishment and termination, but the observed traffic shows a pattern that is more indicative of a brute force attack, as indicated by the prediction model.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets sent by the responder, which is a typical characteristic of brute force attacks where the attacker systematically tries different credentials.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack, as the connection state SF and packet statistics align with known patterns of brute force attempts, and the prediction model supports the bruteforce class.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is ambiguous due to the high similarity between the predicted class and the benign reference, and the mechanism described in the retrieved knowledge does not fully explain the observed behavior.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, as the connection state SF is commonly associated with normal establishment and termination.",
+   "The traffic could be a misclassified benign traffic, as the observed characteristics are within the normal 5-95% range of benign traffic."
+  ],
+  "uncertainty": "The assessment is uncertain due to the high similarity between the predicted class and the benign reference, and the mechanism described in the retrieved knowledge does not fully explain the observed behavior. The evidence is insufficient to definitively determine whether the traffic is a brute force attack or a benign normal use case.",
+  "limitations": [
+   "The evidence is insufficient to definitively determine the nature of the traffic.",
+   "The prediction model's confidence in the bruteforce class is high, but the evidence is still ambiguous."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm whether the traffic is a brute force attack or a benign normal use case, including additional network monitoring and traffic analysis.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 20476,
+  "completion_tokens": 1203,
+  "seconds": 30.33,
+  "tool_seconds": 0.439
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

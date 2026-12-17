@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T225803-6ceb45",
+ "case_id": "C135543",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=80) with a state of SF (established and terminated), matching typical web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth is 1, and the presence of HTTP status errors (above the 95th percentile for benign flows) suggests anomalous request handling.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The total bytes transferred (274) and payload activity (src_bytes=487, dst_bytes=1740) exceed benign thresholds, indicating non-trivial data exchange.",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP status errors and file transfer activity align with potential web-based attack mechanisms such as Cross-Site Scripting (XSS) or API abuse, where malicious payloads are processed or redirected.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign share of HTTP traffic (0.0343) in reference flows could theoretically allow benign activity to mimic web traffic, but the high detector score (0.9993) and anomalous features (status errors, file transfer) strongly refute this."
+  ],
+  "uncertainty": "Minimal, as the detector\u2019s confidence (0.9993) and conflicting evidence against benign/other classes (e.g., no repeated connection attempts for brute-force) reduce ambiguity. However, further inspection of payload content or deeper HTTP inspection would confirm the attack mechanism.",
+  "limitations": [
+   "No raw payload inspection available to validate malicious intent beyond HTTP status codes and transfer activity."
+  ],
+  "recommended_response": "Monitor for repeated anomalous HTTP interactions or escalate for deeper forensic analysis if this is part of a larger attack campaign.",
+  "case_id": "C135543"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15005,
+  "completion_tokens": 986,
+  "seconds": 30.33,
+  "tool_seconds": 0.426
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

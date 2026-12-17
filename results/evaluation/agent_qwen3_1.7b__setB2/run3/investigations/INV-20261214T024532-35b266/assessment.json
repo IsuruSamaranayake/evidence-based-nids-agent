@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T024532-35b266",
+ "case_id": "C076425",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute-force attack, as evidenced by the detection score of 0.6962 from the Random Forest model and the SHAP attribution highlighting features like src_pkt_rate and bytes_per_src_pkt supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), and the traffic shows a high packet ratio from the responder to the originator, which is consistent with brute-force attacks where attackers attempt to guess passwords by sending multiple requests.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a low percentage of benign reference flows and shows abnormal packet rates and bytes, which are typical characteristics of brute-force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute-force attack targeting web accounts, as indicated by the detection score and SHAP attribution, which point to abnormal packet rates and bytes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows signs of potential exploitation of web applications, as the class profile for web is very low, indicating a high likelihood of being a brute-force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with a high number of packets, but the abnormal packet rates and bytes, along with the low web class profile, strongly suggest it is a brute-force attack."
+  ],
+  "uncertainty": "The traffic shows strong indicators of a brute-force attack, but the evidence is limited to the detector's classification and the SHAP attribution. There is no direct evidence of the specific target or the exact method used, making the assessment somewhat uncertain but highly probable of being an attack.",
+  "limitations": [
+   "The evidence is primarily from the detector's classification and SHAP attribution, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Consider using additional tools to analyze the traffic and confirm the attack's nature.",
+  "case_id": "C076425"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24651,
+  "completion_tokens": 941,
+  "seconds": 31.06,
+  "tool_seconds": 0.646
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

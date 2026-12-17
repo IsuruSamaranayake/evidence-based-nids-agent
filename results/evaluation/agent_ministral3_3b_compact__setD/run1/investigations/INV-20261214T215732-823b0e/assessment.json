@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T215732-823b0e",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF' (established and terminated), which is typical for benign HTTP traffic (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet ratio of 0.8 (responder/originator) is within the benign 5-95% range of 0 to 2.4 (E01.pkt_ratio_dst_src), despite being slightly above the benign median of 0.7059.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The connection duration of 0.1501 seconds falls within the benign 5-95% range of [0.000422, 225.4] seconds (E01.duration), despite being below the benign median of 0.2791 seconds.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic exhibits HTTP GET method usage (E01.is_GET_mthd) above the benign 95th percentile, HTTP transaction depth of 1 (E01.http_trans_depth), and substantial file transfer activity (459 bytes total, E01.files_total_bytes), strongly indicative of legitimate web browsing.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s strong prediction of 'web' (score 0.9996) is supported by the high contribution of HTTP-specific features, including HTTP error status codes (E03.shap_http_status_error) and file transfers (E03.shap_files_total_bytes), which align with web activity.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high payload byte counts (686 dst_bytes) could theoretically be misinterpreted as a potential malicious payload if not for the benign context of a single HTTP transaction and the absence of repeated connection attempts or unusual packet patterns (E01.src_pkts, E01.dst_pkts)."
+  ],
+  "uncertainty": "Minimal uncertainty exists due to the absence of explicit HTTP status codes (E01.http_status_error) and the reliance on inferred values by the detector. However, the connection metrics (E01.src_pkts, E01.dst_pkts, E01.duration) and Zeek state (E05.ZEEK-CONN-STATE-SF#p1) strongly support benign classification.",
+  "limitations": [
+   "Lack of explicit HTTP status code in the capture (E01.http_status_error) and potential reliance on inferred values by the detector (E02.prediction)."
+  ],
+  "recommended_response": "No immediate mitigation required. Monitor for repeated or anomalous HTTP activity to ensure no escalation into a potential attack vector.",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19386,
+  "completion_tokens": 2133,
+  "seconds": 43.75,
+  "tool_seconds": 0.454
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

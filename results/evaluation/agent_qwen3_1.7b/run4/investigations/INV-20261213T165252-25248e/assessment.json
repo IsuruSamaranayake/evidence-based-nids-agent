@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261213T165252-25248e",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a brute force attack, as evidenced by the high score from the prediction model (0.7214) and the SHAP attribution highlighting specific features (src_bytes, bytes_per_src_pkt, dst_ip_bytes) that support the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Secure Fragment), which is typically associated with normal establishment and termination, but the traffic shows a high probability of being a brute force attack based on the class profile and detection scores.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic involves a single source and responder, with a low HTTP transaction depth and no HTTP error status, which is consistent with a brute force attack targeting a specific service (DNS in this case).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting the DNS service, as indicated by the high prediction score, SHAP attribution, and class profile data. The attack is characterized by repeated attempts to guess passwords for a specific service.",
+    "evidence_ids": [
+     "E06.ATTACK-T1110.001#p1",
+     "E06.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a brute force attack, as evidenced by the detection score (0.7214) and the class profile data, which indicate a strong association with the bruteforce class. The attack is likely targeting a specific service (DNS) and involves repeated attempts to guess,",
+    "evidence_ids": [
+     "E06.ATTACK-T1110.001#p1",
+     "E06.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the high detection score and SHAP attribution strongly suggest it is a brute force attack.",
+   "The traffic could be a normal DNS query with a single source and responder, but the statistical profile and detection data indicate a higher likelihood of being a brute force attack."
+  ],
+  "uncertainty": "The evidence is strong, but the traffic could be a legitimate DNS query with a single source and responder. However, the high detection score and SHAP attribution strongly suggest it is a brute force attack. The uncertainty lies in the possibility of a legitimate DNS query with a single source and responder, but the data strongly supports the brute force attack hypothesis.",
+  "limitations": [
+   "The traffic could be a legitimate DNS query with a single source and responder, but the high detection score and SHAP attribution strongly suggest it is a brute force attack.",
+   "The traffic could be a normal DNS query with a single source and responder, but the statistical profile and detection data indicate a higher likelihood of being a brute force attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor DNS traffic for suspicious patterns and consider implementing rate limiting and account lockout policies to mitigate the risk of brute force attacks.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24561,
+  "completion_tokens": 1106,
+  "seconds": 32.03,
+  "tool_seconds": 0.444
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T200207-723d7f",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C170499 exhibits HTTP service (E01.service) with connection state SF (E01.conn_state) and HTTP error status (E01.http_status_error=1) indicating potential web application vulnerability exploitation.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow has file transfer (E01.is_file_transfered=1) and HTTP GET method (E01.is_GET_mthd=1) with high model confidence (E02.score_web=0.9996) for web class.",
+    "evidence_ids": [
+     "E01.is_file_transfered",
+     "E01.is_GET_mthd",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high model confidence (E02.score_web=0.9996) and SHAP contributions (E03.shap_http_status_error, E03.shap_is_GET_mthd) indicate a web application attack attempt, specifically cross-site scripting (XSS) exploitation (E04.OWASP_XSS-1#p2).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal, but the HTTP error status (E01.http_status_error=1) suggests a failed request that could be part of an attack vector."
+  ],
+  "uncertainty": "The flow shows HTTP traffic with error status, but the connection state is normal (E05.ZEEK-CONN-STATE-SF#p1), so the attack is likely a targeted web vulnerability attempt rather than a DoS (E04.CAPEC-469#p1). Confidence: high (99.96% model score).",
+  "limitations": [
+   "The model's 'web' class may include benign HTTP traffic with errors (E01.http_status_error=1), but the SHAP analysis points to attack indicators."
+  ],
+  "recommended_response": "Isolate the host and apply XSS prevention measures (E04.OWASP_XSS-1#p2) to mitigate potential cross-site scripting vulnerabilities.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 18112,
+  "completion_tokens": 3299,
+  "seconds": 72.69,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T203256-ca2aaa",
+ "case_id": "C165171",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP GET requests (is_GET_mthd=1), HTTP errors (http_status_error=1), and file transfers (459 bytes) consistent with web attack patterns (E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts 'web' with 99.96% confidence, supported by SHAP contributions from HTTP features (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_http_trans_depth).",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow represents a web attack (XSS or file transfer) as HTTP errors and file transfers indicate potential exploitation of web applications (OWASP XSS prevention, CAPEC-469 HTTP DoS).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic with rare features (service='http' occurs in 0.0343% of benign flows) could explain the low benign score, but HTTP errors and file transfers exceed benign thresholds."
+  ],
+  "uncertainty": "No conflicting evidence; the HTTP features and detector confidence strongly indicate a web attack (XSS or file transfer).",
+  "limitations": [
+   "The connection state 'SF' is normal, so this is not a connection rejection (REJ) or incomplete session (S1)."
+  ],
+  "recommended_response": "Block HTTP traffic with file transfers and HTTP errors to prevent XSS exploitation.",
+  "case_id": "C165171"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13827,
+  "completion_tokens": 2698,
+  "seconds": 58.3,
+  "tool_seconds": 0.412
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

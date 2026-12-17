@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T191650-fedfb7",
+ "case_id": "C163541",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits anomalous connection states and high packet rates, with the detector assigning it to the bruteforce class based on the 95th percentile of packet sizes and duration, which are above benign thresholds.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high proportion of packets sent by the responder (63 dst_pkts) and a high packet ratio (0.7975), which are consistent with brute force attacks characterized by persistent, unauthenticated attempts to gain access.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is 'OTH', indicating midstream traffic, which is a common characteristic of brute force attacks where the connection is not fully established.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as evidenced by the detector's classification and the anomalous connection states, packet ratios, and packet sizes.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high proportion of packets sent by the responder and a high packet ratio, which are typical characteristics of brute force attacks where the connection is not fully established.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate benign traffic with anomalous characteristics, but the detector's classification and the evidence strongly suggest it is a brute force attack."
+  ],
+  "uncertainty": "The evidence is consistent with a brute force attack, but the detector's confidence level is moderate (score 0.6694), and there is no direct evidence of the attacker's intent or the specific account being targeted. The traffic's anomalous characteristics and the Zeek connection state support the brute force classification, but the lack of direct evidence of the attacker's intent makes the assessment somewhat uncertain.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and the Zeek connection state, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Human review is recommended due to the moderate confidence level of the detector's classification and the lack of direct evidence of the attacker's intent or the specific account being targeted. The traffic's anomalous characteristics and the Zeek connection state strongly support the brute force classification, but further investigation is needed to confirm the attack's intent and scope.",
+  "detector_check": "conflicting",
+  "case_id": "C163541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25283,
+  "completion_tokens": 989,
+  "seconds": 31.7,
+  "tool_seconds": 0.652
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

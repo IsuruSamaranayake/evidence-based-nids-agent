@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T200440-353a46",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C196773 has connection state S1 (established, not terminated) as confirmed by Zeek documentation E04.ZEEK-CONN-STATE-S1#p1 and matches benign traffic patterns E01.conn_state=\"S1\" occurring in 9.27% of benign flows E01.benign_share_conn_state",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "All numeric features (e.g., duration 139.6s, src_bytes 3616) fall within benign 5-95% ranges as documented in E01.duration and E01.src_bytes",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state S1 indicates a normal SSL connection without termination or rejection, aligning with benign web traffic patterns E01.class_profile_service and E01.class_profile_dst_port",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Web class prediction (0.3272) may be a false positive due to SSL (port 443) being common in benign flows (22.27%) rather than web attacks (0.0024%)"
+  ],
+  "uncertainty": "The margin between benign (0.3461) and web (0.3272) is small, but connection state S1 confirms normal traffic behavior. No conflicting evidence exists for attack mechanisms. Confidence: high (95%) based on Zeek documentation and feature alignment with benign patterns.",
+  "limitations": [
+   "Web class score is close to benign but not definitive due to SSL port usage"
+  ],
+  "recommended_response": "No action required\u2014flow is benign and within expected patterns",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 24141,
+  "completion_tokens": 3841,
+  "seconds": 84.24,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

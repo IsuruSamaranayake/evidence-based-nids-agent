@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T220449-2b3be8",
+ "case_id": "C080149",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood traffic (E01.class_profile_conn_state)",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 0.2039 packets per second is far below the benign median of 11.45 packets/sec (E01.src_pkt_rate) but aligns with flood patterns characterized by rapid, bursty traffic",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The unusually high duration of 39.24 seconds exceeds the benign 5-95% range (E01.duration) and is consistent with sustained flooding behavior",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The low payload bytes (0) and high IP bytes per packet (43.0) are below the benign 5th percentile (E01.bytes_per_src_pkt), suggesting a pattern of rapid, small packets typical of flooding attacks",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP connection state `RSTO` and high packet volume strongly suggest a denial-of-service (DoS) flood targeting a network service, likely via MITRE ATT&CK T1499.001 (OS Exhaustion Flood) or T1499.002 (Service Exhaustion Flood)",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights `duration`, `src_pkt_rate`, and `conn_state` as key features supporting the classification of this traffic as a flood attack",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Brute-force or probe attacks are less likely due to the atypical high duration and packet rate, which are more characteristic of sustained flooding rather than short-lived probing",
+   "While the service is unspecified, the port 443 is common for web services, but flooding can occur over any service, making this a plausible attack vector"
+  ],
+  "uncertainty": "Minimal uncertainty exists due to the high confidence score (0.9803) from the detector and the strong alignment of observed metrics with flood patterns. However, the absence of HTTP-specific indicators (e.g., `GET` requests, status codes) could theoretically allow for non-HTTP-based flooding, but this is not a major concern given the overwhelming evidence.",
+  "limitations": [
+   "The lack of HTTP traffic details (e.g., `http_trans_depth`, `files_total_bytes`) does not contradict the flood classification but does not provide additional context for HTTP-specific flooding mechanisms"
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on the target service (e.g., HTTP/443) to mitigate potential DoS impacts. Monitor for repeated `RSTO` states and high packet volumes to confirm sustained flooding activity.",
+  "case_id": "C080149"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11854,
+  "completion_tokens": 1495,
+  "seconds": 33.27,
+  "tool_seconds": 0.456
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

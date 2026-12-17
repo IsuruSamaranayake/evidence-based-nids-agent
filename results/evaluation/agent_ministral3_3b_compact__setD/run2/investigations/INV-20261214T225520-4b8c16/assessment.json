@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T225520-4b8c16",
+ "case_id": "C048022",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=80) with a normal state 'SF' (established and terminated), aligning with benign web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet ratio (0.8) and packet/byte distribution (src_pkts=14, dst_pkts=12) are within benign 5-95% ranges, despite elevated payload bytes (src_bytes=142, dst_bytes=686).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The high SHAP contributions for `http_status_error` (1) and `files_total_bytes` (459) suggest a benign file transfer or error response, though above benign 95th percentiles.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic resembles a benign web request (e.g., file download, error page, or metadata query) rather than an attack, despite elevated payload metrics.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in the 'web' class is supported by the connection\u2019s TCP/HTTP profile and Zeek\u2019s SF state, despite `http_status_error` and `files_total_bytes` being rare in benign flows.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `http_status_error` and `files_total_bytes` metrics could theoretically indicate a benign file transfer or error response, but their extreme values (above 95th percentiles) warrant further investigation.",
+   "Uncertainty arises from the detector\u2019s reliance on rare features (`http_status_error`, `files_total_bytes`) in benign flows, which may not fully capture benign variability."
+  ],
+  "uncertainty": "The assessment is **moderately uncertain** due to conflicting benign/attack feature distributions (e.g., `http_status_error` and `files_total_bytes` are rare in benign flows but align with web activity). The detector\u2019s high confidence in 'web' is justified by TCP/HTTP profile and SF state, but the elevated payload metrics suggest potential benign activity (e.g., file transfer) that could be misclassified. Additional context (e.g., application-layer inspection) would improve confidence.",
+  "limitations": [
+   "Lack of deeper HTTP payload analysis (e.g., request/response body content).",
+   "Zeek\u2019s SF state alone does not distinguish between benign and malicious HTTP interactions."
+  ],
+  "recommended_response": "Monitor for repeated or anomalous activity; if this is a one-off benign request, no immediate action is required. For persistent or suspicious patterns, escalate to application-layer analysis.",
+  "case_id": "C048022"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15091,
+  "completion_tokens": 1258,
+  "seconds": 33.22,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

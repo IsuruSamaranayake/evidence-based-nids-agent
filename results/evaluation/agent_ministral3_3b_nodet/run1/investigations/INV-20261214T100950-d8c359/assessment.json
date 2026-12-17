@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T100950-d8c359",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP on port 80, which occurs in 98.13% of benign web flows (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) aligns with 71.75% of benign HTTP flows (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (src_pkts=12, dst_bytes=686) fall within benign percentiles (65.2% for src_pkts, 67.4% for dst_bytes) (E01.src_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "No HTTP error status codes or file transfers were detected, and the single HTTP GET request exceeds the benign 95th percentile but is consistent with benign GET requests in training data (E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed single HTTP GET request and benign packet/byte ratios suggest normal web browsing activity rather than an attack mechanism (E01.src_pkts, E01.dst_bytes, E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.src_pkts",
+     "E01.dst_bytes",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential XSS attack would require additional malicious payloads or repeated requests, which are not observed (E02.OWASP_XSS-1#p2, E02.OWASP_XSS-1#p3)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the single HTTP GET request marginally exceeds benign percentiles. The assessment is confident (99%) due to strong alignment with benign class profiles and metrics.",
+  "limitations": [
+   "The lack of additional HTTP interactions or payload analysis prevents deeper validation of benign intent."
+  ],
+  "recommended_response": "Monitor for additional HTTP traffic or payloads; no immediate mitigation required.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9761,
+  "completion_tokens": 1040,
+  "seconds": 27.68,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

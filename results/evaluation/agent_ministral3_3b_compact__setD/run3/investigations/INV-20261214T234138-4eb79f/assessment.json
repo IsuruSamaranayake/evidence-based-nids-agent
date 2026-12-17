@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T234138-4eb79f",
+ "case_id": "C046912",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which is highly indicative of probing activity and occurs in only 0.0004 of benign flows (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1499 packets per second far exceeds the benign 95th percentile (11.45 packets/sec) (E01.src_pkt_rate, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 33899 is non-standard and does not align with common benign ports (e.g., 53, 443, 80) (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with port scanning techniques (CAPEC-300) and network service discovery (ATT&CK T1046), where rapid, non-standard port attempts are used to enumerate open services.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `REJ` indicates a rejected connection attempt, which is a hallmark of probing behavior (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential but less likely explanation is a flood attack, which also uses high packet rates and `REJ` states, but lacks the specificity of a targeted port scan (E02.score_flood, E03.shap_conn_state_REJ)."
+  ],
+  "uncertainty": "The assessment is highly confident due to the strong detector prediction (0.9974 vs. benign 0.0001) and the clear alignment of key features (high packet rate, non-standard port, rejected state) with probing behavior. However, the absence of a service identification (`service=",
+  "limitations": [
+   "The detector\u2019s explanation does not explicitly confirm the adversary\u2019s intent beyond rapid probing, and the lack of HTTP activity or payloads could theoretically be explained by a misconfigured or non-HTTP service being scanned (E01.http_trans_depth, E01.files_total_bytes)."
+  ],
+  "recommended_response": "Immediate investigation and mitigation of the port scanning activity, including blocking the source IP for the duration of the scan and monitoring for further probing attempts. Consider correlating with other network security tools to confirm the presence of additional probing behavior.",
+  "case_id": "C046912"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14885,
+  "completion_tokens": 1262,
+  "seconds": 33.22,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

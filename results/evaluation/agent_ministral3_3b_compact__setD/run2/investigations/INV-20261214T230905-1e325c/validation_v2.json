@@ -1,0 +1,66 @@
+{
+ "investigation_id": "INV-20261214T230905-1e325c",
+ "case_id": "C175975",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.3333,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol on port 80, which is a common target for UDP floods due to its stateless nature and high bandwidth consumption potential (E01.class_profile_proto, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is S0, indicating a one-way attempt with no response, a common pattern in UDP floods where the attacker sends packets without expecting replies (E05.ZEEK-CONN-STATE-S0#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The mean bytes per source packet (28.0) is below the benign 5th percentile (46.87), suggesting a concentrated burst of data typical of a flood attack (E01.bytes_per_src_pkt).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The detector\u2019s SHAP analysis strongly associates this flow with the flood class, driven by high packet count (106), long duration (124.8s), and absence of responder packets (E03.shap_bytes_per_src_pkt, E03.shap_src_pkts, E03.shap_duration, E03.shap_dst_pkt_ratio).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed UDP traffic on port 80 with no replies aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries overwhelm bandwidth or connection tables by sending high-volume, stateless packets.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "bytes_per_src_pkt: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The low packet ratio (0) and high bytes per packet (28.0) indicate a deliberate attempt to saturate network resources, consistent with OS Exhaustion Flood (T1499.001) or bandwidth exhaustion via UDP (E04.ATTACK-T1499.001#p1, E04.CAPEC-486#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

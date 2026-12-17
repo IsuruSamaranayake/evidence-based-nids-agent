@@ -1,0 +1,50 @@
+{
+ "investigation_id": "INV-20261215T000837-939c2b",
+ "case_id": "C173044",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'S1' (established, not terminated) and low packet/byte volume (2 src pkts, 6 dst pkts; 104 src bytes) align with benign TCP traffic, per E01.record and E01.benign_share_proto.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights `hist_resp_d` and `dst_ip_bytes` as contributing to flood classification, despite the flow\u2019s minimal traffic volume, indicating potential misalignment with attack patterns.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_ip_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow\u2019s TCP-based nature and port 443 (common for HTTPS) suggest a legitimate service interaction, supported by E01.class_profile_proto and E01.class_profile_dst_port.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of high-volume traffic or repeated connection attempts (e.g., S1 state alone) contradicts flood/DoS attack mechanisms (e.g., T1499.001, T1499.002), per E04.ATTACK-T1499.001 and E04.ATTACK-T1499.002.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S1'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

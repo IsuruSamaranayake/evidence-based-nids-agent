@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261214T092913-cd5396",
+ "case_id": "C214350",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses port 21 (FTP), which is a common target for brute-force attacks as documented in E04.ATTACK-T1110#p1 and E04.ATTACK-T1110.001#p1.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated normally), which is consistent with repeated login attempts rather than a single connection or rejected attempt (as seen in E05.ZEEK-CONN-STATE-SF#p1 and E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['REJ', 'SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP analysis (E03.shap_dst_port, E03.shap_service_ftp) and model prediction (E02.prediction) strongly associate the traffic with the bruteforce class, despite FTP rarely occurring in benign flows (E01.benign_share_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The low payload bytes (E01.src_bytes, E01.dst_bytes) and packet ratio (E01.pkt_ratio_dst_src) are consistent with authentication attempts rather than data transfer or flooding.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called low/small but 'within benign 5-95% range'",
+     "dst_bytes: called low/small but 'within benign 5-95% range'",
+     "pkt_ratio_dst_src: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where repeated login attempts to an FTP server are used to guess credentials.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection\u2019s benign reference percentile for FTP (E01.benign_share_service) is low, but the class profile (E01.class_profile_service) shows FTP is a common target for brute-force attacks, overriding benign assumptions.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T091325-e506c3",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 3478, which is commonly associated with VoIP/STUN services and overlaps with brute-force attack patterns (E01.class_profile_dst_port, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1110#p1"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (establishment and termination) is present in both benign and brute-force flows, though brute-force flows exhibit a higher share of this state (88.29%) (E01.class_profile_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low duration (0.1232 seconds) and small packet counts (2 packets each way) suggest rapid, iterative interactions, which aligns with the characteristics of brute-force attempts (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic resembles a brute-force attempt due to its UDP-based nature and iterative, low-duration interactions, which are typical for credential guessing (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "However, the absence of HTTP activity and the benign distribution of packet/byte metrics (e.g., low `src_bytes`, `dst_bytes`) suggest this could also be a benign VoIP/STUN probe (E01.src_bytes, E01.dst_bytes, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a benign UDP-based service interaction (e.g., VoIP or STUN probing) rather than an attack, given the overlap in protocol/service usage between benign and attack flows (E01.class_profile_proto, E01.class_profile_service)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the detector\u2019s prediction leans toward brute-force (score 0.5056) based on features like `hist_resp_d` and `dst_bytes` (E03.shap_hist_resp_d, E03.shap_dst_bytes), the behavior aligns with benign VoIP/STUN traffic (E01.class_profile_dst_port, E01.class_profile_conn_state). Missing evidence includes authentication failure logs or repeated failed attempts, which would strengthen an attack classification. The model\u2019s confidence is borderline (0.5056 vs. benign 0.4466), and the connection\u2019s low duration and small payloads could indicate either a quick probe or a benign exchange.",
+  "limitations": [
+   "Lack of correlation with authentication logs or repeated failed attempts.",
+   "The benign distribution of packet metrics (e.g., `src_pkts`, `dst_pkts`) overlaps significantly with attack profiles."
+  ],
+  "recommended_response": "Further investigation is recommended, including correlation with authentication logs or additional network traffic analysis to confirm if this is a brute-force attempt or a benign VoIP/STUN probe.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11788,
+  "completion_tokens": 1497,
+  "seconds": 33.33,
+  "tool_seconds": 0.7
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

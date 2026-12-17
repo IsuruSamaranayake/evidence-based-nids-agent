@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T191722-816c22",
+ "case_id": "C108496",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP DNS queries with connection state S0, matching the detector's top class of bruteforce, with a model score of 0.7344.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The detector's top class is bruteforce, supported by multiple SHAP features (src_bytes, src_ip_bytes, dst_port, etc.) with contributions exceeding 0.04.",
+    "evidence_ids": [
+     "E03.shap_src_bytes",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_dst_port",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state S0 indicates a connection attempt seen, no reply, consistent with bruteforce attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack on a DNS service, as indicated by the detector's top class and SHAP feature contributions.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_bytes",
+     "E03.shap_src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The high model score for bruteforce and the presence of multiple SHAP features supporting this class indicate a strong likelihood of an attack, though further analysis is recommended.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_bytes",
+     "E03.shap_src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's top class and SHAP features strongly support a brute force attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a brute force attack on a DNS service, as indicated by the detector's top class and SHAP feature contributions. However, the evidence is not conclusive enough to rule out false positives, and further analysis is recommended.",
+  "limitations": [
+   "The evidence is limited to the detector's top class and SHAP features, which may not capture all possible attack vectors.",
+   "The Zeek connection state S0 indicates a connection attempt seen, no reply, which is consistent with brute force attacks, but does not rule out other potential attack mechanisms."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the detector's top class and the presence of multiple SHAP features supporting the bruteforce attack, although further analysis is needed to confirm the attack's nature and potential impact on the network.",
+  "detector_check": "consistent",
+  "case_id": "C108496"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30503,
+  "completion_tokens": 988,
+  "seconds": 34.6,
+  "tool_seconds": 1.216
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

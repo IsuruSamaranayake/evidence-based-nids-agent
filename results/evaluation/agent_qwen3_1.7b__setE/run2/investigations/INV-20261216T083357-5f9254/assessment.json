@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261216T083357-5f9254",
+ "case_id": "C094513",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ, which is consistent with port scanning (MITRE CAPEC-300).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state",
+     "E05.CAPEC-300#p1"
+    ]
+   },
+   {
+    "statement": "The observed traffic exhibits characteristics of a probe, including the use of TCP and the rejection of the connection.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a probe with a high confidence score (0.9969), supporting the classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior is consistent with a probe attack, as indicated by the connection state REJ and the detector's prediction.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The probe class is supported by the detector's prediction and the observed features, while the benign reference shows similar patterns.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E02.prediction",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as the benign reference flows show similar patterns.",
+   "The traffic could be a legitimate network discovery attempt, as indicated by the use of TCP and the rejection of the connection."
+  ],
+  "uncertainty": "The traffic is classified as a probe with high confidence, but the evidence is sufficient to support the 'probe' classification. The detector's prediction and the observed features are consistent with a probe attack, while the benign reference shows similar patterns. However, the probe class is supported by the detector's prediction and the observed features, while the benign reference shows similar patterns. The evidence is sufficient to support the 'probe' classification, and the connection state REJ is consistent with the mechanism described in the retrieved knowledge. The probe class is supported by the detector's prediction and the observed features, while the benign reference shows similar patterns. The evidence is sufficient to support the 'probe' classification, and the connection state REJ is consistent with the mechanism described in the retrieved knowledge.",
+  "limitations": [
+   "The evidence is sufficient to support the 'probe' classification.",
+   "The evidence is sufficient to support the 'probe' classification."
+  ],
+  "recommended_response": "Monitor the traffic for any further activity and consider additional analysis if needed.",
+  "case_id": "C094513"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16477,
+  "completion_tokens": 1182,
+  "seconds": 27.92,
+  "tool_seconds": 0.634
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

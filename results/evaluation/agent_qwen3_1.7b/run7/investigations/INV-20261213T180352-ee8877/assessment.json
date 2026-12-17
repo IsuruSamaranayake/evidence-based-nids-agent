@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T180352-ee8877",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's prediction score of 0.9387 and the explanation model's attribution to features like `hist_resp_r` and `bytes_per_src_pkt` which strongly support the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_hist_resp_r",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which is consistent with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature distributions deviate significantly from benign traffic, suggesting potential malicious activity.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets sent by the responder (dst_pkts = 19) and a high byte count per packet (bytes_per_src_pkt = 73.33), which are typical characteristics of brute force attacks targeting web services.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting web services, as indicated by the detector's prediction and the explanation model's attribution to relevant features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and feature distributions deviate significantly from benign traffic, indicating potential malicious activity, although the connection state is normal (SF).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state",
+     "E01.benign_share_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service interaction, but the high frequency of responder packets and the deviation from benign traffic patterns strongly suggest malicious intent."
+  ],
+  "uncertainty": "The traffic patterns and feature distributions are highly indicative of a brute force attack, but the connection state being 'SF' (Established) is consistent with normal behavior. However, the high frequency of responder packets and the deviation from benign traffic patterns make it highly likely that the traffic is malicious, though the exact nature of the attack is not fully determined by the available evidence.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and feature distributions, and there is no direct evidence of the specific attack vector or method used."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to further analyze the traffic and identify the specific attack vector. Consider deploying additional security measures to mitigate potential threats.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24832,
+  "completion_tokens": 976,
+  "seconds": 31.44,
+  "tool_seconds": 0.437
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

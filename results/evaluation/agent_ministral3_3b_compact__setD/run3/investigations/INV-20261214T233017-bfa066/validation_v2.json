@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-20261214T233017-bfa066",
+ "case_id": "C091531",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 5,
+ "unsupported_claim_rate_v2": 1.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration (19.42 seconds) and payload bytes (200 from originator, 483 from responder) exceed benign reference medians, indicating elevated traffic volume.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The presence of HTTP status errors (1) and high transaction depth (1) aligns with patterns observed in flood attacks, where repeated requests or malformed traffic cause server overload.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "http_trans_depth: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights `duration`, `dst_bytes`, and `http_status_error` as dominant contributors to the flood classification, reinforcing the likelihood of a Service Exhaustion Flood (MITRE T1499.002).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic resembles a Service Exhaustion Flood (MITRE T1499.002), where an adversary overwhelms a web server with repeated or malformed HTTP requests to cause denial-of-service.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the connection state (`SF`) and port (80) are common for benign HTTP traffic, the combination of elevated packet/byte counts and HTTP errors strongly suggests malicious intent rather than normal usage.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T212927-337516",
+ "case_id": "C185737",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.75,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `S1` indicates an established TCP connection, but the Zeek history (`Sh`) shows only one originator packet (`hist_orig_S`) and no responder packets (`hist_resp_h=0`), which is atypical for sustained traffic flows.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['S1'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet ratio (`dst_pkts/(src_pkts+1)`) of 3.333 exceeds the benign 95th percentile (2.4), suggesting an imbalance in traffic direction, though other metrics like packet counts and payload bytes remain within benign ranges.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "While `bytes_per_dst_pkt` (52.0) and `duration` (15.49) contribute positively to the flood prediction, both `src_bytes` and `dst_bytes` are zero, contradicting typical flood behavior that often involves high payload volumes.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic pattern lacks hallmarks of a DoS flood attack (e.g., high packet volumes, substantial payloads), despite the model\u2019s prediction. The imbalance in packet direction may indicate a probe or misconfigured connection rather than malicious flooding.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  }
+ ]
+}

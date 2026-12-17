@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261213T174103-b9915b",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of RSTO (Connection established, originator aborted), which is characteristic of a flood attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high prevalence of the flood class in the training data, with a model confidence score of 0.9824.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The features such as `src_pkts` (16) and `bytes_per_dst_pkt` (52.0) are below the benign 5th percentile, indicating anomalous behavior.",
+    "evidence_ids": [
+     "E01.bytes_per_dst_pkt",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting an endpoint's operating system, as indicated by the MITRE ATT&CK T1499.001 classification.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The high model confidence score and the alignment of features with flood behavior strongly support the classification of this traffic as a flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign if the connection state (RSTO) is not typical for benign traffic, but the high flood class share and anomalous features strongly contradict this."
+  ],
+  "uncertainty": "The connection state (RSTO) is not typical for benign traffic, which introduces uncertainty. However, the high model confidence score and alignment of features with flood behavior provide strong support for the classification of this traffic as a flood attack. The absence of a specific service and the low number of packets sent by the originator further support the flood attack hypothesis.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data points.",
+   "The model's confidence score is high, but it is not a calibrated probability of attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor the traffic for any anomalies and consider deploying rate-limiting or traffic filtering mechanisms to prevent excessive traffic.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23661,
+  "completion_tokens": 1308,
+  "seconds": 31.18,
+  "tool_seconds": 0.827
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

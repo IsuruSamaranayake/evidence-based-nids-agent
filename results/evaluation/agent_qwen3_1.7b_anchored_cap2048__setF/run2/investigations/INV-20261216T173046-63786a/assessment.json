@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T173046-63786a",
+ "case_id": "C037976",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9971, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet rates and IP byte counts that deviate from benign patterns, further supporting the probe attack hypothesis.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the classifier's high confidence score and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The anomalous packet rates and IP byte counts, combined with the high classifier score for probe, suggest that the traffic is not a benign or flood attack, but rather a probe attack targeting services like 53, 80, and 443.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high classifier score and Zeek connection state REJ strongly suggest it is a probe attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and shows clear signs of a probe attack, but the classifier's confidence is extremely high, making it unlikely to be a false positive. The Zeek connection state being REJ further supports the probe attack hypothesis, leaving little room for doubt.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and does not include additional network traffic or logs to confirm the attack's impact or persistence."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence score of the probe attack and the presence of clear signs of a probe attack, such as the Zeek connection state being REJ and anomalous packet rates and IP byte counts.",
+  "detector_check": "conflicting",
+  "case_id": "C037976"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24955,
+  "completion_tokens": 887,
+  "seconds": 31.12,
+  "tool_seconds": 0.671
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

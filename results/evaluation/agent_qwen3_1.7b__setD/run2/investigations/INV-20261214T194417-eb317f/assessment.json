@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T194417-eb317f",
+ "case_id": "C049393",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek detection and the model's prediction score of 0.9973 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), which is a common indicator of probe attacks, as supported by Zeek's Conn::Info and the model's attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet rates and IP byte counts that deviate from benign patterns, further supporting the probe classification.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes",
+     "E01.dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack targeting a network service, as indicated by the high model confidence score for the probe class and the anomalous connection state.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the anomalous packet rates and IP byte counts, which are typical characteristics of probe attacks targeting network services.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes",
+     "E01.dst_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence score and Zeek's connection state rejection strongly suggest it is a probe attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and likely a probe attack, but the evidence is limited to the Zeek connection state and model prediction. There is no direct evidence of the attack's intent or target, making the assessment uncertain about the specific service or network infrastructure being targeted. However, the anomalous packet rates and IP byte counts strongly support the probe classification.",
+  "limitations": [
+   "The evidence is limited to Zeek connection state and model prediction, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further anomalies and consider implementing network service discovery and port scanning detection mechanisms to prevent potential exploitation.",
+  "case_id": "C049393"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24077,
+  "completion_tokens": 892,
+  "seconds": 30.97,
+  "tool_seconds": 0.49
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T103429-a504a4",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP on port 80, which is highly prevalent in web traffic but also common in probe activities (88.29% share in probe class training data).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The HTTP GET request (`is_GET_mthd=1`) and HTTP error status (`http_status_error=1`) exceed the benign 95th percentile, suggesting an unusual or malicious interaction typical of probing for vulnerabilities.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The high payload byte counts (`files_total_bytes=459`) and transaction depth (`http_trans_depth=1`) are atypical for benign flows and align with probing or exploitation attempts.",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET request with an error status likely indicates an attempt to probe for misconfigurations, vulnerable endpoints, or misbehaving web services, consistent with CAPEC-300 (Port Scanning) and ATTACK-T1046 (Network Service Discovery).",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.ATTACK-T1046#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign web request with an error status (e.g., a misconfigured web server returning an unexpected response) could theoretically explain the `http_status_error=1`, but this is highly unlikely given the low benign percentile for such a combination (below 5th percentile)."
+  ],
+  "uncertainty": "Low",
+  "limitations": [
+   "No direct evidence of malicious intent (e.g., no signs of data exfiltration, unauthorized access, or malicious payloads). The HTTP GET request alone does not definitively confirm malicious intent, but the combination of error status, high byte counts, and probe-like characteristics strongly suggests"
+  ],
+  "recommended_response": "Monitor and log the connection for further suspicious activity. Consider blocking or investigating if this is part of a larger scanning campaign. Additional context (e.g., IP reputation, user behavior) may be needed for a definitive classification.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 10590,
+  "completion_tokens": 1665,
+  "seconds": 33.21,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

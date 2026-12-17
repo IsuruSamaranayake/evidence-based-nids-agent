@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261215T000331-dfcfc5",
+ "case_id": "C080149",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood traffic (0.1493 share) (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration of 39.24 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and falls within the benign 5-95% range, but the low packet rate (0.2039 packets/sec) (E01.src_pkt_rate) suggests atypical, prolonged activity.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The `bytes_per_src_pkt` value of 43.0 is below the benign 5th percentile (3.1%) (E01.bytes_per_src_pkt), indicating inefficient or malicious traffic patterns.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP traffic on port 443 with a `RSTO` state and prolonged duration aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1498.001 (Direct Network Flood) mechanisms, where adversaries overwhelm systems with sustained traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference allows for rare edge cases, such as long-lived TCP connections with unusual packet patterns, but the detector\u2019s high confidence (0.9803) in the flood class (E02.prediction) and SHAP feature contributions (E03.shap_duration, E03.shap_src_pkt_rate) strongly favor an attack.",
+   "The absence of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) and low packet volume (E01.src_pkts, E01.dst_pkts) do not fully exclude benign use, but the combination of `RSTO` state, extreme duration, and low packet rate is atypical for benign flows."
+  ],
+  "uncertainty": "The assessment is highly confident in the flood classification due to strong SHAP contributions and MITRE ATT&CK alignment, but the benign reference\u2019s flexibility for rare TCP anomalies and the lack of HTTP activity introduce minor uncertainty. Further human review is recommended to confirm the attack classification.",
+  "limitations": [
+   "No direct evidence of HTTP activity (e.g., GET requests, file transfers) to rule out web-specific flood techniques.",
+   "The benign reference includes rare edge cases (e.g., long-lived TCP connections) that may obscure the attack signal."
+  ],
+  "recommended_response": "Investigate with human expertise to validate the flood classification, particularly focusing on the connection state (`RSTO`) and duration anomalies. Monitor for follow-up traffic or system resource exhaustion indicative of an ongoing DoS attack.",
+  "case_id": "C080149"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11877,
+  "completion_tokens": 1450,
+  "seconds": 32.94,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T212743-89cb16",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` (originator aborted the connection) occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) but only 0.0404 in benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The `bytes_per_src_pkt` value of 40.0 is below the 5th percentile of benign flows (5th percentile = 46.87, benign percentile = 1.5) and strongly supports the flood class prediction (E01.bytes_per_src_pkt, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9593) in flood classification is driven by features like `dst_port=22` (common in flood training data, 0.079 share, E01.class_profile_dst_port) and `conn_state_RSTO` (E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic resembles a **Service Exhaustion Flood (T1499.002)** targeting SSH (port 22), where adversaries overwhelm a service with rapid, short-lived bursts before abruptly terminating connections (E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The abrupt termination (`RSTO`) and low-volume burst align with **Direct Network Flood (T1498.001)**, where adversaries exploit OS/network resource exhaustion via high-rate, transient traffic (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign percentile for `duration` (0.024s) and `src_pkt_rate` (157.6 pps) is within the benign range, but the detector\u2019s explanation prioritizes `bytes_per_src_pkt` and `RSTO` as flood indicators, which may not fully account for benign short-lived connections (E01.duration, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "The assessment relies on a single, low-volume burst with a rare connection state (`RSTO`), which could represent either a benign short-lived connection or a controlled flood attempt. The detector\u2019s SHAP analysis (E03.explanation) highlights `bytes_per_src_pkt` as the dominant feature, but benign flows can exhibit similarly low values if the connection is brief. **Confidence: 75% (moderate certainty due to conflicting benign/attack feature distributions).**",
+  "limitations": [
+   "Lack of sustained traffic or repeated bursts to confirm a persistent DoS pattern.",
+   "No additional context (e.g., attacker intent, target system state) to validate the flood hypothesis."
+  ],
+  "recommended_response": "Monitor for repeated or escalated SSH traffic and validate with network logs to confirm if this was a one-off exhaustion attempt or part of a larger flood campaign.",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15140,
+  "completion_tokens": 1467,
+  "seconds": 35.15,
+  "tool_seconds": 0.503
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

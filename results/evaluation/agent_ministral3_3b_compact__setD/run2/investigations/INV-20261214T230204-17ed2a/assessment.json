@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T230204-17ed2a",
+ "case_id": "C183165",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks due to its lack of acknowledgment requirements (E01.record, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection duration (286.7 seconds) exceeds the benign 95th percentile (225.4 seconds) and the high packet volume (126 packets) and payload (79,000 bytes) strongly suggest sustained, high-volume traffic typical of a flood attack (E01.duration, E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `S0` (connection attempt seen, no reply) indicates an ongoing probing or flooding attempt without a response, which is characteristic of a flood attack (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic volume, duration, and connection state (`S0`) align with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries overwhelm network resources by sending excessive packets (E01.src_pkts, E01.src_ip_bytes, E04.ATTACK-T1498.001#p1, E04.CAPEC-48",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights `src_pkts`, `src_ip_bytes`, and `duration` as key contributors to the flood classification, reinforcing that the traffic is atypical for benign use (E03.shap_src_pkts, E03.shap_src_ip_bytes, E03.shap_duration).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E03.shap_src_pkts",
+     "E03.shap_src_ip_bytes",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce attacks (e.g., SSH brute-forcing) could theoretically use UDP, but the lack of interactive protocol activity (no `dst_pkts` or HTTP depth) and the high volume of traffic make this less likely (E01.dst_pkts, E01.class_profile_service, E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong detector confidence (0.9961) and clear MITRE CAPEC/ATT&CK alignment. However, the absence of responder traffic (`dst_pkts = 0`) and the lack of interactive protocol activity (e.g., HTTP depth) could theoretically complicate attribution if the target is unresponsive or misconfigured, but this does not negate the flood classification.",
+  "limitations": [
+   "The detector\u2019s classification relies on statistical patterns in training data, which may not account for edge cases where benign traffic could theoretically mimic flood-like behavior under unusual conditions (e.g., a misconfigured network segment)."
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on the target port (22) to mitigate potential DoS impact. Monitor for repeated flooding attempts and investigate if this aligns with known adversary campaigns or internal misconfigurations.",
+  "case_id": "C183165"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15052,
+  "completion_tokens": 1490,
+  "seconds": 35.28,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

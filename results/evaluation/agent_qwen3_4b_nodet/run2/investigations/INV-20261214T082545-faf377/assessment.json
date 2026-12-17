@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261214T082545-faf377",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state REJ (E03.ZEEK-CONN-STATE-REJ#p1) is observed in 0.0004% of benign flows (E01.benign_share_conn_state) and 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Destination port 1783 (E01.class_profile_dst_port) is present in 0.04% of probe flows (E01.class_profile_dst_port) and aligns with probe's common ports (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The REJ connection state indicates a port scan attempt (E02.CAPEC-300#p1), consistent with probe attacks (E02.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; 99.9% confidence in probe classification based on REJ state and port 1783 profile (E01.class_profile_dst_port).",
+  "limitations": [
+   "No evidence of actual data transfer (E01.src_bytes, E01.dst_bytes = 0)"
+  ],
+  "recommended_response": "Block port 1783 and monitor for further probe activity",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16702,
+  "completion_tokens": 3320,
+  "seconds": 57.41,
+  "tool_seconds": 0.02
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

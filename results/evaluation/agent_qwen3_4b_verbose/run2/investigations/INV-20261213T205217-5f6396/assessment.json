@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T205217-5f6396",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C214350 uses FTP (port 21) with connection state SF, which aligns with MITRE ATT&CK T1110.001 (password guessing) as a common target for brute force attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ATTACK-T1110.001#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "SHAP analysis confirms the flow's FTP service (service_ftp = 1) and failed response history (hist_resp_d = 1) are strong indicators of brute force attempts, with no opposing features detected.",
+    "evidence_ids": [
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow exhibits classic brute force behavior (password guessing) via repeated failed FTP login attempts, consistent with MITRE ATT&CK T1110 (brute force) and Zeek's connection state SF (normal FTP flow).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow's low byte counts (23 src_bytes, 76 dst_bytes) and short duration (3.47s) could indicate a legitimate FTP session, but the presence of failed responses (hist_resp_d) and high model confidence (score 1.0) rule this out."
+  ],
+  "uncertainty": "The flow's short duration and low byte counts are atypical for brute force attacks (which usually involve lockouts), but the SHAP evidence and MITRE ATT&CK alignment confirm it is a true positive. Confidence: high (no conflicting evidence).",
+  "limitations": [
+   "The flow lacks explicit failed login attempts in the Zeek history (only hist_resp_d is present), but this is sufficient for the model's prediction."
+  ],
+  "recommended_response": "Block FTP access to the target host and monitor for additional failed login attempts to prevent account lockouts.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 24083,
+  "completion_tokens": 3962,
+  "seconds": 87.09,
+  "tool_seconds": 0.434
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

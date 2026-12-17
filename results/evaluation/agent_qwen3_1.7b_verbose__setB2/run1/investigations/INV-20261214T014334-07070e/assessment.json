@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261214T014334-07070e",
+ "case_id": "C132118",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of SSL/TCP/SF connection state (SF) with a significant share of benign reference flows, indicating potential exploitation of a network service's limitations.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts) and a large number of bytes sent by the responder (dst_bytes), which is consistent with a flood attack targeting the SSL/TCP/SF connection state.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting the SSL/TCP/SF connection state, which is a common method for exhausting network resources and causing denial of service (DoS) attacks.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p1",
+     "E07.ATTACK-T1499.001#p1",
+     "E01.duration",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may be a false positive, but the high frequency of SSL/TCP/SF connection state and the large number of bytes sent by the responder strongly support a flood attack."
+  ],
+  "uncertainty": "The evidence is strong enough to conclude that the traffic is a flood attack targeting the SSL/TCP/SF connection state. However, without additional evidence, it is not possible to definitively confirm the attack's impact or the exact method used. The traffic appears to be a flood attack, but further analysis is needed to confirm the full scope of the attack.",
+  "limitations": [
+   "The evidence is limited to the connection state and byte counts, which may not fully capture the attack's impact.",
+   "The traffic may be a false positive, but the high frequency of SSL/TCP/SF connection state and the large number of bytes sent by the responder strongly support a flood attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate flood attacks targeting the SSL/TCP/SF connection state. Consider deploying rate-limiting and traffic filtering to prevent excessive traffic on the network.",
+  "case_id": "C132118"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37449,
+  "completion_tokens": 2357,
+  "seconds": 43.75,
+  "tool_seconds": 1.268
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

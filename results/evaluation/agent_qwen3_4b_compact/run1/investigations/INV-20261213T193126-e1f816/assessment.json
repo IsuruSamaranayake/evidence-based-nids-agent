@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T193126-e1f816",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection with a RST packet, which is a normal termination behavior for short-lived connections.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 98.24% confidence (E02.score_flood) but the traffic shows minimal payload (src_bytes=0, dst_bytes=0) and low packet counts (src_pkts=16, dst_pkts=12) that are within benign ranges (E01.src_bytes, E01.dst_bytes, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed RSTO termination (E05.ZEEK-CONN-STATE-RSTO#p1) aligns with normal network behavior for short-lived connections, while the flood prediction (E02.score_flood) conflicts with the low traffic volume (E01.src_bytes, E01.dst_bytes) which is typical for benign flows.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low traffic volume (E01.src_bytes, E01.dst_bytes) and short duration (E01.duration) suggest a legitimate connection termination rather than a flood attack, which typically requires sustained high-volume traffic."
+  ],
+  "uncertainty": "The model's flood prediction (E02.score_flood) conflicts with the observed low traffic volume (E01.src_bytes, E01.dst_bytes) and normal termination behavior (E05.ZEEK-CONN-STATE-RSTO#p1), indicating a false positive. The decision is insufficient_evidence due to conflicting evidence between the model's prediction and the actual traffic characteristics.",
+  "limitations": [
+   "The model's SHAP contributions (E03.shap_duration, E03.shap_src_pkts) suggest flood, but the traffic volume is below typical flood thresholds (E01.src_bytes, E01.dst_bytes)."
+  ],
+  "recommended_response": "Further investigation into the connection termination context is needed to determine if this is a legitimate short-lived connection or a false positive flood prediction.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19890,
+  "completion_tokens": 4090,
+  "seconds": 88.42,
+  "tool_seconds": 0.494
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

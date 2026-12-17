@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261213T181342-ca5863",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection rejection (REJ) with a high probability of being a probe attack, as indicated by the SHAP model's strong support for the probe class.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 925.9) and a low rate of packets sent by the responder (dst_pkt_rate = 5), which is consistent with a probe attack targeting open ports.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic has a high share of benign reference flows in the probe class (0.987) and a low share in the web class (0.0), indicating a targeted probe attack on specific services.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The connection duration is extremely short (8e-05 s), which is below the benign 5th percentile, suggesting a highly targeted and rapid probe attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely a probe attack targeting open ports on a remote host, as indicated by the SHAP model's strong support for the probe class and the high share of benign reference flows in the probe class.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E02.score_probe",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics of a probe attack, including a high rate of packets sent by the originator and a low rate of packets sent by the responder, which is typical of probe attacks targeting open ports on remote hosts.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high share of benign reference flows in the probe class and the strong support from the SHAP model make this less likely.",
+   "The traffic could be a legitimate probe attack targeting a specific service, as indicated by the high share of benign reference flows in the probe class."
+  ],
+  "uncertainty": "The traffic is highly likely a probe attack targeting open ports on a remote host, but the exact target service and the nature of the attack are not fully determined. The evidence is strong, but the lack of additional context makes it difficult to determine the exact nature of the attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional context such as the target host or the nature of the service being targeted.",
+   "The SHAP model's interpretation is based on the observed traffic and does not account for potential variations in the traffic pattern."
+  ],
+  "recommended_response": "Monitor the traffic for any changes or additional patterns that may indicate a more sophisticated attack. Consider implementing additional network monitoring and intrusion detection systems to detect any potential exploitation of the target service.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 23761,
+  "completion_tokens": 2009,
+  "seconds": 37.34,
+  "tool_seconds": 0.837
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

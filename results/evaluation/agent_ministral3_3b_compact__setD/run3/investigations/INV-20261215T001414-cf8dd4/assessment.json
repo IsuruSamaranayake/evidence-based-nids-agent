@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261215T001414-cf8dd4",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which occurs in 43.69% of benign reference flows (E01.benign_share_proto) but also aligns with flood mechanisms (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The packet rate of 4.795 packets per second exceeds the benign median of 11.45 packets/sec (E01.src_pkt_rate) but falls within the benign 5-95% range [0.1212, 1182.0], supporting potential flood activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (established and terminated), which is common in both benign (71.75% share, E01.benign_share_conn_state) and flood (88.29% share, E01.class_profile_conn_state) flows, reducing specificity.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic could represent a UDP flood attack, given high packet rates and the use of port 3478 (common in flood attacks, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "However, the benign share of UDP traffic and port 3478 (43.69% and 12.56% respectively, E01.benign_share_proto, E01.class_profile_dst_port) complicates attribution.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.benign_share_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign UDP traffic (e.g., VoIP, IoT, or legacy protocols) using port 3478 (common for STUN/TURN services, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector predicts flood (score 0.5289, E02.prediction) and high packet rate (E01.src_pkt_rate) aligns with flood mechanisms, benign UDP traffic and port 3478 (E01.benign_share_proto, E01.class_profile_dst_port) reduce confidence. The SHAP contributions (E03.shap_src_pkt_rate, E03.shap_duration) are weak (-0.024 to 0.1103), and the benign percentile for packet rate (8.8%, E01.src_pkt_rate) is low but not definitive. The decision is uncertain due to insufficient differentiation between benign and malicious traffic profiles.",
+  "limitations": [
+   "Lack of HTTP/TCP traffic (E01.http_trans_depth, E01.is_GET_mthd) limits context for non-web-based attacks.",
+   "No evidence of connection rejection (conn_state REJ, E05.ZEEK-CONN-STATE-REJ#p1) or sustained high-volume traffic beyond this single connection (E01.duration)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated UDP traffic on port 3478. If no further activity is observed, classify as benign; otherwise, investigate further with additional context (e.g., network segmentation, endpoint logs).",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15053,
+  "completion_tokens": 1330,
+  "seconds": 33.57,
+  "tool_seconds": 0.464
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T103400-71c2ae",
+ "case_id": "C161876",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is a common choice for flooding attacks due to its lack of stateful acknowledgments (E01.record, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 3949 packets per second exceeds the benign 95th percentile (1182.0 packets/sec) by a significant margin (E01.src_pkt_rate).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection duration (1.3e-05 seconds) is below the benign 5th percentile (0.000422 seconds), indicating an extremely brief, high-intensity burst (E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The absence of responder packets (dst_pkts = 0) and payload bytes (dst_bytes = 0) suggests a one-way flood with no stateful interaction (E01.dst_pkts, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with UDP flooding techniques (CAPEC-486), where adversaries send high-volume UDP packets to overwhelm network resources or services without expecting replies (E01.src_pkt_rate, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of responder traffic and the extreme packet rate are consistent with a denial-of-service (DoS) attack targeting a network service, such as a direct network flood (T1498.001), where the adversary exhausts available bandwidth or resources (E01.src_pkt_rate, E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

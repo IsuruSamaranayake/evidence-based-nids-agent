@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261216T010902-3ef246",
+ "case_id": "C013918",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C013918 has a duration of 16.07 seconds (within benign 5-95% range) and zero payload bytes for both source and destination (src_bytes=0, dst_bytes=0).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is S1 (Zeek documentation: 'Connection established, not terminated'), which is typical for legitimate HTTPS handshakes (port 443).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector's flood prediction (score 0.8738) is inconsistent with the actual traffic characteristics (minimal packets and zero payload bytes), which align with benign HTTPS connections rather than a flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector may have misclassified due to the model's training data having false positives for low-volume HTTPS connections."
+  ],
+  "uncertainty": "The detector's flood prediction (E02.prediction) conflicts with the actual traffic volume (E01.src_bytes, E01.dst_bytes), but the connection state (E05.ZEEK-CONN-STATE-S1#p1) and low packet counts (E01.src_pkts, E01.dst_pkts) confirm benign behavior. Confidence: high (95%).",
+  "limitations": [
+   "The SHAP contributions for flood (E03.shap_duration, E03.shap_src_pkt_rate) are small and within benign ranges, reducing the likelihood of a true flood attack."
+  ],
+  "recommended_response": "No action required; this is a legitimate HTTPS connection.",
+  "case_id": "C013918"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27440,
+  "completion_tokens": 5047,
+  "seconds": 82.35,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

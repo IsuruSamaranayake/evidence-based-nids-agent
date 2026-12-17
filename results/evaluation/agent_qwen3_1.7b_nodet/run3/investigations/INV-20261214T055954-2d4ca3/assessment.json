@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T055954-2d4ca3",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of packets with conn_state='SF' (established) and a significant share of benign reference flows in the class profile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E04.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of src_pkt_rate (24,020 packets/sec) and a high share of benign reference flows in the class profile, suggesting a possible brute-force or password-guessing attack.",
+    "evidence_ids": [
+     "E04.class_profile_proto",
+     "E04.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a brute-force attack mechanism, as indicated by the high src_pkt_rate and the presence of a high share of benign reference flows in the class profile.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E04.class_profile_proto",
+     "E04.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets with conn_state='SF' and a high share of benign reference flows in the class profile, which is consistent with a web-based brute-force attack.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E04.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web traffic with a high share of benign reference flows, but the high src_pkt_rate and the presence of a high share of benign reference flows in the class profile suggest a potential attack."
+  ],
+  "uncertainty": "The traffic shows a high src_pkt_rate and a high share of benign reference flows in the class profile, which is consistent with a brute-force attack. However, the exact nature of the attack is uncertain due to the lack of additional evidence such as network traffic logs or user account activity records. The decision is based on the observed traffic and class-profile evidence, but further investigation is needed to confirm the attack mechanism.",
+  "limitations": [
+   "The traffic shows a high src_pkt_rate and a high share of benign reference flows in the class profile, which is consistent with a brute-force attack. However, the exact nature of the attack is uncertain due to the lack of additional evidence such as network traffic logs or user account activity."
+  ],
+  "recommended_response": "Further investigation is needed to confirm the attack mechanism. This includes analyzing network traffic logs, user account activity records, and potential attack vectors. Additionally, it is recommended to implement additional security measures such as rate limiting, account lockout policies, and password complexity requirements to mitigate the risk of a brute-force attack.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 12598,
+  "completion_tokens": 904,
+  "seconds": 25.84,
+  "tool_seconds": 0.013
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

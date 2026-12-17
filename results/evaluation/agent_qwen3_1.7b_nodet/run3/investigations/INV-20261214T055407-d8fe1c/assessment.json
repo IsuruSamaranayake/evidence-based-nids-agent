@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261214T055407-d8fe1c",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of connection state SF (established) and is associated with probe activity, indicating potential reconnaissance or scanning behavior.",
+    "evidence_ids": [
+     "E04.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant share of benign reference flows with UDP protocol and connection state SF, suggesting potential exploitation of a vulnerable service.",
+    "evidence_ids": [
+     "E04.class_profile_proto",
+     "E04.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a probe activity, which is a common method for reconnaissance and identifying vulnerable services, potentially leading to further exploitation.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E02.OWASP_XSS-1#p3",
+     "E04.class_profile_proto",
+     "E04.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be legitimate if it is part of a normal service operation with a high share of benign reference flows.",
+   "The traffic could be a false positive if the connection state SF is not indicative of an attack."
+  ],
+  "uncertainty": "The traffic shows a high share of benign reference flows, but the connection state SF is significant. The traffic could be legitimate if it is part of a normal service operation. However, the combination of high frequency of connection state SF and the presence of a vulnerable service raises concerns about potential exploitation.",
+  "limitations": [
+   "The traffic could be legitimate if it is part of a normal service operation with a high share of benign reference flows.",
+   "The traffic could be a false positive if the connection state SF is not indicative of an attack."
+  ],
+  "recommended_response": "Further investigation is recommended to confirm whether the traffic is legitimate or indicative of an attack. This includes analyzing the specific service and protocol used, as well as checking for any potential vulnerabilities.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 10560,
+  "completion_tokens": 714,
+  "seconds": 24.31,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

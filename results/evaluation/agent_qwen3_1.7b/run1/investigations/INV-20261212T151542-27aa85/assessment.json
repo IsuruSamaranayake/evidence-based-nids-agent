@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261212T151542-27aa85",
+ "case_id": "C032996",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal TCP/SSL connection state (SF) and port (443), aligning with benign reference data.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP attribution highlights features like `dst_bytes`, `src_bytes`, and `dst_port` as supporting the benign classification.",
+    "evidence_ids": [
+     "E03.shap_dst_bytes",
+     "E03.shap_src_bytes",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as benign with a high confidence score (0.9779), and the connection state (SF) is consistent with normal traffic.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with normal web traffic, as indicated by the benign class profile and the detector's prediction.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E05.OWASP_XSS-1#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic does not show signs of brute force, flood, or probe attacks, and the SHAP attribution confirms the benign classification based on normal traffic characteristics.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E05.OWASP_XSS-1#p3",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_bytes",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with normal SSL/TCP connection parameters.",
+   "The SHAP attribution confirms the benign classification based on the observed traffic characteristics."
+  ],
+  "uncertainty": "The assessment is highly confident based on the detector's prediction and the alignment of traffic characteristics with benign reference data. No conflicting evidence is present, and the connection state (SF) is consistent with normal traffic behavior.",
+  "limitations": [
+   "The traffic does not show any signs of attack, but the absence of attack indicators does not rule out potential threats.",
+   "The SHAP attribution provides confidence in the benign classification, but further analysis could confirm the traffic's legitimacy."
+  ],
+  "recommended_response": "Monitor the traffic for any anomalies, but no immediate action is required based on the current evidence.",
+  "case_id": "C032996"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 17072,
+  "completion_tokens": 1131,
+  "seconds": 484.07,
+  "tool_seconds": 10.271
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

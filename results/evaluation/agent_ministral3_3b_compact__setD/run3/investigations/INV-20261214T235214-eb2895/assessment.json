@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T235214-eb2895",
+ "case_id": "C067049",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a normal state 'SF' (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits HTTP GET method usage (E01.is_GET_mthd) and HTTP error status (E01.http_status_error), both above benign 95th percentiles, indicating anomalous web interaction.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights HTTP-specific features (e.g., `is_GET_mthd`, `http_status_error`, `files_total_bytes`) as dominant contributors to the 'web' classification (E03.shap_is_GET_mthd, E03.shap_http_status_error, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with potential web-based attack mechanisms, such as Cross-Site Scripting (XSS) or misconfigured web service interactions, given HTTP GET, error status, and file transfer activity (E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The high detector score (0.9996) for 'web' class, despite benign percentile ranges for most metrics, suggests the traffic deviates from typical benign HTTP flows, warranting investigation for malicious intent.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign percentile ranges for packet counts, duration, and IP bytes do not fully exclude benign activity, but the HTTP-specific anomalies (GET, error status, file transfer) strongly favor an attack mechanism."
+  ],
+  "uncertainty": "Low uncertainty due to clear detector prediction and strong SHAP-based feature contributions. However, the absence of explicit payload inspection or deeper packet analysis prevents confirmation of the attack\u2019s specific nature (e.g., XSS payload vs. API abuse).",
+  "limitations": [
+   "No direct evidence of malicious payloads or exploit chains (e.g., OWASP XSS payloads) was observed in the raw traffic. The detector\u2019s classification relies on HTTP metadata rather than payload analysis."
+  ],
+  "recommended_response": "Further investigation via payload inspection or correlation with other security tools (e.g., SIEM, IDS/IPS) to confirm the attack\u2019s intent (e.g., XSS, API abuse). Monitor for follow-up activity (e.g., repeated requests, lateral movement).",
+  "case_id": "C067049"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15181,
+  "completion_tokens": 1309,
+  "seconds": 33.55,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

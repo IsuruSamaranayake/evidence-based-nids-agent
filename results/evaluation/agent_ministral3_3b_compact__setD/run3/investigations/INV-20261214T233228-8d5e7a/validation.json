@@ -1,0 +1,175 @@
+{
+ "investigation_id": "INV-20261214T233228-8d5e7a",
+ "case_id": "C177910",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 14,
+   "resolved": 14,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.2
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'RSTRH' indicates the responder sent a SYN ACK followed by a RST without receiving a SYN from the originator, which is atypical for benign TCP traffic and aligns with techniques used in flooding attacks (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-RSTRH#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The extremely high `src_bytes` value (1,079,486,881 bytes) and low `dst_bytes` (0 bytes) indicate an asymmetric traffic pattern, characteristic of flooding attacks where the attacker overwhelms the target with one-directional traffic (E01.src_bytes, E01.dst_bytes).",
+   "evidence_ids": [
+    "E01.src_bytes",
+    "E01.dst_bytes"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low `bytes_per_src_pkt` (40 bytes) and high packet rate (10.17 packets per second) suggest rapid, small-packet bursts typical of flooding attempts, such as SYN floods or HTTP flood attacks (E01.bytes_per_src_pkt, E01.src_pkt_rate).",
+   "evidence_ids": [
+    "E01.bytes_per_src_pkt",
+    "E01.src_pkt_rate"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic patterns strongly resemble denial-of-service (DoS) flooding mechanisms, including OS Exhaustion Floods (T1499.001) or Service Exhaustion Floods (T1499.002), where adversaries target network services (e.g., HTTP/TCP) with high-volume traffic to exhaust resources (E04.ATTACK-T1499",
+   "evidence_ids": [
+    "E04.ATTACK-T1499.001#p1",
+    "E04.ATTACK-T1499.002#p1",
+    "E01.src_bytes",
+    "E01.dst_bytes",
+    "E01.bytes_per_src_pkt"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_src_pkt`, `hist_resp_r`, and `dst_port` as key features supporting the flood classification, indicating the model interprets the traffic as malicious rather than benign (E03.shap_bytes_per_src_pkt, E03.shap_hist_resp_r, E03.shap_dst_port).",
+   "evidence_ids": [
+    "E04.ATTACK-T1498.001#p1",
+    "E03.shap_bytes_per_src_pkt",
+    "E03.shap_hist_resp_r",
+    "E03.shap_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

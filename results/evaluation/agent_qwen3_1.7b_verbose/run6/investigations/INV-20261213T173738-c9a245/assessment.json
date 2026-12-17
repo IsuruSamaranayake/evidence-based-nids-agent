@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T173738-c9a245",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a synchronous connection state (SF) with a destination port of 21, which is a common target for brute force attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP model attributes the traffic to a brute force attack, with significant contributions from features like `dst_port` (21), `service_ftp` (1), and `hist_resp_d` (1).",
+    "evidence_ids": [
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting an FTP service, as evidenced by the high SHAP contributions and the presence of a synchronous connection state.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session with a non-standard configuration, but the high SHAP contributions and the presence of a brute force attack pattern strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, with the SHAP model clearly attributing the traffic to a brute force attack. The absence of HTTP errors and file transfers further supports this conclusion.",
+  "limitations": [
+   "The evidence does not provide direct proof of an attacker's intent or the specific credentials used, but the behavior is highly indicative of a brute force attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and block brute force attacks on FTP services. Consider using additional authentication mechanisms to prevent unauthorized access.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 30698,
+  "completion_tokens": 983,
+  "seconds": 31.99,
+  "tool_seconds": 0.824
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

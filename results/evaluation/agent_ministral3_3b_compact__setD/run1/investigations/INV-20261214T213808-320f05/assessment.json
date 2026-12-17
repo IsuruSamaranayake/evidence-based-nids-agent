@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T213808-320f05",
+ "case_id": "C020294",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is 'REJ' (rejected attempt), which is highly indicative of a probe activity as per Zeek documentation (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1321 packets per second exceeds the benign 95th percentile (1182.0 packets per second) by a significant margin (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The flow duration and packet volume are consistent with a brief, targeted probe attempt rather than a sustained benign connection (E01.duration, E01.src_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and MITRE ATT&CK T1046 (Network Service Discovery), where rapid, sporadic packet bursts are used to identify open ports/services (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9974) in classifying this as a probe is supported by SHAP analysis, particularly the contributions from `conn_state_REJ` and `src_pkt_rate` (E03.explanation, E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests benign or non-probe activity; however, the extremely low duration and minimal packet volume could theoretically be misinterpreted as a misconfigured service if no other context is available."
+  ],
+  "uncertainty": "The assessment is highly confident (99.74% detector score) due to strong, consistent evidence (REJ state, extreme packet rate, and SHAP-driven probe attribution). However, the absence of additional context (e.g., geographic or temporal correlation with other probes) could, in theory, introduce minor ambiguity if the flow were part of a broader benign scan environment.",
+  "limitations": [
+   "No historical context for the source IP or destination host was available during this assessment."
+  ],
+  "recommended_response": "Monitor for repeated or escalated probe attempts on the same ports/services. Consider implementing rate-limiting or firewall rules to mitigate potential scanning activity.",
+  "case_id": "C020294"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14801,
+  "completion_tokens": 1172,
+  "seconds": 32.18,
+  "tool_seconds": 0.46
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

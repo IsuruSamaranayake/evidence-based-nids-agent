@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261213T202722-28bcd4",
+ "case_id": "C187065",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits a high score for the `bruteforce` class (0.9387) and is classified as `bruteforce` by the detector.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is `SF`, which is associated with normal establishment and termination, but the packet and byte counts are within the benign reference range.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The `dst_pkts` and `dst_bytes` are significantly higher than the benign median, which is a key indicator of a brute force attack.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The `class_profile_dst_port` shows that port `443` is common in the `bruteforce` class, but the `dst_pkts` and `dst_bytes` are within the benign reference range.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The behavior is consistent with a brute force attack, as the `dst_pkts` and `dst_bytes` are significantly higher than the benign median, and the `class_profile_dst_port` shows that port `443` is common in the `bruteforce` class.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The `dst_pkts` and `dst_bytes` being within the benign reference range may suggest that the behavior is not necessarily malicious, but the high score for the `bruteforce` class and the `dst_pkts` and `dst_bytes` being significantly higher than the benign median are strong indicators of a brute force",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The behavior could be due to a legitimate use case, such as a legitimate web server communicating with a client.",
+   "The behavior could be due to a misconfiguration or a false positive in the detection model."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively classify this flow as an attack. The `dst_pkts` and `dst_bytes` being within the benign reference range may suggest that the behavior is not necessarily malicious, but the high score for the `bruteforce` class and the `dst_pkts` and `dst_bytes` being significantly higher than the benign median are strong indicators of a brute force attack. However, the `class_profile_dst_port` shows that port `443` is common in the `bruteforce` class, but the `dst_pkts` and `dst_bytes` are within the benign reference range, which may suggest that the behavior is not necessarily malicious. Therefore, the evidence is insufficient to definitively classify this flow as an attack.",
+  "limitations": [
+   "The `explain_prediction` evidence is unavailable, which may affect the accuracy of the classification.",
+   "The `hist_len` is 12, which is consistent with the behavior of a brute force attack, but the `dst_pkts` and `dst_bytes` being within the benign reference range may suggest that the behavior is not necessarily malicious."
+  ],
+  "recommended_response": "Further analysis is recommended to confirm whether the behavior is due to a legitimate use case or a brute force attack. If the behavior is due to a brute force attack, the system should be configured to prevent unauthorized access.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 23319,
+  "completion_tokens": 1514,
+  "seconds": 35.46,
+  "tool_seconds": 0.054
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

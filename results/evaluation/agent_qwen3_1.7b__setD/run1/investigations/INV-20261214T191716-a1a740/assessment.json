@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T191716-a1a740",
+ "case_id": "C140399",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal DNS behavior with UDP protocol, port 53, and connection state SF, which aligns with benign reference flows.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as benign with a high confidence score (0.8281) and no signs of attack indicators such as brute force, flood, probe, or web.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic matches the behavior of benign DNS queries, with typical packet and byte counts, and no anomalies observed in the Zeek history or HTTP transaction depth.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.hist_len"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation supports the benign class, indicating that the traffic is consistent with normal DNS traffic patterns.",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_http_status_error",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with normal DNS queries, as evidenced by the connection state SF, typical packet sizes, and no attack indicators.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E05.OWASP_XSS-1#p2",
+     "E01.record",
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector's prediction of benign confidence (0.8281) and the absence of attack indicators strongly suggest that the traffic is not an attack but a normal DNS query.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic does not match the behavior of any other class (bruteforce, flood, probe, or web) as evidenced by the class profile shares and the absence of attack indicators."
+  ],
+  "uncertainty": "The assessment is highly certain based on the detector's prediction, the connection state, and the absence of attack indicators. The traffic is consistent with normal DNS behavior, and no conflicting evidence is present.",
+  "limitations": [
+   "The evidence is limited to the detector's prediction and the Zeek history, which may not capture all possible attack scenarios.",
+   "The traffic does not include any explicit attack indicators, but the absence of such indicators does not necessarily rule out an attack."
+  ],
+  "recommended_response": "Monitor the traffic for any anomalies, but based on the available evidence, the traffic is benign and consistent with normal DNS queries.",
+  "case_id": "C140399"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16082,
+  "completion_tokens": 1100,
+  "seconds": 27.46,
+  "tool_seconds": 0.512
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

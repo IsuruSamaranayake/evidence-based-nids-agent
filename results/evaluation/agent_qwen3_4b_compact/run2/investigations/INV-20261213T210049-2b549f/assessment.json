@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261213T210049-2b549f",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow shows a TCP connection with service \"-\" and connection state \"RSTO\" targeting port 443 (E01.record).",
+    "evidence_ids": [
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The connection duration (23.28 seconds) exceeds the benign median (0.2791 seconds) and falls outside the benign 5-95% range (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood) where adversaries target web services (port 443) to overwhelm resource capacity (E03.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E03.ATTACK-T1499.002#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic with extended duration (e.g., long-running HTTPS sessions) is unlikely due to the high traffic volume and port 443 context."
+  ],
+  "uncertainty": "The absence of explain_prediction evidence (UNAVAILABLE) reduces confidence in the exact attack vector, but the MITRE knowledge and traffic patterns strongly support service exhaustion flood (T1499.002).",
+  "limitations": [
+   "No direct evidence of payload or HTTP traffic (e.g., files_total_bytes = 0)."
+  ],
+  "recommended_response": "Block port 443 traffic from the source IP to prevent service exhaustion.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 36871,
+  "completion_tokens": 6051,
+  "seconds": 123.84,
+  "tool_seconds": 0.048
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T194851-858e58",
+ "case_id": "C124357",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with 99.19% confidence (E02.prediction), but the flow shows a single SSL connection with no HTTP errors (E01.http_status_error) and within benign traffic metrics (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.http_status_error",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates a normal SSL connection, which is inconsistent with brute force attack patterns that typically involve multiple failed login attempts (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E04.ATTACK-T1110#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow's characteristics align with normal SSL usage (E01.service, E01.conn_state) rather than brute force attacks (E04.ATTACK-T1110#p1), as brute force requires multiple failed attempts but this flow shows a single connection with no HTTP errors (E01.http_status_error).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.http_status_error",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high confidence (E02.prediction) may stem from model training on SSL flows that are part of brute force attacks, but the actual traffic shows no signs of failed logins (E01.http_status_error=0)."
+  ],
+  "uncertainty": "The flow's single SSL connection with no HTTP errors (E01.http_status_error) contradicts brute force attack patterns (E04.ATTACK-T1110#p1), but the detector's model may have misclassified legitimate traffic. Confidence in benign classification is high based on traffic metrics (E01.duration, E01.src_pkts) and connection state (E05.ZEEK-CONN-STATE-SF#p1).",
+  "limitations": [
+   "The SHAP explanation (E03.shap_duration) shows features supporting bruteforce, but these are model-specific attributions, not real-world attack indicators (E03.explanation)."
+  ],
+  "recommended_response": "Monitor for multiple failed login attempts on port 443 (E01.dst_port) to confirm if this is a legitimate SSL connection or an ongoing brute force attempt.",
+  "case_id": "C124357"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19894,
+  "completion_tokens": 4097,
+  "seconds": 80.52,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

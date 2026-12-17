@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261212T083633-4a8436",
+ "case_id": "C131942",
+ "label": "dev",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection rejection (REJ) with a high probability of being a probe, as indicated by the Zeek detection and the Random Forest prediction model with a score of 0.9971.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a very low packet ratio (0.5) between responder and originator packets, which is consistent with a probe attack as it often involves a single responder and a high number of originator packets.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a very low number of packets sent by the originator (1 packet) and a high number of packets sent by the responder (1 packet), which is typical of probe attacks that often involve a single responder and a high number of originator packets.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic has a very low number of bytes sent by the originator (0 bytes) and a high number of bytes sent by the responder (40 bytes), which is consistent with a probe attack as it often involves a single responder and a high number of originator packets.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly suspicious and indicative of a probe attack, as evidenced by the Zeek detection, the Random Forest prediction model, and the SHAP attribution analysis.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows a very low packet ratio and a high number of originator packets, which is consistent with a probe attack that typically involves a single responder and a high number of originator packets.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate probe attack, but the high probability from the Random Forest model and the SHAP attribution analysis strongly support the conclusion of a probe attack.",
+   "The traffic could be a legitimate probe attack, but the Zeek detection and the SHAP attribution analysis indicate a high probability of being a probe attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and indicative of a probe attack, but the Zeek detection and the SHAP attribution analysis provide strong evidence to support the conclusion of a probe attack. However, there is no definitive evidence to confirm whether the traffic is a probe attack or a legitimate one.",
+  "limitations": [
+   "The traffic could be a legitimate probe attack, but the Zeek detection and the SHAP attribution analysis indicate a high probability of being a probe attack.",
+   "The traffic could be a legitimate probe attack, but the Random Forest prediction model and the SHAP attribution analysis indicate a high probability of being a probe attack."
+  ],
+  "recommended_response": "The traffic is highly suspicious and indicative of a probe attack. It is recommended to further investigate the traffic to confirm whether it is a legitimate probe attack or an actual attack.",
+  "case_id": "C131942"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 21541,
+  "completion_tokens": 1068,
+  "seconds": 604.89,
+  "tool_seconds": 1.61
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

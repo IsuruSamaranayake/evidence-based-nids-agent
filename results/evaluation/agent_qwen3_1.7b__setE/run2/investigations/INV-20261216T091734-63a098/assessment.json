@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T091734-63a098",
+ "case_id": "C109183",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high frequency of UDP packets with a responder/originator packet ratio of 0.8571, indicating a potential brute-force attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The detector predicts a bruteforce attack with a score of 0.44, which is significantly higher than the benign score of 0.4278.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "The SHAP attribution analysis highlights that multiple features, including bytes_per_dst_pkt and hist_resp_d, strongly support the bruteforce class.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack attempt, as evidenced by the high model confidence in the bruteforce class and the presence of multiple supporting features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The attack is likely targeting a system with weak password policies, as indicated by the high packet rate and the use of UDP for communication, which is common in brute-force attacks.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate user interaction, such as a shared resource access, but the statistical profile and model confidence strongly suggest an attack."
+  ],
+  "uncertainty": "While the traffic profile and model predictions indicate a potential brute-force attack, the exact target system and the nature of the attack (e.g., whether it's a password guessing attempt or a different type of brute-force) remain uncertain. The evidence is sufficient to conclude an attack, but further analysis would be needed to confirm the specific method used.",
+  "limitations": [
+   "The evidence does not provide the exact target system or the specific credentials being guessed, which could limit the full understanding of the attack's impact.",
+   "The Zeek history flags indicate a potential ongoing session, but the exact duration and nature of the interaction are not fully known."
+  ],
+  "recommended_response": "Implement monitoring and logging for the affected system, review password policies, and consider deploying additional security measures such as rate limiting and multi-factor authentication to mitigate the risk of further unauthorized access.",
+  "case_id": "C109183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 29790,
+  "completion_tokens": 957,
+  "seconds": 34.16,
+  "tool_seconds": 1.251
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T200846-6839da",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is SF (normal establishment and termination) with a duration of 0.000374s, which is below the benign 5th percentile (0.000422s).",
+    "evidence_ids": [
+     "E01.duration",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The source packet rate (24,020 packets/sec) is significantly above the benign 95th percentile (1,182 packets/sec).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110.001 (Password Guessing) where rapid password attempts cause high packet rates and short connections, leading to potential account lockouts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110.001#p2",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service field is '-', which is common in brute force attempts (0.2232 share in bruteforce flows), but the high packet rate and short duration are more indicative of attack behavior than benign use."
+  ],
+  "uncertainty": "The flow shows no HTTP error status (http_status_error = 0), which could indicate successful authentication attempts rather than failed guesses. However, the high packet rate and short duration strongly support brute force activity, and the MITRE documentation confirms password guessing as a common attack vector for this behavior. Confidence: high (90%).",
+  "limitations": [
+   "No explicit HTTP authentication failures were observed in the traffic."
+  ],
+  "recommended_response": "Block port 8080 for the source IP and implement rate limiting to prevent password guessing attacks.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 24542,
+  "completion_tokens": 3717,
+  "seconds": 84.09,
+  "tool_seconds": 0.454
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

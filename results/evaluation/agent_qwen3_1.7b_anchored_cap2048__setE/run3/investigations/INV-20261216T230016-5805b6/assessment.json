@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T230016-5805b6",
+ "case_id": "C152326",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the detector with a score of 0.9971, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), and the traffic shows unusual packet ratios and byte counts that are consistent with probe attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state detection indicates a rejected connection attempt, which is a strong indicator of a probe attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the detector's top class prediction and the Zeek connection state detection. The high score and the unusual packet ratios support the classification of this traffic as an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, including the rejected connection state and the unusual packet ratios, align with the behavior of probe attacks, which are often used to enumerate services on remote hosts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the detector's confidence is not sufficiently high, but the evidence strongly supports the probe attack classification."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a probe attack, but the detector's confidence is extremely high (score 0.9971), which makes the classification of this traffic as an attack highly certain. However, the absence of additional evidence to confirm the attack's intent or method leaves some uncertainty about the full context of the attack. The decision is based on the detector's top class prediction and the Zeek connection state detection, which are both highly reliable in this context.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and Zeek connection state detection, which may not capture all possible attack vectors or network conditions."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a probe attack, based on the detector's top class prediction and Zeek connection state detection. The evidence is strong and consistent with the probe attack classification, and the detector's confidence is extremely high. However, further analysis may be required to confirm the attack's intent or method if additional evidence is available.",
+  "detector_check": "conflicting",
+  "case_id": "C152326"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24961,
+  "completion_tokens": 967,
+  "seconds": 31.33,
+  "tool_seconds": 0.637
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

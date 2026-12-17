@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T102703-5e76e2",
+ "case_id": "C064147",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9971, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet rates and IP byte counts that deviate from benign patterns, further supporting the probe attack hypothesis.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as evidenced by the high classifier score and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and classifier scores indicate that the attack is not a typical web or flood attack, but rather a probe attack targeting specific services.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high classifier score and Zeek connection state REJ strongly suggest it is a probe attack."
+  ],
+  "uncertainty": "The traffic patterns and classifier scores are highly indicative of a probe attack, but the exact nature of the attack (e.g., specific service or method) is not fully determined. Further analysis is recommended to confirm the attack vector and potential impact.",
+  "limitations": [
+   "The evidence does not provide detailed information about the specific service or method being targeted, making it difficult to fully characterize the attack."
+  ],
+  "recommended_response": "Human review is recommended to confirm the attack vector and potential impact, as the traffic patterns and classifier scores are highly indicative of a probe attack, but the exact nature of the attack is not fully determined.",
+  "detector_check": "conflicting",
+  "case_id": "C064147"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24967,
+  "completion_tokens": 854,
+  "seconds": 30.14,
+  "tool_seconds": 0.634
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T094911-daf3a0",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with `conn_state=\"RSTR\"` (responder sent a RST) and exhibits an abnormally high packet rate of 150.6 packets per second, exceeding benign thresholds (E01.src_pkt_rate, E01.prediction).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP error statuses (`http_status_error=0`) and zero transferred file bytes (`files_total_bytes=0`) alongside a high `src_ip_bytes=806` and `dst_bytes=0` suggests a flood targeting server resources rather than legitimate activity (E01.src_bytes, E01.dst_bytes, E01.http_status_error).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.http_status_error",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights `is_GET_mthd=1` and `http_trans_depth=1` as strong contributors to the flood classification, indicating repetitive, shallow HTTP requests typical of a denial-of-service attack (E03.shap_is_GET_mthd, E03.shap_http_trans_depth).",
+    "evidence_ids": [
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014rapid, repetitive HTTP GET requests with no response payloads\u2014matches MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where an adversary overwhelms a web server with high-volume requests to exhaust resources (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The `conn_state=\"RSTR\"` may indicate a defensive response (e.g., server terminating idle connections), but the high packet rate and lack of benign payloads strongly suggest an attack mechanism rather than normal traffic (E05.ZEEK-CONN-STATE-RSTR#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe activity could theoretically involve HTTP requests, but the `RSTR` state and sustained rate (150.6 pkts/sec) are atypical for probes, which typically involve short, sporadic traffic (E01.class_profile_probe, E03.shap_conn_state_SF)."
+  ],
+  "uncertainty": "Minimal, but the `conn_state=\"RSTR\"` could reflect a defensive action rather than an attack. The detector\u2019s confidence (0.9998) is exceptionally high, but no direct evidence confirms the adversary\u2019s intent beyond resource exhaustion. No conflicting benign patterns are observed, but further context (e.g., server logs) would validate the flood classification.",
+  "limitations": [
+   "No additional context on server behavior or adversary intent beyond observed traffic patterns."
+  ],
+  "recommended_response": "Isolate the connection, monitor for sustained high-volume HTTP traffic, and investigate server logs for resource exhaustion or connection terminations. Consider blocking port 8080 if this is part of a larger attack pattern.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15212,
+  "completion_tokens": 1515,
+  "seconds": 35.1,
+  "tool_seconds": 0.627
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

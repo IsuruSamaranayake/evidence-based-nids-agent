@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T101434-1a967e",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses FTP service on port 21, which is a common target for brute-force credential guessing attacks (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (half-open), typical of brute-force attempts where the attacker sends credentials and waits for a response before closing (E01.record, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration (3.47 seconds) and low payload bytes (23 src, 76 dst) align with rapid credential testing rather than sustained benign activity (E01.duration, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The packet ratio (0.875) and low packet rate (2.017 packets/sec) are consistent with sporadic credential attempts rather than a flood or continuous benign traffic (E01.pkt_ratio_dst_src, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP connection on FTP port 21 with a half-open state strongly suggests credential guessing activity, consistent with MITRE ATT&CK T1110 (brute-force) (E01.record, E01.class_profile_service, E01.class_profile_dst_port, E02.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E02.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags (e.g., `hist_orig_F`, `hist_resp_d`) indicate a focused, interactive exchange typical of credential validation attempts rather than a broad attack vector (E01.history_flags).",
+    "evidence_ids": [
+     "E02.ATTACK-T1110.001#p1",
+     "E02.ATTACK-T1110#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Web traffic (e.g., HTTP GET requests) is ruled out due to absence of HTTP methods (E01.http_trans_depth, E01.is_GET_mthd).",
+   "Flooding is unlikely due to sparse packet activity and low payload volume (E01.src_pkt_rate, E01.src_bytes)."
+  ],
+  "uncertainty": "Minimal, but the absence of additional context (e.g., authentication failures, repeated attempts) prevents definitive confirmation of repeated credential guessing cycles. The benign class profile for FTP (0.0 share) is a critical gap, but the attack class profile (0.3169 share) strongly supports the interpretation.",
+  "limitations": [
+   "No evidence of authentication failures or repeated attempts (e.g., account lockouts), which could confirm iterative credential guessing."
+  ],
+  "recommended_response": "Monitor for repeated FTP connections on port 21 with half-open states and implement rate-limiting or credential validation checks to mitigate brute-force risks.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 2,
+  "prompt_tokens": 9224,
+  "completion_tokens": 1257,
+  "seconds": 29.42,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

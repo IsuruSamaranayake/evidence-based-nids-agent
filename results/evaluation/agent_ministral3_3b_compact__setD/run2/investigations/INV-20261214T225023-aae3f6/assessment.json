@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T225023-aae3f6",
+ "case_id": "C077225",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a normal state 'SF' (E01.record, E05.ZEEK-CONN-STATE-SF#p1), indicating a completed HTTP transaction rather than an attack attempt.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow exceeds benign percentiles for HTTP GET method usage (98.4th percentile, E01.is_GET_mthd) and file transfer activity (97.7th percentile, E01.files_total_bytes), aligning with web traffic characteristics.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying the traffic as 'web' is supported by SHAP values for HTTP status errors, GET method, and file transfers (E03.shap_http_status_error, E03.shap_is_GET_mthd, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET method, file transfer activity, and HTTP status error are consistent with legitimate web browsing or resource retrieval, rather than an attack mechanism like brute-force or flooding.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "While the traffic exceeds benign percentiles for certain metrics, the connection state 'SF' and high detector confidence (0.9996) for 'web' suggest this is a benign web interaction, not an attack.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.record",
+     "E02.prediction",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP GET (0.0343) and file transfer metrics (0.0343) is low, but the detector\u2019s SHAP values and high confidence score (0.9996) strongly favor web classification over other attack classes."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the benign reference share for HTTP GET and file transfer metrics is low (0.0343), which could theoretically allow misclassification if the training data was incomplete. The detector\u2019s high confidence (0.9996) reduces uncertainty, but the lack of additional context (e.g., user behavior or domain knowledge) remains a minor consideration.",
+  "limitations": [
+   "The model\u2019s SHAP values describe *model behavior*, not the real-world cause of the traffic. External validation (e.g., manual inspection of request payloads) would be needed to confirm benign intent."
+  ],
+  "recommended_response": "Monitor the connection for repeated or anomalous activity; if no further suspicious behavior is detected, classify as benign. If this is part of a larger web traffic pattern, consider reviewing for potential misconfiguration or legitimate high-volume activity.",
+  "case_id": "C077225"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15002,
+  "completion_tokens": 1229,
+  "seconds": 33.03,
+  "tool_seconds": 0.426
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

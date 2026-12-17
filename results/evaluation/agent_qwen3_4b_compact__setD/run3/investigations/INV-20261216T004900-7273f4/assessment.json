@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261216T004900-7273f4",
+ "case_id": "C064660",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow is predicted as web with 99.96% confidence by detector 5class_rf-c7b89414e4e2 (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "HTTP error status (1) and file transfers (459 bytes) are above benign percentiles (E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows web-specific features (e.g., `http_status_error`, `files_total_bytes`) contribute to the web prediction (E03.shap_http_status_error, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow exhibits characteristics of an XSS attack (OWASP Cross-Site Scripting), as HTTP error responses and file transfers align with XSS indicators (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist; all evidence points to a web attack."
+  ],
+  "uncertainty": "No conflicting evidence; confidence is high (99.96% prediction score).",
+  "limitations": [
+   "No evidence of connection state rejection (E05.ZEEK-CONN-STATE-REJ) or abnormal termination (E05.ZEEK-CONN-STATE-S1)."
+  ],
+  "recommended_response": "Block HTTP traffic with error responses and file transfers to prevent XSS exploitation.",
+  "case_id": "C064660"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19394,
+  "completion_tokens": 3345,
+  "seconds": 59.04,
+  "tool_seconds": 0.395
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

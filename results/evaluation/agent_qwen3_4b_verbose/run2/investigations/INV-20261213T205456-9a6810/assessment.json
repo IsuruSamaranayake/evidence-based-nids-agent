@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T205456-9a6810",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (normal establishment and termination) is observed in 71.75% of benign flows, indicating typical legitimate behavior for UDP traffic on port 3478 (SIP signaling).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.5056, but the SHAP analysis shows contributions from features like dst_bytes (64) and hist_resp_d (1) that are more aligned with benign flows than attack patterns.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_bytes",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state 'SF' is consistent with normal SIP signaling in 5G O-RAN environments, which is not indicative of brute force attacks that typically cause connection rejections (REJ state).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low margin between top classes (0.059) and the connection state 'SF' suggest the detector may have misclassified a legitimate SIP signaling flow as a potential brute force attack."
+  ],
+  "uncertainty": "The connection state 'SF' is more typical of benign flows (71.75% share), but the detector's prediction of bruteforce with low confidence (0.5056) indicates insufficient evidence to confirm an attack. The SHAP contributions align with benign behavior, so the flow is likely legitimate SIP signaling in 5G O-RAN, not a brute force attack.",
+  "limitations": [
+   "The detector's low confidence score (0.5056) and the absence of connection rejection (REJ) state in the flow suggest the prediction may be incorrect for this specific context."
+  ],
+  "recommended_response": "Monitor the flow for further activity; no immediate action required as the connection state 'SF' indicates normal SIP signaling in 5G O-RAN environments.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22232,
+  "completion_tokens": 4380,
+  "seconds": 92.38,
+  "tool_seconds": 0.453
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

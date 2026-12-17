@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261213T180652-398ee7",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal benign characteristics, including a high share of benign reference flows and a low probability of being classified as bruteforce, but the model predicts bruteforce with a score of 0.5056, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high ratio of responder packets to originator packets, with a packet ratio of 0.6667, which is within the normal range for benign traffic, but the model's prediction of bruteforce suggests a possible brute force attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, which is considered normal for benign traffic, but the model's prediction of bruteforce indicates that the traffic may be part of an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is classified as bruteforce by the model, which is a known attack vector involving brute force password guessing. The high score and the model's prediction suggest that the traffic is part of an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows normal benign characteristics, including a high share of benign reference flows and a low probability of being classified as bruteforce, but the model's prediction of bruteforce indicates that the traffic may be part of an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may be part of a legitimate normal use case, but the model's prediction of bruteforce suggests that the traffic is not normal.",
+   "The traffic may be part of a legitimate normal use case, but the model's prediction of bruteforce indicates that the traffic is not normal."
+  ],
+  "uncertainty": "The traffic shows normal benign characteristics, but the model's prediction of bruteforce indicates that the traffic may be part of an attack. However, the evidence is limited and the model's prediction is not fully confirmed. The traffic may be part of a legitimate normal use case, but the model's prediction of bruteforce suggests that the traffic is not normal. The evidence is insufficient to confirm whether the traffic is part of an attack or not.",
+  "limitations": [
+   "The evidence is limited and does not provide enough information to confirm whether the traffic is part of an attack or not.",
+   "The model's prediction of bruteforce is not fully confirmed, and the evidence is insufficient to confirm whether the traffic is part of an attack or not."
+  ],
+  "recommended_response": "Further investigation is needed to confirm whether the traffic is part of an attack or not. The traffic may be part of a legitimate normal use case, but the model's prediction of bruteforce suggests that the traffic is not normal.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24526,
+  "completion_tokens": 1035,
+  "seconds": 31.77,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

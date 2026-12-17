@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T213026-f8407d",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP status error (1) and file transfer (459 bytes) as per E01.http_status_error and E01.files_total_bytes, indicating potential web application error handling.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 99.96% confidence using features including HTTP GET method (1) and transaction depth (1), as documented in E02.score_web and E03.shap_is_GET_mthd.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with OWASP Cross-Site Scripting (XSS) prevention techniques, as the HTTP status error and file transfer features are common in web application error responses (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment) suggests legitimate HTTP traffic, but the HTTP status error (1) indicates a potential error response that could be part of a web application attack vector."
+  ],
+  "uncertainty": "The connection state SF is normal, but the HTTP status error (1) and file transfer (459 bytes) are consistent with web application error handling, which may indicate a web attack (XSS) rather than benign traffic. Confidence is high due to the detector's 99.96% score and SHAP contributions from web-specific features.",
+  "limitations": [
+   "The model's prediction does not distinguish between benign web traffic and malicious web attacks without additional context."
+  ],
+  "recommended_response": "Investigate the HTTP status error response (e.g., 404) to determine if it is part of a legitimate web application error or an attack vector.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27799,
+  "completion_tokens": 5458,
+  "seconds": 111.98,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

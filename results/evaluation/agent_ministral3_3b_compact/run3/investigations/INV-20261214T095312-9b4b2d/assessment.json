@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T095312-9b4b2d",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF' (established and terminated), matching typical web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits HTTP GET requests, file transfer activity (459 bytes total), and HTTP status errors, which are common in web-based attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET requests and file transfer activity strongly suggest a web-based attack, such as a file upload or cross-site scripting (XSS) attempt.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "While the connection duration and packet counts are benign-like, the detector\u2019s high confidence in the 'web' class (0.9996) is driven by HTTP-specific features that are atypical in benign flows.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign web traffic could theoretically involve legitimate file transfers or requests, but the presence of HTTP status errors and file transfer activity (above benign 95th percentile) makes this less likely."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector prediction (0.9996) and clear HTTP-based attack indicators. However, the absence of additional context (e.g., user behavior or application logs) prevents full validation of the attack\u2019s intent or payload. The detector\u2019s explanation does not confirm the real-world cause but aligns with known web attack patterns.",
+  "limitations": [
+   "The assessment relies on the detector\u2019s classification, which uses machine learning features (e.g., SHAP values) rather than direct evidence of malicious intent. No payload inspection or deeper packet analysis was performed."
+  ],
+  "recommended_response": "Monitor the affected web application for suspicious activity (e.g., unusual file uploads, error responses) and investigate further if this is part of a larger attack campaign. Consider applying rate-limiting or input validation to mitigate potential XSS or file upload risks.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15150,
+  "completion_tokens": 1130,
+  "seconds": 31.61,
+  "tool_seconds": 0.624
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

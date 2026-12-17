@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T200320-a02358",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow shows HTTP service with connection state SF (normal TCP establishment) as documented in E05.ZEEK-CONN-STATE-SF#p1 and E01.conn_state=\"SF\" occurs in 71.75% of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET requests (is_GET_mthd=1) and HTTP error statuses (http_status_error=1) as documented in E01.is_GET_mthd and E01.http_status_error, which are typical of legitimate O-RAN management traffic.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector's high confidence (0.9996) for web class (E02.score_web) conflicts with O-RAN's use of HTTP for management interfaces, as documented in E04.OWASP_XSS-1#p2 and E04.OWASP_XSS-1#p3, which indicate web traffic is not inherently malicious in controlled environments.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow is likely benign O-RAN management traffic, as HTTP is standard for controlled interfaces in 5G networks (E04.CAPEC-469#p1)."
+  ],
+  "uncertainty": "The model's classification (web attack) conflicts with O-RAN's legitimate HTTP usage; human review is required to confirm if this is a false positive or legitimate traffic. Confidence is low due to the absence of malicious patterns (e.g., no server replies, authentication, or attack signatures).",
+  "limitations": [
+   "The detector's high confidence score (0.9996) is unusual for benign flows (E01.benign_share_service=0.0343), but context suggests false positive."
+  ],
+  "recommended_response": "Human review to determine if this is legitimate O-RAN management traffic or a false positive.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20980,
+  "completion_tokens": 3851,
+  "seconds": 79.61,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T091912-c7fb77",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF' (established and terminated), which is common in benign web traffic.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow duration, packet counts, and payload bytes are within the benign 5-95% percentile ranges, despite elevated values for `files_total_bytes` (459 bytes) and `http_status_error` (1).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The `http_status_error` and `files_total_bytes` metrics suggest potential file transfer activity, which could indicate benign file uploads or legitimate web interactions.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `is_GET_mthd` (HTTP GET method) and `http_trans_depth` (transaction depth = 1) are statistically rare in benign flows but align with common web requests.",
+   "The detector\u2019s high confidence in the 'web' class (score 0.9996) is driven by SHAP contributions from HTTP-specific features, but this does not confirm malicious intent."
+  ],
+  "uncertainty": "The evidence conflicts with benign expectations for `files_total_bytes` and `http_status_error` but lacks definitive indicators of malicious intent (e.g., no OOB packets, no repeated connection attempts). The decision relies on the detector\u2019s prediction, which may misclassify benign web activity. **Insufficient evidence to confirm an attack.**",
+  "limitations": [
+   "E01.missed_bytes = 0 (no capture gaps) is unavailable for deeper analysis of packet loss or anomalies.",
+   "No additional context (e.g., user IP reputation, server-side logs) to validate benign intent."
+  ],
+  "recommended_response": "Monitor for follow-up activity (e.g., repeated requests, error responses) or escalate to human review if further investigation is warranted.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15185,
+  "completion_tokens": 1115,
+  "seconds": 31.66,
+  "tool_seconds": 0.654
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

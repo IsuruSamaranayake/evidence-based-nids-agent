@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261216T002709-e6052f",
+ "case_id": "C025984",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (connection attempt rejected) is observed in flow C025984, as documented by E05.ZEEK-CONN-STATE-REJ#p1 and E01.conn_state=\"REJ\" (E01.record).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1723.0 packets per second) exceeds the 95th percentile of benign flows (1182.0), as documented by E01.src_pkt_rate and E01.class_profile_proto.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 1654 is not a standard service port and aligns with probe behavior, as documented by E01.class_profile_dst_port and E04.CAPEC-300#p1.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) attack mechanisms, supported by E04.CAPEC-300#p1, E04.CAPEC-308#p2, and E04.ATTACK-T1046#p1.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.class_profile_dst_port",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist\u2014benign flows rarely show REJ (0.0004 share) and the traffic features align exclusively with probe attacks."
+  ],
+  "uncertainty": "No conflicting evidence; the connection state REJ and high packet rate are definitive indicators of probe behavior with 99.32% confidence (E02.prediction).",
+  "limitations": [
+   "The detector's prediction is based on statistical features, not real-world context."
+  ],
+  "recommended_response": "Block port 1654 and monitor for further probe activity.",
+  "case_id": "C025984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19356,
+  "completion_tokens": 3386,
+  "seconds": 59.5,
+  "tool_seconds": 0.402
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

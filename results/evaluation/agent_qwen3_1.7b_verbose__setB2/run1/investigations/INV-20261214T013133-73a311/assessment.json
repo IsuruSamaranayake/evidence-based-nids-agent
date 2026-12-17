@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T013133-73a311",
+ "case_id": "C139100",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a RST connection state, indicating a responder-initiated reset, which is a common characteristic of brute force attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as bruteforce, with a model score of 0.5348, and supports the attack mechanism through multiple SHAP features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of packets sent by the responder, with a packet ratio of 1.429, which is a typical signature of brute force attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of bytes sent by the responder, with a byte ratio of 2.222, which is a typical signature of brute force attacks.",
+    "evidence_ids": [
+     "E01.byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as evidenced by the high probability scores, SHAP feature contributions, and the RST connection state.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of systematic guessing and repetitive mechanisms, which are typical characteristics of brute force attacks.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTPS connection with a high number of packets and bytes, but the high probability of being classified as bruteforce and the RST connection state strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as bruteforce, but the evidence is not conclusive due to the high number of packets and bytes, which could be a result of legitimate traffic. The SHAP features support the attack mechanism, but the model's confidence is not high enough to definitively classify the traffic as an attack. The evidence is insufficient to determine the exact nature of the attack, but the probability is high.",
+  "limitations": [
+   "The traffic has a high number of packets and bytes, which could be a result of legitimate traffic.",
+   "The SHAP features support the attack mechanism, but the model's confidence is not high enough to definitively classify the traffic as an attack."
+  ],
+  "recommended_response": "Monitor the traffic for any changes in the pattern, and consider implementing additional security measures such as rate limiting, account lockout policies, and password complexity checks to mitigate the risk of brute force attacks.",
+  "case_id": "C139100"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37215,
+  "completion_tokens": 2240,
+  "seconds": 44.25,
+  "tool_seconds": 1.324
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T204359-8d7a4d",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state OTH (Zeek documentation: No SYN seen, just midstream traffic) occurs in 0.028% of benign reference flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration of 721.9 seconds exceeds the 95th percentile of benign flows (225.4 seconds) by a significant margin (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator packet count of 142 exceeds the 95th percentile of benign flows (132) (E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The model predicts benign with a score of 0.4211, but the margin between benign and bruteforce is small (0.064), indicating uncertainty in classification (E02.prediction).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state OTH may represent a legitimate long-lived partial connection in specific network environments (e.g., 5G O-RAN testbeds) where midstream traffic is expected (E04.ZEEK-CONN-STATE-OTH#p1)."
+  ],
+  "uncertainty": "The model's prediction of benign (score 0.4211) conflicts with the unusually long duration and high packet counts observed in this flow. The evidence shows that the connection state OTH is rare in benign flows but the model still classifies it as benign. The small margin between benign and bruteforce (0.064) suggests the classifier is uncertain, but the SHAP explanation indicates that features like OTH contribute to the benign prediction. This indicates insufficient evidence to confirm whether the flow is benign or an attack, as the observed behavior (long duration, high packets) could be legitimate or malicious depending on context. The assessment is 70% certain that the flow is benign but 30% uncertain due to the model's low confidence and conflicting evidence.",
+  "limitations": [
+   "The model's score (0.4211) is below 0.5, but the top class is benign (E02.prediction).",
+   "The connection state OTH is a partial connection state that may be benign in specific contexts but is typically associated with issues (E04.ZEEK-CONN-STATE-OTH#p1)."
+  ],
+  "recommended_response": "Further investigation into the network context (e.g., 5G O-RAN testbed) to determine if the partial connection is legitimate. If the flow is part of a known testbed activity, it may be benign; otherwise, monitor for additional signs of attack.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 17139,
+  "completion_tokens": 3446,
+  "seconds": 73.59,
+  "tool_seconds": 0.99
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

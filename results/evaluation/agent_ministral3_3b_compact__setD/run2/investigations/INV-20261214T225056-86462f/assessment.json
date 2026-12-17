@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T225056-86462f",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a share of 0.0343 in benign reference flows (E01.benign_share_service).",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' aligns with normal HTTP traffic, occurring in 0.7175 of web-class flows (E01.benign_share_conn_state, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "HTTP GET method usage (value=1) exceeds the benign 95th percentile (98.4%) and contributes significantly to the web-class prediction (0.1009 SHAP contribution, E03.shap_is_GET_mthd).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "High payload bytes (files_total_bytes=459) and transaction depth (1) exceed benign thresholds (97.7% and 96.4% respectively, E01.files_total_bytes, E01.http_trans_depth).",
+    "evidence_ids": [
+     "E01.files_total_bytes",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic exhibits characteristics of web-based activity, including file transfers, HTTP GET requests, and error status codes, which are typical for web application interactions (E01.is_GET_mthd, E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying this as web traffic, despite benign reference flow limitations, suggests a strong likelihood of web-based activity rather than an attack mechanism (E02.prediction, E03.explanation).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for HTTP service (0.0343) and the lack of sustained flooding or non-HTTP ports (E01.benign_share_service, E01.class_profile_dst_port) make alternative classes (e.g., flood, probe) less likely."
+  ],
+  "uncertainty": "Low uncertainty due to strong SHAP contributions and high detector confidence, but the benign reference flow share for HTTP service (0.0343) is low, suggesting potential underrepresentation in training data for web flows. The absence of other attack-specific indicators (e.g., port scanning, brute-force patterns) further supports confidence but does not rule out benign web activity entirely.",
+  "limitations": [
+   "The benign reference flow share for HTTP service (0.0343) may indicate limited training data exposure for web flows, though the detector\u2019s high confidence compensates for this."
+  ],
+  "recommended_response": "Monitor for anomalous web activity (e.g., repeated error codes, large file transfers) and consider additional logging for HTTP GET requests with high payloads to detect potential exploitation (e.g., XSS, file uploads).",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15008,
+  "completion_tokens": 1266,
+  "seconds": 32.93,
+  "tool_seconds": 0.422
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

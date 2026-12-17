@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T010340-51614e",
+ "case_id": "C100818",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP status error (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) which are above benign percentiles, indicating potential web application activity.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 99.96% confidence (E02.score_web=0.9996) based on HTTP GET usage (E01.is_GET_mthd=1) and transaction depth (E01.http_trans_depth=1).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with HTTP DoS (CAPEC-469) where an attacker floods a web application with error responses (E04.CAPEC-469#p1) and file transfers (E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP error responses (e.g., 404) with small file transfers could explain the features, but the high confidence score (E02.score_web=0.9996) and SHAP contributions (E03.shap_http_status_error) suggest an attack mechanism."
+  ],
+  "uncertainty": "The connection state is normal (SF) (E05.ZEEK-CONN-STATE-SF#p1), which contradicts HTTP DoS (CAPEC-469) requiring connection rejection (E05.ZEEK-CONN-STATE-REJ#p1). However, the high confidence score and SHAP contributions indicate a web attack with high certainty (99.96%).",
+  "limitations": [
+   "The flow duration (0.1655s) is short, but the detector's confidence score outweighs this."
+  ],
+  "recommended_response": "Block the flow based on HTTP DoS (CAPEC-469) and monitor for further HTTP errors.",
+  "case_id": "C100818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19504,
+  "completion_tokens": 3788,
+  "seconds": 64.4,
+  "tool_seconds": 0.397
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "investigation_id": "INV-20261213T220920-fb0e3f",
+ "case_id": "C100183",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 9,
+   "resolved": 9,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 2,
+   "unsupported_claim_rate": 0.6667
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": [
+    "0.059",
+    "0.059",
+    "0.6"
+   ]
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state is SF (normal establishment and termination) as per Zeek documentation E05.ZEEK-CONN-STATE-SF#p1, with low traffic metrics including 64 bytes sent by responder and 0.1232 seconds duration E01.dst_bytes and E01.duration, which align with benign reference flows E01.benign_share_*.",
+   "evidence_ids": [
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.dst_bytes",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "dst_bytes: called low/small but evidence says 'within benign 5-95% range'",
+    "duration: called low/small but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector predicts bruteforce with a score of 0.5056 (E02.score_bruteforce) but the margin between top classes (bruteforce 0.5056 vs benign 0.4466) is 0.059, below the 0.6 threshold for confidence E02.score_benign and E02.score_bruteforce.",
+   "evidence_ids": [
+    "E02.score_bruteforce",
+    "E02.score_benign"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.059",
+    "0.6"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and low traffic metrics (E01.dst_bytes, E01.duration) are consistent with benign flows rather than bruteforce attacks, which typically involve multiple failed attempts with higher traffic E04.ATTACK-T1110#p1.",
+   "evidence_ids": [
+    "E04.ATTACK-T1110#p1",
+    "E01.dst_bytes",
+    "E01.duration",
+    "E01.benign_share_conn_state"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

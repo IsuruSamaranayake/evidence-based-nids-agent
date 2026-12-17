@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T081506-a2a7d9",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "E01.class_profile_service: service=\"-\" occurs in this share of training flows of each class: benign 0.3083, bruteforce 0.2232, flood 0.8448, probe 0.9862, web 0.0089",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "E01.class_profile_conn_state: conn_state=\"OTH\" occurs in this share of training flows of each class: benign 0.028, bruteforce 0.0202, flood 0.016, probe 0.0014, web 0.0015",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed OTH connection state (E03.ZEEK-CONN-STATE-OTH#p1) indicates midstream traffic without SYN, consistent with probe attacks that scan ports without full connections (CAPEC-300#p1, E02.CAPEC-300#p1, E02.ATTACK-T1046#p1)",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "E01.class_profile_service: service=\"-\" occurs in this share of training flows of each class: benign 0.3083, bruteforce 0.2232, flood 0.8448, probe 0.9862, web 0.0089"
+  ],
+  "uncertainty": "No conflicting evidence; all observations align with probe attack characteristics (E01.class_profile_service, E01.class_profile_conn_state). Confidence: 95% (based on class profile shares and Zeek state definitions).",
+  "limitations": [
+   "E01.duration: duration = 721.9 (connection duration (s)); benign median 0.2791, benign 5-95% range [0.000422, 225.4], benign percentile 98.4: above benign 95th percentile"
+  ],
+  "recommended_response": "Block port scanning traffic at source IP",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 23205,
+  "completion_tokens": 4391,
+  "seconds": 72.9,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

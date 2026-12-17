@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T204513-e387a5",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state OTH (E04.ZEEK-CONN-STATE-OTH#p1) indicates a partial connection without SYN, which is a legitimate scenario but observed with an unusually long duration of 721.9 seconds (E01.duration) exceeding the benign 95th percentile by a factor of 2600x.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The originator packet count (142 packets) (E01.src_pkts) exceeds the benign 95th percentile (132 packets) by 10 packets, indicating potential anomalous traffic volume.",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state OTH (E04.ZEEK-CONN-STATE-OTH#p1) is a known benign scenario for partial connections, but the long duration (E01.duration) and high packet count (E01.src_pkts) suggest possible resource exhaustion or a legitimate long-lived connection, with the model's SHAP contributions (E03.shp",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The long duration could be a legitimate one-way connection (e.g., a file transfer) or a misconfigured service, but the high packet count suggests potential resource exhaustion."
+  ],
+  "uncertainty": "The model's prediction (0.4211) is below the 0.6 threshold, and the margin between benign (0.4211) and bruteforce (0.3571) is small (0.063), but the connection state OTH (E04.ZEEK-CONN-STATE-OTH#p1) is a known benign scenario. The duration (E01.duration) is outside the benign range, creating conflicting evidence that requires further investigation to determine if the traffic is benign or an attack (e.g., bruteforce).",
+  "limitations": [
+   "The model's prediction score is below 0.6, and the behavior (long duration) is outside the benign range, but the connection state OTH is a known benign scenario."
+  ],
+  "recommended_response": "Further investigation into the source and destination IP addresses, application layer protocols, and potential legitimate use cases for long-lived connections is recommended.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 18413,
+  "completion_tokens": 3705,
+  "seconds": 76.56,
+  "tool_seconds": 0.427
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T205922-bc80e5",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicted flood with 99.98% confidence (E02.prediction) but the traffic shows minimal characteristics: 0.1051s duration, 8 packets each way, HTTP GET on port 8080 with no payload from responder (E01.duration, E01.src_pkts, E01.dst_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state RSTR (responder sent RST) indicates a legitimate termination rather than an attack (E05.ZEEK-CONN-STATE-RSTR#p1), contradicting flood attack mechanisms that require sustained high-volume traffic.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The model's high flood confidence (E02.prediction) likely stems from HTTP service and port 8080 being common in flood training data (E01.class_profile_service, E01.class_profile_dst_port), but the actual traffic behavior (single HTTP GET, no payload) does not align with flood attack patterns (E04.AT",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector may have misclassified a legitimate HTTP request termination (RSTR) as flood due to feature overlap with training data."
+  ],
+  "uncertainty": "The model's prediction conflicts with observed traffic behavior (minimal packets, no payload) and connection state RSTR (legitimate termination). The evidence shows no attack indicators but also lacks sufficient context to confirm benignity. Confidence: low (80% certainty that traffic is benign, 20% chance of model error).",
+  "limitations": [
+   "The SHAP explanation (E03.shap_is_GET_mthd, E03.shap_conn_state_RSTR) shows features supporting flood but does not explain real-world attack mechanisms.",
+   "The detector's high flood score (E02.score_flood) is inconsistent with traffic characteristics (E01.http_trans_depth=1, E01.dst_bytes=0)."
+  ],
+  "recommended_response": "Further investigation into HTTP request patterns and connection termination behavior is needed to confirm benignity.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27360,
+  "completion_tokens": 5104,
+  "seconds": 104.41,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

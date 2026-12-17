@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T094947-7693de",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto) and aligns with common benign services like VoIP or 5G signaling on port 3478 (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) is present in 0.7175 of benign reference flows (E01.benign_share_conn_state) and is consistent with normal, non-attack traffic (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet and byte metrics (2 packets, 80 src_bytes, 64 dst_bytes) fall within benign percentiles (E01.src_pkts, E01.src_bytes, E01.dst_bytes) and do not indicate sustained high-volume activity typical of flooding attacks.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet rate (17.35 pps) and benign protocol/port usage (UDP on port 3478) suggest this is a legitimate signaling flow rather than a flood attack, which would require higher traffic volumes (E01.src_pkt_rate, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E05.CAPEC-486#p1",
+     "E05.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "If this were a flood, one would expect significantly higher packet volumes (e.g., >100 pps) or repeated connection attempts, neither of which is observed here (E01.src_pkt_rate, E01.duration)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s SHAP explanation (E03.explanation) highlights benign features like low packet rates and connection state 'SF', reinforcing confidence in the benign classification. The case lacks attributes typical of flooding (e.g., sustained high traffic), but no definitive attack indicators are present either.",
+  "limitations": [
+   "No additional context on the application using port 3478 (e.g., VoIP, IoT device), which could influence interpretation."
+  ],
+  "recommended_response": "Monitor the connection for unusual patterns or escalate if additional benign traffic is observed in the same context (e.g., VoIP signaling).",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19707,
+  "completion_tokens": 1252,
+  "seconds": 35.97,
+  "tool_seconds": 0.661
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

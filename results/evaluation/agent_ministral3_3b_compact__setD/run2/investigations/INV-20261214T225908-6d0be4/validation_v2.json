@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T225908-6d0be4",
+ "case_id": "C105906",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `RSTO` (aborted by originator) in C105906 indicates a rapid, non-interactive flood attempt, as observed in E01.record and E05.ZEEK-CONN-STATE-RSTO#p1",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (13.52 seconds) and packet rate (1.035 packets per second) exceed benign reference medians, with src_pkts=14 and dst_pkts=10, supporting sustained, high-volume traffic patterns per E01.duration, E01.src_pkts, and E01.src_pkt_rate",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "Low payload bytes (src_bytes=0, dst_bytes=0) and high bytes_per_src_pkt (43.43) suggest a flood mechanism where many small, non-data packets dominate, as per E01.src_bytes, E01.dst_bytes, and E01.bytes_per_src_pkt",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where adversaries overwhelm system resources via high-volume network traffic, supported by E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1499.002#p1",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (score 0.9402 for flood) is reinforced by SHAP feature contributions, particularly for `duration`, `hist_resp_d`, and `bytes_per_dst_pkt`, as detailed in E03.shap_duration, E03.shap_hist_resp_d, and E03.shap_bytes_per_dst_pkt",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

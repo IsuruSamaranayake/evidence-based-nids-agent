@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T222001-44ec25",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of RSTR (responder sent RST) as documented in E05.ZEEK-CONN-STATE-RSTR#p1, indicating a quick connection termination by the responder.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The model predicts flood with 99.98% confidence (E02.prediction) supported by SHAP contributions from HTTP GET requests (E03.shap_is_GET_mthd), responder packet rate (E03.shap_bytes_per_dst_pkt), and connection state RSTR (E03.shap_conn_state_RSTR).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_conn_state_RSTR"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with MITRE ATT&CK T1499.002 (HTTP flood) where attackers overwhelm web servers with HTTP requests, as documented in E04.ATTACK-T1499.002#p2 and E04.CAPEC-469#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_conn_state_RSTR"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence from benign or other attack classes (E02.score_benign, E02.score_bruteforce, E02.score_flood, E02.score_probe, E02.score_web) or other connection states (E05.ZEEK-CONN-STATE-REJ, E05.ZEEK-CONN-STATE-S1) were observed."
+  ],
+  "uncertainty": "High confidence in flood classification (99.98% model score) with no contradictory evidence; the RSTR connection state and HTTP GET requests are consistent with HTTP flood mechanics per security knowledge. No missing evidence conflicts with the assessment.",
+  "limitations": [
+   "The model's prediction is based on statistical features rather than real-world attack context."
+  ],
+  "recommended_response": "Block HTTP traffic to port 8080 (E01.dst_port) from the source IP to prevent resource exhaustion.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 29596,
+  "completion_tokens": 4808,
+  "seconds": 132.24,
+  "tool_seconds": 0.52
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

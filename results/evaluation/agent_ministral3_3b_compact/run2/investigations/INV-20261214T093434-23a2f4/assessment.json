@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T093434-23a2f4",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' (E01) and high packet rate (883.4 packets/sec, E01.src_pkt_rate) strongly suggest a targeted scanning attempt rather than a flood.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The port (12572, E01.dst_port) is non-standard and atypical for common flood patterns, which often target high-traffic ports like 80 or 443 (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03) highlights `conn_state_REJ` and `src_pkt_rate` as dominant features supporting the classification of this traffic as a probe, with contributions of 0.1031 and 0.0647, respectively.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery), where adversaries use rapid, targeted TCP packets to probe open ports.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The `REJ` connection state (E05.ZEEK-CONN-STATE-REJ#p1) indicates the target explicitly rejected the probe attempt, consistent with active scanning techniques.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks (e.g., T1498.001) could theoretically produce a `REJ` state if the target rejects excessive traffic, but they typically involve higher packet volumes and broader port scanning (E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "Low",
+  "limitations": [
+   "The absence of ICMP packets (E01.missed_bytes) and payload data (E01.http_trans_depth) could be misleading if the probe relies on non-TCP/UDP mechanisms, but this is rare for traditional port scanning."
+  ],
+  "recommended_response": "Monitor for additional probe attempts on the same or similar ports. Investigate if this activity is part of a larger scanning campaign or if it correlates with other suspicious traffic.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 19957,
+  "completion_tokens": 1610,
+  "seconds": 39.19,
+  "tool_seconds": 0.63
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

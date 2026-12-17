@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T210253-0f3946",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the connection was established but the originator aborted with a RST packet, which aligns with flood attack patterns where connections are reset to exhaust resources (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The detector's flood prediction (E02.score_flood) with a high confidence score (0.9824) is supported by SHAP contributions from features like duration (E03.shap_duration), src_pkts (E03.shap_src_pkts), and conn_state_SF (E03.shap_conn_state_SF), indicating the model identifies this flow as a flood (",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_src_pkts",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a service exhaustion flood (E04.ATTACK-T1499.002#p1) where the attacker targets HTTPS (port 443) to exhaust system resources, as the RSTO state suggests connection resets are being used to overwhelm the target.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.class_profile_dst_port",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low byte and packet counts (E01.src_bytes, E01.src_pkts) could indicate a benign connection reset, but the model's high confidence in flood (E02.score_flood) and SHAP contributions (E03.shap_*) suggest this is not the case."
+  ],
+  "uncertainty": "The low traffic volume (E01.src_bytes=0, E01.src_pkts=16) conflicts with typical flood attack behavior, but the RSTO state (E05.ZEEK-CONN-STATE-RSTO#p1) and model confidence (E02.score_flood) indicate a high likelihood of a service exhaustion flood (E04.ATTACK-T1499.002#p1). The assessment is 90% certain based on the evidence.",
+  "limitations": [
+   "The model's prediction does not account for the low traffic volume, which may be a benign reset (E05.ZEEK-CONN-STATE-S1#p1)."
+  ],
+  "recommended_response": "Block port 443 traffic from the source IP to prevent service exhaustion floods (E04.ATTACK-T1499.002#p1).",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 21725,
+  "completion_tokens": 4489,
+  "seconds": 94.25,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

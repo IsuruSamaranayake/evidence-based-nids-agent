@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261215T000950-5af050",
+ "case_id": "C165933",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks due to its stateless nature (E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection duration (286.2 seconds) exceeds the benign 95th percentile (225.4 seconds) and involves a high volume of packets (126 packets) and bytes (82,528 bytes) sent by the originator (E01.duration, E01.src_pkts, E01.src_ip_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is 'S0' (connection attempt seen, no reply), which is characteristic of an attacker initiating traffic without receiving a response, typical in direct network flooding (E05.ZEEK-CONN-STATE-S0#p1, E03.shap_conn_state_SF).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to cause a denial-of-service by consuming network bandwidth (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.src_ip_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The high volume of UDP traffic and lack of responder interaction (pkt_ratio_dst_src = 0) suggest a deliberate attempt to overwhelm the target system, consistent with UDP flood attacks (E01.pkt_ratio_dst_src, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce attacks (e.g., SSH brute-force) could also use UDP traffic, but this case lacks HTTP/TCP activity typical of authentication attempts (E01.is_GET_mthd, E01.http_trans_depth)."
+  ],
+  "uncertainty": "Minimal, but the absence of TCP-based activity (e.g., SYN packets) and the lack of HTTP requests slightly reduces confidence in a brute-force explanation. The detector\u2019s SHAP analysis strongly favors flood features (e.g., duration, src_pkts), but the port (22) could also hint at brute-force. No conflicting evidence contradicts the flood classification.",
+  "limitations": [
+   "The detector\u2019s confidence score (0.9961) is extremely high, but this does not account for real-world attack complexity or evasion techniques. The absence of responder packets (dst_pkts = 0) may be exploited by attackers to avoid detection."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping for UDP port 22 to mitigate potential flooding. Monitor for repeated connection attempts and correlate with other indicators (e.g., failed authentication attempts) to confirm brute-force involvement.",
+  "case_id": "C165933"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11743,
+  "completion_tokens": 1452,
+  "seconds": 32.72,
+  "tool_seconds": 0.439
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

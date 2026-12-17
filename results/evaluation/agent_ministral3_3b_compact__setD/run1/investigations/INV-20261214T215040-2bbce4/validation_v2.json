@@ -1,0 +1,43 @@
+{
+ "investigation_id": "INV-20261214T215040-2bbce4",
+ "case_id": "C158480",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 0,
+ "unsupported_v2": 0,
+ "unsupported_claim_rate_v2": 0.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF', which is consistent with typical web traffic and aligns with Zeek\u2019s documentation for normal HTTP request/response cycles (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic exhibits HTTP GET method usage (E01.is_GET_mthd) and file transfer activity (E01.files_total_bytes = 459 bytes), both above the 95th percentile for benign flows, suggesting active web interaction rather than benign activity (E01.benign_share_proto, E01.files_total_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s high confidence (score = 0.9996) in classifying this traffic as 'web' is supported by SHAP contributions from HTTP-specific features, including HTTP error status and transaction depth (E02.prediction, E03.shap_http_status_error, E03.shap_http_trans_depth).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTP GET method, file transfer, and error status align with potential malicious web interactions, such as automated script execution or data exfiltration, rather than benign browsing (E01.is_GET_mthd, E01.files_total_bytes, E03.shap_http_status_error).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

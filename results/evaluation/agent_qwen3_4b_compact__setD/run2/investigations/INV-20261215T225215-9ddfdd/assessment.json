@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T225215-9ddfdd",
+ "case_id": "C146309",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP connection (service=\"http\") with state \"SF\" (normal establishment and termination) shows a high probability of being a web attack based on the detector's prediction of class \"web\" with score 0.9996 (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The presence of HTTP status errors (http_status_error=1) and file transfers (files_total_bytes=459) aligns with web attack indicators as identified by the SHAP model (E03.shap_http_status_error, E03.shap_files_total_bytes).",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches the OWASP Cross-Site Scripting (XSS) attack pattern where HTTP status errors and file transfers are exploited to inject malicious scripts (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" is normal for HTTP traffic (E05.ZEEK-CONN-STATE-SF#p1), which could indicate benign web activity, but the HTTP status errors and file transfers suggest an attack attempt."
+  ],
+  "uncertainty": "The flow shows HTTP status errors and file transfers, which are typical of web attacks, but the connection state \"SF\" is normal for HTTP. The model's high confidence (0.9996) supports the attack classification, though the exact attack vector (e.g., XSS) requires further analysis.",
+  "limitations": [
+   "The SHAP model attributes the prediction to HTTP features, but the specific attack mechanism (e.g., XSS) needs additional context."
+  ],
+  "recommended_response": "Block the HTTP connection and investigate for XSS exploitation attempts.",
+  "case_id": "C146309"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14177,
+  "completion_tokens": 3238,
+  "seconds": 69.46,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

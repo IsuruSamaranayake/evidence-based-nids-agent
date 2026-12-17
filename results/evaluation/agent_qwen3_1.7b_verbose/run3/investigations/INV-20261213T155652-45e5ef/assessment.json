@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261213T155652-45e5ef",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic uses UDP protocol, has a connection state of SF, and exhibits features typical of brute-force attacks, such as `hist_resp_d` and `dst_bytes` within the benign reference range.",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E01.bytes_per_dst_pkt",
+     "E01.dst_bytes",
+     "E01.hist_len"
+    ]
+   },
+   {
+    "statement": "The traffic matches the pattern of brute-force attacks, as indicated by the prediction model and explanation features, which align with the mechanisms described in the retrieved knowledge.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as evidenced by the prediction model and explanation features, which align with the mechanisms described in the retrieved knowledge.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics that are within the benign reference range for most features, but the presence of `hist_resp_d` and `dst_bytes` suggests a potential attack mechanism.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.hist_len",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate user interaction with a service, as the connection state is SF and the features are within the benign reference range."
+  ],
+  "uncertainty": "The traffic is consistent with a brute-force attack based on the prediction model and explanation features. However, the presence of `hist_resp_d` and `dst_bytes` could be a red herring, and further analysis is needed to confirm the exact nature of the attack. The decision is based on the available evidence, but there is a potential conflict between the benign reference range and the attack characteristics observed in the features.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and does not include additional data such as network topology or user behavior."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Consider using additional tools to analyze the traffic and confirm the attack mechanism.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 45365,
+  "completion_tokens": 1145,
+  "seconds": 38.12,
+  "tool_seconds": 0.833
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T085814-dc1c03",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The HTTP status error (E01.http_status_error) is 1, which is above the benign 95th percentile (0).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The HTTP GET method (E01.is_GET_mthd) is 1, which is above the benign 95th percentile (0).",
+    "evidence_ids": [
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status (E01.http_status_error) and HTTP GET method (E01.is_GET_mthd) could indicate a failed request or probe, but the connection state (E03.ZEEK-CONN-STATE-SF#p1) is normal (established and terminated), which is consistent with benign web traffic.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status could be a normal web request error (e.g., 404) rather than an attack."
+  ],
+  "uncertainty": "The HTTP error status (E01.http_status_error) and HTTP GET method (E01.is_GET_mthd) are above benign thresholds, but the connection state (E03.ZEEK-CONN-STATE-SF#p1) is normal, suggesting benign web traffic. However, the absence of HTTP DoS (CAPEC-469) evidence in the flow (E02.CAPEC-469#p1) and the high web class profile (E01.class_profile_service) indicate insufficient evidence to confirm an attack mechanism. The assessment is 70% certain that this is benign web traffic with a minor error, but the evidence is conflicting enough to require further investigation.",
+  "limitations": [
+   "The HTTP error status (E01.http_status_error) is above benign thresholds, but web traffic can include errors (e.g., 404s)."
+  ],
+  "recommended_response": "Further analysis of the HTTP request/response to determine the specific error status and context.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17279,
+  "completion_tokens": 3870,
+  "seconds": 64.17,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

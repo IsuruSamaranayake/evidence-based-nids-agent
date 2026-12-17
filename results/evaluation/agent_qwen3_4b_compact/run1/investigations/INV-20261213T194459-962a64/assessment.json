@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261213T194459-962a64",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with probe traffic patterns.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The flow has a duration below the benign 5th percentile (8e-05 seconds) (E01.duration) and high packet rate (925.9 packets per second) (E01.src_pkt_rate), typical of rapid port scanning probes.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 1783 (E01.class_profile_dst_port) is uncommon in benign traffic but aligns with probe activity as seen in MITRE CAPEC-300 (Port Scanning) (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches MITRE CAPEC-300 (Port Scanning) (E04.CAPEC-300#p1) and ATT&CK T1046 (Network Service Discovery) (E04.ATTACK-T1046#p1), indicating an adversary attempting to discover open ports via connection attempts.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_dst_port",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state REJ could be a benign network configuration, but the combination of short duration, high packet rate, and uncommon port 1783 strongly indicates an active probe rather than a benign scenario."
+  ],
+  "uncertainty": "The evidence is consistent with probe activity, but the specific port 1783 is not standard for common services, though it is used in some specialized applications (e.g., WebRTC). The model's high confidence (0.9971) and SHAP contributions (E03.shap_conn_state_REJ, E03.shap_duration) support this assessment with high certainty (95% confidence).",
+  "limitations": [
+   "The port 1783 is not widely documented as a standard service port, but it is used in specific contexts like WebRTC (port 3478) and other protocols, which could be relevant for targeted scans."
+  ],
+  "recommended_response": "Block port 1783 and implement port scanning detection rules to prevent further probe activity.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13797,
+  "completion_tokens": 3118,
+  "seconds": 87.41,
+  "tool_seconds": 0.509
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

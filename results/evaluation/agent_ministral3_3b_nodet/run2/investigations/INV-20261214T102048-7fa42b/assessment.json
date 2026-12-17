@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T102048-7fa42b",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' occurs in 83.45% of probe flows but only 0.0004% of benign flows (E01.class_profile_conn_state, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 92 is not commonly used in benign flows (e.g., HTTP, HTTPS, or typical service ports) but is occasionally targeted in probes (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1830 packets per second exceeds the benign 95th percentile (11.45 packets/sec) and aligns with rapid scanning behavior (E01.src_pkt_rate, E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP activity (no GET requests, status errors, or file transfers) suggests the connection is not a benign web interaction (E01.http_trans_depth, E01.is_GET_mthd).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection's rapid, targeted scanning behavior (high packet rate, unusual port) strongly suggests a port-scanning probe, consistent with MITRE ATT&CK T1046 (Network Service Discovery) (E01.src_pkt_rate, E01.class_profile_proto, E03.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E03.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks (e.g., SYN floods) are less likely due to the connection state 'REJ', which typically indicates a closed/filtered port rather than sustained flooding (E01.class_profile_conn_state, E03.CAPEC-300#p1).",
+   "Bruteforce attacks are less likely because they typically target common ports (e.g., SSH, HTTP) rather than arbitrary ports like 92 (E01.class_profile_service, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The decision relies on the absence of conflicting evidence for other classes, but confirmation of port 92\u2019s relevance to probes or custom scanning would strengthen the assessment. The certainty is high given the strong alignment with probe characteristics but remains conditional on further validation.",
+  "limitations": [
+   "No additional context on the target\u2019s port 92 or the scanner\u2019s intent beyond the Zeek capture."
+  ],
+  "recommended_response": "Monitor and log the port 92 activity for further reconnaissance or escalation if additional probes are detected. Consider blocking or restricting access to port 92 if it is deemed non-critical.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9529,
+  "completion_tokens": 1148,
+  "seconds": 28.67,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

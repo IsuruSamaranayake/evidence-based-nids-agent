@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T160821-1d147e",
+ "case_id": "C018257",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web by the detector, with a score of 0.9996, and is significantly different from benign traffic, with a margin of 0.9993.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of HTTP GET requests and a high level of file transfer, which are typical characteristics of web traffic, and the detector assigns it to the web class with high confidence.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, indicating a potential web service being targeted in a flood attack, which is a common method of service exhaustion.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web service being targeted in a service exhaustion flood attack, as indicated by the detector's top class classification and the presence of high HTTP GET and file transfer characteristics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of HTTP request activity and a high probability of being classified as web, which aligns with the behavior of a service exhaustion flood attack, where a large number of HTTP requests are sent to overwhelm a web server.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service with high traffic, but the detector's classification is not accurate.",
+   "The traffic could be a legitimate web service with high traffic, but the detector's classification is not accurate."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as web by the detector, but the evidence is not conclusive enough to definitively determine if it is an attack. The detector's confidence is extremely high, but the evidence is limited to the detector's internal model and not to real-world attack patterns. The traffic could be a legitimate web service with high traffic, but the detector's classification is not accurate.",
+  "limitations": [
+   "The evidence is limited to the detector's internal model and not to real-world attack patterns.",
+   "The traffic could be a legitimate web service with high traffic, but the detector's classification is not accurate."
+  ],
+  "recommended_response": "The traffic is highly likely to be a service exhaustion flood attack, as indicated by the detector's top class classification and the presence of high HTTP GET and file transfer characteristics. The traffic could be a legitimate web service with high traffic, but the detector's classification is not accurate. Further analysis is recommended to confirm the nature of the traffic and to ensure that the detector's classification is accurate.",
+  "detector_check": "conflicting",
+  "case_id": "C018257"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26145,
+  "completion_tokens": 1058,
+  "seconds": 33.48,
+  "tool_seconds": 1.278
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

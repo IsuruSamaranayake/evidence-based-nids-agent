@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20261214T102117-f98bcb",
+ "case_id": "C161876",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow uses UDP, which occurs in 0.4369 of benign reference flows but is more common in flood attacks (0.4324 in training flows).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is S0, indicating a connection attempt without a reply, which is more prevalent in probe traffic (0.1308) but also aligns with stateless flooding attempts.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The destination port (5351) is uncommon in benign traffic (0.0028) and aligns with common ports used in UDP floods (e.g., 5351 is listed alongside other flood ports in training data).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The packet rate (3949 packets/sec) is far above the benign 95th percentile (1182.0 packets/sec), indicating an abnormal volume of traffic consistent with a DoS flood.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed UDP traffic on an uncommon port (5351) with a high packet rate and no responder packets strongly suggests a UDP flood attack, which is designed to consume network bandwidth and degrade service availability.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

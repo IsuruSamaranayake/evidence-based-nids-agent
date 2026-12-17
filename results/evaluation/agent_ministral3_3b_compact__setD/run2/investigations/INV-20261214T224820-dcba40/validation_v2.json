@@ -1,0 +1,45 @@
+{
+ "investigation_id": "INV-20261214T224820-dcba40",
+ "case_id": "C132805",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF' (established and terminated), aligning with the high share of benign web flows in the reference dataset (E01.benign_share_service, E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (0.1444s, E01.duration) and packet/byte metrics (src_pkts=12, dst_pkts=12, src_bytes=142, dst_bytes=686) fall within benign 5-95% ranges, despite exceeding benign percentiles for HTTP GET usage (E01.is_GET_mthd) and file transfer activity (E01.files_total_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic\u2019s high SHAP contributions for `http_status_error` (0.1323, E03.shap_http_status_error) and `files_total_bytes` (0.0899, E03.shap_files_total_bytes) suggest a benign web interaction, such as a file download or API call returning an error response.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection state 'SF' (E05.ZEEK-CONN-STATE-SF#p1) indicates a normal HTTP request/response cycle, not an attack attempt or connection rejection (E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

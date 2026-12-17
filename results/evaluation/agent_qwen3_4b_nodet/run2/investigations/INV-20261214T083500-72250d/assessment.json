@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T083500-72250d",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C041792 exhibits UDP service with port 3478 (SIP) and connection state SF as observed in E01.record and E01.class_profile_dst_port",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "Service '-' occurs in 98.62% of probe flows according to class profiles (E01.class_profile_service)",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE CAPEC-308 UDP scanning attack mechanism where adversaries probe UDP ports for service availability (E02.CAPEC-308#p1, E02.CAPEC-308#p2)",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Connection state SF is 99.46% in web flows (E01.class_profile_conn_state), but service '-' and port 3478 strongly indicate probe"
+  ],
+  "uncertainty": "Service '-' and port 3478 align with probe (98.62% and 0.0045% in probe class), but connection state SF is 99.46% in web flows. This conflict is resolved by MITRE CAPEC-308's UDP scanning mechanism (E02.CAPEC-308#p1, E02.CAPEC-308#p2) which matches the observed UDP scan behavior. Confidence: high (95%)",
+  "limitations": [
+   "Port 3478 is SIP, but UDP scans for SIP are uncommon in benign traffic"
+  ],
+  "recommended_response": "Block UDP port 3478 for probe attacks",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16648,
+  "completion_tokens": 3226,
+  "seconds": 56.44,
+  "tool_seconds": 0.012
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

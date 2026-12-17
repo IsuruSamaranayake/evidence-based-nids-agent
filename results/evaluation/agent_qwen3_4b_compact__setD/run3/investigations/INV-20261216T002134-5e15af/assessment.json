@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261216T002134-5e15af",
+ "case_id": "C076452",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.8395 (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows high src_pkt_rate (22090.0) exceeds benign 95th percentile (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "Connection state SF is common in benign flows (71.75% share) but the traffic exhibits attack-specific patterns (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic matches MITRE ATT&CK T1110 (brute force) where adversaries guess passwords through rapid requests (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; port 8080 is consistent with web services targeted in brute force attacks (E01.class_profile_dst_port). Confidence: high.",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "Block port 8080 for brute force mitigation",
+  "case_id": "C076452"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20434,
+  "completion_tokens": 3769,
+  "seconds": 64.64,
+  "tool_seconds": 0.415
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

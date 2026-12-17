@@ -1,0 +1,190 @@
+{
+ "investigation_id": "INV-20261214T231415-7260a1",
+ "case_id": "C190608",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 6,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": [
+    {
+     "call_id": "INV-20261214T231415-7260a1-T05",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    },
+    {
+     "call_id": "INV-20261214T231415-7260a1-T06",
+     "tool": "retrieve_security_knowledge",
+     "status": "invalid_input"
+    }
+   ]
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 14,
+   "resolved": 14,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 5,
+   "unsupported": 3,
+   "unsupported_claim_rate": 0.6
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over SSL (service='ssl') with a destination port of 443, which aligns with benign HTTPS traffic in 0.2227 of reference flows (E01.benign_share_service).",
+   "evidence_ids": [
+    "E01.benign_share_service"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "443"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection terminated with `conn_state='RSTO'`, indicating the originator aborted the connection, which occurs in 0.0404 of benign flows (E01.benign_share_conn_state).",
+   "evidence_ids": [
+    "E01.benign_share_conn_state",
+    "E04.ZEEK-CONN-STATE-RSTO#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic volume metrics (e.g., 22 src pkts, 5006 src_ip_bytes) fall within benign percentiles (e.g., 80.7% percentile for src_ip_bytes) despite the short duration (4.337s) (E01.src_pkts, E01.src_ip_bytes, E01.duration).",
+   "evidence_ids": [
+    "E01.src_pkts",
+    "E01.src_ip_bytes",
+    "E01.duration"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The absence of HTTP methods (e.g., `is_GET_mthd=0`) and error statuses (e.g., `http_status_error=0`) excludes web-based or brute-force attacks, supported by the model\u2019s benign prediction (E01.http_trans_depth, E01.http_status_error, E02.score_benign).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-RSTO#p1",
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E01.http_trans_depth",
+    "E01.http_status_error",
+    "E02.score_benign"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about bruteforce but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s confidence (0.8213) is driven by benign-like features such as `bytes_per_dst_pkt=899.9` (contributing 0.0633 to benign prediction) and `hist_resp_d=1` (supporting benign classification) (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d).",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-RSTO#p1",
+    "E03.shap_bytes_per_dst_pkt",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "0.8213"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T233928-677fed",
+ "case_id": "C042335",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is 'REJ' (rejected attempt), which is highly atypical for benign traffic (occurs in only 0.0004 of benign reference flows per E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1802 packets per second exceeds the benign 95th percentile (1182.0 packets per second) by a significant margin, per E01.src_pkt_rate.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration of 0.00011 seconds is below the benign 5th percentile (0.000422 seconds), per E01.duration.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques, as described in CAPEC-300 (Port Scanning) and CAPEC-308 (UDP Scan), per E04.CAPEC-300#p1 and E04.CAPEC-308#p2.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The rapid, short-lived connection attempt and rejection by the target strongly suggests an automated probe for open ports, supported by Zeek\u2019s `REJ` state documentation per E05.ZEEK-CONN-STATE-REJ#p1.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector\u2019s second-highest score (0.1032) for the 'flood' class could theoretically apply, but this traffic lacks the multi-port, prolonged activity typical of flooding (per E01.src_pkt_rate and E01.dst_port)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the extremely short duration and single port (1) are less common in real-world scanning scenarios. The detector\u2019s confidence (0.8936) is high, but real-world scanning may involve additional steps (e.g., SYN floods, multi-port probing).",
+  "limitations": [
+   "E01.dst_port=1 is an uncommon port for scanning, though not impossible."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for additional scanning activity. Investigate whether this is part of a larger port-scanning campaign or a one-off probe.",
+  "case_id": "C042335"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14826,
+  "completion_tokens": 1153,
+  "seconds": 31.89,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

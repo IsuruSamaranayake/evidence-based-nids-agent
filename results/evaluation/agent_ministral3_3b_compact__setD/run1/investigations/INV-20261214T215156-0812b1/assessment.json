@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T215156-0812b1",
+ "case_id": "C027814",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state \"SF\", consistent with a standard HTTP request-response cycle.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic includes an HTTP GET method (is_GET_mthd=1) and a single transaction depth (http_trans_depth=1), with payload activity (files_total_bytes=459) exceeding benign 95th percentile thresholds.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high detector score (0.9996) for the 'web' class is driven by features like HTTP GET usage, transaction depth, and error status (http_status_error=1), which are common in legitimate web interactions, including misconfigured responses or file transfers.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "While benign reference flows rarely include HTTP GET requests with error statuses or file transfers (only 0.0343 share of benign flows), the detector\u2019s classification prioritizes statistical probability over real-world attack mechanisms.",
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) rules out attack patterns like SYN floods or connection rejection (REJ/S1), which would appear in other classes (e.g., flood, probe)."
+  ],
+  "uncertainty": "The detector\u2019s classification relies on SHAP values (E03.explanation) that attribute high confidence to benign-like features, but the benign 95th percentile thresholds for `http_status_error` and `files_total_bytes` (E01.http_status_error, E01.files_total_bytes) suggest marginal benign likelihood. No conflicting evidence contradicts the benign decision, but the detector\u2019s model may misclassify benign web interactions with error responses.",
+  "limitations": [
+   "The detector\u2019s SHAP values do not confirm the *actual* cause of the HTTP error or file transfer\u2014only the model\u2019s classification confidence. The benign 5-95% percentile ranges for `src_bytes` and `dst_bytes` (E01.src_bytes, E01.dst_bytes) do not exclude benign activity, but the high `files_total_byte"
+  ],
+  "recommended_response": "Monitor for repeated or anomalous HTTP interactions (e.g., brute-force attempts or sustained flooding) but do not flag this single event as suspicious unless further investigation confirms misconfiguration or malicious intent.",
+  "case_id": "C027814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19039,
+  "completion_tokens": 1691,
+  "seconds": 39.5,
+  "tool_seconds": 0.437
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

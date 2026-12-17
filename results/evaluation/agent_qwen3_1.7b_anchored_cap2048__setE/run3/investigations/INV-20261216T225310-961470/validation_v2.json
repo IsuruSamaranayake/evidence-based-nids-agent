@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261216T225310-961470",
+ "case_id": "C071794",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits UDP DNS queries with a connection state of SF, which is typical for normal DNS queries, but the detector predicts it as bruteforce with a score of 0.5233, indicating potential brute force attacks.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high rate of packets sent by the originator (src_pkts=1) and a low rate of packets sent by the responder (dst_pkts=1), which aligns with typical brute force attack patterns where the attacker sends many packets to the target.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector's top class prediction is bruteforce, supported by multiple features such as bytes_per_src_pkt, dst_ip_bytes, and conn_state_SF, which are all within the benign 5-95% range but show significant deviations that indicate malicious intent.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a brute force attack, as the detector predicts it as bruteforce with a high confidence score (0.5233), and multiple features support this classification.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic characteristics, such as the high src_pkt_rate and the low dst_pkt_rate, are typical of brute force attacks where the attacker sends many packets to the target, but the system is not detecting it as a legitimate normal traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

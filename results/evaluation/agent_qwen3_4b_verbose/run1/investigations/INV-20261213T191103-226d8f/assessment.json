@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261213T191103-226d8f",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "Zeek's conn_state OTH indicates a partial connection (midstream traffic without SYN), which is a valid benign state per ZEEK-CONN-STATE-OTH#p1",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows contributions from benign features: conn_state_OTH (+0.0261), bytes_per_src_pkt (+0.025), and http_status_error (+0.0249)",
+    "evidence_ids": [
+     "E03.shap_conn_state_OTH",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The model predicts benign with a score of 0.4211, which is the highest among classes despite a small margin (0.064) to bruteforce",
+    "evidence_ids": [
+     "E02.score_benign",
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The partial connection (OTH) is a benign state that does not indicate an attack, as confirmed by Zeek's documentation and SHAP analysis",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E03.shap_conn_state_OTH"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "High duration (721.9s) is consistent with partial connections in benign traffic, not an attack"
+  ],
+  "uncertainty": "The model's low confidence (0.4211) is explained by the partial connection state (OTH), which is benign but unusual\u2014no conflicting evidence exists to suggest an attack. Confidence is high (95%+).",
+  "limitations": [
+   "No explicit attack indicators were found in the SHAP analysis"
+  ],
+  "recommended_response": "No action required; flow is benign",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 24472,
+  "completion_tokens": 3552,
+  "seconds": 80.45,
+  "tool_seconds": 0.883
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

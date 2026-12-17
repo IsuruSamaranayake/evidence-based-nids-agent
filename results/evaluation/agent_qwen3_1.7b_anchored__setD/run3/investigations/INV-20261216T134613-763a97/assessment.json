@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T134613-763a97",
+ "case_id": "C152478",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed connection state is REJ (rejected), which is consistent with probe attacks, as they often attempt to establish a connection and may be rejected due to firewall rules or lack of service.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 2432 is a common port used in probe attacks, as indicated by the class profile for probe, and the packet and byte counts are within the benign reference range, suggesting the behavior is normal.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a probe with a high confidence score (0.9504), which aligns with the observed features and class profile for probe.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior is consistent with a probe attack, as indicated by the detector's prediction and the class profile for probe. The REJ connection state and destination port 2432 are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe attack due to the high confidence score from the detector and the alignment with the class profile for probe. The observed features are within the benign reference range, but the probe class is the top predicted class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a brute-force attack, but the high confidence score for probe and the alignment with the class profile for probe strongly support the probe classification."
+  ],
+  "uncertainty": "The evidence is sufficient to classify the traffic as a probe attack based on the detector's prediction and the class profile for probe. The observed features are within the benign reference range, but the probe class is the top predicted class, indicating a high confidence score. However, the absence of HTTP transaction depth and other web class features makes it less likely to be a web attack, but the probe class remains the most supported class.",
+  "limitations": [
+   "The evidence is sufficient to classify the traffic as a probe attack based on the detector's prediction and the class profile for probe.",
+   "The absence of HTTP transaction depth and other web class features makes it less likely to be a web attack, but the probe class remains the most supported class."
+  ],
+  "recommended_response": "The traffic is classified as a probe attack based on the detector's prediction and the class profile for probe. The observed features are within the benign reference range, but the probe class is the top predicted class. The connection state and destination port align with probe attack patterns, and the detector's confidence score supports this classification. Further analysis is recommended if there is a need to confirm the attack mechanism or if additional evidence is required to rule out other classes.",
+  "detector_check": "conflicting",
+  "case_id": "C152478"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 26418,
+  "completion_tokens": 1608,
+  "seconds": 35.9,
+  "tool_seconds": 0.639
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

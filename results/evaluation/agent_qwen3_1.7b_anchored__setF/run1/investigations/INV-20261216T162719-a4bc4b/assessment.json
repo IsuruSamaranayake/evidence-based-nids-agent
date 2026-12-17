@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T162719-a4bc4b",
+ "case_id": "C103971",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as detected by the classifier with a score of 0.9998, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts) and a low rate of packets sent by the originator (src_pkts), which is consistent with a flood attack pattern.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high frequency of HTTP GET requests (is_GET_mthd=1) and a low HTTP error status (http_status_error=0), which is consistent with a flood attack targeting web applications.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting web applications, as indicated by the classifier's top class prediction and the associated evidence.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E07.ATTACK-T1499.002#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder and a low rate of packets sent by the originator, which is a typical characteristic of a flood attack.",
+    "evidence_ids": [
+     "E05.CAPEC-469#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the classifier's high score and the evidence supporting the flood attack pattern make this less likely.",
+   "The traffic could be a legitimate traffic pattern, but the classifier's high score and the evidence supporting the flood attack pattern make this less likely."
+  ],
+  "uncertainty": "The evidence is consistent with a flood attack, but there is no direct evidence of the attacker's intent or the specific target of the attack. The classifier's high score and the associated evidence support the flood attack hypothesis, but further analysis is needed to confirm the attack's intent and target.",
+  "limitations": [
+   "The evidence does not provide direct evidence of the attacker's intent or the specific target of the attack.",
+   "The evidence does not provide direct evidence of the attacker's method or the specific type of flood attack being used."
+  ],
+  "recommended_response": "The traffic is likely a flood attack targeting web applications. Further analysis is needed to confirm the attack's intent and target. The classifier's high score and the associated evidence support the flood attack hypothesis, but further analysis is needed to confirm the attack's intent and target.",
+  "detector_check": "conflicting",
+  "case_id": "C103971"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25827,
+  "completion_tokens": 936,
+  "seconds": 32.3,
+  "tool_seconds": 1.294
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

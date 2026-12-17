@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261213T180953-c4f454",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as evidenced by the Zeek detection and the model prediction scores, with the flood class having a score of 0.9998.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio from the responder to the originator, with a responder packet ratio of 0.8889, which is significantly higher than the benign median of 0.7059.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high frequency of HTTP GET requests, with a 98.4% probability of being a GET method, which is above the benign 95th percentile.",
+    "evidence_ids": [
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of packets sent by the responder, with a dst_pkts of 8, which is significantly higher than the benign median of 5.",
+    "evidence_ids": [
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as indicated by the Zeek detection and the model prediction scores, which strongly suggest the presence of a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The high packet ratio from the responder to the originator, combined with the high number of HTTP GET requests and the high score for the flood class, indicates that the traffic is likely a flood attack targeting a web application.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign HTTP request with a high packet ratio, but the high score for the flood class and the Zeek detection strongly suggest it is an attack.",
+   "The traffic could be a simple HTTP flood, but the high score for the flood class and the Zeek detection indicate a more sophisticated attack targeting a web application."
+  ],
+  "uncertainty": "The traffic is highly likely to be a flood attack, as indicated by the Zeek detection and the model prediction scores. However, the exact nature of the attack is not fully determined due to the high packet ratio and the lack of additional evidence. The traffic could be a simple HTTP flood, but the high score for the flood class and the Zeek detection strongly suggest it is a more sophisticated attack targeting a web application.",
+  "limitations": [
+   "The traffic could be a benign HTTP request with a high packet ratio, but the high score for the flood class and the Zeek detection strongly suggest it is an attack.",
+   "The traffic could be a simple HTTP flood, but the high score for the flood class and the Zeek detection indicate a more sophisticated attack targeting a web application."
+  ],
+  "recommended_response": "Implement a flood mitigation strategy, such as rate limiting, traffic filtering, or load balancing, to prevent the attack from affecting the web application.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23911,
+  "completion_tokens": 1832,
+  "seconds": 37.67,
+  "tool_seconds": 0.472
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

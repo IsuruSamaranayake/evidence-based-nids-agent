@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T210331-dd065a",
+ "case_id": "C218192",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as detected by the Random Forest classifier with a score of 0.9605, and the Zeek connection state is RSTO, indicating an aborted connection.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E04.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, with a high frequency of RSTO connection states and a low share of benign reference flows.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic has a high payload byte count from the responder, with a low packet rate, which is consistent with a flood attack targeting network resources.",
+    "evidence_ids": [
+     "E01.dst_bytes",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as indicated by the classifier's high score for the flood class and the Zeek connection state RSTO.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and classifier results strongly suggest that the observed traffic is an attack, specifically a flood attack, targeting network resources.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the classifier's confidence is high, but the Zeek connection state RSTO and the traffic patterns strongly support a flood attack."
+  ],
+  "uncertainty": "The traffic patterns and classifier results strongly support a flood attack, but the classifier's confidence is high, making it difficult to determine if the traffic is a false positive or a legitimate flood attack. The Zeek connection state RSTO and the high classifier score for the flood class provide strong evidence for an attack, but the exact nature of the attack is not fully determined due to the high confidence of the class.",
+  "limitations": [
+   "The traffic patterns and classifier results strongly support a flood attack, but the Zeek connection state RSTO and the high classifier score for the flood class provide strong evidence for an attack, but the exact nature of the attack is not fully determined due to the high confidence of the class."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor network resources and adjust firewall rules to prevent excessive traffic on critical ports.",
+  "case_id": "C218192"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23899,
+  "completion_tokens": 1592,
+  "seconds": 34.97,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

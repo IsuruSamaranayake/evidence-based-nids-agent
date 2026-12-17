@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T180202-ccbd9c",
+ "case_id": "C128212",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior in terms of connection duration, packet counts, and IP byte statistics, with all metrics falling within the benign 5-95% range. The detector predicts the traffic as 'web' with a score of 0.9996, which is significantly above the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution model, which identifies multiple features (e.g., http_status_error, is_GET_mthd, files_total_bytes) that strongly support the web class.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is 'SF', which is considered normal for a legitimate connection, but the traffic is classified as a web attack by the detector, indicating potential exploitation of a web application through flooding or other attack vectors.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a web attack, specifically a service exhaustion flood, as indicated by the detector's top class prediction and the SHAP model's attribution of features that support the web class. The high score for the web class and the presence of multiple supporting features suggest",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is not a typical benign web request, as evidenced by the high probability of being a web attack and the presence of features like http_status_error and is_GET_mthd that are indicative of an attack. The detector's confidence in the web class is very high, indicating a potential threat.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high score for the web class and the presence of attack-related features make it unlikely.",
+   "The traffic could be a benign web request, but the detector's confidence in the web class is very high, indicating a potential threat."
+  ],
+  "uncertainty": "The evidence is consistent with the detector's top class prediction, but the exact nature of the attack is not fully clear due to the high confidence in the web class. The traffic is classified as an attack, but further analysis is needed to confirm the specific attack vector.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and the SHAP model's attribution, which may not capture all possible attack vectors.",
+   "The traffic is classified as an attack, but the exact nature of the attack is not fully determined."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a web attack, based on the detector's top class prediction and the SHAP model's attribution. Further analysis is recommended to confirm the specific attack vector and to ensure that the classification is accurate and appropriate for the context of the case.",
+  "detector_check": "conflicting",
+  "case_id": "C128212"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26109,
+  "completion_tokens": 1097,
+  "seconds": 33.21,
+  "tool_seconds": 1.2
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

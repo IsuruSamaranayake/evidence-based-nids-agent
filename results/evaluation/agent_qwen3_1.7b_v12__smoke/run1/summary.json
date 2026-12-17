@@ -1,0 +1,204 @@
+{
+ "tag": "agent_qwen3_1.7b_v12__smoke",
+ "repeat": 1,
+ "environment": {
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "python": "3.12.4",
+  "cpu_count": 16,
+  "config": {
+   "detector_model": "models/detector_5class_rf.joblib",
+   "detector_metrics": "results/detector/5class_rf/metrics.json",
+   "knowledge": "knowledge/passages.jsonl",
+   "case_splits": [
+    "test",
+    "val"
+   ],
+   "backend": "ollama",
+   "endpoint": "http://localhost:11434",
+   "think": false,
+   "temperature": 0.0,
+   "seed": 42,
+   "num_ctx": 8192,
+   "max_tokens_per_call": 1024,
+   "llm_timeout_s": 1800,
+   "required_tools": [
+    "inspect_traffic",
+    "run_intrusion_detector",
+    "explain_prediction",
+    "retrieve_security_knowledge"
+   ],
+   "limits": {
+    "max_tool_calls": 10,
+    "max_llm_calls": 14,
+    "max_total_tokens": 60000,
+    "max_seconds": 3600,
+    "max_corrections": 2,
+    "max_calls_per_tool": {
+     "retrieve_security_knowledge": 3,
+     "explain_prediction": 2,
+     "inspect_traffic": 2,
+     "run_intrusion_detector": 1
+    }
+   },
+   "show_addresses": false,
+   "tool_output": "compact",
+   "knowledge_top_k": 3,
+   "fail_tools": [],
+   "_comment": "v12 (validator in the loop), frozen 14 Dec 2026 before any real-model run; plan: notes/v12_plan.md. Identical to agent_qwen3_1.7b (v11 compact) except validator_feedback_rounds = 2: after an assessment passes the structural check, the frozen validator (validate.py, unchanged) is run on the draft and the unsupported claims with their reasons are sent back; a rewrite is accepted only if it passes the structural check and keeps decision, suspected_class and severity unchanged. With validator_feedback_rounds = 0 the harness behaves exactly as v11 (same LLM requests, checked by SHA-256).",
+   "name": "agent_qwen3_1.7b_v12",
+   "model": "qwen3:1.7b",
+   "message_format": "lines",
+   "validator_feedback_rounds": 2
+  },
+  "config_file": "configs/agent_qwen3_1.7b_v12.json",
+  "toolbox_setup_seconds": 2.05,
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU, 621.47, 8151 MiB"
+ },
+ "summary": {
+  "agent": {
+   "n": 2,
+   "accuracy": 0.5,
+   "macro_f1": 0.13333333333333333,
+   "coverage": 1.0,
+   "abstention_rate": 0.0,
+   "selective_accuracy": 0.5,
+   "binary_accuracy": 0.5,
+   "fpr": 1.0,
+   "benign_abstained": 0,
+   "missed_attacks": 0
+  },
+  "detector_only": {
+   "n": 2,
+   "accuracy": 0.5,
+   "macro_f1": 0.13333333333333333,
+   "coverage": 1.0,
+   "abstention_rate": 0.0,
+   "selective_accuracy": 0.5,
+   "binary_accuracy": 0.5,
+   "fpr": 1.0,
+   "benign_abstained": 0,
+   "missed_attacks": 0
+  },
+  "evidence": {
+   "all_required_tools_completed": 1.0,
+   "incomplete_rate": 0.0,
+   "reference_resolution_rate": 1.0,
+   "unsupported_claim_rate": 0.3333333333333333,
+   "valid_investigations": 0.5
+  },
+  "resources_per_investigation": {
+   "latency_s": {
+    "mean": 44.07,
+    "sd": 5.1053109601668725,
+    "n": 2
+   },
+   "tool_seconds": {
+    "mean": 0.6575,
+    "sd": 0.014849242404917511,
+    "n": 2
+   },
+   "llm_calls": {
+    "mean": 8.5,
+    "sd": 0.7071067811865476,
+    "n": 2
+   },
+   "tool_calls": {
+    "mean": 6,
+    "sd": 0.0,
+    "n": 2
+   },
+   "prompt_tokens": {
+    "mean": 31672.5,
+    "sd": 3652.206524828518,
+    "n": 2
+   },
+   "completion_tokens": {
+    "mean": 2317,
+    "sd": 749.5331880577404,
+    "n": 2
+   },
+   "peak_mem_mb": {
+    "mean": 4929.1,
+    "sd": 736.9466873526197,
+    "n": 2
+   },
+   "energy_kwh": {
+    "mean": 0.0007623298427360362,
+    "sd": 0.0001825225507107137,
+    "n": 2
+   },
+   "first_llm_call_s": {
+    "mean": 2.965,
+    "sd": 0.07778174593052015,
+    "n": 2
+   }
+  }
+ },
+ "rows": [
+  {
+   "case_id": "C123460",
+   "group": "benign predicted bruteforce (label-noise pattern)",
+   "label5": "benign",
+   "attack_type": "benign",
+   "detector_pred": "bruteforce",
+   "agent_label": "bruteforce",
+   "decision": "attack",
+   "suspected_class": "bruteforce",
+   "status": "complete",
+   "incomplete_reason": null,
+   "investigation_id": "INV-20261214T060333-b2b504",
+   "valid": true,
+   "required_tools_ok": true,
+   "refs_cited": 10,
+   "refs_resolved": 10,
+   "claims": 4,
+   "unsupported_claims": 0,
+   "latency_s": 40.46,
+   "tool_seconds": 0.668,
+   "llm_calls": 8,
+   "tool_calls": 6,
+   "prompt_tokens": 29090,
+   "completion_tokens": 1787,
+   "peak_mem_mb": 4408.0,
+   "energy_kwh": 0.000633266909409025,
+   "first_llm_call_s": 3.02,
+   "power_plugged": true,
+   "battery_percent": 99,
+   "order_in_pair": null,
+   "finished_at": "2026-12-14T11:34:13"
+  },
+  {
+   "case_id": "C031164",
+   "group": "bruteforce on an SSH/FTP service, correct, clear margin",
+   "label5": "bruteforce",
+   "attack_type": "ftp",
+   "detector_pred": "bruteforce",
+   "agent_label": "bruteforce",
+   "decision": "attack",
+   "suspected_class": "bruteforce",
+   "status": "complete",
+   "incomplete_reason": null,
+   "investigation_id": "INV-20261214T060413-4edc8d",
+   "valid": false,
+   "required_tools_ok": true,
+   "refs_cited": 16,
+   "refs_resolved": 16,
+   "claims": 5,
+   "unsupported_claims": 3,
+   "latency_s": 47.68,
+   "tool_seconds": 0.647,
+   "llm_calls": 9,
+   "tool_calls": 6,
+   "prompt_tokens": 34255,
+   "completion_tokens": 2847,
+   "peak_mem_mb": 5450.2,
+   "energy_kwh": 0.0008913927760630473,
+   "first_llm_call_s": 2.91,
+   "power_plugged": true,
+   "battery_percent": 99,
+   "order_in_pair": null,
+   "finished_at": "2026-12-14T11:35:01"
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T231307-859d72",
+ "case_id": "C141509",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The DNS traffic uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) occurs in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000105 seconds is below the benign 5th percentile, but the model\u2019s SHAP analysis (E03.shap_dst_bytes, E03.shap_dst_ip_bytes) indicates benign influence from low payload bytes and balanced byte ratios.",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_dst_bytes",
+     "E03.shap_dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is consistent with legitimate DNS queries, as supported by the benign class profile for UDP DNS traffic (E01.class_profile_proto, E01.class_profile_service) and the absence of attack-specific patterns (e.g., repeated authentication attempts).",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E05.ATTACK-T1110.001#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The extremely low packet rate (905 packets/sec) and short duration are likely benign anomalies, as they fall below benign medians but are not indicative of attack mechanisms like brute-force or flooding (E01.src_pkt_rate, E01.duration).",
+    "evidence_ids": [
+     "E06.ATTACK-T1499#p1",
+     "E06.CAPEC-486#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The short duration and high packet rate could theoretically be benign (e.g., a fast DNS query burst), but the model\u2019s SHAP analysis (E03.shap_dst_bytes, E03.shap_hist_resp_d) strongly supports benign classification.",
+   "If the traffic were malicious, it would likely involve repeated, sustained attempts (e.g., brute-force or flooding), but the connection state 'SF' and single-packet exchange (E01.src_pkts, E01.dst_pkts) contradict such patterns."
+  ],
+  "uncertainty": "The extremely short duration and high packet rate are unusual but not definitive. However, the model\u2019s high benign score (0.9655) and SHAP contributions (E03.shap_dst_bytes, E03.shap_dst_ip_bytes) provide strong confidence in benign classification. No conflicting evidence of an attack was found.",
+  "limitations": [
+   "No additional context on the source or destination IP addresses or domain resolution details."
+  ],
+  "recommended_response": "Monitor for repeated or prolonged DNS queries from the same source; if no further activity is observed, classify as benign.",
+  "case_id": "C141509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 15775,
+  "completion_tokens": 1390,
+  "seconds": 35.06,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

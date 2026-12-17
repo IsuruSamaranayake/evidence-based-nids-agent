@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261215T002234-3ee112",
+ "case_id": "C087311",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP over DNS (service=53) in the Zeek conn_state SF, which is consistent with normal DNS query-response establishment and termination.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits minimal packet and byte activity (src_pkts=1, dst_pkts=1, src_bytes=58, dst_bytes=565), well within the benign 5-95% percentile ranges for all metrics.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The extremely short connection duration (0.005711 seconds) and low packet rate (149 packets per second) align with a single, brief DNS interaction rather than an attack pattern.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic pattern (single-packet exchange, normal conn_state SF) is consistent with legitimate DNS queries, not brute-force guessing or flooding.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E06.ATTACK-T1499#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis shows strong SHAP contributions favoring benign classification, particularly from low packet rates, short duration, and absence of HTTP errors.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110.001#p2",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "If the flow were part of a brute-force attack, we would expect repeated DNS queries (e.g., multiple src_pkts in quick succession) or server-side responses (e.g., hist_resp_d=1 in multiple attempts).",
+   "A flooding attack would require sustained, high-volume traffic (e.g., src_pkt_rate > benign median 11.45 pps) or multiple short-lived connections."
+  ],
+  "uncertainty": "No conflicting evidence exists. The detector\u2019s benign prediction (score 0.7111) is strong, and all observed metrics align with benign DNS traffic patterns. However, the extremely low packet rate (149 pps) is unusually high for a single query (benign median is 11.45 pps), though still within the benign 5-95% range. This minor discrepancy could be due to measurement noise or a rare benign event, but it does not invalidate the benign classification.",
+  "limitations": [
+   "No historical context for the client/server relationship beyond the single connection.",
+   "The extremely high src_pkt_rate (149 pps) is outside the benign percentile but not definitive for attack."
+  ],
+  "recommended_response": "No immediate action required. Monitor for repeated or prolonged DNS interactions that deviate from benign patterns (e.g., multiple SF connections or high-volume traffic).",
+  "case_id": "C087311"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 20833,
+  "completion_tokens": 1399,
+  "seconds": 38.74,
+  "tool_seconds": 0.865
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

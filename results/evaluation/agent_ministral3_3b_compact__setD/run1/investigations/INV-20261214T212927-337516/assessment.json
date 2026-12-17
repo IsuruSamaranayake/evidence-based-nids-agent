@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T212927-337516",
+ "case_id": "C185737",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state `S1` indicates an established TCP connection, but the Zeek history (`Sh`) shows only one originator packet (`hist_orig_S`) and no responder packets (`hist_resp_h=0`), which is atypical for sustained traffic flows.",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E05.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The packet ratio (`dst_pkts/(src_pkts+1)`) of 3.333 exceeds the benign 95th percentile (2.4), suggesting an imbalance in traffic direction, though other metrics like packet counts and payload bytes remain within benign ranges.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "While `bytes_per_dst_pkt` (52.0) and `duration` (15.49) contribute positively to the flood prediction, both `src_bytes` and `dst_bytes` are zero, contradicting typical flood behavior that often involves high payload volumes.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern lacks hallmarks of a DoS flood attack (e.g., high packet volumes, substantial payloads), despite the model\u2019s prediction. The imbalance in packet direction may indicate a probe or misconfigured connection rather than malicious flooding.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a benign one-way connection (e.g., a misconfigured or incomplete HTTP request) or a low-volume probe attempt, given the absence of responder packets and minimal payload activity.",
+   "The model\u2019s prediction may be influenced by the high `bytes_per_dst_pkt` and `duration`, but these features alone do not justify a flood classification without corroborating high-volume traffic."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the packet ratio and duration slightly favor flood-like behavior, the absence of payload activity and single-direction traffic strongly suggests benign or probe-like activity. The decision is uncertain due to insufficient high-volume or malicious indicators. The model\u2019s prediction (0.53 vs. benign 0.4698) is marginal and lacks supporting payload or volume metrics typically associated with floods.",
+  "limitations": [
+   "E01.src_bytes",
+   "E01.dst_bytes"
+  ],
+  "recommended_response": "Monitor for follow-up traffic or additional connection attempts. If repeated, reassess with more context (e.g., payload inspection, responder activity).",
+  "case_id": "C185737"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11656,
+  "completion_tokens": 1150,
+  "seconds": 29.97,
+  "tool_seconds": 0.45
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

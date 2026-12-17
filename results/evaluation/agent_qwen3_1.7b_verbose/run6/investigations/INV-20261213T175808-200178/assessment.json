@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261213T175808-200178",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a benign connection state (SF) with a high share of benign reference flows, but shows anomalous behavior in terms of packet rates and byte counts, which deviate from the normal distribution of benign traffic.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_pkts",
+     "E01.src_ip_bytes",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (24300.0 packets/sec) and a significant deviation from the benign 5-95% range for packet rates, suggesting potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web application attack, specifically SQL injection, as indicated by the high score for the 'web' class in the prediction model and the presence of anomalous features like high packet rates and deviation from normal distribution.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_web",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the deviation from the benign distribution and the high packet rate strongly suggest malicious intent."
+  ],
+  "uncertainty": "The traffic shows significant deviations from the benign distribution, but the model's confidence in the 'web' class is moderate. The high packet rate and anomalous features are strong indicators of an attack, but without further evidence, the classification remains uncertain.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the prediction model, and there is no direct evidence of the attack's execution or the specific type of attack."
+  ],
+  "recommended_response": "Further investigation is required to confirm the nature of the attack and to gather more evidence, such as network traffic logs, application logs, or user behavior data, to support a definitive classification.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 16180,
+  "completion_tokens": 1933,
+  "seconds": 32.05,
+  "tool_seconds": 0.442
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

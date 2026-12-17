@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261212T135204-a1a1ee",
+ "case_id": "C031164",
+ "label": "dev-rerun",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits protocol `tcp`, service `ftp`, connection state `SF`, destination port `21`, and numeric features within benign ranges, consistent with a `bruteforce` attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The intrusion detection system predicts `bruteforce` with a score of 1.0, and the SHAP explanation attributes the traffic to `bruteforce` based on features like `dst_port`, `service_ftp`, and `hist_resp_d`.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state `SF` is normal according to Zeek documentation, and the traffic aligns with the characteristics of a `bruteforce` attack, which typically involves repeated attempts to gain unauthorized access.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a `bruteforce` attack, as it involves repeated attempts to gain unauthorized access to an FTP server, and the features align with typical patterns of such attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp"
+    ]
+   },
+   {
+    "statement": "The `web` class is not a common class in the training data, which may indicate a potential conflict, but the traffic still aligns with the `bruteforce` attack mechanism based on the SHAP explanation and intrusion detection system prediction.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.ATTACK-T1499.001#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session with a normal connection state and service, but the numeric features and SHAP explanation strongly suggest a `bruteforce` attack."
+  ],
+  "uncertainty": "The evidence is sufficient to classify the traffic as a `bruteforce` attack, but the `web` class being uncommon in the training data introduces a potential conflict. However, the SHAP explanation and intrusion detection system prediction provide strong support for the `bruteforce` classification.",
+  "limitations": [
+   "The `web` class being uncommon in the training data may affect the model's confidence, but the traffic still aligns with the `bruteforce` attack mechanism based on the SHAP explanation and intrusion detection system prediction."
+  ],
+  "recommended_response": "Implement additional monitoring and logging to detect and prevent potential `bruteforce` attacks on FTP servers, and consider using additional intrusion detection systems or network monitoring tools to confirm the attack.",
+  "case_id": "C031164"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 10,
+  "tool_calls": 7,
+  "prompt_tokens": 41045,
+  "completion_tokens": 1549,
+  "seconds": 450.17,
+  "tool_seconds": 3.033
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

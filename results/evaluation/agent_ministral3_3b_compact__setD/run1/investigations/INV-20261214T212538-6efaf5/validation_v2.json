@@ -1,0 +1,56 @@
+{
+ "investigation_id": "INV-20261214T212538-6efaf5",
+ "case_id": "C020581",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 1,
+ "unsupported_claim_rate_v2": 0.2,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration (0.000482 seconds) and packet rate (22270.0 packets/sec) are far above the benign 95th percentile (0.1212 packets/sec), indicating rapid, non-benign activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established) and high packet ratio (0.7059) align with typical brute-force probing patterns, where connections are frequently initiated and terminated.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s Random Forest model (score 0.6287) strongly predicts 'bruteforce' due to contributions from features like src_pkt_rate (0.0281) and conn_state_SF (0.0193).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic strongly resembles credential guessing (MITRE ATT&CK T1110.001) or brute-force attacks (MITRE ATT&CK T1110), where adversaries repeatedly attempt authentication attempts with minimal payloads.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the absence of HTTP errors or file transfers could suggest benign activity, the extreme packet rate and connection state strongly suggest repeated, automated attempts\u2014classic brute-force behavior.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

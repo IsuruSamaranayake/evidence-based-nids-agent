@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T221320-1331d5",
+ "case_id": "C141509",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP over DNS (service=53), which occurs in 43.69% of benign reference flows (E01.benign_share_service).",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (established and terminated), matching 71.75% of benign flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits minimal packet/byte counts (1 packet each side, 101\u2013159 payload bytes), well within benign 5\u201395% ranges (E01.src_pkts, E01.dst_bytes, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_bytes",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet/byte volume and SF state align with benign DNS queries, not attack patterns like brute-force or flooding (E01.class_profile_proto, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (e.g., `dst_bytes=159`, `byte_ratio_dst_src=1.438`) strongly supports benign classification (E03.shap_dst_bytes, E03.shap_byte_ratio_dst_src).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_dst_bytes",
+     "E03.shap_byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests an attack; however, the ultra-low duration (0.000105s, E01.duration) could theoretically be misinterpreted as a malformed packet (though benign DNS queries rarely exhibit such brevity)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s confidence (0.9655 benign score) is high. The single-packet nature of the flow is atypical but not impossible for benign DNS queries (e.g., short queries or DNS resolution edge cases).",
+  "limitations": [
+   "The ultra-short duration (E01.duration) is not standard for DNS queries but is not inherently suspicious without additional context (e.g., packet loss or misaligned timestamps)."
+  ],
+  "recommended_response": "No action required. The traffic is consistent with benign DNS communication.",
+  "case_id": "C141509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18247,
+  "completion_tokens": 1225,
+  "seconds": 35.22,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

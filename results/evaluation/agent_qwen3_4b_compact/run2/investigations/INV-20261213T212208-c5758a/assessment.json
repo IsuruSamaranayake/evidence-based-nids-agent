@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T212208-c5758a",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C161876 shows a UDP connection attempt with no response (conn_state S0) and a destination port of 5351, as evidenced by E01.record and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits a high source packet rate (3949 packets per second) significantly above the benign 95th percentile, as evidenced by E01.src_pkt_rate.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries iteratively guess passwords without receiving a response, supported by E04.ATTACK-T1110#p1 and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could be a legitimate application behavior, but the combination of no response and short duration is atypical for benign traffic."
+  ],
+  "uncertainty": "The port 5351 is non-standard, but the model's training data includes similar ports for bruteforce attempts (E01.class_profile_dst_port), so the evidence is consistent with the attack mechanism. Confidence is high (90%) based on the SHAP contributions and connection state.",
+  "limitations": [
+   "The flow duration is extremely short (1.3e-05 seconds), which may not be typical for all brute force attacks but is consistent with rapid password guessing attempts."
+  ],
+  "recommended_response": "Block the source IP address and monitor for further connection attempts to prevent password guessing.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19799,
+  "completion_tokens": 4012,
+  "seconds": 82.76,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261213T182632-8eaf93",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of TCP connections in the SF (Established) state, with a 96.4% percentile within benign ranges, suggesting potential for a flood attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant increase in packet rates (24,300.0 packets per second) and a high proportion of packets sent by the originator, which is above the benign 95th percentile, indicating potential for a flood attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high proportion of packets sent by the originator (86.3% percentile) and a low proportion of packets sent by the responder (81.3% percentile), which is consistent with a flood attack targeting the responder's resources.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting the responder's resources, as evidenced by the high packet rate from the originator, the low packet rate from the responder, and the high proportion of packets sent by the originator in the SF state.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, as the packet rates and connection states are within benign ranges."
+  ],
+  "uncertainty": "The traffic shows characteristics consistent with a flood attack, but the exact nature of the attack is uncertain due to the high packet rate from the originator and the low packet rate from the responder. The traffic also shows a high proportion of packets sent by the originator in the SF state, which is a common characteristic of flood attacks. However, the lack of specific indicators such as a high volume of traffic to a specific service or a known attack pattern makes it difficult to definitively conclude the attack type.",
+  "limitations": [
+   "The traffic does not show a high volume of traffic to a specific service or a known attack pattern."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of a flood attack, and consider implementing rate limiting or traffic filtering to mitigate the impact of the attack.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37271,
+  "completion_tokens": 2391,
+  "seconds": 47.09,
+  "tool_seconds": 1.025
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T221430-cb1320",
+ "case_id": "C190608",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTO' indicates the originator abruptly terminated the TCP session, which is uncommon for long-lived HTTPS traffic but aligns with benign client behavior (e.g., closing a short-lived session).",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The traffic metrics\u2014duration (4.337s), packet counts (22 src, 14 dst), and payload bytes (2039 src, 5995 dst)\u2014are within the benign 5-95% percentile ranges for HTTPS flows.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights benign features like `dst_bytes` (5995) and `bytes_per_dst_pkt` (899.9) as dominant contributors to the benign prediction (0.8213), despite the RSTO state.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The abrupt termination (`RSTO`) is most likely benign, as it could represent a client closing a short-lived HTTPS session (e.g., during a quick authentication or data exchange).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The low packet/byte volumes and absence of probing/flooding behavior exclude attack-like patterns (e.g., brute-force or web exploitation).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The RSTO state could theoretically indicate a benign client-side error (e.g., network interruption or application timeout), but no evidence of malicious intent (e.g., connection hijacking or denial-of-service) is present."
+  ],
+  "uncertainty": "The abrupt termination (`RSTO`) is atypical for HTTPS sessions but does not definitively exclude benign use. The model\u2019s confidence (0.8213) is high, but the RSTO state alone could be misinterpreted if the client\u2019s behavior is context-dependent (e.g., automated tool closing connections).",
+  "limitations": [
+   "No contextual metadata (e.g., client IP reputation, application-layer details) to fully validate the benign classification."
+  ],
+  "recommended_response": "Monitor for repeated RSTO states on the same endpoint or port, as this could indicate a pattern of benign client behavior or a potential misconfiguration.",
+  "case_id": "C190608"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18442,
+  "completion_tokens": 1392,
+  "seconds": 37.03,
+  "tool_seconds": 0.47
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261213T215840-7abab4",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state OTH (partial connection) is observed in the Zeek flow, indicating midstream traffic without SYN handshake completion (E04.ZEEK-CONN-STATE-OTH#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The model predicts benign with a score of 0.4211, supported by SHAP contributions from features like conn_state_OTH, bytes_per_src_pkt, and http_status_error (E03.shap_conn_state_OTH, E03.shap_bytes_per_src_pkt, E03.shap_http_status_error).",
+    "evidence_ids": [
+     "E03.shap_conn_state_OTH",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The partial connection state (OTH) is a normal traffic pattern for benign flows, as it represents midstream traffic without SYN handshake completion (E04.ZEEK-CONN-STATE-OTH#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The model's prediction margin between benign and bruteforce (0.064) is minimal but does not indicate an attack."
+  ],
+  "uncertainty": "No conflicting evidence exists; the partial connection state (OTH) is a well-documented benign pattern (E04.ZEEK-CONN-STATE-OTH#p1). Confidence: high (95%+).",
+  "limitations": [
+   "The model score (0.4211) is below 0.5, but the SHAP analysis confirms benign behavior via multiple features."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 23961,
+  "completion_tokens": 3516,
+  "seconds": 75.83,
+  "tool_seconds": 0.522
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

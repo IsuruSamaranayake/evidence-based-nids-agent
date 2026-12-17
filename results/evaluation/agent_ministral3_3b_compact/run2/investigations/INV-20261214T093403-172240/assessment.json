@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T093403-172240",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 925.9 packets per second is far above the benign median of 11.45 packets per second (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The duration of 8e-05 seconds is below the benign 5th percentile (E01.duration), indicating a very brief, likely automated interaction.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014rapid, unrejected TCP connection attempts\u2014matches MITRE CAPEC-300 (Port Scanning) and ATT&CK T1046 (Network Service Discovery) mechanisms.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "Zeek\u2019s `conn_state REJ` indicates the target explicitly rejected the connection, a common probe technique to determine port availability.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests benign activity; however, the detector\u2019s SHAP analysis (E03.explanation) highlights `REJ` and packet rate as strong probe indicators."
+  ],
+  "uncertainty": "None. The high detector score (0.9971) and alignment with known probe patterns (CAPEC-300, ATT&CK T1046) provide strong confidence in the classification, despite the absence of payload inspection or UDP/ICMP details.",
+  "limitations": [
+   "No UDP/ICMP evidence available for completeness (E04.CAPEC-308#p2)."
+  ],
+  "recommended_response": "Monitor for further scanning activity; investigate if this is part of a larger probe campaign.",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14787,
+  "completion_tokens": 1044,
+  "seconds": 30.95,
+  "tool_seconds": 0.634
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

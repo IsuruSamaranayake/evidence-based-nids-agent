@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T213352-2f73e1",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C196773 shows SSL (port 443) with connection state S1 (established, not terminated) as per E05.ZEEK-CONN-STATE-S1#p1 and E01.record",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "SHAP explains 80%+ support for benign via HTTP status error (0), responder packets (1), and port 443 as per E03.shap_http_status_error, E03.shap_hist_resp_d, and E03.shap_dst_port",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "Connection state S1 indicates normal HTTPS traffic (no termination) as per security knowledge on 'connection_state' (E05.ZEEK-CONN-STATE-S1#p1) and benign profile (E01.class_profile_conn_state)",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Web class score (0.3272) is close but margin (0.0189) is small; however, all metrics fall within benign percentiles (E01.duration, E01.src_pkts, E01.dst_pkts)"
+  ],
+  "uncertainty": "No conflicting evidence; all metrics align with benign patterns (E01.duration, E01.src_pkts, E01.dst_pkts). Confidence: high (95%) due to consistent Zeek state and benign percentile ranges.",
+  "limitations": [
+   "Low detector confidence score (0.3461) for benign (E02.prediction)"
+  ],
+  "recommended_response": "Benign",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20406,
+  "completion_tokens": 3889,
+  "seconds": 80.11,
+  "tool_seconds": 0.471
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

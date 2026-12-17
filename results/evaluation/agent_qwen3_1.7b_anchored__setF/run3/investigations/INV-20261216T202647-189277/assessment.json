@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261216T202647-189277",
+ "case_id": "C095982",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as detected by the classifier with a score of 0.9999, which is significantly above the margin threshold of 0.3.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts) and a low rate of packets sent by the originator (src_pkts), which is consistent with a flood attack pattern.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is in RSTR, which is a common indicator of a flood attack, as it suggests that the responder sent a RST packet to the originator.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as indicated by the classifier's top class prediction and the Zeek connection state being in RSTR.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder and a low rate of packets sent by the originator, which is a typical characteristic of a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTR#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the classifier's high score and Zeek connection state in RSTR strongly support a flood attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a flood attack, but there is no direct evidence of the specific attack vector or the exact nature of the traffic. The classifier's confidence is very high, but the evidence is limited to the connection state and some statistical metrics, which may not fully capture the attack's behavior.",
+  "limitations": [
+   "The evidence is limited to the connection state and some statistical metrics, which may not fully capture the attack's behavior.",
+   "The traffic shows a high probability of being a flood attack, but there is no direct evidence of the specific attack vector or the exact nature of the traffic."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence in the classifier's prediction and the presence of conflicting evidence. The traffic shows a high probability of being a flood attack, but there is no direct evidence of the specific attack vector or the exact nature of the traffic. The evidence is limited to the connection state and some statistical metrics, which may not fully capture the attack's behavior. The traffic shows a high rate of packets sent by the responder and a low rate of packets sent by the originator, which is a typical characteristic of a flood attack. The Zeek connection state is in RSTR, which is a common indicator of a flood attack, as it suggests that the responder sent a RST packet to the originator. The traffic shows a high probability of being a flood attack, but there is no direct evidence of the specific attack vector or the exact nature of the traffic. The classifier's confidence is very high, but the evidence is limited to the connection state and some statistical metrics, which may not fully capture the attack's behavior. The traffic shows a high rate of packets sent by the responder and a low rate of packets sent by the originator, which is a typical characteristic of a flood attack. The Zeek connection state is in RSTR, which is a common indicator of a flood attack, as it suggests that the responder sent a RST packet to the originator. The traffic shows a high probability of being a flood attack, but there is no direct evidence of the specific attack vector or the exact nature of the traffic. The classifier's confidence is very high, but the evidence is limited to the connection state and some statistical metrics, which may not fully capture the attack's behavior.",
+  "detector_check": "conflicting",
+  "case_id": "C095982"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30440,
+  "completion_tokens": 2248,
+  "seconds": 42.5,
+  "tool_seconds": 1.194
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

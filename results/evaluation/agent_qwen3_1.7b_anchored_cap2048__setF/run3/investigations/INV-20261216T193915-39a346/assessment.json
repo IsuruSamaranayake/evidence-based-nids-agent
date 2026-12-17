@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261216T193915-39a346",
+ "case_id": "C124191",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as detected by the classifier with a score of 0.9974, which is significantly above the benign threshold of 0.0001.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a strong correlation with probe class, as indicated by the SHAP attribution model, which highlights multiple features supporting the probe classification.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d",
+     "E03.shap_duration",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, which is a strong indicator of a probe attack, as it indicates a connection attempt that was rejected.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a probe attack, as evidenced by the strong classifier score and SHAP attribution model, which indicates multiple contributing factors.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by unauthorized attempts to discover network services, which is consistent with the observed traffic patterns, including the REJ connection state and high packet rates.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it matches the probe class profile but does not exhibit typical characteristics of a probe attack.",
+   "The traffic could be a legitimate network service discovery attempt, but the high packet rate and REJ connection state strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, but the evidence is not conclusive due to the presence of benign traffic patterns and the potential for false positives. The classifier score is extremely high, but the evidence does not fully confirm the attack mechanism. Further analysis is recommended to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence does not provide sufficient detail to confirm the exact nature of the attack.",
+   "The traffic may be a false positive, as it matches the probe class profile but does not exhibit typical characteristics of a probe attack."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic and to determine whether it is a false positive or a legitimate probe attack. Further analysis is required to fully understand the traffic patterns and potential attack mechanisms.",
+  "detector_check": "conflicting",
+  "case_id": "C124191"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25034,
+  "completion_tokens": 977,
+  "seconds": 31.12,
+  "tool_seconds": 0.633
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

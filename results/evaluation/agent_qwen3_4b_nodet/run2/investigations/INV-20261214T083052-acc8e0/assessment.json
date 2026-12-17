@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T083052-acc8e0",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C170499 has an HTTP status error (1) above the benign 95th percentile (E01.http_status_error).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The flow C170499 has a non-zero files_total_bytes (459) above the benign 95th percentile (E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP status error and non-zero files transferred indicate a potential web application attack, such as a failed request due to misconfiguration or an HTTP DoS attempt (CAPEC-469).",
+    "evidence_ids": [
+     "E02.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP status error could be a normal 404 response in web traffic, but the non-zero files_total_bytes is anomalous for benign flows."
+  ],
+  "uncertainty": "The HTTP status error and files_total_bytes are both above benign thresholds, but the connection state SF (E03.ZEEK-CONN-STATE-SF#p1) indicates normal termination, reducing the likelihood of a flood attack. The decision is high confidence (95% certainty) based on the HTTP error and file transfer anomalies.",
+  "limitations": [
+   "The flow duration (0.1752s) is within benign ranges, which may indicate a short-lived web request rather than a sustained attack."
+  ],
+  "recommended_response": "Monitor for additional HTTP errors and file transfers to confirm if this is a persistent web attack or a one-off misconfiguration.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 17082,
+  "completion_tokens": 3580,
+  "seconds": 60.69,
+  "tool_seconds": 0.013
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

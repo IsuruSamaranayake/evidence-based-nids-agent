@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261216T104250-107896",
+ "case_id": "C133641",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being classified as web (score 0.9996) with a strong model confidence, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, with a high probability of being a web attack, supported by Zeek connection state and other features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a web attack due to the high model confidence and the presence of HTTP GET and error status features, which are commonly associated with malicious activity.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, with the model confidence indicating a strong likelihood of the attack mechanism being in place.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign HTTP transaction with a high probability of being classified as web, but the model confidence and other features strongly suggest an attack mechanism."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as web, but the evidence is not conclusive. The model confidence is very high, but the attack mechanism is not fully confirmed. The Zeek connection state and other features support the web classification, but the exact nature of the attack is uncertain due to the lack of additional evidence. The decision is based on the model confidence and the presence of suspicious features, but further analysis is needed to confirm the attack type and severity.",
+  "limitations": [
+   "The evidence is limited to the model confidence and features, and there is no direct evidence of the attack type or the exact nature of the attack.",
+   "The Zeek connection state and other features support the web classification, but the attack mechanism is not fully confirmed."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further malicious activity. If the traffic is confirmed to be a web attack, implement appropriate security measures to mitigate the risk.",
+  "case_id": "C133641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 15883,
+  "completion_tokens": 858,
+  "seconds": 26.31,
+  "tool_seconds": 0.64
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

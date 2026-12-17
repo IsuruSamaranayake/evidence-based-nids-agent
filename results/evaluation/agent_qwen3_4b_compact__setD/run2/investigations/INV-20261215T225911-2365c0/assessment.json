@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T225911-2365c0",
+ "case_id": "C105906",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator aborted the connection with a reset packet, which aligns with the detector's flood prediction (E02.score_flood).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The flow duration (13.52 seconds) is significantly longer than typical benign flows (E01.duration) and contributes to the flood classification via SHAP analysis (E03.shap_duration).",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where adversaries use reset packets to overwhelm system resources (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (14) and zero payload bytes (E01.src_bytes) suggest a potential false positive, but the RSTO state and duration are consistent with a targeted DoS attack."
+  ],
+  "uncertainty": "The low payload volume contradicts typical flood behavior, but the connection reset and prolonged duration support the flood classification. Confidence is moderate due to the discrepancy in traffic volume.",
+  "limitations": [
+   "The model's prediction is based on feature contributions rather than actual attack volume, which may not reflect real-world flood impact."
+  ],
+  "recommended_response": "Block the source IP and monitor for additional reset packets to confirm OS exhaustion.",
+  "case_id": "C105906"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19675,
+  "completion_tokens": 3957,
+  "seconds": 84.14,
+  "tool_seconds": 0.412
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261213T160906-e3da14",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal HTTP connection state (SF) and destination port 80, consistent with a web application.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as 'web' with a score of 0.9996, supported by features like `http_status_error` and `is_GET_mthd`.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic includes a file transfer with a high percentile (97.8) and a large number of bytes sent by the originator, typical of web application attacks.",
+    "evidence_ids": [
+     "E01.is_file_transfered",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web application attack, as evidenced by the high probability of being classified as 'web' and the presence of file transfer and HTTP request patterns.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E07.ATTACK-T1499.002#p2",
+     "E02.prediction",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic does not show signs of resource exhaustion, flooding, or probing, which are typical of other attack classes, further supporting the classification as a web application attack.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E07.ATTACK-T1499#p7",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be classified as 'probe' or 'flood', but these are not consistent with the observed traffic metrics and connection state."
+  ],
+  "uncertainty": "The traffic metrics and model predictions are consistent with a web application attack, but the absence of clear evidence of resource exhaustion or probing leaves some uncertainty about the exact nature of the attack. However, the observed traffic is clearly aligned with the characteristics of a web application attack, and there is no conflicting evidence to suggest a different class.",
+  "limitations": [
+   "The model's prediction is based on the observed traffic metrics, but the absence of clear evidence of resource exhaustion or probing leaves some uncertainty about the exact nature of the attack."
+  ],
+  "recommended_response": "Implement monitoring and logging for web application traffic, and consider deploying a web application firewall (WAF) to mitigate potential threats.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 31146,
+  "completion_tokens": 1213,
+  "seconds": 33.23,
+  "tool_seconds": 0.82
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T223239-186e48",
+ "case_id": "C137995",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) is observed in this flow, which occurs in only 0.0004% of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.69% confidence (E02.prediction), supported by SHAP contributions from conn_state_REJ (contribution 0.1262, E03.shap_conn_state_REJ) and dst_port 14651 (contribution 0.064, E03.shap_dst_port).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow aligns with MITRE CAPEC-300 (port scanning) where connection attempts are rejected (E04.CAPEC-300#p1), indicating a probe attack.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service field is '-', which is common in probe attacks (E01.benign_share_service), but the low byte counts (src_bytes=0, dst_bytes=0) suggest minimal traffic, consistent with a quick scan."
+  ],
+  "uncertainty": "The destination port 14651 is non-standard, but MITRE CAPEC-300 confirms port scanning can target arbitrary ports (E04.CAPEC-300#p1). The evidence is highly specific to probe, with no conflicting benign indicators.",
+  "limitations": [
+   "The flow has no payload bytes (src_bytes=0, dst_bytes=0), which could indicate a non-interactive scan (E01.src_bytes, E01.dst_bytes)."
+  ],
+  "recommended_response": "Block port 14651 and monitor for further probe activity.",
+  "case_id": "C137995"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 6,
+  "prompt_tokens": 14061,
+  "completion_tokens": 3260,
+  "seconds": 70.09,
+  "tool_seconds": 0.405
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

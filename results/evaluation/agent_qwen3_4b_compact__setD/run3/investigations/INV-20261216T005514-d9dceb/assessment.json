@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261216T005514-d9dceb",
+ "case_id": "C027814",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C027814 exhibits HTTP status error (E01.http_status_error=1) and file transfer (E01.files_total_bytes=459) which are above benign thresholds (E01.http_status_error percentile 98.4 and E01.files_total_bytes percentile 97.7).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with high confidence (E02.score_web=0.9996) supported by SHAP contributions from HTTP error status (E03.shap_http_status_error=0.1292), GET method (E03.shap_is_GET_mthd=0.1015), and file transfers (E03.shap_files_total_bytes=0.0891).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP status error and file transfer behavior align with web-based attacks such as cross-site scripting (XSS) or malicious file uploads, as indicated by OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2) and HTTP DoS (E05.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal establishment and termination, which is consistent with web traffic but does not rule out web-based attacks."
+  ],
+  "uncertainty": "The connection state SF is normal, but the HTTP error status and file transfers suggest a web attack. The detector's high confidence (E02.score_web=0.9996) reduces uncertainty, though the exact attack mechanism requires further analysis of the HTTP payload.",
+  "limitations": [
+   "The flow duration (E01.duration=0.148s) is short, which may indicate a brief attack attempt rather than sustained activity."
+  ],
+  "recommended_response": "Investigate the HTTP payload for malicious content, block the source IP, and monitor for further web-based attacks.",
+  "case_id": "C027814"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14825,
+  "completion_tokens": 3512,
+  "seconds": 58.99,
+  "tool_seconds": 0.407
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

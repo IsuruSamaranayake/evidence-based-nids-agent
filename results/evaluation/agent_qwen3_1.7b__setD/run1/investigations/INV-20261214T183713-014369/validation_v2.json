@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261214T183713-014369",
+ "case_id": "C179814",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of packets sent by the originator (src_pkts=2494, dst_pkts=1772) and large IP byte counts (src_ip_bytes=2902674, dst_ip_bytes=143276), which are above the benign 95th percentile, indicating potential malicious activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is RSTO (Received a RST), which is a common indicator of a denial of service (DoS) attack, as it signifies that the originator aborted the connection.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high packet ratio (pkt_ratio_dst_src=0.7102) and a high packet rate (src_pkt_rate=16.87), which are typical characteristics of a flood attack, as these metrics indicate a large number of packets being sent in a short time.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'",
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic is classified as flood by the prediction model with a high score (0.8963), and the SHAP analysis supports the class flood, indicating a high likelihood of a flood attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack, as evidenced by the high packet volume, large IP byte counts, and the classification by the prediction model.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic is not a typical benign traffic pattern, as the packet ratios and rates are above the benign 95th percentile, and the connection state is RSTO, which is a strong indicator of a DoS attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

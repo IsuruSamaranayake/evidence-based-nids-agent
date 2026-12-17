@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T132642-53ad13",
+ "case_id": "C020581",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's top class prediction with a score of 0.6287, which is significantly above the benign score of 0.2728, and the model's attribution analysis highlights specific features supporting this classification",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_web",
+     "E02.score_flood",
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 22270.0) and a low responder packet ratio (pkt_ratio_dst_src = 0.7059), which are typical characteristics of brute force attacks targeting web services",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, which is consistent with the detector's top class prediction, and the traffic exhibits normal behavior in terms of packet sizes and durations, which are within the benign 5-95% range",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting a web service, as indicated by the detector's top class prediction and the model's attribution analysis, which highlights specific features such as high src_pkt_rate and low responder packet ratio",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator and a low responder packet ratio, which are typical characteristics of brute force attacks targeting web services, and the Zeek connection state is SF, which is consistent with the detector's top class prediction",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service interaction, but the high src_pkt_rate and low responder packet ratio, along with the detector's top class prediction, strongly suggest it is a brute force attack"
+  ],
+  "uncertainty": "The traffic exhibits characteristics that are typical of a brute force attack, but the evidence is limited to the detector's top class prediction and the model's attribution analysis. There is no direct evidence of the attacker's intent or the specific target, making the assessment somewhat uncertain.",
+  "limitations": [
+   "The evidence is limited to the detector's top class prediction and the model's attribution analysis, which may not capture all possible attack vectors or legitimate traffic patterns",
+   "The traffic's characteristics are consistent with a brute force attack, but there is no direct evidence of the attacker's intent or the specific target"
+  ],
+  "recommended_response": "The traffic is likely a brute force attack targeting a web service. The detector's top class prediction and the model's attribution analysis provide strong evidence for this classification. Further investigation is recommended to confirm the attacker's intent and the specific target of the attack.",
+  "detector_check": "conflicting",
+  "case_id": "C020581"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 31209,
+  "completion_tokens": 1126,
+  "seconds": 35.56,
+  "tool_seconds": 1.216
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

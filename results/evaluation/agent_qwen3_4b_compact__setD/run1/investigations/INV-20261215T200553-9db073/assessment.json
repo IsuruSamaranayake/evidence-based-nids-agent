@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261215T200553-9db073",
+ "case_id": "C055351",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ (rejected), which occurs in 0.0004% of benign flows and is a key indicator of probe attacks as per E01.class_profile_conn_state and E04.ZEEK-CONN-STATE-REJ#p1.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The destination port 5903 is observed in 0.0004% of benign flows and aligns with probe-specific port scanning behavior as documented in E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector's prediction of probe with 99.71% confidence is supported by SHAP analysis showing significant contributions from REJ state, short duration (4.6e-05s), and high packet rate (956/s) as per E03.shap_conn_state_REJ, E03.shap_duration, and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The REJ state and rapid scanning behavior match MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) as the attacker attempts to identify open ports on the target system.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations were found; all evidence points to probe behavior."
+  ],
+  "uncertainty": "No conflicting evidence; all features align with probe characteristics as per MITRE CAPEC-300 and ATT&CK T1046. Confidence is high (99.71% prediction score).",
+  "limitations": [
+   "The analysis relies on the detector's confidence and SHAP contributions, which are consistent with probe behavior."
+  ],
+  "recommended_response": "Block port 5903 and monitor for further probe activity to prevent potential exploitation of open ports.",
+  "case_id": "C055351"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26269,
+  "completion_tokens": 4363,
+  "seconds": 87.13,
+  "tool_seconds": 0.419
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

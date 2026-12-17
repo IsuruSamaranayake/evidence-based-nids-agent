@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T181723-23fe98",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a high HTTP status error rate (1) and a consistent HTTP GET method (1), aligning with web traffic characteristics.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established and Terminated), and the traffic profile matches the expected behavior of web traffic in the benign reference data.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high percentage of benign reference flows in terms of service, port, and connection state, but the model predicts a high probability of being in the 'web' class.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with benign web traffic, but the model's prediction of 'web' is highly confident, making it difficult to determine if the traffic is an attack.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic profile shows that the service and port are within the normal range for web traffic, and the packet and byte counts are within the expected range for a web session.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign web traffic with a high confidence prediction from the model.",
+   "The traffic could be a legitimate web session with normal behavior."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively determine if the traffic is an attack. The model's prediction is highly confident, but the traffic patterns are consistent with benign web traffic. The lack of clear indicators of an attack, such as unusual packet rates, authentication requirements, or a reply from the server, makes it difficult to confirm an attack. The evidence is not conclusive, and further analysis is needed to determine if the traffic is an attack or if the evidence is insufficient.",
+  "limitations": [
+   "The model's prediction is highly confident, but the traffic patterns are consistent with benign web traffic.",
+   "The evidence does not provide clear indicators of an attack."
+  ],
+  "recommended_response": "Further analysis is needed to determine if the traffic is an attack or if the evidence is insufficient.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 21463,
+  "completion_tokens": 1197,
+  "seconds": 34.8,
+  "tool_seconds": 1.064
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

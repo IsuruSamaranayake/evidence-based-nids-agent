@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T161440-2364ba",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the model prediction score of 0.4845 for the bruteforce class and the SHAP attribution supporting this classification.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Secure Establish), which is consistent with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature values strongly suggest a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts = 2) and a low rate of packets sent by the originator (src_pkts = 2), which is within the normal range for benign traffic but with a significant deviation in packet ratios, indicating potential attack behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting a service with a high number of open ports, as indicated by the frequent occurrence of port 3478 in the training flows and the model's prediction of the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and feature values, including the high packet ratio and the model's confidence in the bruteforce class, strongly support the interpretation that the traffic is an attack, specifically a brute force attack, targeting a service with known vulnerabilities.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal traffic pattern, but the high packet ratio and the model's prediction of the bruteforce class strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, but the model's prediction is based on a random forest classifier, which may have limitations in detecting complex or evolving attack patterns. The traffic patterns and feature values are within the normal range for benign traffic, but the high probability of the bruteforce class and the SHAP attribution indicate a potential attack. The uncertainty lies in the model's confidence level and the possibility of false positives in the classification.",
+  "limitations": [
+   "The model's prediction is based on a random forest classifier, which may not be the most accurate for detecting complex or evolving attack patterns.",
+   "The traffic patterns and feature values are within the normal range for benign traffic, but the high probability of the bruteforce class and the SHAP attribution indicate a potential attack."
+  ],
+  "recommended_response": "Monitor the traffic for any changes or anomalies, and consider implementing additional security measures such as rate limiting, access control, and intrusion detection systems to mitigate the risk of a brute force attack.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30885,
+  "completion_tokens": 1151,
+  "seconds": 36.53,
+  "tool_seconds": 0.871
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T194917-3fb6a9",
+ "case_id": "C037381",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as detected by the detector with a score of 0.9996, which is significantly above the benign score of 0.0003. The traffic shows characteristics consistent with a web attack, including a high HTTP GET request and error status, and a large,",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio from the responder to the originator, with a packet ratio of 0.7143, which is significantly above the benign median of 0.7059. This indicates a potential attack, as the responder is sending a large number of packets to the originator, which is a common behavior",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high number of bytes sent by the responder, with a dst_ip_bytes of 954, which is significantly above the benign median of 602. This indicates a potential attack, as the responder is sending a large number of bytes to the originator, which is a common behavior in web attacks.",
+    "evidence_ids": [
+     "E01.dst_ip_bytes",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as indicated by the detector's top class prediction and the SHAP attribution analysis. The traffic shows characteristics of a web attack, including a high HTTP GET request and error status, and a large number of bytes sent by the responder.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, as detected by the detector with a score of 0.9996, which is significantly above the benign score of 0.0003. The traffic also shows a high packet ratio from the responder to the originator, with a packet ratio of 0.7143, which is above the",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high HTTP GET and error status, along with the high packet ratio from the responder to the originator, strongly suggest it is an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution analysis. However, the evidence is limited, and there is no direct evidence to confirm the attack. The traffic shows characteristics consistent with a web attack, but the evidence is not sufficient to definitively conclude it is an attack.",
+  "limitations": [
+   "The evidence is limited, and there is no direct evidence to confirm the attack.",
+   "The traffic shows characteristics consistent with a web attack, but the evidence is not sufficient to definitively conclude it is an attack."
+  ],
+  "recommended_response": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution analysis. The traffic shows characteristics consistent with a web attack, including a high HTTP GET request and error status, and a large number of bytes sent by the responder. The traffic is likely an attack, but further investigation is needed to confirm the exact nature of the attack.",
+  "detector_check": "conflicting",
+  "case_id": "C037381"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26053,
+  "completion_tokens": 1193,
+  "seconds": 33.71,
+  "tool_seconds": 1.209
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

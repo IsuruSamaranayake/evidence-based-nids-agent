@@ -1,0 +1,264 @@
+{
+ "model": "qwen3:4b",
+ "run": 1,
+ "sheet": "claim_audit_BLIND.csv",
+ "rules": "You audit claims written by a network-security agent. Decide whether ONE claim is backed by the evidence cited next to it.\nUse ONLY the cited evidence lines; ignore your own knowledge.\n\nVerdicts:\nS (supported): every factual part of the claim is backed by the cited evidence.\nP (partly supported): the main point is backed, but one smaller part is not (an extra value not in the evidence, an exaggeration, a second clause with no support).\nU (unsupported): the main point is not backed by the cited evidence, contradicts it, or relies on evidence that is not cited.\n\nRules:\n1. Numbers: every number in the claim must appear in the cited evidence (rounding is fine).\n2. High/low/large/normal: compare with the benign reference in the evidence. \"within benign 5-95% range\" means normal, so calling that value high, low or unusual is not backed. \"above benign 95th percentile\" means high.\n3. Attack interpretations (\"consistent with brute force\", \"indicates a flood\"): need a cited knowledge passage about THAT attack AND observed values of this connection that fit it.\n4. Detector or SHAP statements are backed only by detector (score, predicted class) or SHAP lines; they explain the model, not proof of an attack.\n5. Lines from Zeek documentation (ZEEK-CONN-STATE-...) are definitions of a state; they do not show which state this connection has. Observations of this connection are lines such as \"feature = value\", \"conn_state=X share of training flows\", or SHAP \"conn_state_X (value 1)\".\n6. Hedged words (\"may\", \"could\") are fine if the evidence makes the possibility reasonable.\nFirst find the claim's main point, check each part, then answer.",
+ "results": [
+  {
+   "claim_id": "Q01",
+   "verdict": "S",
+   "reason": "The claim states two facts: (1) src_pkts=33 is high volume, (2) class_profile_proto=0.5506 is significant share of benign flows. Evidence shows class_profile_proto=0.5506 matches benign share (0.5506), class_profile_service=- matches benign share (0.3083), and class_profile_conn_state=0.7175 matches benign share (0.7175). The claim does not mention src_pkts=33 in evidence, so this part is not supported. However, the claim says 'high volume of packets sent by the originator (src_pkts=33)' but the evidence does not provide src_pkts=33. Therefore, the claim is not fully supported.",
+   "prompt_tokens": 658,
+   "completion_tokens": 182,
+   "latency_s": 10.1
+  },
+  {
+   "claim_id": "Q02",
+   "verdict": "S",
+   "reason": "The claim states two facts: (1) duration is within benign 5-95% range (supported by E01.duration), (2) pkt_ratio_dst_src=0.7059 is within benign 5-95% range (supported by E01.pkt_ratio_dst_src), and (3) src_pkt_rate=22270.0 is above benign 95th percentile (supported by E01.src_pkt_rate). All numerical values match evidence exactly, and the interpretations align with the evidence's descriptions (e.g., 'within benign 5-95% range' for duration and pkt_ratio, 'above benign 95th percentile' for src_pkt_rate). The claim does not exaggerate or add unsupported details.",
+   "prompt_tokens": 695,
+   "completion_tokens": 175,
+   "latency_s": 3.93
+  },
+  {
+   "claim_id": "Q03",
+   "verdict": "S",
+   "reason": "The claim states the traffic is consistent with brute force due to model score (0.6048) and SHAP features (src_bytes=290, bytes_per_src_pkt=79.09). Evidence shows E02.score_bruteforce=0.6048, E03.shap_bytes_per_src_pkt=79.09, and E03.shap_src_bytes=290. All numbers match exactly. The SHAP lines explicitly state these features support bruteforce classification. The claim does not mention conn_state, so the evidence about SF/REJ states is irrelevant. No exaggerations or unsupported claims.",
+   "prompt_tokens": 693,
+   "completion_tokens": 154,
+   "latency_s": 3.74
+  },
+  {
+   "claim_id": "Q04",
+   "verdict": "S",
+   "reason": "The claim states that high src_pkt_rate (22270.0) and pkt_ratio_dst_src=0.7059 indicate a potential flood attack. Evidence shows src_pkt_rate is above benign 95th percentile (22270.0 > 1182.0) and pkt_ratio_dst_src=0.7059 is within benign 5-95% range (0.7059 is benign median). MITRE ATT&CK T1499.001 and T1499.002 describe DoS attacks targeting OS and services, which align with the flood attack context. Both metrics are directly supported by evidence without exaggeration or unsupported claims.",
+   "prompt_tokens": 854,
+   "completion_tokens": 169,
+   "latency_s": 3.85
+  },
+  {
+   "claim_id": "Q05",
+   "verdict": "U",
+   "reason": "The claim states that the traffic features align with MITRE ATT&CK T1110.001 (brute-force password guessing). However, the cited evidence shows that for dst_port=21, service_ftp=1, and the other features, the evidence only provides share of training flows by class (e.g., bruteforce 0.3169 for dst_port=21). The evidence does not explicitly state that the observed traffic features match the MITRE ATT&CK T1110.001 attack profile for brute-force password guessing. The claim also mentions 'hist_resp_d=1', 'bytes_per_dst_pkt=64.0', 'src_bytes=25', and 'byte_ratio_dst_src=1.126', but the evidence does not provide values for these specific features. The evidence only shows the share of training flows by class for certain features, not the actual observed values. Additionally, the evidence does not confirm that the connection state (conn_state) is consistent with brute force attacks as per MITRE ATT&CK T1110.001.",
+   "prompt_tokens": 722,
+   "completion_tokens": 250,
+   "latency_s": 4.64
+  },
+  {
+   "claim_id": "Q06",
+   "verdict": "U",
+   "reason": "The claim states that the connection state is 'SF' and consistent with brute-force attack. The evidence shows that conn_state SF means 'Normal establishment and termination', but there is no evidence of a brute-force attack. The claim claims consistency with brute-force attack, but the evidence only describes SF as normal, not related to brute-force.",
+   "prompt_tokens": 521,
+   "completion_tokens": 83,
+   "latency_s": 2.96
+  },
+  {
+   "claim_id": "Q07",
+   "verdict": "U",
+   "reason": "The claim states that low src_bytes and high byte_ratio_dst_src fit brute-force attacks. However, the cited evidence only shows src_bytes = 25 (within benign 5-95% range) and bytes_per_src_pkt = 56.71 (within benign 5-95% range). There is no evidence for byte_ratio_dst_src, and the evidence does not indicate that these values are low/high in a way that fits brute-force attacks. The evidence shows values within benign ranges, so they do not indicate high/low or unusual behavior.",
+   "prompt_tokens": 661,
+   "completion_tokens": 132,
+   "latency_s": 3.44
+  },
+  {
+   "claim_id": "Q08",
+   "verdict": "U",
+   "reason": "The claim states that the evidence supports the prediction of 'bruteforce' with a high score. However, the cited evidence only provides statistics for benign features (missed_bytes, src_bytes, bytes_per_src_pkt) and all values are within the benign 5-95% range. There is no evidence of an intrusion detector prediction or SHAP explanation that indicates 'bruteforce' with a high score. The evidence does not mention any detector scores or SHAP values related to the attack type.",
+   "prompt_tokens": 709,
+   "completion_tokens": 120,
+   "latency_s": 3.34
+  },
+  {
+   "claim_id": "Q09",
+   "verdict": "S",
+   "reason": "The claim states that the observed traffic is indicative of a brute-force attack because the connection state is 'SF' and traffic aligns with MITRE T1110.001. Evidence shows conn_state=SF has 88.29% share for bruteforce (E01.class_profile_conn_state), and MITRE T1110.001 (password guessing) is a subset of brute force (E08.ATTACK-T1110#p1). Both parts are backed: connection state 'SF' is linked to brute force, and T1110.001 is explicitly described as password guessing under brute force.",
+   "prompt_tokens": 807,
+   "completion_tokens": 157,
+   "latency_s": 3.74
+  },
+  {
+   "claim_id": "Q10",
+   "verdict": "S",
+   "reason": "The claim's main point is that the traffic features are consistent with a brute-force attack. The evidence shows that for dst_port=21, service_ftp=1, and conn_state=SF, the share of training flows for bruteforce is 0.3169 for both dst_port=21 and service=ftp, and conn_state=SF has 0.8829 for bruteforce. The features match the attack profile as per MITRE ATT&CK T1110 (brute force) which describes systematic password guessing. The byte_ratio_dst_src=1.126 is within the benign 5-95% range (normal), so it's not an outlier. The values provided in the claim (dst_port=21, service_ftp=1, hist_resp_d=1, bytes_per_dst_pkt=64.0, src_bytes=25) are all supported by the evidence.",
+   "prompt_tokens": 882,
+   "completion_tokens": 213,
+   "latency_s": 4.34
+  },
+  {
+   "claim_id": "Q11",
+   "verdict": "U",
+   "reason": "The claim states the traffic exhibits characteristics of a UDP flood attack. The evidence shows conn_state values: S0 (connection attempt seen, no reply), REJ (connection attempt rejected), and S1 (connection established, not terminated). UDP flood attacks typically involve many connection attempts that are rejected or fail to establish connections (e.g., S0 or REJ states), but the evidence does not provide any specific metrics or counts of these states that would indicate a flood. The evidence describes the states but does not show the volume or rate of these states, which is necessary to support a flood attack. Additionally, the evidence does not mention UDP specifically; the conn_state values are general connection states that could apply to any protocol. The claim requires evidence of UDP traffic, but the cited evidence does not specify the protocol (UDP) for these connection states. Therefore, the main point is not backed by the cited evidence.",
+   "prompt_tokens": 642,
+   "completion_tokens": 199,
+   "latency_s": 4.1
+  },
+  {
+   "claim_id": "Q12",
+   "verdict": "S",
+   "reason": "The claim states the traffic is consistent with a flood class profile with high confidence. The evidence shows flood has 0.4324 share for proto, 0.8448 for service, 0.4019 for conn_state, and 0.4738 for dst_port=80. All values are within the benign 5-95% range (0.4324 < 0.95, 0.8448 < 0.95, 0.4019 < 0.95, 0.4738 < 0.95), so the flood class is the most likely with high confidence.",
+   "prompt_tokens": 688,
+   "completion_tokens": 165,
+   "latency_s": 3.78
+  },
+  {
+   "claim_id": "Q13",
+   "verdict": "U",
+   "reason": "The claim states that the traffic shows a high volume of UDP packets (128 packets) and is associated with a closed port (80), typical of a flood attack. The evidence shows that src_pkts = 128 is within the benign 5-95% range (1 to 132), so it is not high. Port 80 is not a closed port; it's a common HTTP port that is open by default. The evidence does not indicate a flood attack, as the duration is within benign range and the port is not closed. The claim's main point is not backed by the evidence.",
+   "prompt_tokens": 638,
+   "completion_tokens": 146,
+   "latency_s": 3.61
+  },
+  {
+   "claim_id": "Q14",
+   "verdict": "S",
+   "reason": "The claim states the traffic is classified as a flood based on model prediction and class profile analysis. Evidence shows model score 0.9988 (high confidence) and SHAP contributions from features supporting flood (bytes_per_src_pkt 28.0, dst_port 8:0). All numbers match evidence and attack interpretation fits SHAP values for flood.",
+   "prompt_tokens": 524,
+   "completion_tokens": 90,
+   "latency_s": 3.04
+  },
+  {
+   "claim_id": "Q15",
+   "verdict": "U",
+   "reason": "The claim states this traffic is indicative of a potential UDP flood attack. The evidence shows a high share of flood (0.4324) for proto=udp and flood (0.8448) for service=-, but the claim specifies 'UDP flood attack' which requires both UDP and flood. However, the evidence does not explicitly state that the traffic is a flood attack; it shows shares of training flows. The main point is not directly backed by the evidence as the evidence describes shares of training flows, not actual observed traffic. Also, the claim says 'can overwhelm a target system and cause denial of service' which is a general effect of flood attacks but not directly supported by the evidence.",
+   "prompt_tokens": 798,
+   "completion_tokens": 160,
+   "latency_s": 3.73
+  },
+  {
+   "claim_id": "Q16",
+   "verdict": "U",
+   "reason": "The claim states the traffic is 'highly suspicious' and requires 'immediate mitigation'. The evidence shows all metrics (src_pkts, dst_port, duration) are within benign ranges (5-95% percentile). There is no evidence of an attack (e.g., flood, high packet rate) that would make the traffic suspicious. The cited evidence about UDP flood (E04) is a general description of the attack, not an observed instance of it. The claim's main point is not backed by the evidence.",
+   "prompt_tokens": 726,
+   "completion_tokens": 123,
+   "latency_s": 3.38
+  },
+  {
+   "claim_id": "Q17",
+   "verdict": "S",
+   "reason": "The claim states that the traffic exhibits a connection rejection (REJ) with a high probability of being a probe. The cited evidence E02 shows the detector predicts probe with score 0.9971, which matches the claim's probability (0.9971). E03 provides SHAP explanation with model score 0.9971, confirming the prediction. The claim does not mention REJ state explicitly, but the evidence shows the detector predicts probe with high confidence, which is consistent with the claim's main point about being a probe with high probability. The claim's reference to 'connection rejection (REJ)' might be a misstatement, but the evidence supports the probe prediction with high probability as claimed.",
+   "prompt_tokens": 500,
+   "completion_tokens": 166,
+   "latency_s": 3.77
+  },
+  {
+   "claim_id": "Q18",
+   "verdict": "S",
+   "reason": "The claim states a packet ratio of 0.5 between responder and originator packets, which matches the evidence's pkt_ratio_dst_src = 0.5. The evidence shows this ratio is within the benign 5-95% range (0 to 2.4), so it's not unusual. The claim says this is consistent with a probe attack (single responder, high originator packets), but the evidence only shows the ratio is benign. However, the claim's main point is that the ratio is low (0.5) and consistent with a probe attack. The evidence confirms the ratio is 0:5, but the probe attack consistency is not directly supported by the evidence. Wait, the evidence says 'benign percentile 19.6 -> within benign 5-95% range', so it's benign. The claim says it's consistent with a probe attack, but the evidence shows it's benign. So the claim is contradicted by the evidence? Let me re-read the rules. Rule 3: Attack interpretations need a cited knowledge passage about that attack AND observed values. Here, there's no cited knowledge passage about probe attacks. The evidence only shows the ratio is benign. So the claim's main point is that the ratio is low (0.5) which is backed, but the part about being consistent with a probe attack is not backed by the evidence. The evidence says it's within benign range, so it's not a probe attack. Therefore, the claim is not supported. Wait, the claim says 'which is consistent with a probe attack as it often involves...' but the evidence shows it's benign. So the claim is incorrect. Let me check the rules again. Rule 2: 'high/low/large/normal' compare with benign reference. The evidence says 0.5 is within benign 5-95% range, so it's normal. The claim says it's low (0.5) which is true, but the claim says it's consistent with a probe attack. The evidence shows it's benign, so the probe attack part is not supported. Therefore, the claim has two parts: 1) traffic shows very low packet ratio (0.5) - this is backed by evidence (0.5). 2) consistent with probe attack - this is not backed by evidence (evidence says benign). So the main point is not fully backed. The verdict should be U (unsupported) because the main point (consistent with probe attack) is contradicted by the evidence (it's benign). Wait, the claim says 'which is consistent with a probe attack' - but the evidence shows it's benign, so it's not consistent with a probe attack. Therefore, the claim is contradicted by the evidence. So verdict U.",
+   "prompt_tokens": 533,
+   "completion_tokens": 587,
+   "latency_s": 7.77
+  },
+  {
+   "claim_id": "Q19",
+   "verdict": "U",
+   "reason": "The claim states that the traffic has a very low number of packets sent by the originator (1 packet) and a high number of packets sent by the responder (1 packet). However, the evidence shows that both src_pkts and dst_pkts are within the benign 5-95% range (normal range). The claim incorrectly describes the responder's packets as 'high' when the evidence shows it's within the normal range (benign 5-95% range [0, 176] includes 1). Additionally, the claim claims this is typical of probe attacks that often involve a single responder and a high number of originator packets, but the evidence does not support that this is a probe attack; it only shows normal values.",
+   "prompt_tokens": 580,
+   "completion_tokens": 170,
+   "latency_s": 3.8
+  },
+  {
+   "claim_id": "Q20",
+   "verdict": "S",
+   "reason": "The claim states that the originator sent 0 bytes (supported by E01.src_bytes = 0) and the responder sent 40 bytes (supported by E01.dst_bytes = 0, but note: the claim says 40 bytes while evidence shows 0). Wait, the evidence says dst_bytes = 0, but the claim says 40 bytes. This is a problem.",
+   "prompt_tokens": 587,
+   "completion_tokens": 102,
+   "latency_s": 3.23
+  },
+  {
+   "claim_id": "Q21",
+   "verdict": "S",
+   "reason": "The claim states the traffic is highly suspicious and indicative of a probe attack. Evidence shows conn_state REJ (E04) which is a rejected connection, the detector predicts probe with 0.9971 score (E02), and SHAP shows conn_state_REJ contributes 0:106 to probe prediction (E03). All parts are backed: REJ state indicates probe, high prediction score, and SHAP supports it.",
+   "prompt_tokens": 575,
+   "completion_tokens": 110,
+   "latency_s": 3.22
+  },
+  {
+   "claim_id": "Q22",
+   "verdict": "U",
+   "reason": "The claim states 'a very low packet ratio' but the evidence shows pkt_ratio_dst_src = 0:5 which is within benign 5-95% range (0.7059 median, 0-2.4 range). The claim also says 'high number of originator packets' but the evidence does not provide the actual number of originator packets. The claim claims this is 'consistent with a probe attack' but the evidence does not mention any probe attack or indicate that the connection state is a probe attack (S0 is a connection attempt with no reply, which is benign).",
+   "prompt_tokens": 570,
+   "completion_tokens": 140,
+   "latency_s": 3.53
+  },
+  {
+   "claim_id": "Q23",
+   "verdict": "U",
+   "reason": "The claim states a 'high score of 1.0 from the intrusion detector' but the evidence only shows share of training flows by class, not the actual detector score. The evidence does not provide any score values for the detector or SHAP explanations.",
+   "prompt_tokens": 713,
+   "completion_tokens": 67,
+   "latency_s": 2.83
+  },
+  {
+   "claim_id": "Q24",
+   "verdict": "S",
+   "reason": "The claim states the connection state is 'SF' (Normal establishment and termination) and matches benign behavior. Evidence E01.benign_share_conn_state shows conn_state=SF occurs in 0:7175 of benign training flows, meaning it's a common benign state. The service DNS and port 53 are supported by E01.benign_share_service (service=dns in 0.3994 of benign flows) and E01.benign_share_proto (tcp in 0.5506 of benign flows). The dst_pkts=5 is within benign 5-95% range (median 5, range [0, 176]), so it's benign. All parts of the claim are backed by evidence.",
+   "prompt_tokens": 586,
+   "completion_tokens": 177,
+   "latency_s": 3.85
+  },
+  {
+   "claim_id": "Q25",
+   "verdict": "U",
+   "reason": "The claim states that the connection state does not indicate any attack. However, the evidence shows that for conn_state=SF, web has a share of 0.9946, which is very high. This suggests that the connection state does indicate a web attack, contradicting the claim.",
+   "prompt_tokens": 641,
+   "completion_tokens": 76,
+   "latency_s": 2.87
+  },
+  {
+   "claim_id": "Q26",
+   "verdict": "U",
+   "reason": "The claim states the connection state is 'SF' but the cited evidence does not mention the connection state at all. The evidence only provides duration, dst_pkts, and benign_share_proto values, which are within benign ranges, but the critical part about connection state being 'SF' is missing from the evidence.",
+   "prompt_tokens": 684,
+   "completion_tokens": 78,
+   "latency_s": 2.93
+  },
+  {
+   "claim_id": "Q27",
+   "verdict": "S",
+   "reason": "The claim states that SHAP supports benign class with service_dns and dst_port as contributing factors. Evidence shows E03.shap_service_dns (value 1) supports benign with contribution 0.0567 and E03.shap_dst_port (value 53) supports benign with contribution 0.0526. Both features are explicitly cited with their values and benign support, matching the claim exactly.",
+   "prompt_tokens": 621,
+   "completion_tokens": 103,
+   "latency_s": 3.19
+  },
+  {
+   "claim_id": "Q28",
+   "verdict": "U",
+   "reason": "The claim states there is a high probability of being classified as web traffic by the prediction model. However, the evidence shows the prediction score is 0.3294, which is below 0.5 (the typical threshold for 'high probability'). The claim also mentions anomalous connection states and packet rates, but the cited evidence does not provide any information about connection states or packet rates. Therefore, the main point about high probability of web traffic classification is not supported, and the claim about anomalous states and packet rates has no evidence.",
+   "prompt_tokens": 490,
+   "completion_tokens": 126,
+   "latency_s": 3.35
+  },
+  {
+   "claim_id": "Q29",
+   "verdict": "S",
+   "reason": "The claim states that Zeek connection state detection indicates midstream traffic, which is a strong indicator of a partial connection that may be part of a larger attack. The evidence E04.ZEEK-CONN-STATE-OTH#p1 explicitly states that conn_state OTH means 'No SYN seen, just midstream traffic (one example of this is a partial connection that was not later closed).' This directly supports that midstream traffic is a partial connection. The claim also mentions this may be part of a larger attack (flood or brute force), and the evidence describes OTH as a partial connection that was not closed, which is consistent with being part of an attack. All parts of the claim are backed by the cited evidence.",
+   "prompt_tokens": 546,
+   "completion_tokens": 164,
+   "latency_s": 3.69
+  },
+  {
+   "claim_id": "Q30",
+   "verdict": "U",
+   "reason": "The claim states 'high frequency of HTTP GET requests' but the evidence shows is_GET_mthd = 0 (0/1) which means no HTTP GET requests were observed. The claim also states 'low HTTP status errors' which is supported by http_status_error = 0 (0/1) being within benign range. However, the main point about 'high frequency of HTTP GET requests' is contradicted by the evidence (0/1 means no GET requests), so the claim is unsupported.",
+   "prompt_tokens": 574,
+   "completion_tokens": 118,
+   "latency_s": 3.32
+  },
+  {
+   "claim_id": "Q31",
+   "verdict": "U",
+   "reason": "The claim states the traffic is consistent with a web-based attack (flood or brute force) due to high probability of being classified as web traffic and anomalous connection states. The evidence shows a low prediction score (0.329: 0.3294) for web traffic, which is not high. The connection states (OTH and S1) are anomalous but do not indicate a flood or brute force attack. The evidence does not provide any knowledge about these connection states being indicative of specific attacks like flood or brute force.",
+   "prompt_tokens": 601,
+   "completion_tokens": 127,
+   "latency_s": 3.39
+  },
+  {
+   "claim_id": "Q32",
+   "verdict": "S",
+   "reason": "The claim states that activity is not typical normal web traffic but a targeted attack. Evidence shows conn_state OTH (non-benign) with 0.028% benign share, and conn_state S1 (non-benign) with 0.0202% benign share. The class profiles indicate high percentages for bruteforce (0.712) and flood (0.5629) compared to web (0.987). These values align with malicious activity, not normal web traffic.",
+   "prompt_tokens": 678,
+   "completion_tokens": 127,
+   "latency_s": 3.38
+  }
+ ]
+}

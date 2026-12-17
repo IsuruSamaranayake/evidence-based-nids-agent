@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261213T175320-2af748",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal connection state (SF) and typical TCP behavior (port 8080) with no indication of an attack, but the model predicts 'bruteforce'.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The observed traffic has normal packet and byte counts, and the connection is in state SF, which is consistent with normal login attempts.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_ip_bytes",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The model predicts 'bruteforce' with a score of 0.5782, but the observed traffic does not show signs of an attack, such as unusual traffic patterns or lack of server response.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with normal login attempts, but the model's prediction of 'bruteforce' is based on training data and may not reflect real-world behavior.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic pattern (normal packet and byte counts, no server response) does not strongly indicate an attack, but the model's prediction of 'bruteforce' is based on training data and may not reflect real-world behavior.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110#p1",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive due to the model's training data.",
+   "The observed traffic could be a normal login attempt with a misconfigured server."
+  ],
+  "uncertainty": "The model's prediction of 'bruteforce' is based on training data, but the observed traffic does not show signs of an attack. Further analysis is required to confirm the nature of the traffic. The evidence is insufficient to conclusively determine whether the case is an attack.",
+  "limitations": [
+   "The model's prediction is based on training data and may not reflect real-world behavior.",
+   "The observed traffic does not show signs of an attack, but the model's prediction is based on training data."
+  ],
+  "recommended_response": "Further analysis is required to confirm the nature of the traffic. The model's prediction of 'bruteforce' is based on training data, but the observed traffic does not show signs of an attack.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46265,
+  "completion_tokens": 1606,
+  "seconds": 41.63,
+  "tool_seconds": 0.858
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

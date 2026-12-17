@@ -1,0 +1,60 @@
+{
+ "investigation_id": "INV-20261214T102720-577c19",
+ "case_id": "C214350",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses FTP on port 21, which is a common target for brute-force credential guessing attacks (E01.class_profile_service, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is 'SF' (half-open), typical of brute-force attempts where the attacker initiates a connection but does not complete authentication (E01.record, E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low payload bytes (23/76) and short duration (3.47 seconds) suggest rapid, repetitive authentication attempts consistent with brute-force behavior (E01.src_bytes, E01.dst_bytes, E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called low/small but 'within benign 5-95% range'",
+     "dst_bytes: called low/small but 'within benign 5-95% range'",
+     "duration: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The Zeek history string length (8 events) is within the benign range but aligns with the short, fragmented nature of brute-force interactions (E01.hist_len).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed TCP connection on FTP port 21 with a half-open state strongly suggests credential guessing activity, as documented in MITRE ATT&CK T1110 (bruteforce) and T1110.001 (password guessing) (E01.record, E02.ATTACK-T1110, E02.ATTACK-T1110.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

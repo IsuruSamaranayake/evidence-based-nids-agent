@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T204713-27ba22",
+ "case_id": "C105683",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the model prediction score of 0.9974 and the SHAP attribution highlighting the src_pkt_rate, dst_port, and hist_resp_d features as strongly supporting the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_dst_port",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, which is indicative of a connection attempt seen, no reply, as observed in Zeek's Conn::Info, suggesting a potential probing activity.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous behavior in terms of packet rates and IP bytes, with the src_pkt_rate being significantly above the benign median, which is a strong indicator of a probe attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a low number of packets sent by the responder (dst_pkts = 0) and a high number of packets sent by the originator (src_pkts = 2), which is a typical pattern observed in probing activities.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as indicated by the high model confidence score for the probe class and the anomalous packet rates and IP bytes observed.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the Zeek connection state being S0, which indicates a connection attempt seen, no reply, and the high src_pkt_rate, which is a known characteristic of probing activities.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model confidence score and the anomalous packet rates strongly suggest it is a probe attack.",
+   "The traffic could be a legitimate probe for a specific service, but the high src_pkt_rate and the lack of a response are typical of probing activities."
+  ],
+  "uncertainty": "The traffic is highly suspicious and indicates a probe attack, but the evidence is limited to the Zeek connection state and the model prediction. The lack of additional evidence, such as a response or a specific service, makes it difficult to confirm the exact nature of the attack. However, the high model confidence score and the anomalous packet rates strongly support the conclusion of a probe attack.",
+  "limitations": [
+   "The evidence is limited to the Zeek connection state and the model prediction, which may not capture all aspects of the traffic.",
+   "The traffic could be a false positive, but the high model confidence score and the anomalous packet rates strongly suggest it is a probe attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further anomalies and consider implementing additional security measures to detect and prevent probing activities.",
+  "case_id": "C105683"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23920,
+  "completion_tokens": 1063,
+  "seconds": 31.35,
+  "tool_seconds": 0.424
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261216T135541-d6726f",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior for a web service, with the detector identifying it as a web class with a score of 0.9996, which is significantly higher than the benign score of 0.0003. This indicates a high likelihood of an attack.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and an error status, which are typical characteristics of a web attack, further supporting the classification as an attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, which is a common pattern in web attacks, and the detector's model attributes this behavior to the web class.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as evidenced by the detector's top class prediction and the model's attribution to the web class. The high score for the web class and the presence of HTTP GET requests with error status support this interpretation.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high score and the model's attribution to the web class make this less likely.",
+   "The traffic could be a legitimate web service with a high traffic volume, but the detector's model attributes it to the web class, which is not typical for legitimate traffic."
+  ],
+  "uncertainty": "The evidence is consistent with an attack, but there is no direct evidence of the specific attack mechanism. The detector's model attributes the traffic to the web class, which is not typical for legitimate traffic, but this could be due to the high traffic volume or other factors. The evidence is sufficient to determine the traffic is an attack, but the exact mechanism is unknown.",
+  "limitations": [
+   "The evidence is limited to the detector's model and the traffic characteristics, but there is no direct evidence of the specific attack mechanism.",
+   "The traffic could be a false positive, but the detector's model attributes it to the web class, which is not typical for legitimate traffic."
+  ],
+  "recommended_response": "The traffic is classified as an attack, and the detector's model attributes it to the web class. The evidence is sufficient to determine the traffic is an attack, but the exact mechanism is unknown. The traffic could be a false positive, but the detector's model attributes it to the web class, which is not typical for legitimate traffic. A human review is recommended to confirm the classification and determine the exact attack mechanism if necessary.",
+  "detector_check": "conflicting",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30334,
+  "completion_tokens": 984,
+  "seconds": 34.5,
+  "tool_seconds": 1.2
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

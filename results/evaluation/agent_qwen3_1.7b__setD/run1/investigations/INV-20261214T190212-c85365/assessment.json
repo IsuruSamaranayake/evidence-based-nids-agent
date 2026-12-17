@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T190212-c85365",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP GET requests and HTTP error statuses, which are typical of web attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high prevalence of the destination port 80, which is commonly used in web traffic.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of the originator packets per second, which is consistent with a web attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, particularly a flood attack, as indicated by the high prevalence of the destination port 80 and the presence of HTTP traffic with specific features.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow, but the high prevalence of the destination port 80 and the presence of HTTP traffic with specific features strongly suggest it is an attack."
+  ],
+  "uncertainty": "The traffic shows a high percentage of benign reference flows, which may suggest that the traffic is not an attack. However, the high prevalence of the destination port 80 and the presence of HTTP traffic with specific features strongly suggest it is an attack. The evidence is sufficient to determine that the case is an attack, but the classification is highly confident due to the strong support from the detector and explanation evidence.",
+  "limitations": [
+   "The traffic shows a high percentage of benign reference flows, which may suggest that the traffic is not an attack.",
+   "The traffic shows a high prevalence of the destination port 80, which is commonly used in web traffic."
+  ],
+  "recommended_response": "Implement a web attack detection and prevention strategy, including rate limiting, content filtering, and monitoring for unusual HTTP traffic patterns.",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 3,
+  "tool_calls": 4,
+  "prompt_tokens": 8006,
+  "completion_tokens": 898,
+  "seconds": 21.99,
+  "tool_seconds": 0.516
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

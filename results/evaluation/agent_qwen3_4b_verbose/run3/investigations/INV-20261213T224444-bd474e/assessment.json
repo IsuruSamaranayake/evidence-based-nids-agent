@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T224444-bd474e",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP connection (service=\"http\") with connection state \"SF\" (normal establishment and termination) shows a high probability of being a web attack based on the detector's prediction of class web with score 0.9996 (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The presence of HTTP error status (http_status_error=1) and file transfers (files_total_bytes=459) above benign percentiles indicates potential web application attack behavior (E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with OWASP Cross-Site Scripting (XSS) attack patterns where error responses and file transfers are exploited to compromise web applications (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" (normal) rules out HTTP DoS attacks (E05.ZEEK-CONN-STATE-SF#p1), but the high file transfer volume suggests potential exploitation of web application vulnerabilities."
+  ],
+  "uncertainty": "The connection state is normal, so it's not a DoS attack (E05.ZEEK-CONN-STATE-SF#p1), but the specific attack vector (XSS) requires further context on the error response type. Confidence is high due to the detector's score (E02.score_web).",
+  "limitations": [
+   "The SHAP explanation does not specify the exact error response (E03.shap_http_status_error), so the exact attack mechanism cannot be confirmed without additional logs."
+  ],
+  "recommended_response": "Investigate the HTTP error response (e.g., 404, 500) to determine if it's an XSS exploit attempt (E04.OWASP_XSS-1#p2).",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 24315,
+  "completion_tokens": 4118,
+  "seconds": 90.22,
+  "tool_seconds": 0.422
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

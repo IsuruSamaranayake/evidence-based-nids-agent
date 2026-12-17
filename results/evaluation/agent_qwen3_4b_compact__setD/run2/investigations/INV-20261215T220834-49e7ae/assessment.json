@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261215T220834-49e7ae",
+ "case_id": "C158097",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C158097 shows FTP service (port 21) with 0% benign prevalence in reference flows (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "Connection state SF occurs in 88.29% of bruteforce flows versus 71.75% in benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow aligns with MITRE ATT&CK T1110 (brute force) where FTP is a common target for password guessing attacks (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is typically associated with normal FTP connections but shows higher prevalence in bruteforce contexts (E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "The connection state SF is consistent with bruteforce behavior (88.29% share) but could indicate normal FTP traffic; however, the absence of benign indicators (e.g., 0% FTP in benign flows) and SHAP contributions confirm attack likelihood.",
+  "limitations": [
+   "No explicit failed login attempts were captured in the flow (E01.http_status_error=0)."
+  ],
+  "recommended_response": "Block FTP traffic from this source IP to prevent password guessing attempts.",
+  "case_id": "C158097"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20519,
+  "completion_tokens": 3369,
+  "seconds": 72.02,
+  "tool_seconds": 0.426
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

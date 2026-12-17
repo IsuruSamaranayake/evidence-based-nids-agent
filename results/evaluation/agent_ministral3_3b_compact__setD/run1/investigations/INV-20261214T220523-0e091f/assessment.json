@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T220523-0e091f",
+ "case_id": "C212813",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto), which is commonly exploited in flooding attacks (E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection duration of 286.2 seconds exceeds the benign 95th percentile (E01.duration), and the packet volume (126 packets) and payload size (79,000 bytes) are far above typical benign thresholds (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state 'S0' (Zeek: 'connection attempt seen, no reply') aligns with potential flooding behavior, where the target does not respond (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles a **Direct Network Flood (MITRE ATT&CK T1498.001)** or **UDP Flood (CAPEC-486)**, where adversaries overwhelm network resources with high-volume, one-way UDP traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.src_ip_bytes",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "While benign UDP probes (e.g., port scans) also lack responder traffic, the extreme volume and duration make a flooding attack more plausible than benign activity (E01.src_pkts, E01.duration)."
+  ],
+  "uncertainty": "The absence of HTTP/TCP traffic or explicit authentication steps could be misinterpreted as benign, but the detector\u2019s high confidence (0.9961) and SHAP analysis strongly favor flooding. A human review of the full traffic context would be advisable to confirm the intent.",
+  "limitations": [
+   "The model\u2019s SHAP contributions rely on probabilistic attribution rather than real-world causality, and the lack of responder traffic alone does not definitively exclude benign activity (E03.shap_hist_resp_d)."
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling for UDP traffic on port 22 to mitigate potential DoS risks, and conduct further forensic analysis to validate the attack intent.",
+  "case_id": "C212813"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15121,
+  "completion_tokens": 1300,
+  "seconds": 33.37,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

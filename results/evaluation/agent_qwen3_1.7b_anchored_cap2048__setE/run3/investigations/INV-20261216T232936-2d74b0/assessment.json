@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T232936-2d74b0",
+ "case_id": "C001914",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class (0.7421) as predicted by the detector, with the majority of the features supporting this classification.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is in 'S1' (established), which aligns with the flood class's behavior, as indicated by the Zeek connection state evidence.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio from the responder to the originator, with 5 packets sent by the responder and 0.06419 packets per second sent by the originator, which is significantly below the benign 5th percentile.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with an OS exhaustion flood attack, as indicated by the detector's top class prediction and the Zeek connection state evidence.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E02.prediction",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet ratio from the responder to the originator, with 5 packets sent by the responder and 0.06419 packets per second sent by the originator, which is significantly below the benign 5th percentile.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with unusual characteristics, but the detector's top class prediction and Zeek connection state evidence strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high score for the flood class, but the evidence is not conclusive. The Zeek connection state evidence is consistent with the detector's top class prediction, but the traffic characteristics are within the benign 5-95% range. The decision is based on the detector's top class prediction and the Zeek connection state evidence, but there is uncertainty about the exact nature of the attack due to the traffic characteristics being within the benign range.",
+  "limitations": [
+   "The traffic characteristics are within the benign 5-95% range, which may indicate a benign reference flow, but the detector's top class prediction suggests an attack."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's top class prediction and the traffic characteristics within the benign 5-95% range. The traffic shows a high score for the flood class, but the evidence is not conclusive. The Zeek connection state evidence is consistent with the detector's top class prediction, but the traffic characteristics are within the benign 5-95% range. The decision is based on the detector's top class prediction and the Zeek connection state evidence, but there is uncertainty about the exact nature of the attack due to the traffic characteristics being within the benign range.",
+  "detector_check": "conflicting",
+  "case_id": "C001914"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30572,
+  "completion_tokens": 1110,
+  "seconds": 35.35,
+  "tool_seconds": 1.216
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

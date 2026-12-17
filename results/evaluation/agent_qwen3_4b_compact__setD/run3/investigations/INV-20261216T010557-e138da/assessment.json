@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261216T010557-e138da",
+ "case_id": "C135543",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP flow C135543 exhibits an HTTP error status (1) and file transfers (274 bytes) exceeding benign thresholds per E01.http_status_error and E01.files_total_bytes.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 99.93% confidence, supported by SHAP contributions from HTTP error status, GET method, and transaction depth per E03.shap_http_status_error, E03.shap_is_GET_mthd, and E03.shap_http_trans_depth.",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP error status and file transfers align with web attack vectors like XSS or file upload exploits, as documented in OWASP XSS prevention and CAPEC-469 HTTP DoS.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (normal HTTP session) is consistent with benign web traffic per E05.ZEEK-CONN-STATE-SF#p1, but the error status and file transfers indicate an attack mechanism."
+  ],
+  "uncertainty": "No conflicting evidence exists; all features exceed benign thresholds and align with web attack patterns. Confidence is high (99.93% detector score).",
+  "limitations": [
+   "The connection state 'SF' is normal but does not negate the attack indicators (error status and file transfers)."
+  ],
+  "recommended_response": "Block the HTTP flow to prevent potential XSS or file upload exploits.",
+  "case_id": "C135543"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20126,
+  "completion_tokens": 3685,
+  "seconds": 64.06,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

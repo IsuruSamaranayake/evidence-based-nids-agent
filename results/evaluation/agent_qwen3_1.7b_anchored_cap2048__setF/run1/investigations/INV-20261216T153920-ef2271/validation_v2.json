@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-20261216T153920-ef2271",
+ "case_id": "C073601",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being a probe (score 0.9974) based on the detector's top class prediction, with strong support from multiple evidence IDs including E02.score_probe and E03.shap_conn_state_REJ.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the src_pkt_rate (1446.0) and dst_pkts (2) being above the benign 95th percentile, indicating potential malicious intent.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state is REJ, which is a strong indicator of a probe attack, as confirmed by the Zeek evidence (E04.ZEEK-CONN-STATE-REJ#p1) and the detector's top class prediction.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is highly likely to be a probe attack, as indicated by the detector's top class prediction (probe) and the Zeek connection state being REJ. This aligns with the MITRE ATT&CK T1046 (Network Service Discovery) attack vector, which involves probing for services on remote hosts.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign behavior, with the src_pkt_rate (1446.0) and dst_pkts (2) being above the benign 95th percentile, indicating potential malicious intent.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

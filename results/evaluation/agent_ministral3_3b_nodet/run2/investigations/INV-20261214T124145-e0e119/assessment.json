@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T124145-e0e119",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits UDP traffic with a single packet exchange (src_pkts=1, dst_pkts=1) and low payload bytes (src_bytes=40, dst_bytes=32), aligning with benign reference flow percentiles within the 5-95% range for duration, packet volume, and byte counts (E01.duration, E01.src_pkts, E01.dst_pkts, E01.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (single flow) and port 3478 (common in benign flows) appear in both benign and attack classes, with probes (0.0208) and floods (0.0745) sharing similar distribution patterns (E01.class_profile_conn_state, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "While UDP scans (CAPEC-308) often involve single datagrams to probe port availability, this flow lacks a response or ICMP error message, reducing confidence in a probe classification (E02.CAPEC-308#p1, E02.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "Flooding attacks (CAPEC-486, ATTACK-T1498) typically require high packet volumes or rates, which this flow does not demonstrate (src_pkt_rate=8.537 is benignly low, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E03.CAPEC-486#p1",
+     "E03.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a benign UDP exchange (e.g., peer discovery, low-volume communication) or a low-volume probe/flood attempt, but insufficient evidence excludes definitive classification.",
+   "Missing evidence includes ICMP replies, repeated packets, or authentication attempts\u2014key indicators for probe/flood classification."
+  ],
+  "uncertainty": "High uncertainty due to conflicting class profiles (benign vs. probe/flood overlap) and lack of definitive attack indicators. Human review is required to resolve ambiguity.",
+  "limitations": [
+   "UNAVAILABLE: No ICMP error messages or response packets to confirm port status or probe intent (E01.missed_bytes, E01.history_flags)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated UDP activity; if no further traffic is observed, classify as benign pending additional context.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9902,
+  "completion_tokens": 1119,
+  "seconds": 28.35,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

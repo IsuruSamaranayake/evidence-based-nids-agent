@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T191553-003506",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.9387 (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows significant contributions from high dst_bytes (3891), pkt_ratio_dst_src (1.462), and hist_len (12) supporting bruteforce (E03.shap_dst_bytes, E03.shap_pkt_ratio_dst_src, E03.shap_hist_len).",
+    "evidence_ids": [
+     "E03.shap_dst_bytes",
+     "E03.shap_pkt_ratio_dst_src",
+     "E03.shap_hist_len"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic patterns align with MITRE ATT&CK T1110 (brute force) where adversaries systematically guess passwords, as evidenced by high packet counts and repeated connection attempts (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_hist_resp_r",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment) could indicate legitimate SSL traffic, but the high packet/byte counts and SHAP contributions point to brute force rather than benign activity."
+  ],
+  "uncertainty": "No conflicting evidence; the detector's high confidence score (0.9387) and SHAP contributions consistently support bruteforce without ambiguity.",
+  "limitations": [
+   "The flow duration (21.88s) is longer than benign median (0.2791s), but this is within benign 5-95% range (E01.duration)."
+  ],
+  "recommended_response": "Block the source IP and monitor for additional failed login attempts to prevent password guessing.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20913,
+  "completion_tokens": 3981,
+  "seconds": 86.58,
+  "tool_seconds": 0.465
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

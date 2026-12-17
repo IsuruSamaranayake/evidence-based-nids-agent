@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-20261214T214048-cb6eb9",
+ "case_id": "C049393",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state is `REJ` (rejected attempt), which is highly indicative of a probe attempt, as seen in Zeek documentation (E05.ZEEK-CONN-STATE-REJ#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet rate of 1711 packets per second far exceeds the benign 5-95% range (E01.src_pkt_rate), suggesting a rapid, automated probe behavior.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The extremely short connection duration (0.000169 seconds) and zero payload bytes align with typical probe scans, which are often brief and non-interactive (E01.duration, E01.src_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic strongly resembles port scanning techniques, as described in MITRE CAPEC-300 (E04.CAPEC-300#p1) and MITRE ATT&CK T1046 (E04.ATTACK-T1046#p1), where adversaries probe open ports to identify services.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights `conn_state=REJ`, `src_pkt_rate`, and `duration` as dominant features supporting the probe classification, reinforcing the likelihood of an automated probe attempt.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T210427-e58b25",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow C213731 exhibits HTTP service on port 8080 with connection state RSTR, as documented in E01.record and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector classifies this flow as flood with 99.98% confidence, as documented in E02.prediction and E02.score_flood.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_flood"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow matches the characteristics of HTTP DoS attacks as described in MITRE ATT&CK T1499.002 and CAPEC-469, but the absence of explain_prediction evidence prevents definitive classification.",
+    "evidence_ids": [
+     "E03.ATTACK-T1499.002#p2",
+     "E03.CAPEC-469#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (8 packets) and short duration (0.05213s) suggest a single burst, but the high packet rate (150.6 pps) and HTTP service profile could indicate a flood attack."
+  ],
+  "uncertainty": "The explain_prediction tool was not called, so the feature contributions are unknown and the decision cannot be confirmed as attack without further evidence.",
+  "limitations": [
+   "The explain_prediction tool was not called, as documented in UNAVAILABLE REQUIRED EVIDENCE"
+  ],
+  "recommended_response": "Investigate further using explain_prediction to understand feature contributions before taking action.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 3,
+  "prompt_tokens": 44762,
+  "completion_tokens": 6705,
+  "seconds": 143.75,
+  "tool_seconds": 0.034
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

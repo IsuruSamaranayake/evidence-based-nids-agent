@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T081347-e4df24",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C216642 exhibits UDP protocol with DNS service and connection state S0 (no reply) as documented in E02.ZEEK-CONN-STATE-S0#p1 and E01.record",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-S0#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The destination port 5353 is non-standard for DNS (standard port 53) and matches mDNS service discovery, which is a common target for UDP scans as per E04.CAPEC-308#p1",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior aligns with a UDP scan attack (probe) where the attacker checks port status without expecting a response, as documented in E04.CAPEC-308#p1 and E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (7) and no response (dst_pkts=0) are within benign ranges per E01.src_pkts and E01.dst_pkts, but the non-standard port 5353 suggests an attack rather than normal network activity"
+  ],
+  "uncertainty": "The flow's behavior is consistent with a probe attack, but the low packet count could indicate benign mDNS traffic in local networks; however, the absence of response and non-standard port strongly indicate an attack attempt (95% confidence).",
+  "limitations": [
+   "The evidence does not include network context (e.g., source IP) to confirm if this is a local network scan or legitimate mDNS traffic"
+  ],
+  "recommended_response": "Block UDP port 5353 on the network perimeter and implement mDNS monitoring to detect scan attempts",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 23488,
+  "completion_tokens": 4753,
+  "seconds": 78.93,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

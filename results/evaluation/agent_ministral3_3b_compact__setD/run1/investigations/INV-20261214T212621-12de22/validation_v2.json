@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261214T212621-12de22",
+ "case_id": "C023359",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol on port 80, which is commonly associated with UDP flood attacks (CAPEC-486) and aligns with the high share of benign flows using UDP (0.4369) and the rare share of benign flows on port 80 (0.0363).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is `S0`, indicating a connection attempt with no reply, which is characteristic of a flood attack where the target is overwhelmed or ignored.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The extremely low `dst_pkts`/`dst_bytes` (0) and high `bytes_per_src_pkt` (28.0) below the benign 5th percentile indicate minimal target response, consistent with a denial-of-service attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The duration (37.13 seconds) is significantly longer than the benign median (0.2791 seconds) and contributes strongly to the flood classification (SHAP contribution 0.0617).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to exhaust network resources, causing a DoS.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The `conn_state=",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

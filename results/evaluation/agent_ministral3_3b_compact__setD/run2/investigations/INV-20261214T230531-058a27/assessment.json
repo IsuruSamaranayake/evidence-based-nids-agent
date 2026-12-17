@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T230531-058a27",
+ "case_id": "C135062",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol (E01.record, E01.benign_share_proto) and port 80 (E01.record, E01.class_profile_dst_port), which is common in both benign web traffic and flood/probe attacks (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection exhibits an unusually high packet volume (src_pkts = 282, E01.src_pkts) exceeding the benign 95th percentile (96.5), suggesting potential abnormal traffic behavior (E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The low bytes-per-packet ratio (28.0, E01.bytes_per_src_pkt) is below the benign 5th percentile (0.7), indicating atypical payload distribution (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic characteristics align with potential flood attacks (e.g., UDP Flood, CAPEC-486#p1), where high-volume UDP traffic is used to consume network resources and cause denial-of-service (E01.src_pkts, E01.duration, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.duration",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state `S0` (no reply, E01.record, E05.ZEEK-CONN-STATE-S0#p1) is consistent with probes or flood attempts where responses are not expected or ignored.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.record",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could also represent a UDP port scan (CAPEC-308#p1, CAPEC-308#p2), where packets are sent to determine open ports without eliciting replies (E01.src_pkts, E01.dst_pkts).",
+   "However, the unusually high packet volume (282 packets) is inconsistent with typical single-port scanning behavior, which usually involves fewer packets."
+  ],
+  "uncertainty": "Conflicting evidence exists: the model predicts a flood (E02.prediction, E03.explanation) but the low bytes-per-packet ratio (E01.bytes_per_src_pkt) and benign percentile alignment for other metrics (e.g., E01.src_pkts) suggest atypical behavior. Missing evidence includes the absence of HTTP activity or file transfers (E01.http_trans_depth, E01.files_total_bytes) and the lack of ICMP responses (E01.dst_pkts). The assessment is uncertain due to conflicting model explanations and atypical metrics.",
+  "limitations": [
+   "Lack of HTTP activity or file transfers (E01.http_trans_depth, E01.files_total_bytes) limits definitive classification as benign or attack."
+  ],
+  "recommended_response": "Further investigation is required, including manual review of the connection context (e.g., source IP reputation, correlation with other flows) to resolve whether this is a flood, probe, or benign activity.",
+  "case_id": "C135062"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20075,
+  "completion_tokens": 1825,
+  "seconds": 41.61,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

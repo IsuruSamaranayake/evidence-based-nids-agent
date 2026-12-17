@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-20261214T231014-418e07",
+ "case_id": "C113348",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 4,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol (E01.proto), which is commonly exploited in flooding attacks (E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is `S0` (E05.ZEEK-CONN-STATE-S0#p1), indicating a connection attempt without a response, consistent with a potential flood attempt.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The duration (292.6 seconds) exceeds the benign 95th percentile (E01.duration), and the packet and byte volumes (128 packets, 84KB sent) are far above typical benign thresholds (E01.duration, E01.src_pkts, E01.src_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The detector\u2019s SHAP analysis (E03.shap_duration, E03.shap_src_pkts) and high model score (E02.prediction) strongly support the flood classification.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (E04.ATTACK-T1498.001#p1) and CAPEC-486 (E04.CAPEC-486#p1), where adversaries exploit high-volume UDP traffic to cause a denial-of-service (DoS).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of responder packets (0 dst_pkts, E01.dst_pkts) and the absence of HTTP/HTTPS interactions (E01.http_trans_depth) further support that this is not a benign or probe-based flow.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

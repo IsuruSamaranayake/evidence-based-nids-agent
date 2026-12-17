@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T054900-5729e9",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal characteristics of a web service, with a high share of benign reference flows in the class profile, but shows anomalous packet rates and connection states that suggest potential exploitation of a network service discovery vulnerability.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The traffic involves a high rate of packets sent by the originator, with a significantly higher packet rate than the benign median, indicating potential exploitation of a network service discovery vulnerability.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high share of benign reference flows in the class profile, but the connection state is in the 'SF' (Established) category, which is typically associated with normal service discovery activities, but with anomalous packet rates and connection durations.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a potential attack using a network service discovery vulnerability, as indicated by the high share of benign reference flows in the class profile and the anomalous packet rates.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E03.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator, which is above the benign median, indicating potential exploitation of a network service discovery vulnerability.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service with normal packet rates, but the anomalous connection state and packet rates suggest potential exploitation of a network service discovery vulnerability.",
+   "The traffic could be a legitimate web service with normal packet rates, but the high share of benign reference flows in the class profile suggests potential exploitation of a network service discovery vulnerability."
+  ],
+  "uncertainty": "The traffic shows a high share of benign reference flows in the class profile, but the anomalous packet rates and connection states are not fully conclusive. The traffic could be a legitimate web service with normal packet rates, but the anomalous connection state and packet rates suggest potential exploitation of a network service discovery vulnerability. The evidence is insufficient to determine the exact nature of the attack, but the traffic is consistent with a potential attack using a network service discovery vulnerability.",
+  "limitations": [
+   "The traffic could be a legitimate web service with normal packet rates, but the anomalous connection state and packet rates suggest potential exploitation of a network service discovery vulnerability.",
+   "The traffic could be a legitimate web service with normal packet rates, but the high share of benign reference flows in the class profile suggests potential exploitation of a network service discovery vulnerability."
+  ],
+  "recommended_response": "Monitor the traffic for further signs of exploitation, and consider implementing network service discovery vulnerability mitigation strategies.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13496,
+  "completion_tokens": 908,
+  "seconds": 25.64,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

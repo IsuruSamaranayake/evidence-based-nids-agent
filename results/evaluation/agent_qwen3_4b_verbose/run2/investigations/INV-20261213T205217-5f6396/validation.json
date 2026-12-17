@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-20261213T205217-5f6396",
+ "case_id": "C214350",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": true,
+   "tool_calls_logged": 5,
+   "missing_result_files": [],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 11,
+   "resolved": 11,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 3,
+   "unsupported": 1,
+   "unsupported_claim_rate": 0.3333
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The flow C214350 uses FTP (port 21) with connection state SF, which aligns with MITRE ATT&CK T1110.001 (password guessing) as a common target for brute force attacks.",
+   "evidence_ids": [
+    "E01.record",
+    "E04.ATTACK-T1110.001#p1",
+    "E05.ZEEK-CONN-STATE-SF#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "SHAP analysis confirms the flow's FTP service (service_ftp = 1) and failed response history (hist_resp_d = 1) are strong indicators of brute force attempts, with no opposing features detected.",
+   "evidence_ids": [
+    "E03.shap_service_ftp",
+    "E03.shap_hist_resp_d",
+    "E03.shap_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [
+    "service_ftp: statement says opposes, SHAP supports",
+    "hist_resp_d: statement says opposes, SHAP supports"
+   ],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": false,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The flow exhibits classic brute force behavior (password guessing) via repeated failed FTP login attempts, consistent with MITRE ATT&CK T1110 (brute force) and Zeek's connection state SF (normal FTP flow).",
+   "evidence_ids": [
+    "E04.ATTACK-T1110#p1",
+    "E05.ZEEK-CONN-STATE-SF#p1",
+    "E01.record",
+    "E03.shap_service_ftp",
+    "E03.shap_hist_resp_d"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": true
+  }
+ ],
+ "valid": false
+}

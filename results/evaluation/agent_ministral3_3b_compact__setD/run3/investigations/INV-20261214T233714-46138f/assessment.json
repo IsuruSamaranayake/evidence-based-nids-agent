@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T233714-46138f",
+ "case_id": "C020294",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (rejected attempt) is highly indicative of a probe activity, as it aligns with Zeek\u2019s documentation for connection rejection in port scanning attempts (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1321 packets per second exceeds the benign 95th percentile threshold of 11.45 packets/sec (E01.src_pkt_rate), strongly suggesting an anomalous, high-frequency probing behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low payload bytes per packet (44.0 bytes) falls below the benign 5th percentile (3.4%), indicating minimal payload processing typical of scanning or reconnaissance traffic rather than legitimate communication.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state=REJ` and `src_pkt_rate` as dominant features driving the probe classification (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate), reinforcing the evidence.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with MITRE CAPEC-300 (Port Scanning) and T1046 (Network Service Discovery), where adversaries use rapid, low-payload connection attempts to enumerate open ports/services (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests benign use; however, the absence of a service name (service='-') could theoretically allow for benign non-TCP traffic (e.g., UDP), but this is unlikely given the TCP-based `REJ` state and high packet rate (E01.class_profile_service, E01.class_profile_proto)."
+  ],
+  "uncertainty": "Low uncertainty. The detector\u2019s high confidence (score 0.9974) and supporting SHAP values strongly favor probe classification. However, the lack of a service name and potential UDP ambiguity could theoretically obscure intent, but the combination of `REJ` state, packet rate, and payload metrics strongly outweighs this ambiguity.",
+  "limitations": [
+   "The detector\u2019s classification relies on historical training data, which may not account for novel or non-standard probing techniques. The absence of a service name could obscure whether the traffic was TCP-based (as indicated by `REJ`) or if it was a misclassified UDP probe."
+  ],
+  "recommended_response": "Monitor for follow-up reconnaissance activity (e.g., additional port scans or service enumeration). Investigate if the target system\u2019s ports 4737 (uncommon) were scanned, and consider blocking or logging suspicious probes to prevent further exploitation.",
+  "case_id": "C020294"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14783,
+  "completion_tokens": 1186,
+  "seconds": 32.23,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

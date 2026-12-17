@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T215956-e117dd",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C012641 has a connection duration of 721.9 seconds, which exceeds the benign 95th percentile (225.4 seconds) by a significant margin (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The flow has 142 source packets, exceeding the benign 95th percentile (132 packets) (E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state OTH (partial connection) is common in benign traffic (0.028 share) but the long duration and high packet count suggest potential for anomalous behavior (E01.class_profile_conn_state, E04.ZEEK-CONN-STATE-OTH#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1",
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could represent a legitimate long-lived connection (e.g., a one-way data transfer) but the model's low confidence (0.4211) indicates uncertainty (E02.prediction)."
+  ],
+  "uncertainty": "The model's prediction score (0.4211) is below the 0.6 threshold, and the connection state OTH is not strongly indicative of an attack (E04.ZEEK-CONN-STATE-OTH#p1). The high duration and packet count are outliers but the SHAP contributions for benign are small (E03.shap_conn_state_OTH, E03.shap_bytes_per_src_pkt). The decision is uncertain due to conflicting evidence: the flow's metrics are outside benign ranges but the model still classifies it as benign with low confidence (E02.score_benign).",
+  "limitations": [
+   "The model's low confidence score (0.4211) indicates weak evidence for the classification (E02.prediction).",
+   "The connection state OTH is a partial connection, which may be normal but requires context to determine if it's anomalous (E04.ZEEK-CONN-STATE-OTH#p1)."
+  ],
+  "recommended_response": "Further investigation into the source and destination of the flow is recommended to determine if the long duration and high packet count represent a legitimate use case or an attack (E01.duration, E01.src_pkts).",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 17967,
+  "completion_tokens": 3429,
+  "seconds": 71.26,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

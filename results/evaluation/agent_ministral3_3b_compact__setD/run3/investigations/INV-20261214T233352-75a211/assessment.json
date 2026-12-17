@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T233352-75a211",
+ "case_id": "C076452",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration (0.000494 seconds) and packet volume (33 src_pkts, 24 dst_pkts) are within benign 5-95% ranges, despite the high packet rate (22090.0 packets/sec) exceeding the benign 95th percentile (E01.src_pkt_rate, E01.duration).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `SF` (established and terminated normally) aligns with typical brute-force attempts, though benign traffic can also exhibit this state (E01.conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.shap_src_pkt_rate, E03.shap_duration) strongly supports the classification of this traffic as bruteforce, driven by extreme packet activity (E02.prediction, E03.explanation).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed packet rate and volume strongly suggest a brute-force attack targeting an authentication service, despite the lack of HTTP errors or file transfers (E01.src_pkt_rate, E01.http_status_error, E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.src_pkt_rate",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The benign reference data shows that while high packet rates are common in brute-force attempts, they can also occur in legitimate or unrelated processes; thus, further investigation is needed to confirm the attack context (E01.class_profile_proto, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate could also indicate a legitimate or non-malicious process (e.g., high-throughput data transfer, network monitoring), but the absence of HTTP interactions and the detector\u2019s strong SHAP support for bruteforce make this less likely.",
+   "The connection state `SF` alone does not definitively exclude benign traffic, but combined with the extreme packet rate, it raises suspicion for an automated attack (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "The assessment is **moderately certain** that this is a brute-force attack, but the lack of HTTP errors or service-specific interactions (e.g., login attempts) and the benign distribution of some features (e.g., packet volume) introduces ambiguity. Further investigation into the service context (e.g., authentication port, protocol) is required to confirm the attack mechanism. The detector\u2019s SHAP explanation is strong, but real-world causality cannot be fully determined without additional context.",
+  "limitations": [
+   "No explicit authentication or service-specific traffic (e.g., HTTP requests, login attempts) to confirm the target system (E01.http_trans_depth, E01.is_GET_mthd).",
+   "The benign reference data shows that high packet rates alone are insufficient to classify traffic definitively (E01.src_pkt_rate, E01.class_profile_proto)."
+  ],
+  "recommended_response": "Monitor the connection closely for additional authentication attempts or service-specific interactions. If no further malicious activity is observed, reassess the classification. If the service is an authentication endpoint (e.g., port 21, 22, or 8080 for web-based login), escalate for further investigation to confirm brute-force activity.",
+  "case_id": "C076452"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15345,
+  "completion_tokens": 1467,
+  "seconds": 35.18,
+  "tool_seconds": 0.467
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

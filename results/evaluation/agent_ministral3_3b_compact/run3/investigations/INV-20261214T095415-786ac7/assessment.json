@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T095415-786ac7",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over SSL on port 443, which aligns with benign HTTPS traffic (E01.benign_share_proto, E01.benign_share_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (139.6 seconds) is unusually long for benign flows (93.2% percentile), suggesting sustained activity (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The sustained duration and packet volume could indicate a potential denial-of-service (DoS) attack targeting SSL/TLS services, such as an SSL renegotiation attack (T1499.002), but the presence of responder flags (E01.history_flags) complicates this interpretation.",
+    "evidence_ids": [
+     "E05.ATTACK-T1499.002#p1",
+     "E05.ATTACK-T1499.002#p3",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The low packet rate (0.4299 packets/sec) is atypical for benign flows (20.2% percentile) and may indicate a non-standard or malicious pattern, though it does not definitively rule out benignity.",
+    "evidence_ids": [
+     "E06.CAPEC-300#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign prediction is supported by protocol/service/port alignment, but the unusually slow packet rate and high duration raise suspicion of a non-benign pattern.",
+   "The flood prediction is plausible if this involves an SSL renegotiation attack, but the responder flags and benign packet counts make it less likely."
+  ],
+  "uncertainty": "The evidence is ambiguous: benign prediction is supported by protocol/service/port alignment, but the sustained duration and low packet rate conflict with typical benign behavior. The margin between benign and flood is narrow (0.1003), and additional context (e.g., application-layer inspection) is required for a definitive assessment. The presence of responder flags (E01.history_flags) and benign packet counts (E01.src_pkts, E01.dst_pkts) further complicates interpretation. **Human review is recommended.**",
+  "limitations": [
+   "Lack of HTTP transaction depth or file transfer evidence (E01.http_trans_depth, E01.files_total_bytes).",
+   "Zeek history string length (10 events) is within benign range but does not provide deeper context."
+  ],
+  "recommended_response": "Conduct further investigation with application-layer inspection (e.g., TLS depth analysis) to determine if this is a benign SSL handshake or a potential DoS attack targeting SSL/TLS services. Monitor for repeated or sustained similar traffic patterns.",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 7,
+  "prompt_tokens": 21227,
+  "completion_tokens": 1616,
+  "seconds": 40.92,
+  "tool_seconds": 1.221
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

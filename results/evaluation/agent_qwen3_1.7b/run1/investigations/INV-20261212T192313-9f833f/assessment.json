@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261212T192313-9f833f",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal connection state (SF) with a high probability of benign reference flows, but shows significant deviations in packet rates, bytes, and HTTP transaction depth, which are above the benign 5-95% ranges.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic uses HTTP GET method and returns HTTP error status, which are above the benign 95th percentile, indicating potential malicious intent.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is indicative of an HTTP DoS attack, as it involves high packet rates, large payload sizes, and persistent HTTP transactions that are not typical of benign traffic.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows strong support from the model for the 'web' class, with a high confidence score and significant contributions from features like HTTP status error and file transfer, which are commonly associated with malicious activities.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with some anomalous characteristics, but the high confidence score and feature contributions strongly suggest it is not benign."
+  ],
+  "uncertainty": "The traffic shows strong support for the 'web' class, but the exact nature of the attack is uncertain due to the model's attribution focusing on features rather than the real-world cause. The high confidence score does not rule out benign traffic, but the anomalous characteristics and the model's strong support for 'web' suggest a potential attack. However, without additional evidence, the exact attack mechanism remains unclear.",
+  "limitations": [
+   "The model's attribution focuses on features rather than the real-world cause of the traffic, making it difficult to determine the exact attack mechanism.",
+   "The traffic shows high confidence in the 'web' class, but the exact nature of the attack is not fully determined."
+  ],
+  "recommended_response": "Monitor the traffic for any further anomalies and consider further analysis to determine the exact nature of the attack.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25731,
+  "completion_tokens": 1076,
+  "seconds": 877.64,
+  "tool_seconds": 17.331
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

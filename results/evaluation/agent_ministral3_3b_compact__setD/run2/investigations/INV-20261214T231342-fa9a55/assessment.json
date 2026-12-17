@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T231342-fa9a55",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, a common protocol for flooding attacks (E01.class_profile_proto, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) is more common in benign flows (71.75%) than in flood attacks (7.45%) (E01.class_profile_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (4.795 packets/sec) is high but the total packet volume (1 packet per side) is minimal, suggesting a brief, bursty interaction rather than sustained flooding (E01.src_pkt_rate, E01.src_pkts).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic could be indicative of a brief UDP-based flood attempt (e.g., a single packet flood or a misconfigured UDP-based service probe), but the low packet volume and benign connection state make a definitive flood classification uncertain (E01.src_pkt_rate, E01.src_pkts, E01.class_profile_conn_",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.src_pkts",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet volume and benign connection state suggest this could be a legitimate UDP-based service interaction (e.g., VoIP or STUN/ICE traffic) rather than an attack (E01.class_profile_dst_port, E01.src_pkts)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: the high packet rate supports a flood classification, but the low packet volume and benign connection state ('SF') contradict this. Additional context or deeper packet inspection is required to resolve this ambiguity (E01.src_pkts, E01.class_profile_conn_state, E03.shap_hist_resp_d).",
+  "limitations": [
+   "Insufficient historical context for this specific connection (E01.hist_len = 2).",
+   "The detector\u2019s prediction relies on SHAP contributions that include contradictory features (e.g., `hist_resp_d` opposes flood classification)."
+  ],
+  "recommended_response": "Monitor the connection for repeated or sustained high-volume UDP traffic. If no further activity is observed, classify as benign; otherwise, investigate further for potential misconfiguration or attack.",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15173,
+  "completion_tokens": 1235,
+  "seconds": 32.97,
+  "tool_seconds": 0.448
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

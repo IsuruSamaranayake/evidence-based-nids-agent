@@ -1,0 +1,104 @@
+{
+ "investigation_id": "INV-20261214T205016-1b3ac9",
+ "case_id": "C077225",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as evidenced by the detection score of 0.9996 from the prediction model and the strong support from the SHAP attribution features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, with the HTTP GET method being used and an HTTP error status being returned, which are typical indicators of a web attack.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high rate of packets sent by the originator and a high number of bytes sent, which aligns with the behavior of a web attack that is attempting to overwhelm a server.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is associated with a web class, as indicated by the prediction model and the SHAP attribution features, which strongly support the classification of this traffic as a web attack.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, specifically a service exhaustion flood, as indicated by the prediction model and the SHAP attribution features.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p2",
+     "E06.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high rate of HTTP requests and an HTTP error status, which are typical indicators of a web attack that is attempting to overwhelm a server.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p2",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high probability of being a web attack and the strong support from the SHAP attribution features strongly indicate an attack."
+  ],
+  "uncertainty": "The traffic is strongly classified as a web attack based on the prediction model and SHAP attribution features. However, there is a potential for false positives, as the traffic could be a legitimate web request. The evidence is sufficient to make a definitive classification of the traffic as an attack.",
+  "limitations": [
+   "The traffic could be a legitimate web request, but the high probability of being a web attack and the strong support from the SHAP attribution features strongly indicate an attack."
+  ],
+  "recommended_response": "Implement network traffic monitoring and intrusion detection systems to detect and respond to potential web attacks. Monitor the traffic for any anomalies and take appropriate action to mitigate the threat.",
+  "case_id": "C077225"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20172,
+  "completion_tokens": 1000,
+  "seconds": 29.1,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

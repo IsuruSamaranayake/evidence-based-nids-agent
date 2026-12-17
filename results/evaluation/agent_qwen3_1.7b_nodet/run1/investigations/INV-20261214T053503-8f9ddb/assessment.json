@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261214T053503-8f9ddb",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of UDP packets with a connection state of SF, which is characteristic of a flood attack as it involves a large number of simultaneous connections.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The UDP traffic is directed to port 3478, which is commonly used in flood attacks, and the packet ratio (dst_pkts/(src_pkts+1)) is 0.6667, indicating a high responder-to-originator ratio typical of a flood attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the characteristics of a UDP flood attack, as evidenced by the high packet ratio, the use of port 3478, and the connection state SF, which are all indicators of a flood attack.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E04.CAPEC-486#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic appears to be a coordinated flood attack targeting a service, as the packets are sent in a high volume and the connection state is SF, which is typical for a flood attack.",
+    "evidence_ids": [
+     "E02.CAPEC-66#p1",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate flood of benign traffic, but the high packet ratio and the use of port 3478 are more consistent with a malicious flood attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and matches the characteristics of a UDP flood attack. However, the exact nature of the attack is unclear due to the lack of additional evidence such as timestamps, source IP addresses, or detailed packet headers. The evidence is sufficient to conclude it is an attack, but further analysis would be needed to confirm the specific type of attack.",
+  "limitations": [
+   "The evidence is limited to the Zeek history and the class profile data, which may not provide a complete picture of the attack's scope or duration.",
+   "The traffic is not fully captured in the Zeek history, which could affect the accuracy of the analysis."
+  ],
+  "recommended_response": "Implement a mitigation strategy to limit the traffic to the service, such as rate limiting or firewall rules, and monitor for any further suspicious activity.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13431,
+  "completion_tokens": 775,
+  "seconds": 24.85,
+  "tool_seconds": 0.015
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

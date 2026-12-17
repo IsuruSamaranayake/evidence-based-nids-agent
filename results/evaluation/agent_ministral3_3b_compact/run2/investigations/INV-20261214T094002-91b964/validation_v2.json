@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-20261214T094002-91b964",
+ "case_id": "C027204",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 5,
+ "unsupported_claim_rate_v2": 1.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol with port 3478, which is statistically rare in benign flows (0.1256 share in training data) but common in attack classes like flood (0.4324) and probe (0.1257).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established but not terminated) aligns with normal benign traffic (0.7175 share in benign flows) but also matches attack behaviors such as UDP floods and scans.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The low packet rate (8.537 packets per second) and duration (0.1161 seconds) fall within benign percentiles, but the combination of UDP traffic and port 3478 is more indicative of attack traffic patterns.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "duration: called low/small but 'within benign 5-95% range'",
+     "src_pkt_rate: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic could represent a UDP-based flood attack (e.g., CAPEC-486) targeting port 3478, which is often used in VoIP or peer-to-peer applications, where UDP exhaustion could cause denial-of-service.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "Alternatively, the traffic may represent a UDP scan (e.g., CAPEC-308) probing port 3478 for open status, given the lack of ICMP responses and the benign connection state 'SF'.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

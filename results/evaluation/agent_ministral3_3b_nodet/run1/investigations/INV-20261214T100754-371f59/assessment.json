@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T100754-371f59",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` occurs in 83.45% of probe flows but only 0.0004% of benign flows (E01.class_profile_conn_state, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 12572 is not commonly used in benign flows (E01.class_profile_dst_port) and aligns with non-standard ports often targeted in port-scanning probes.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000132s) is below the 5th percentile for benign flows (E01.duration), suggesting a rapid, non-interactive event consistent with a scan attempt.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The single packet exchange (src_pkts=1, dst_pkts=1) and low payload bytes (src_bytes=0, dst_bytes=0) are atypical for benign flows (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The `REJ` connection state (E01.record, E02.ZEEK-CONN-STATE-REJ#p1) is characteristic of TCP SYN scan responses, where the target explicitly rejects the connection attempt.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The behavior aligns with MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery), where adversaries probe open ports to identify targets for exploitation.",
+    "evidence_ids": [
+     "E03.CAPEC-300#p1",
+     "E03.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks (E01.class_profile_conn_state) often involve repeated, high-volume traffic, which this flow lacks.",
+   "Bruteforce attacks (E01.class_profile_conn_state) typically involve authentication attempts, absent in this flow (E01.src_bytes, E01.dst_bytes)."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong alignment with probe characteristics (E01.class_profile_conn_state, E01.class_profile_dst_port). However, the absence of additional context (e.g., IP reputation, user activity) prevents full confidence in the exact scanning intent.",
+  "limitations": [
+   "No HTTP traffic (E01.http_trans_depth, E01.is_GET_mthd) or authentication attempts to rule out other attack vectors definitively."
+  ],
+  "recommended_response": "Monitor the target port (12572) for repeated scans or escalated activity. Investigate if this is part of a broader scanning campaign or if the target is a known vulnerability target.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9478,
+  "completion_tokens": 1150,
+  "seconds": 28.36,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

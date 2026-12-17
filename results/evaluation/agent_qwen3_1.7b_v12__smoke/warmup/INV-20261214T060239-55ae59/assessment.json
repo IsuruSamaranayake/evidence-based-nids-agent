@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T060239-55ae59",
+ "case_id": "C123460",
+ "label": "warmup",
+ "config": "agent_qwen3_1.7b_v12",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is SF (Established), which aligns with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature distributions strongly suggest a brute force attack, as evidenced by the class profile data and feature distributions.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (`src_pkt_rate` = 22270.0) and a significant share of benign reference flows in terms of service and connection state, which are typical characteristics of brute force attacks, as evidenced by the class profile data.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack, as indicated by the detector's prediction and the explanation model's attribution to specific features that are commonly associated with brute force attacks, as evidenced by the class profile data and feature distributions.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and feature distributions are consistent with brute force attacks, as the originator sends a high volume of packets and the responder has a relatively low packet ratio, which is typical in brute force scenarios, as evidenced by the class profile data and feature distributions.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web traffic, as it matches the benign reference flows in terms of service and connection state, but the feature distributions and packet ratios are significantly different from benign traffic.",
+   "The traffic could be a probe attack, as it matches the benign reference flows in terms of service and connection state, but the feature distributions and packet ratios are significantly different from benign traffic."
+  ],
+  "uncertainty": "The evidence is sufficient to determine that the traffic is a brute force attack, but the exact nature of the attack (e.g., specific method or target) is not fully determined. The traffic patterns and feature distributions are consistent with brute force attacks, but the exact method and target are not clear from the available evidence.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and feature distributions, and there is no direct evidence of the specific attack method or target.",
+   "The traffic is not fully analyzed for other potential attack types, such as probe or flood attacks, due to the available evidence."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Monitor the traffic patterns and feature distributions for any anomalies. Consider deploying additional security measures to prevent unauthorized access attempts.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 6,
+  "prompt_tokens": 34649,
+  "completion_tokens": 2566,
+  "seconds": 50.55,
+  "tool_seconds": 1.787
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

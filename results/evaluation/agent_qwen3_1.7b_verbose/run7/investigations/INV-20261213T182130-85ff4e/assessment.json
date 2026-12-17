@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T182130-85ff4e",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a TCP connection state of SF, which is normal for a legitimate connection, but the traffic patterns and packet counts align with brute force password guessing as predicted by the model.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkts=33, src_pkt_rate=24020.0) and a specific dst_bytes=127, which are consistent with brute force attacks involving repeated attempts to guess passwords.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_pkt_rate",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The model predicts the traffic as 'bruteforce' with a score of 0.5782, and the SHAP analysis highlights features such as bytes_per_dst_pkt and hist_resp_d that support this classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the MITRE ATT&CK framework's T1110.001 (Brute Force) attack pattern, characterized by repeated password guesses without prior knowledge of credentials.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E07.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic does not show typical signs of a brute force attack, such as password hashes or account lockouts, but the model's prediction and feature analysis indicate a potential brute force attempt.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p2",
+     "E03.shap_src_bytes",
+     "E03.shap_dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate connection with unusual packet counts, but the model's prediction and feature analysis strongly suggest it is a brute force attack."
+  ],
+  "uncertainty": "The traffic patterns and model prediction are consistent with a brute force attack, but the lack of additional evidence such as password hashes or account lockouts makes it difficult to definitively confirm the attack's intent. The connection state 'SF' is normal and does not indicate an attack, but the traffic characteristics are suspicious for a brute force attempt.",
+  "limitations": [
+   "The evidence is sufficient to conclude the traffic is an attack, but the absence of additional evidence (e.g., password hashes) makes it difficult to confirm the attack's intent."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor for unusual packet rates and connection states.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 46157,
+  "completion_tokens": 1469,
+  "seconds": 41.6,
+  "tool_seconds": 0.87
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

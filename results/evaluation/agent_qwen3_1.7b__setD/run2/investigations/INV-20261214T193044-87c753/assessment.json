@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T193044-87c753",
+ "case_id": "C020581",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detector's prediction score of 0.6287 and the SHAP attribution highlighting multiple features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which aligns with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature distributions strongly suggest a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 22270.0), which is above the benign 95th percentile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic involves a high volume of packets and bytes sent by the originator, with a significant share of benign reference flows, but the feature distributions and detection scores strongly indicate a brute force attack.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as evidenced by the high detection score, the abnormal packet rates, and the feature distributions that align with the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and detection scores indicate that the observed activity is not normal use but rather a targeted brute force attack against accounts, as the features and class profiles strongly support the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the feature distributions and detection scores strongly indicate a brute force attack.",
+   "The traffic could be a legitimate normal use case, but the high packet rates and feature distributions do not align with normal use."
+  ],
+  "uncertainty": "The traffic is highly suspicious and indicates a brute force attack. The detection score and feature distributions strongly support this conclusion. However, there is no direct evidence of the specific target or account being attacked, and the traffic could be a false positive. The decision is based on the strong alignment of the traffic patterns with the bruteforce class and the high detection score, but further analysis would be needed to confirm the exact nature of the attack or determine if it is a false positive.",
+  "limitations": [
+   "The traffic could be a false positive, but the feature distributions and detection scores strongly indicate a brute force attack.",
+   "The traffic could be a legitimate normal use case, but the high packet rates and feature distributions do not align with normal use."
+  ],
+  "recommended_response": "Implement monitoring and alerting for unusual packet rates and connection states. Conduct further analysis to confirm the nature of the traffic and determine if it is a false positive or a legitimate brute force attack.",
+  "case_id": "C020581"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24855,
+  "completion_tokens": 1110,
+  "seconds": 32.62,
+  "tool_seconds": 0.558
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

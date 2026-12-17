@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T205111-cdc510",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with 93.87% confidence (score 0.9387) based on Random Forest classification.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The flow shows high responder byte ratio (5.293) and history flags indicating interactive login attempts (hist_resp_r).",
+    "evidence_ids": [
+     "E03.shap_byte_ratio_dst_src",
+     "E03.shap_hist_resp_r"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1110 (Brute Force) where adversaries guess credentials via repeated service interactions.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_hist_resp_r",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (normal establishment) does not indicate immediate rejection, but repeated login attempts could still be occurring without triggering lockouts."
+  ],
+  "uncertainty": "No conflicting evidence; connection state 'SF' is consistent with ongoing password guessing without immediate lockouts (REJ). Confidence is high due to strong SHAP contributions and MITRE alignment.",
+  "limitations": [
+   "No explicit lockout events (REJ) observed in the flow."
+  ],
+  "recommended_response": "Block SSL traffic from this source IP for 15 minutes to prevent credential exhaustion.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 18103,
+  "completion_tokens": 2888,
+  "seconds": 65.32,
+  "tool_seconds": 0.458
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

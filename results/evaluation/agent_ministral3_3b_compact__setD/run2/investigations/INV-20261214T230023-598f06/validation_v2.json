@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261214T230023-598f06",
+ "case_id": "C006651",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks (E01.record, E01.class_profile_proto, E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (292.4 seconds) exceeds the 95th percentile of benign flows (E01.duration), indicating sustained, high-volume activity consistent with a flood attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection exhibits an unusually high volume of packets (63 packets) and IP bytes (41264 bytes) sent by the originator, surpassing benign thresholds (E01.src_pkts, E01.src_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The connection state is 'S0' (connection attempt seen, no reply) in Zeek, which may indicate an ongoing flood attempt where the target does not respond (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to cause a denial-of-service (DoS) by overwhelming network resources (E04.ATTACK-T1498.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high packet volume and sustained duration suggest a deliberate attempt to consume bandwidth or exhaust system resources, typical of UDP flooding attacks (E04.CAPEC-486#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

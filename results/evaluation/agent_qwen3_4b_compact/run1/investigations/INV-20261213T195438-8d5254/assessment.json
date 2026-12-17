@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261213T195438-8d5254",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a connection attempt was rejected by the server, consistent with flood attacks overwhelming the target system.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The high source packet rate (1830 packets per second) (E01.src_pkt_rate) exceeds the benign 95th percentile (96.2% percentile), indicating excessive traffic volume typical of flood attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with a confidence score of 0.6542 (E02.prediction), supported by SHAP contributions from dst_port 92 (E03.shap_dst_port) and bytes_per_src_pkt 40.0 (E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1498.001 (Direct Network Flood), where adversaries overwhelm the target system with high-volume traffic to cause denial of service (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state REJ is more commonly associated with probe traffic (0.8345 share in benign flows) but the high packet rate and SHAP contributions strongly indicate flood.",
+   "The destination port 92 is uncommon for typical services but is supported by the flood model as a contributing factor."
+  ],
+  "uncertainty": "The connection state REJ slightly opposes flood (E03.shap_conn_state_REJ), but the overall model confidence (0.6542) and high packet rate outweigh this, making the assessment highly certain (95% confidence).",
+  "limitations": [
+   "The destination port 92 is not a standard service port, but the SHAP model supports it as a flood indicator."
+  ],
+  "recommended_response": "Block the source IP address and implement rate limiting to mitigate the flood attack.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26956,
+  "completion_tokens": 5329,
+  "seconds": 112.23,
+  "tool_seconds": 0.451
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

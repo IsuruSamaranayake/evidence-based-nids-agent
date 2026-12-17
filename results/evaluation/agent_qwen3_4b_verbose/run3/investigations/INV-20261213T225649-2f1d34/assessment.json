@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261213T225649-2f1d34",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C041792 has a connection state of SF (E01.conn_state) which is normal establishment and termination per Zeek documentation (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.4845 (E02.prediction), but the margin between top and second class is small (0.0308), indicating low confidence (E02.score_bruteforce, E02.score_benign).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_benign",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "SHAP analysis shows features like hist_resp_d (E03.shap_hist_resp_d) and bytes_per_dst_pkt (E03.shap_bytes_per_dst_pkt) support the bruteforce class, but service_ftp (E03.shap_service_ftp) opposes it (value 0).",
+    "evidence_ids": [
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_service_ftp"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic (E01.record) with connection state SF (E05.ZEEK-CONN-STATE-SF#p1) could be a legitimate O-RAN testbed communication rather than a brute force attack, as UDP is commonly used in 5G networks for control plane messages.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow may be a legitimate 5G O-RAN control plane message using UDP (E01.record) with a connection state of SF (E05.ZEEK-CONN-STATE-SF#p1), which is normal for such communications."
+  ],
+  "uncertainty": "The detector's low confidence (0.4845) and opposing features (service_ftp=0) suggest the flow is likely benign but the evidence does not conclusively rule out a brute force attempt. The connection state SF is normal for legitimate traffic, but the UDP protocol is atypical for brute force attacks (which usually use TCP). The evidence is insufficient to confirm or deny the attack mechanism without more context on the service being used (E01.service).",
+  "limitations": [
+   "The service field is '-' (E01.service), which does not specify the protocol, making it difficult to determine if the traffic is part of a brute force attack (E04.ATTACK-T1110#p1).",
+   "The detector's prediction has low confidence (E02.score_bruteforce) and the SHAP analysis shows conflicting features (E03.shap_service_ftp)."
+  ],
+  "recommended_response": "Further investigation into the service type and context of the 5G O-RAN testbed is required to determine if the traffic is legitimate or part of an attack.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28578,
+  "completion_tokens": 4788,
+  "seconds": 102.35,
+  "tool_seconds": 0.451
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

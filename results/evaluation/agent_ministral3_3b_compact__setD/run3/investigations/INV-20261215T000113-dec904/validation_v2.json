@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20261215T000113-dec904",
+ "case_id": "C183165",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 286.7 seconds and 126 packets (82,528 bytes) far exceed the benign reference median values (0.2791 seconds, 6 packets, 320 bytes) for UDP traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The use of UDP protocol and SSH port 22, combined with a conn_state of S0 (connection attempt with no reply), strongly suggests a direct network flooding attempt.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP analysis attributes high contributions to flood classification from features like duration, src_pkts, and src_ip_bytes, indicating abnormal traffic volume.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries exploit UDP\u2019s lack of acknowledgments to overwhelm network resources.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The lack of responder packets (dst_pkts = 0) and high src_pkt_rate (0.4394 packets/sec) further supports the flood hypothesis, as legitimate traffic typically includes acknowledgments.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

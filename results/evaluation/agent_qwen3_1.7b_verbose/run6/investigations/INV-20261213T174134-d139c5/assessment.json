@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T174134-d139c5",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as indicated by the model's prediction score of 0.9998 for the flood class.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign reference flows, with the HTTP service and connection state being highly skewed towards the flood class.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as indicated by the model's prediction and the skewed distribution of benign reference flows.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.ATTACK-T1499#p7",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic may also be a false positive, but the model's high confidence in the flood class and the significant deviation from benign reference flows strongly support the flood attack hypothesis."
+  ],
+  "uncertainty": "While the model's prediction and the skewed distribution of benign reference flows strongly support the flood attack hypothesis, the traffic is within the benign 5-95% range for several metrics, which introduces some uncertainty. However, the high model confidence in the flood class and the significant deviation from benign reference flows outweigh this uncertainty.",
+  "limitations": [
+   "The traffic is within the benign 5-95% range for several metrics, which could indicate a false positive.",
+   "The model's prediction is based on a limited set of features, and further analysis may be needed to confirm the attack."
+  ],
+  "recommended_response": "Implement a flood mitigation strategy, such as rate limiting or traffic filtering, to prevent the attack from affecting the web server.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 24180,
+  "completion_tokens": 1668,
+  "seconds": 34.21,
+  "tool_seconds": 0.817
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

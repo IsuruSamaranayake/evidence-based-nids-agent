@@ -1,0 +1,64 @@
+{
+ "investigation_id": "INV-20261214T091838-1804a2",
+ "case_id": "C161876",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection exhibits a high packet rate (3949 packets per second) and an abnormally short duration (1.3e-05 seconds), suggesting rapid, repetitive activity inconsistent with typical benign flows.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The UDP protocol usage (proto=\"udp\") is more prevalent in benign reference flows (0.4369) than in brute-force flows (0.2824), contradicting the detector\u2019s prediction.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state `S0` ('Connection attempt seen, no reply') is typically associated with brute-force probes, but the absence of responder packets (`dst_pkts=0`) and low payload activity (`src_bytes=28`) weakens this alignment.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "dst_pkts: called low/small but 'within benign 5-95% range'",
+     "src_bytes: called low/small but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic could represent a brute-force attempt if the high packet rate and unusual port (5351) indicate repeated, automated probes, though UDP is atypical for such attacks.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "Alternatively, the traffic may be a benign UDP query (e.g., a custom or non-standard service) given the low packet/byte counts and lack of HTTP activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

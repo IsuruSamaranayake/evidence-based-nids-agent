@@ -1,0 +1,101 @@
+{
+ "investigation_id": "INV-20261213T160805-3c24dc",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits UDP protocol usage with destination port 5351, matching the characteristics of a brute force attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, and the service is unknown, which is consistent with brute force attacks that often use unauthenticated connections.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows normal behavior in terms of packet and byte counts compared to the benign reference, but the detection model predicts a bruteforce attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic has a short duration and a high packet rate, which are typical indicators of brute force attacks that attempt to guess credentials systematically.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a brute force attack mechanism, as indicated by the detector's prediction and the associated SHAP attribution features.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic's behavior, while normal in terms of packet and byte counts, is anomalous in the context of the benign reference, suggesting a potential attack.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detection model's prediction and the SHAP attribution strongly support a brute force attack."
+  ],
+  "uncertainty": "The traffic's behavior is consistent with a brute force attack, but the exact nature of the attack (e.g., the specific credentials or method used) is not fully determined. The evidence is sufficient to conclude it is an attack, but further analysis would be needed to confirm the exact attack mechanism.",
+  "limitations": [
+   "The evidence does not provide details about the specific credentials or the method used in the brute force attack."
+  ],
+  "recommended_response": "Implement additional monitoring and authentication mechanisms to detect and prevent brute force attacks. Consider using rate-limiting and account lockout policies to mitigate the risk.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22867,
+  "completion_tokens": 1116,
+  "seconds": 28.52,
+  "tool_seconds": 0.451
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

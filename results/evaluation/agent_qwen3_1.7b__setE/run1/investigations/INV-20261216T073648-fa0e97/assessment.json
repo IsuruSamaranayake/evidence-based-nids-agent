@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T073648-fa0e97",
+ "case_id": "C129473",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics of a brute force attack, as evidenced by the high score from the prediction model (0.3105) and the SHAP attribution showing significant contributions from features like src_pkt_rate (322.3) and hist_resp_d (1) to the class bruteforce.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Established), which is consistent with a normal establishment process, but the traffic patterns and feature values strongly suggest a brute force attack, as indicated by the class profile and the prediction model.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic involves a single packet exchange between the originator and responder, with a low packet ratio and a short duration, which are typical of brute force attacks targeting DNS services.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack targeting DNS services, as indicated by the prediction model and SHAP attribution, which show strong correlations between the traffic characteristics and the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic patterns, including the low packet ratio and short duration, are typical of brute force attacks, which often involve repeated attempts to guess passwords or credentials. The presence of a single packet exchange and the specific class profile further support this interpretation.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the high score from the prediction model and the SHAP attribution strongly suggest it is a brute force attack.",
+   "The traffic could be a normal DNS query, but the traffic characteristics and the class profile indicate it is not benign."
+  ],
+  "uncertainty": "The evidence is strong enough to conclude the traffic is a brute force attack, but there is no direct evidence of the specific attack vector or the exact credentials being guessed. The prediction model's confidence level (0.3105) is moderate, and the SHAP attribution provides some insight into the features contributing to the class bruteforce. However, the absence of additional evidence, such as specific attack vectors or credentials, makes the conclusion somewhat uncertain.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the prediction model's confidence level, which may not fully capture the complexity of the attack.",
+   "The traffic could be a legitimate DNS query, but the evidence strongly suggests it is a brute force attack."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the attack vector and the specific credentials being guessed. Consider deploying network segmentation and access control measures to mitigate the risk of unauthorized access.",
+  "case_id": "C129473"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24496,
+  "completion_tokens": 1065,
+  "seconds": 31.75,
+  "tool_seconds": 0.678
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

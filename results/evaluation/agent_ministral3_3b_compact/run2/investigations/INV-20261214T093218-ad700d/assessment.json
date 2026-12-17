@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T093218-ad700d",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with `conn_state=\"RSTR\"`, where the responder sent a RST packet, indicating a rapid, one-way traffic pattern consistent with flood behavior.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 150.6 packets per second`) exceeds the benign median (11.45) and aligns with known flood attack volumes, despite benign percentile values for some metrics like `src_pkts` and `src_bytes`.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `is_GET_mthd=1` (HTTP GET request) and `src_ip_bytes=806` as strong contributors to the flood classification, matching MITRE ATT&CK T1499.002 (Service Exhaustion Flood).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_src_ip_bytes",
+     "E04.ATTACK-T1499.002#p2"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high, rapid, one-way HTTP requests with minimal or no server response\u2014is characteristic of an HTTP-based denial-of-service (DoS) flood targeting HTTP services.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.is_GET_mthd",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "While the `conn_state=\"RSTR\"` suggests a connection termination, the absence of a full TCP handshake (e.g., `hist_len=7`) and the high packet volume are more consistent with a flood mechanism than a probe.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E05.ZEEK-CONN-STATE-S1#p1",
+     "E01.hist_len",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A probe attempt (e.g., SYN flood) could theoretically explain the traffic, but the `RSTR` state and lack of a full TCP handshake are less consistent with probe patterns compared to the flood classification.",
+   "The benign percentile values for `src_pkts` and `src_bytes` (e.g., `src_pkts=8` within benign 5-95% range) could be misleading, but the detector\u2019s SHAP analysis and high score (`0.9998`) override this ambiguity."
+  ],
+  "uncertainty": "Minor uncertainty exists due to the `RSTR` connection state and the absence of a full TCP handshake, which could theoretically suggest a probe or benign short-lived connection. However, the detector\u2019s high confidence (`0.9998`) and alignment with flood attack patterns (e.g., MITRE ATT&CK T1499) strongly support the classification despite these ambiguities.",
+  "limitations": [
+   "The `RSTR` state is not explicitly documented in the training data for floods, though it may reflect a legitimate timeout or a failed probe. Additional context (e.g., historical patterns or response behavior) would improve confidence."
+  ],
+  "recommended_response": "Monitor the target service for degraded performance or outages, as the traffic volume and pattern strongly suggest a flood attack. Investigate with additional probes or rate-limiting measures to mitigate potential DoS impacts.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15281,
+  "completion_tokens": 1591,
+  "seconds": 37.14,
+  "tool_seconds": 0.658
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

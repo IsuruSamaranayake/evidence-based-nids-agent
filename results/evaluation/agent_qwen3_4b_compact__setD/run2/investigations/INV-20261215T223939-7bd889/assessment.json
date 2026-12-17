@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T223939-7bd889",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP connection (service=\"http\") with connection state \"SF\" and HTTP status error (1) is observed in flow C158480, as evidenced by E02.record, E02.http_status_error, and E02.is_GET_mthd.",
+    "evidence_ids": [
+     "E02.record",
+     "E02.http_status_error",
+     "E02.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The flow exhibits a high HTTP transaction depth (1) and file transfer size (459 bytes), which aligns with web traffic characteristics as per E02.http_trans_depth and E02.files_total_bytes.",
+    "evidence_ids": [
+     "E02.http_trans_depth",
+     "E02.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP status error (1) and file transfer (459 bytes) indicate potential cross-site scripting (XSS) activity, supported by E05.OWASP_XSS-1#p2 and E05.OWASP_XSS-1#p3.",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p2",
+     "E05.OWASP_XSS-1#p3",
+     "E02.http_status_error",
+     "E02.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" (normal establishment) is benign per E06.ZEEK-CONN-STATE-SF#p1, but the HTTP status error and file transfer suggest a web attack mechanism."
+  ],
+  "uncertainty": "The connection state \"SF\" is normal, but the HTTP status error and file transfer size indicate potential XSS activity; confidence is high due to SHAP contributions (E04.shap_http_status_error, E04.shap_files_total_bytes) and OWASP knowledge (E05.OWASP_XSS-1#p2, E05.OWASP_XSS-1#p3).",
+  "limitations": [
+   "The flow is a single HTTP request with error status, which may not fully represent a complete XSS attack."
+  ],
+  "recommended_response": "Isolate the flow and investigate for XSS payloads; monitor for further HTTP requests with error status.",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 16641,
+  "completion_tokens": 3640,
+  "seconds": 77.71,
+  "tool_seconds": 0.407
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

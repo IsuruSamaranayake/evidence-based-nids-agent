@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T055253-b409be",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a connection state of 'SF' (Normal establishment and termination), which is consistent with brute force attacks.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The service 'ftp' is observed with a high share in the 'bruteforce' class profile, indicating potential brute force activity.",
+    "evidence_ids": [
+     "E04.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The packet and byte counts are within the benign 5-95% range, but the combination of behavior and class profile strongly suggests an attack.",
+    "evidence_ids": [
+     "E04.duration",
+     "E04.src_bytes",
+     "E04.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the high share of 'bruteforce' in the class profile and the repeated pattern of 'ShAdDaFf' history.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E04.class_profile_conn_state",
+     "E04.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate FTP session with a high share in the 'bruteforce' class profile, but the combination of behavior and class profile strongly suggests an attack.",
+   "The observed traffic could be a legitimate FTP session with a high share in the 'bruteforce' class profile, but the combination of behavior and class profile strongly suggests an attack."
+  ],
+  "uncertainty": "The evidence is strong, but the classification of the traffic as a brute force attack is based on the combination of class profile and behavior. The evidence is sufficient to conclude an attack, but the classification is based on the observed behavior and class profile, which is consistent with a brute force attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network traffic logs or user accounts.",
+   "The evidence does not include information about the specific account or service being targeted."
+  ],
+  "recommended_response": "Implement network segmentation and access controls to prevent unauthorized access. Monitor for unusual activity and consider deploying a firewall or intrusion detection system to detect and prevent brute force attacks.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 11256,
+  "completion_tokens": 1575,
+  "seconds": 29.38,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

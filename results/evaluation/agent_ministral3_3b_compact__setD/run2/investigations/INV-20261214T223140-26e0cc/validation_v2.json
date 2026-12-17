@@ -1,0 +1,64 @@
+{
+ "investigation_id": "INV-20261214T223140-26e0cc",
+ "case_id": "C091531",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (proto=\"tcp\", service=\"http\") with a state of SF, which is consistent with normal HTTP traffic initiation and termination.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (19.42 seconds) exceeds the benign median (0.2791 seconds) and falls within the benign 5-95% percentile range, indicating prolonged interaction.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The packet and byte counts (src_pkts=20, dst_pkts=16, src_bytes=200, dst_bytes=483) are elevated compared to benign medians but remain within the benign 5-95% percentile ranges.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The high volume of HTTP GET requests (is_GET_mthd=1) and the presence of HTTP status errors (http_status_error=1) suggest repeated, possibly malformed requests, indicative of a flood attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The sustained packet rate (src_pkt_rate=1.03 packets/sec) and high byte counts (bytes_per_src_pkt=72.6) align with the characteristics of a Service Exhaustion Flood (MITRE T1499.002).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "bytes_per_src_pkt: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

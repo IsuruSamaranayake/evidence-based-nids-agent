@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261214T184708-ee45ca",
+ "case_id": "C088202",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek detection and the model prediction with a score of 0.9974 for the probe class.",
+    "evidence_ids": [
+     "E02.score_probe",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), which is a common indicator of probe attacks, as supported by Zeek's Conn::Info and the model's attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, including a high src_pkt_rate and a low dst_pkts, which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high number of packets sent by the originator, which is a common behavior in probe attacks, as indicated by the model's attribution features.",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a probe attack, as indicated by the Zeek detection, model prediction, and attribution features. The high score for the probe class and the rejection of the connection state are strong indicators of this type of attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.score_probe",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits typical characteristics of a probe attack, including a high src_pkt_rate and a low dst_pkts, which are common in probe attacks. These characteristics are supported by the Zeek detection and the model's attribution features.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model score for the probe class and the Zeek detection strongly support the attack hypothesis.",
+   "The traffic could be a legitimate probe for a service discovery, but the high src_pkt_rate and low dst_pkts are more indicative of an attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, but the evidence is strong enough to make a definitive conclusion. The Zeek detection, model prediction, and attribution features all support the attack hypothesis. There is no conflicting evidence, and the traffic is not in the benign 5-95% range for any class. The decision is based on the strong evidence provided by the Zeek detection and the model's prediction, which are both highly indicative of a probe attack.",
+  "limitations": [
+   "The traffic could be a false positive, but the high model score for the probe class and the Zeek detection strongly support the attack hypothesis.",
+   "The traffic could be a legitimate probe for a service discovery, but the high src_pkt_rate and low dst_pkts are more indicative of an attack."
+  ],
+  "recommended_response": "Monitor the traffic for any signs of further activity or potential exploitation. If the traffic is confirmed to be a probe attack, consider implementing additional security measures to mitigate the risk of potential exploitation.",
+  "case_id": "C088202"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24024,
+  "completion_tokens": 1099,
+  "seconds": 32.53,
+  "tool_seconds": 0.496
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

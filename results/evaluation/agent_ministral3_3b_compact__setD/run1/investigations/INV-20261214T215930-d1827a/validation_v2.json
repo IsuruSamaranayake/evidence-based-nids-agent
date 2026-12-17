@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20261214T215930-d1827a",
+ "case_id": "C105906",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.8,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'RSTO' (aborted by originator) indicates a rapid, non-interactive flood attempt, as observed in E01.record and E05.ZEEK-CONN-STATE-RSTO#p1",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "High packet counts (14 src_pkts, 10 dst_pkts) and low payload bytes (src_bytes = 0, dst_bytes = 0) align with a flood mechanism, per E01.src_pkts, E01.dst_pkts, and E01.src_bytes",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights sustained packet volume and rate (src_pkt_rate = 1.035) as strong indicators of flooding, supported by E03.shap_src_pkt_rate and E03.shap_duration",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern fits MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where excessive TCP traffic overwhelms network services, per E04.ATTACK-T1499.001#p1 and E04.ATTACK-T1499.002#p1",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The model\u2019s high confidence (score 0.9402 for flood) is reinforced by the low benign probability (0.0592) and SHAP contributions, despite benign overlap for port 443 (E01.class_profile_dst_port)",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

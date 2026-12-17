@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261214T094838-566db6",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 23.28 seconds is below the benign 5th percentile (0.2791 seconds), indicating an unusually prolonged interaction.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The packet ratio (0.7059) and packet counts (16 src_pkts, 12 dst_pkts) exceed benign medians, suggesting an abnormal volume of traffic.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state 'RSTO' (aborted by originator) is rare in benign flows (0.0404 share) and aligns with abrupt termination typical in flood attacks.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic characteristics\u2014high packet volume, minimal payload bytes, and abrupt termination\u2014are consistent with a **Service Exhaustion Flood** (MITRE ATT&CK T1499.002) targeting network services.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9824) in the flood class is supported by SHAP feature contributions, particularly for **duration (23.28s)** and **low payload bytes (0)**, which are atypical for benign flows.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Unavailable evidence for other classes (e.g., probe, web) due to lack of HTTP methods or authentication attempts."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector confidence (0.9824) and clear deviation from benign baselines. However, the absence of HTTP traffic or authentication patterns could theoretically allow for misclassification if the flow were part of a **SYN flood** or **OS Exhaustion Flood** (MITRE ATT&CK T1499.001).",
+  "limitations": [
+   "The model\u2019s SHAP explanation does not confirm the *real-world* cause (e.g., whether traffic was malicious or a benign misconfiguration)."
+  ],
+  "recommended_response": "Isolate the source IP to prevent further DoS impact, monitor for repeated flood patterns, and investigate if this aligns with known attacker campaigns.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15169,
+  "completion_tokens": 1272,
+  "seconds": 33.22,
+  "tool_seconds": 0.764
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

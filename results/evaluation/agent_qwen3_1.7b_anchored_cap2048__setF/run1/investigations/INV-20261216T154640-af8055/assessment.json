@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T154640-af8055",
+ "case_id": "C077930",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the Random Forest classifier with a score of 0.9496, which is significantly above the threshold of 0.3 used for classification.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is REJ, indicating a rejected connection attempt, which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows anomalous packet statistics, such as a very low share of benign reference flows and a high packet ratio, which are typical indicators of probe attacks.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as evidenced by the high classifier score and the Zeek connection state being REJ.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics that are typically associated with probe attacks, including the use of a rejected connection state and anomalous packet statistics.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.benign_share_proto",
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high classifier score and Zeek connection state REJ strongly suggest it is a probe attack.",
+   "The traffic could be a legitimate network discovery attempt, but the anomalous packet statistics and Zeek connection state REJ make it unlikely to be a normal use case."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as evidenced by the high classifier score and Zeek connection state REJ. However, the exact nature of the attack is not fully determined due to the lack of additional evidence. The traffic could be a false positive, but the strong classifier score and Zeek connection state REJ make it highly unlikely to be a benign activity.",
+  "limitations": [
+   "The traffic could be a false positive, but the strong classifier score and Zeek connection state REJ make it highly unlikely to be a benign activity.",
+   "The traffic could be a legitimate network discovery attempt, but the anomalous packet statistics and Zeek connection state REJ make it unlikely to be a normal use case."
+  ],
+  "recommended_response": "The traffic is highly likely to be a probe attack. The high classifier score and Zeek connection state REJ strongly support this conclusion. The traffic could be a false positive, but the strong classifier score and Zeek connection state REJ make it highly unlikely to be a benign activity. Further analysis is recommended to confirm the nature of the attack.",
+  "detector_check": "conflicting",
+  "case_id": "C077930"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24930,
+  "completion_tokens": 1019,
+  "seconds": 31.44,
+  "tool_seconds": 0.642
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

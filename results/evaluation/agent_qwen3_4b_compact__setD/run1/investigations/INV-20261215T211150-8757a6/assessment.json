@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T211150-8757a6",
+ "case_id": "C140399",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C140399 uses DNS service (port 53) with connection state SF, which is common in benign flows (39.94% share for DNS).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "All traffic metrics (e.g., 1 packet each way, 346 payload bytes) fall within benign percentiles for their respective features.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF indicates normal establishment and termination, consistent with legitimate DNS queries (not attack patterns like REJ or S1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate DNS query (e.g., client resolving domain names) given the low packet counts and SF connection state."
+  ],
+  "uncertainty": "No conflicting evidence exists; all features align with benign behavior. The detector's high confidence (0.8281) and SHAP contributions confirm benign classification without attack indicators.",
+  "limitations": [
+   "The evidence does not include full traffic context beyond the provided metrics."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C140399"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 26512,
+  "completion_tokens": 4303,
+  "seconds": 90.14,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

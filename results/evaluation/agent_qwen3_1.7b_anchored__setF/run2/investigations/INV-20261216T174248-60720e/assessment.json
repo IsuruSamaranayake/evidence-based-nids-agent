@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T174248-60720e",
+ "case_id": "C150517",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as detected by the classifier with a score of 0.9974, which is significantly above the benign threshold.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate from the source, with a src_pkt_rate of 1672.0, which is above the benign 95th percentile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high ratio of responder packets to source packets, with a pkt_ratio_dst_src of 0.6667, which is within the benign 5-95% range but still indicates unusual behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe, as indicated by the classifier's high score and the presence of suspicious characteristics such as high packet rate and unusual packet ratios.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe behavior is consistent with the detection of network service discovery attempts, which is a common tactic used by adversaries to identify vulnerable services on remote hosts.",
+    "evidence_ids": [
+     "E06.CAPEC-308#p2",
+     "E06.ATTACK-T1046#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it falls within the benign 5-95% range for several metrics, but the high classifier score and suspicious characteristics make it less likely to be benign."
+  ],
+  "uncertainty": "The traffic is highly suspicious, as it exhibits strong indicators of a probe with a high classifier score. However, the evidence is not conclusive, and further analysis is needed to confirm the nature of the traffic. The detector's top class is probe, which is a strong indicator of an attack, but the evidence is not sufficient to definitively determine if it is an attack or a false positive.",
+  "limitations": [
+   "The evidence is limited to the detector's analysis and does not include external validation or additional data sources.",
+   "The classifier's confidence is high, but the evidence is not sufficient to rule out false positives."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic and to verify the detector's classification. Further analysis, including additional network monitoring and potential packet capture, is needed to confirm whether the traffic is an attack or a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C150517"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25028,
+  "completion_tokens": 947,
+  "seconds": 31.17,
+  "tool_seconds": 0.648
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

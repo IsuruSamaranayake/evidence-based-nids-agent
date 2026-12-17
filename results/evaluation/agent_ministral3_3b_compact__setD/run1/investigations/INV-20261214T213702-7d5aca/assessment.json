@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T213702-7d5aca",
+ "case_id": "C158097",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses FTP service (port 21) which is strongly associated with brute-force attacks in the training data (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates a successful connection attempt, typical for credential guessing attempts in brute-force attacks (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The low payload bytes (26/76) and high packet ratio (0.933) suggest repeated, short-lived interactions consistent with credential guessing attempts (E01.src_bytes, E01.dst_bytes, E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where adversaries attempt repeated login attempts to FTP accounts (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights key features (port 21, FTP service, and packet ratio) that strongly support the classification of this traffic as brute-force (E03.shap_dst_port, E03.shap_service_ftp, E03.shap_byte_ratio_dst_src).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' alone does not definitively exclude other benign or non-malicious uses of FTP (e.g., file transfers), but the combination of port 21, low payload bytes, and high packet ratio strongly favors brute-force (E01.class_profile_conn_state, E01.src_bytes)."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong detector confidence (1.0) and clear alignment with MITRE ATT&CK T1110. However, the absence of additional context (e.g., authentication failures or repeated connection attempts) could theoretically allow for benign FTP activity, but this is unlikely given the low payload bytes and high packet ratio.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis attributes contributions to features like `hist_resp_d` (responder flags), which may not directly correlate with brute-force behavior in all environments (E03.shap_hist_resp_d)."
+  ],
+  "recommended_response": "Monitor for repeated failed login attempts or implement rate-limiting on FTP port 21 to mitigate potential credential guessing attacks.",
+  "case_id": "C158097"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11658,
+  "completion_tokens": 1257,
+  "seconds": 31.1,
+  "tool_seconds": 0.465
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

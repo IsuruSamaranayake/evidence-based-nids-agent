@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T225043-43edd9",
+ "case_id": "C165171",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow is predicted as web with 99.96% confidence by detector 5class_rf-c7b89414e4e2 (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "HTTP error status (1) and file transfers (459 bytes) exceed benign thresholds for web traffic (E01.http_status_error, E01.files_total_bytes).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP errors and file transfers align with web attack mechanisms like Cross-Site Scripting (XSS) as defined in OWASP XSS Prevention Cheat Sheet (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Connection state SF (normal establishment/termination) is consistent with web traffic but does not indicate benign activity (E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "No conflicting evidence exists; the mechanism (HTTP errors/files) matches web attack profiles without requiring unobserved elements like server replies or authentication. Evidence is sufficient for web attack classification.",
+  "limitations": [
+   "No evidence of connection rejection (E05.ZEEK-CONN-STATE-REJ#p1) or abnormal termination (E05.ZEEK-CONN-STATE-S1#p1) observed."
+  ],
+  "recommended_response": "Investigate for potential XSS vulnerabilities in the web application using the HTTP error status and file transfer patterns.",
+  "case_id": "C165171"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26127,
+  "completion_tokens": 4301,
+  "seconds": 91.58,
+  "tool_seconds": 0.414
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

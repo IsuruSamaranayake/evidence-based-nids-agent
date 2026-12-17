@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261214T083557-a09b6e",
+ "case_id": "C027204",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C027204 exhibits UDP protocol with service '-', connection state SF, and destination port 3478 (SIP), consistent with a short-lived VoIP registration request in 5G testbed environments as per E01.record and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state SF indicates normal establishment and termination of a UDP flow with low packet counts (1 packet each way) and short duration (0.1161s), aligning with benign UDP traffic patterns as documented in E02.ZEEK-CONN-STATE-SF#p1 and E01.duration.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This behavior matches a legitimate SIP registration flow in 5G networks, not an attack, as the low packet count and short duration are characteristic of single SIP messages (e.g., registration requests) in benign VoIP traffic.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.record",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high web class profile share (99.46%) for connection state SF is misleading as web traffic typically uses TCP, not UDP, so this flow does not belong to the web class despite the training data overlap."
+  ],
+  "uncertainty": "The web class profile share (99.46%) for connection state SF is inconsistent with UDP traffic, but this is resolved by the context of port 3478 (SIP) in 5G testbeds, which is benign. Confidence: high (95%).",
+  "limitations": [
+   "The class profile data may contain mislabeled flows due to UDP being used in web contexts, but the specific port 3478 (SIP) confirms benign use."
+  ],
+  "recommended_response": "No action required; this is a legitimate 5G VoIP registration flow.",
+  "case_id": "C027204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 15877,
+  "completion_tokens": 3333,
+  "seconds": 57.38,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

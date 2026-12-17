@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T231645-e9adcf",
+ "case_id": "C033967",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 99.89% confidence based on evidence E02.score_flood=0.9989 and E03.shap_duration=0.0623 contribution for duration=53.36s (longer than benign median 0.2791s).",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "Connection state S0 (no reply) observed in Zeek with E05.ZEEK-CONN-STATE-S0#p1, consistent with flood attack behavior where responder packets are absent (E01.dst_pkts=0).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) where adversaries overwhelm targets via high-volume UDP traffic without expected replies (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port 80 is non-standard for UDP (typically TCP), but flood training data includes port 80 (E01.class_profile_dst_port) and S0 connection state aligns with UDP flood behavior."
+  ],
+  "uncertainty": "Port 80 is unusual for UDP, but model training includes it for flood attacks (E01.class_profile_dst_port), so this does not contradict flood classification. Confidence is high based on S0 state and duration.",
+  "limitations": [
+   "No responder packets (E01.dst_pkts=0) could indicate legitimate ephemeral connections, but S0 state confirms no reply."
+  ],
+  "recommended_response": "Block UDP port 80 traffic to prevent resource exhaustion and monitor for sustained high-volume connections.",
+  "case_id": "C033967"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20411,
+  "completion_tokens": 3743,
+  "seconds": 79.82,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

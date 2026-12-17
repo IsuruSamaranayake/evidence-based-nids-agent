@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261214T093332-714d29",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state `S1` (established but not terminated) and HTTP-like flags (`hist_resp_h`) suggest a potential flood attempt, though benign long-lived connections can also exhibit similar states.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The low packet and byte counts (`src_pkts=2`, `dst_pkts=4`, `src_bytes=0`, `dst_bytes=0`) are inconsistent with typical flood attack volumes, which often exceed thousands of packets.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `bytes_per_dst_pkt` (52.0) and `hist_resp_d` (0) as contributing to the flood prediction, but these values are not definitive indicators of malicious traffic.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic could represent a benign long-lived connection (e.g., HTTPS) or a low-volume flood attempt targeting OS/network resources (MITRE ATT&CK T1499.001/002).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could also be a benign long-lived session (e.g., HTTPS) with incomplete termination, given the `S1` state and HTTP flags.",
+   "The low packet/byte counts may indicate a misclassified benign flow with similar statistical properties to a flood."
+  ],
+  "uncertainty": "The evidence is borderline and conflicting: while the detector predicts flood (score 0.5181), the observed traffic metrics (e.g., `src_pkts=2`, `dst_pkts=4`) are far below typical flood thresholds. Missing evidence includes explicit attack patterns (e.g., repeated requests, SYN floods) and no definitive indicators of malicious intent. **Human review is recommended** to resolve ambiguity.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation does not account for contextual factors (e.g., network context, prior attack patterns).",
+   "The benign percentile for `bytes_per_src_pkt` (17.7) and `pkt_ratio_dst_src` (87.0) suggests some overlap with flood-like behavior, but not decisively."
+  ],
+  "recommended_response": "Further investigation is required to confirm or refute the flood hypothesis. Consider cross-referencing with other network traffic, user activity logs, or endpoint behavior to validate the decision.",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11782,
+  "completion_tokens": 1230,
+  "seconds": 30.74,
+  "tool_seconds": 0.648
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

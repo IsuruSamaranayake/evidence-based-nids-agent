@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T224500-8fbd43",
+ "case_id": "C057093",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (reject) is highly atypical for benign flows, occurring in only 0.0004 share of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 1340 packets/sec`) exceeds the 95th percentile of benign flows (95.2 percentile, benign median 11.45 packets/sec) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low payload bytes per packet (`bytes_per_src_pkt = 44.0`) falls below the 5th percentile of benign flows (3.4 percentile, benign median 71.0 bytes) (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques (CAPEC-300#p1, ATTACK-T1046#p1), where an adversary sends rapid packets to determine open ports and service states.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s strong classification (score 0.9974 for probe class) is supported by SHAP analysis, where `conn_state=REJ` and `src_pkt_rate` are key discriminators (E03.shap_conn_state_REJ, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference shows `conn_state=REJ` is rare (0.0004 share), but this does not rule out legitimate network management or firewall rejection of malformed packets.",
+   "While `dst_port=25734` is uncommon in benign flows (0.0 share, E01.class_profile_dst_port), this port could be a legitimate but rarely used service."
+  ],
+  "uncertainty": "The assessment relies on the detector\u2019s classification confidence (0.9974) and SHAP feature contributions, but lacks direct evidence of malicious intent (e.g., no evidence of lateral movement or exploitation). The port\u2019s unusualness and high packet rate suggest probe activity, but benign network operations (e.g., firewall testing) could also result in similar traffic patterns. **Confidence: High (95%)**",
+  "limitations": [
+   "No evidence of post-exploitation activity (e.g., command execution, data exfiltration) to confirm intent beyond port discovery.",
+   "The detector\u2019s classification is probabilistic (Random Forest), and SHAP values describe model attribution, not real-world causality."
+  ],
+  "recommended_response": "Monitor for follow-up activity (e.g., repeated probes, credential checks, or lateral movement). Investigate if this port (25734) is known to be vulnerable or unused in the environment. Consider blocking or rate-limiting probes targeting unusual ports.",
+  "case_id": "C057093"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14982,
+  "completion_tokens": 1432,
+  "seconds": 34.33,
+  "tool_seconds": 0.418
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

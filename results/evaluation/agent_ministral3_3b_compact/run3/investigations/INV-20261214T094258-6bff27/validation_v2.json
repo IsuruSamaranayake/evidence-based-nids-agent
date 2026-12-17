@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T094258-6bff27",
+ "case_id": "C032996",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over SSL on port 443 in state SF, which is consistent with a benign HTTPS communication and aligns with Zeek\u2019s documentation for normal TLS handshake completion (E01.record, E04.ZEEK-CONN-STATE-SF#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The packet and byte metrics (src_pkts=44, dst_pkts=60, src_bytes=3020, dst_bytes=9912) fall within benign percentiles for duration, volume, and payload distribution (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek history string `ShADTadttTFf` indicates a complete TLS handshake and data exchange, excluding brute-force or probe activity (E01.hist_len, E01.history_flags).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTPS traffic on port 443 with a full TLS handshake is consistent with legitimate client-server communication, not an attack mechanism (E01.class_profile_service, E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high benign confidence (0.9779) is supported by SHAP feature contributions from `dst_bytes`, `src_bytes`, and `dst_port=443`, which are common in benign HTTPS flows (E03.shap_dst_bytes, E03.shap_src_bytes, E03.shap_dst_port).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

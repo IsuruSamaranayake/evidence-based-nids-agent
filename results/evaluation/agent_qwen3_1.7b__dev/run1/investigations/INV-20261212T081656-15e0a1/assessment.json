@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261212T081656-15e0a1",
+ "case_id": "C123460",
+ "label": "dev",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of packets sent by the originator (src_pkts=33) and a significant share of benign reference flows (class_profile_proto=0.5506, class_profile_service=-, class_profile_conn_state=0.7175).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration is within the benign 5-95% range, but the packet ratio (pkt_ratio_dst_src=0.7059) and the high src_pkt_rate (22270.0) suggest a potential attack mechanism.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a bruteforce attack, as the model predicts a high score for the bruteforce class (score_bruteforce=0.6048) and the SHAP analysis highlights features like src_bytes (290) and bytes_per_src_pkt (79.09) that support this classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The high src_pkt_rate and the responder's packet ratio (pkt_ratio_dst_src=0.7059) indicate a potential flood attack, as these metrics are commonly associated with denial-of-service (DoS) attacks targeting network services.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E07.ATTACK-T1499.002#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate flood of benign traffic, but the high src_pkt_rate and the presence of a high score for the bruteforce class strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic appears to be a bruteforce attack, but further analysis is needed to confirm the exact nature of the attack and its impact on network services.",
+  "limitations": [
+   "The traffic analysis is based on limited features (e.g., hist_resp_d) and may not fully capture the attack's behavior.",
+   "The model's prediction is probabilistic and does not confirm the attack's intent or impact."
+  ],
+  "recommended_response": "Implement network traffic monitoring and intrusion detection systems to detect and mitigate potential DoS attacks. Consider deploying rate-limiting and firewall rules to prevent excessive traffic on critical services.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 11,
+  "tool_calls": 8,
+  "prompt_tokens": 34075,
+  "completion_tokens": 1110,
+  "seconds": 320.45,
+  "tool_seconds": 3.235
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "digest": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

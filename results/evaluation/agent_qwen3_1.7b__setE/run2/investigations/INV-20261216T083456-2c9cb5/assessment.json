@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261216T083456-2c9cb5",
+ "case_id": "C189007",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic shows a single packet sent from the source with a rejected connection state (REJ), consistent with a probe attack.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.history_flags",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection state being REJ is strongly supported by the prediction model (score 0.814) and the explanation features (conn_state_REJ, hist_resp_d, dst_port, duration, bytes_per_dst_pkt).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The behavior aligns with a probe attack, as it involves a suspicious connection attempt that is rejected by the server, with low packet rates and single-packet transmissions.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-300#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is further supported by the Zeek connection state detection (E04.ZEEK-CONN-STATE-REJ#p1) and the low packet rate (E01.src_pkt_rate), which are typical characteristics of probe attempts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E01.record",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the connection state is misclassified, but the high prediction score and explanation features strongly support a probe attack."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude the traffic is an attack, specifically a probe attack. The connection state being REJ is strongly supported by the prediction model and explanation features. However, without additional evidence, it is not possible to definitively rule out other attack types. The low packet rate and single-packet transmission are typical of probe attacks, but further analysis would be needed to confirm the exact nature of the attack.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include network logs or other potential evidence that could confirm the attack."
+  ],
+  "recommended_response": "Implement network monitoring to detect and block probe attacks, and ensure that the system is configured to handle such attacks effectively.",
+  "case_id": "C189007"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25039,
+  "completion_tokens": 1142,
+  "seconds": 32.38,
+  "tool_seconds": 0.631
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

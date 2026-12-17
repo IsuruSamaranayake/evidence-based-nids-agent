@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T220344-2d1c1e",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with 93.87% confidence (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (normal establishment and termination), but the traffic shows high `dst_bytes` (3,891) and `pkt_ratio_dst_src` (1.462) consistent with repeated authentication attempts (E01.dst_bytes, E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.dst_bytes",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110.001 (Password Guessing) where adversaries repeatedly guess credentials, supported by SHAP contributions from `dst_bytes` and `pkt_ratio_dst_src` (E03.shap_dst_bytes, E03.shap_pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E04.ATTACK-T1110.001#p2",
+     "E03.shap_dst_bytes",
+     "E03.shap_pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' (E05.ZEEK-CONN-STATE-SF#p1) indicates a normal SSL connection termination, which could be benign if the traffic is legitimate web activity. However, the high `dst_bytes` and packet ratio suggest repeated attempts beyond typical web traffic."
+  ],
+  "uncertainty": "The connection state 'SF' is normal for SSL (E05.ZEEK-CONN-STATE-SF#p1), but the SHAP features indicate repeated attempts. This is consistent with brute force (E04.ATTACK-T1110.001#p1), so the assessment is highly confident (93.87% model score).",
+  "limitations": [
+   "The traffic does not show explicit HTTP errors (E01.http_status_error = 0), which could indicate failed login attempts."
+  ],
+  "recommended_response": "Block the source IP for SSL port 443 to prevent password guessing attempts.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28213,
+  "completion_tokens": 5399,
+  "seconds": 109.19,
+  "tool_seconds": 0.436
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

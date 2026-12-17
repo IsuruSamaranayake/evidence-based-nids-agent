@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T201125-fd3adc",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a DNS UDP connection (service=\"dns\", dst_port=53) with conn_state=\"SF\" as indicated by E01.record and E05.ZEEK-CONN-STATE-SF#p1, which is typically a TCP connection state but may be misclassified here.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a confidence score of 0.7214, supported by features like short duration (0.0023s), low src_bytes (53), and high packet rate (303 packets/sec) as per E02.prediction and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords against services, though DNS is atypical for this attack; the high packet rate suggests rapid credential guessing attempts.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" may be misclassified for UDP traffic, as Zeek typically uses TCP connection states; however, the detector's prediction remains consistent with bruteforce patterns."
+  ],
+  "uncertainty": "The connection state \"SF\" is unusual for UDP (typically TCP), but the detector's prediction and SHAP features strongly indicate bruteforce. The attack mechanism is plausible but DNS is not a common target for password guessing, so this may be a false positive or misclassified traffic.",
+  "limitations": [
+   "Zeek's connection state for UDP is not standard (E05.ZEEK-CONN-STATE-SF#p1 specifies TCP), so the traffic may be mislabeled."
+  ],
+  "recommended_response": "Investigate the source of the DNS queries to determine if they are part of a password guessing attack against a service that uses DNS for authentication (e.g., DNS-based brute force), or verify if the connection state is misclassified.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 18037,
+  "completion_tokens": 3295,
+  "seconds": 71.59,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

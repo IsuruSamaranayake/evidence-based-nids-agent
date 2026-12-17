@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261216T162611-43f09e",
+ "case_id": "C160145",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of packets sent by the responder (dst_pkts=10) and a long connection duration (15.5 s), which are within the benign 5-95% range but show above-average shares in the training flows of the 'flood' class.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts the traffic as a 'flood' with a score of 0.709, supported by features like high packet ratio (3.333) and long duration (15.5 s), which align with the characteristics of a flood attack.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is 'S1', indicating a connection established but not terminated, which is consistent with the detector's top class prediction of 'flood'.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack, as the detector predicts it with high confidence (score 0.709) and the features align with the characteristics of a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E02.score_flood",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The high packet ratio (3.333) and long duration (15.5 s) suggest a sustained attack, which is a common characteristic of flood attacks targeting network services.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign reference flow with unusual characteristics, but the detector's top class prediction of 'flood' is strongly supported by the evidence."
+  ],
+  "uncertainty": "The evidence is consistent with a flood attack, but the detector's confidence is high, and there is no conflicting evidence. However, the traffic's characteristics are within the benign 5-95% range, which introduces some uncertainty about the attack's severity. The decision is based on the detector's top class prediction, which is supported by the evidence.",
+  "limitations": [
+   "The traffic's characteristics are within the benign 5-95% range, which may indicate a false positive.",
+   "The evidence does not provide direct proof of an attack, but the detector's prediction is strongly supported by the features."
+  ],
+  "recommended_response": "The traffic is likely a flood attack, as the detector predicts it with high confidence. The evidence supports this prediction, and the features align with the characteristics of a flood attack. However, the traffic's characteristics are within the benign 5-95% range, which introduces some uncertainty about the attack's severity. A human review is recommended to confirm the attack's nature and severity.",
+  "detector_check": "consistent",
+  "case_id": "C160145"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30576,
+  "completion_tokens": 1109,
+  "seconds": 35.37,
+  "tool_seconds": 1.233
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

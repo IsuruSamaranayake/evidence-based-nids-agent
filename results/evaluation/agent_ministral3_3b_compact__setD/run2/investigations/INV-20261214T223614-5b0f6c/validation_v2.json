@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T223614-5b0f6c",
+ "case_id": "C007799",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol with DNS service (proto=\"udp\", service=\"dns\"), which is common in brute-force attempts targeting credential guessing via DNS queries (E01.record, E01.class_profile_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is SF (established and terminated normally), but the high packet rate (src_pkt_rate = 1.098 pkts/sec) and payload bytes per packet (bytes_per_src_pkt = 91.0) indicate rapid, repetitive activity consistent with credential guessing (E01.src_pkt_rate, E01.bytes_per_src_pkt).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "bytes_per_src_pkt: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector\u2019s SHAP analysis highlights features like high src_bytes (378) and duration (5.463s) as contributing to the bruteforce classification, despite benign ranges for packet counts and duration (E03.shap_src_bytes, E03.shap_duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing), where attackers repeatedly send credential attempts to guess credentials (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The connection\u2019s UDP/DNS nature and port 53 (E01.class_profile_dst_port) suggest DNS-based brute-forcing, where attackers may guess usernames/passwords via DNS queries (E01.class_profile_service).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

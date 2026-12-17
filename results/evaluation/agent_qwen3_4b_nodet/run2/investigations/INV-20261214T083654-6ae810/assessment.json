@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261214T083654-6ae810",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' occurs in 99.46% of web class flows but is also observed in 0.0745% of flood class flows, indicating potential classification conflict.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 8080 is a common port for flood attacks (0.0685 share) and aligns with web service ports in flood class profiles.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The source packet rate of 24300 pps exceeds the benign 95th percentile (1182 pps) by a factor of 20.5, indicating high-volume traffic characteristic of flood attacks.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high packet rate matches the direct network flood attack mechanism (T1499.002) which targets service availability through high-volume traffic.",
+    "evidence_ids": [
+     "E03.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'SF' is typically associated with web traffic, but the high packet rate suggests a flood attack mechanism."
+  ],
+  "uncertainty": "The connection state 'SF' is more typical for web traffic, but the high packet rate (24300 pps) is a strong indicator of flood. The evidence is consistent with flood but the class profile conflict requires further validation; confidence level: high (85%)",
+  "limitations": [
+   "The flow lacks HTTP GET requests and error status codes, which could indicate a non-interactive web session."
+  ],
+  "recommended_response": "Block port 8080 traffic and implement rate limiting to mitigate flood attacks.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 23351,
+  "completion_tokens": 4501,
+  "seconds": 74.28,
+  "tool_seconds": 0.01
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

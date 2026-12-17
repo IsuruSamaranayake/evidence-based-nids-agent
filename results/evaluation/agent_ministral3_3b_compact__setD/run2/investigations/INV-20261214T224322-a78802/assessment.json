@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T224322-a78802",
+ "case_id": "C126307",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (rejected attempt) is highly atypical for benign traffic (occurs in only 0.0004 of benign reference flows, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The originator packet rate of 1523 packets per second exceeds the benign 95th percentile (1182.0 packets/s, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000313 seconds) is below the benign 5th percentile (0.000422 seconds, E01.duration), suggesting a rapid, targeted interaction typical of scanning probes.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques (CAPEC-300, MITRE ATT&CK T1046), where adversaries rapidly probe open ports to identify services for exploitation.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `REJ` (E05.ZEEK-CONN-STATE-REJ#p1) indicates the target explicitly rejected the connection attempt, a common response in port-scanning probes.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate and rapid duration could theoretically be misclassified as a benign high-frequency handshake (e.g., DNS), but no DNS traffic was observed (service='-' and no HTTP indicators, E01.http_trans_depth, E01.is_GET_mthd)."
+  ],
+  "uncertainty": "Minimal, but the absence of additional context (e.g., IP reputation, user activity) or multi-stage interactions prevents full confidence in the exact scanning method. The detector\u2019s SHAP analysis (E03.explanation) confirms the probe classification is highly confident (score 0.9948), but real-world scanning may involve more nuanced patterns.",
+  "limitations": [
+   "E01.dst_port=2880 is non-standard (not in top 5 benign ports for TCP, E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Implement rate-limiting or firewall rules to block repeated scans on non-standard ports (e.g., 2880). Monitor for follow-up actions (e.g., credential enumeration, lateral movement) and investigate the source IP for suspicious activity.",
+  "case_id": "C126307"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14845,
+  "completion_tokens": 1181,
+  "seconds": 32.28,
+  "tool_seconds": 0.421
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

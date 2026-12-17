@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T231415-7260a1",
+ "case_id": "C190608",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over SSL (service='ssl') with a destination port of 443, which aligns with benign HTTPS traffic in 0.2227 of reference flows (E01.benign_share_service).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection terminated with `conn_state='RSTO'`, indicating the originator aborted the connection, which occurs in 0.0404 of benign flows (E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic volume metrics (e.g., 22 src pkts, 5006 src_ip_bytes) fall within benign percentiles (e.g., 80.7% percentile for src_ip_bytes) despite the short duration (4.337s) (E01.src_pkts, E01.src_ip_bytes, E01.duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The absence of HTTP methods (e.g., `is_GET_mthd=0`) and error statuses (e.g., `http_status_error=0`) excludes web-based or brute-force attacks, supported by the model\u2019s benign prediction (E01.http_trans_depth, E01.http_status_error, E02.score_benign).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s confidence (0.8213) is driven by benign-like features such as `bytes_per_dst_pkt=899.9` (contributing 0.0633 to benign prediction) and `hist_resp_d=1` (supporting benign classification) (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

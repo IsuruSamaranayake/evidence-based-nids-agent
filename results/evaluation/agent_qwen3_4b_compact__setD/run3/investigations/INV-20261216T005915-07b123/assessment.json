@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261216T005915-07b123",
+ "case_id": "C031272",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits an HTTP error status (E01.http_status_error=1) which is above the benign 95th percentile (E01.http_status_error: benign percentile 100.0: above benign 95th percentile).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The flow has a high number of transferred files (E01.files_total_bytes=459) exceeding the benign 95th percentile (E01.files_total_bytes: benign percentile 97.7: above benign 95th percentile).",
+    "evidence_ids": [
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with a web-based attack mechanism such as error-based SQL injection (OWASP XSS-1#p2) where HTTP error responses are used to extract data.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate web application with error handling, but the high file transfer volume and HTTP error status are atypical for benign traffic."
+  ],
+  "uncertainty": "The connection state (SF) is consistent with benign flows (E01.benign_share_conn_state: conn_state=\"SF\" occurs in a share of 0.7175 of benign reference flows), but the HTTP error status and file transfers are highly anomalous. The model's confidence (0.9996) suggests a high likelihood of an attack, though the specific attack vector requires further context on the web application's error handling mechanisms.",
+  "limitations": [
+   "The security knowledge for connection state (SF) was not retrieved, which could provide additional context for the flow's legitimacy."
+  ],
+  "recommended_response": "Isolate the source IP and conduct a detailed web application security scan to identify potential SQL injection attempts.",
+  "case_id": "C031272"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13620,
+  "completion_tokens": 3217,
+  "seconds": 55.25,
+  "tool_seconds": 0.396
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

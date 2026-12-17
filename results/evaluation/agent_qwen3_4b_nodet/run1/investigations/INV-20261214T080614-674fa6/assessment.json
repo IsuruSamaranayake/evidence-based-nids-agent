@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261214T080614-674fa6",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C041792 shows UDP service \"-\" with connection state \"SF\" and destination port 3478, which aligns with E01.record and E01.class_profile_service (service \"-\" occurs in 98.62% of probe flows).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The flow's short duration (0.03535s) and low packet counts (2 packets each way) are consistent with UDP scanning behavior as described in E02.CAPEC-308#p1 and E02.CAPEC-308#p2.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E02.CAPEC-308#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a UDP scan attack (CAPEC-308) where the attacker probes port 3478 for service availability, as indicated by E02.CAPEC-308#p1 and E02.CAPEC-308#p2.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate SIP discovery in a 5G O-RAN testbed, but the high probe class probability (98.62%) and UDP scan characteristics indicate malicious intent."
+  ],
+  "uncertainty": "The flow's context in a 5G O-RAN testbed might be benign, but the security knowledge and class profile evidence strongly indicate a probe attack (E01.class_profile_service and E02.CAPEC-308#p1). Confidence: high (95%).",
+  "limitations": [
+   "The absence of response data from the target port (3478) in the flow makes it impossible to confirm if the port is open or closed."
+  ],
+  "recommended_response": "Block UDP traffic to port 3478 in the 5G O-RAN testbed to prevent probe attacks.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16774,
+  "completion_tokens": 3743,
+  "seconds": 62.97,
+  "tool_seconds": 0.01
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

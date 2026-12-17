@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261213T171312-7c92d0",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a RSTR connection state, which is a strong indicator of a flood attack, as it is commonly associated with excessive HTTP requests to a web server.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The flow has a high percentage of HTTP GET requests (100%) and no HTTP error responses, which is consistent with a flood attack targeting a web server.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting a web server, as evidenced by the high percentage of HTTP GET requests and the absence of HTTP error responses.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic pattern, including the RSTR connection state and high HTTP GET requests, aligns with the characteristics of a flood attack, which is a common method of Denial of Service (DoS) attacks.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.ATTACK-T1499#p7",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTP flood targeting a specific web server, but the high percentage of HTTP GET requests and the absence of HTTP error responses strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic pattern is highly indicative of a flood attack, but the exact nature of the attack (e.g., whether it is a simple HTTP flood or a more complex variant) cannot be definitively determined without additional evidence. The traffic is within benign 5-95% ranges for most metrics, but the high percentage of HTTP GET requests and the absence of HTTP error responses are strong indicators of an attack.",
+  "limitations": [
+   "The traffic is within benign 5-95% ranges for most metrics, but the high percentage of HTTP GET requests and the absence of HTTP error responses are strong indicators of an attack.",
+   "The evidence is limited to the observed traffic and does not include additional context such as network topology or application logs."
+  ],
+  "recommended_response": "Implement rate limiting and monitoring for HTTP GET requests, and consider deploying a firewall or intrusion detection system to block traffic with high percentages of HTTP GET requests and no HTTP error responses.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28855,
+  "completion_tokens": 2049,
+  "seconds": 38.71,
+  "tool_seconds": 0.823
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

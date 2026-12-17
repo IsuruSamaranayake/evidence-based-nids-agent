@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T232909-aea51e",
+ "case_id": "C084587",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTRH` indicates the responder sent a SYN ACK followed by a RST, which is atypical for benign traffic and aligns with flood attack indicators (E05.ZEEK-CONN-STATE-RSTRH#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The responder transmitted **1.28 GB of payload** (dst_bytes = 1285789028), far exceeding the benign 95th percentile (E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The packet ratio (`dst_pkts/src_pkts = 0.6667`) is skewed toward the responder, suggesting an asymmetric flood pattern (E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic strongly resembles a **Direct Network Flood (MITRE ATT&CK T1498.001)** or **Service Exhaustion Flood (T1499.xxx)**, where adversaries overwhelm a service with high-volume traffic (E04.ATTACK-T1498.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.dst_bytes",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign profile of the originator (`src_bytes = 0`, `src_pkts = 2`) and lack of HTTP response (`is_GET_mthd = 0`) could indicate a **malformed or controlled test flow** rather than a genuine attack.",
+   "The model\u2019s high confidence (0.9995) in flood classification is supported by SHAP contributions (e.g., `dst_port=80`, `bytes_per_src_pkt=40.0`), but the absence of a server reply raises uncertainty."
+  ],
+  "uncertainty": "The assessment relies on model-driven SHAP contributions and asymmetric traffic patterns, but the lack of a server response and benign originator behavior introduces ambiguity. **Human review** is recommended to confirm if this is a controlled test or a real attack.",
+  "limitations": [
+   "No additional context (e.g., attacker intent, network topology) is available to validate the flood classification.",
+   "The detector\u2019s prediction is based on statistical patterns, not real-world causality (e.g., why the responder sent such a large payload)."
+  ],
+  "recommended_response": "Monitor the target port (80) for sustained high-volume traffic or escalate if additional flows exhibit similar patterns. Investigate whether this is a **legitimate test** or a **proactive mitigation attempt** (e.g., rate-limiting).",
+  "case_id": "C084587"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11908,
+  "completion_tokens": 1402,
+  "seconds": 32.44,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

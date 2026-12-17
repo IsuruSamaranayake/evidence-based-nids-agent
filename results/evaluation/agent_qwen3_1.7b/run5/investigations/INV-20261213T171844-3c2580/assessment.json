@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T171844-3c2580",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic exhibits a REJ connection state, which is typical for probe mechanisms, as it indicates the target port is closed or filtered.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic involves a TCP connection with port 12572, which is commonly used in probe attacks, and the detector predicts it as a probe with high confidence.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a probe, as indicated by the detector's prediction and the alignment with MITRE CAPEC-300 and ATT&CK T1046 attack patterns.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with a probe attack, as indicated by the detector's prediction and the alignment with MITRE CAPEC-300 and ATT&CK T1046 attack patterns.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.CAPEC-300#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The REJ connection state and the use of port 12572 are consistent with probe attacks, which are often used to discover open ports and services on remote hosts.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E05.CAPEC-300#p1",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high confidence prediction from the detector and the alignment with known attack patterns make this less likely.",
+   "The traffic could be a legitimate network service discovery, but the REJ connection state and the specific port used are more consistent with a probe attack."
+  ],
+  "uncertainty": "The evidence is strong, but the detector's prediction is based on a model that may not account for all possible scenarios. The alignment with known attack patterns supports the classification as a probe, but further analysis would be needed to confirm if it is a legitimate service discovery or a malicious probe. The REJ connection state is typical for probe attacks, but the specific port used (12572) is not commonly associated with probe attacks, which adds some uncertainty to the classification.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network logs or user behavior.",
+   "The detector's prediction is based on a model that may not account for all possible scenarios, and further analysis would be needed to confirm the classification."
+  ],
+  "recommended_response": "Monitor the traffic for any potential exploitation or further activity. Consider implementing additional security measures to prevent or mitigate potential probe attacks, such as rate limiting or port filtering.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16545,
+  "completion_tokens": 1267,
+  "seconds": 29.77,
+  "tool_seconds": 0.426
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T200208-9b9ddf",
+ "case_id": "C046912",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with probe behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.74% confidence (E02.prediction), supported by SHAP contributions from conn_state_REJ and short duration (E03.shap_conn_state_REJ, E03.shap_duration).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) where REJ states indicate port probes.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ (0.0004 share) and have longer durations (median 0.2791s), so this is not benign."
+  ],
+  "uncertainty": "No conflicting evidence; REJ state and detector confidence align with probe mechanics. Confidence: high (99.74% score).",
+  "limitations": [
+   "No payload data (src_bytes=0, dst_bytes=0) to confirm specific service scanning."
+  ],
+  "recommended_response": "Block port 33899 (RDP) to prevent further probes.",
+  "case_id": "C046912"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19966,
+  "completion_tokens": 3473,
+  "seconds": 70.55,
+  "tool_seconds": 0.404
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T224903-f5fd21",
+ "case_id": "C064660",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP on port 80, which is highly characteristic of web traffic, occurring in 98.13% of web-classified flows in the training data (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) is typical for benign web connections, appearing in 71.75% of benign reference flows (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.2247s) and packet counts (src_pkts=12, dst_pkts=10) fall within benign 5-95% ranges, despite `src_bytes=138` and `dst_bytes=686` being above the benign median (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying this as web traffic is driven by features like `is_GET_mthd=1`, `http_status_error=1`, and `files_total_bytes=459` (above the 95th percentile for benign flows), which align with web interactions (E01.is_GET_mthd, E01.http_status_error, E01.files",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek history string (`ShADTadtfF`) includes `hist_resp_d` and `hist_resp_t`, which are common in benign HTTP transactions, though their presence alongside `http_status_error` suggests a non-standard request (E01.history_flags, E03.shap_hist_resp_d).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.history_flags",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a benign but unusual HTTP request (e.g., a test script, failed upload, or error response), given the high SHAP contributions for `http_trans_depth=1` and `bytes_per_dst_pkt` (E03.shap_http_trans_depth, E03.shap_bytes_per_dst_pkt).",
+   "No clear attack patterns (e.g., flooding, brute-force, or probing) are detected, as the traffic lacks aggressive or non-HTTP-based behavior (E01.src_pkt_rate, E01.pkt_ratio_dst_src)."
+  ],
+  "uncertainty": "Uncertainty stems from the `http_status_error=1` and `files_total_bytes=459`, which may indicate benign but non-standard activity rather than malicious intent. The model\u2019s SHAP contributions do not definitively confirm benignity, and no definitive attack mechanisms are observed.",
+  "limitations": [
+   "Lack of contextual information (e.g., user identity, application logs, or prior behavior) to fully validate benignity.",
+   "The presence of `http_status_error` and file transfer bytes could be benign (e.g., a test script) or anomalous (e.g., a misconfigured upload)."
+  ],
+  "recommended_response": "Monitor for repeated benign interactions. If this is part of a larger dataset, further review may be needed to confirm whether this is a legitimate test case or a benign but unusual request.",
+  "case_id": "C064660"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19581,
+  "completion_tokens": 2462,
+  "seconds": 46.8,
+  "tool_seconds": 0.439
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

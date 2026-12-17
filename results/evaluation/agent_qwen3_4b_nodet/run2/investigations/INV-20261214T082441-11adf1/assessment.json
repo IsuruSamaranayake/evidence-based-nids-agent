@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T082441-11adf1",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state S1 (established, not terminated) and service '-' with destination port 443 are observed in flow C043590, as documented in E01.record and E02.ZEEK-CONN-STATE-S1#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E02.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "Service '-' occurs in 98.62% of probe class flows, indicating a high likelihood of port scanning activity, per E01.class_profile_service.",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a probe attack (port scanning) as the service '-' is highly associated with probe class (98.62%) and the connection state S1 is active but not terminated, supporting the hypothesis that the flow is a port scan attempt to check port 443.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-S1#p1",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state S1 is also common in flood attacks (10.48%), but the service '-' is more indicative of probe than flood (84.48% for flood vs. 98.62% for probe)."
+  ],
+  "uncertainty": "The flow has no HTTP traffic (http_status_error=0, files_total_bytes=0), which rules out web attacks, but the probe class profile suggests a port scan. The duration (3.167s) and packet counts are within benign ranges, so the attack is likely low severity.",
+  "limitations": [
+   "The flow lacks HTTP traffic, so it cannot be classified as a web attack."
+  ],
+  "recommended_response": "Monitor for additional probe activity on port 443 and ensure HTTPS is properly configured to prevent port scanning.",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 2,
+  "prompt_tokens": 16417,
+  "completion_tokens": 3831,
+  "seconds": 63.39,
+  "tool_seconds": 0.015
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

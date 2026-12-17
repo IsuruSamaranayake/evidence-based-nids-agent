@@ -1,0 +1,87 @@
+{
+ "investigation_id": "INV-20261213T163627-8e55e8",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic involves FTP service with a connection state of SF, which is consistent with brute force attacks targeting unknown passwords.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The observed packet and byte counts align with brute force patterns, including a high src_bytes value and a low dst_bytes value, which are typical of repeated attempts to guess passwords.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The behavior is consistent with a brute force attack, as evidenced by the use of FTP service, connection state SF, and the model's prediction of bruteforce.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The lack of server replies and authentication services indicates a simplified attack mechanism, which is typical of brute force attacks where the attacker does not require advanced features.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP transfer, but the packet and byte counts, along with the connection state, do not match typical legitimate FTP behavior.",
+   "The model's prediction of bruteforce is supported by the training data, but the lack of server replies and authentication services suggests a simplified attack mechanism."
+  ],
+  "uncertainty": "The evidence is sufficient to confirm a brute force attack, but the lack of server replies and authentication services makes it difficult to determine if the attack is fully sophisticated. The model's prediction is clear and supported by the training data, but the absence of advanced features suggests a simplified attack mechanism. The traffic is consistent with brute force attacks targeting unknown passwords, but the lack of server replies and authentication services makes it difficult to determine if the attack is fully sophisticated.",
+  "limitations": [
+   "The evidence does not show any clear signs of a reply from the server, authentication services, or multiple packets, which are required for a more sophisticated attack.",
+   "The traffic involves a single connection, which is typical of brute force attacks where the attacker does not require advanced features."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute force attacks. Monitor FTP traffic for signs of repeated attempts to guess passwords. Use firewalls and access controls to restrict access to sensitive accounts.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 38114,
+  "completion_tokens": 1293,
+  "seconds": 38.27,
+  "tool_seconds": 0.816
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

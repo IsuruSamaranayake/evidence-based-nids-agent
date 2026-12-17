@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T011246-0143dc",
+ "case_id": "C164899",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C164899 exhibits connection state S0 (no reply) with UDP protocol and port 80, as evidenced by E01.record and E05.ZEEK-CONN-STATE-S0#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The flow has 110 source packets and 0 responder packets, with a bytes_per_src_pkt of 28.0, aligning with flood attack characteristics per E01.src_pkts, E01.bytes_per_src_pkt, and E03.shap_src_pkts.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt",
+     "E03.shap_src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) attack mechanisms, as evidenced by E04.ATTACK-T1498.001#p1 and E04.CAPEC-486#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; all features align with flood attack patterns as per detector and security knowledge. Confidence: high (99.88% model score).",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "Block UDP port 80 traffic to prevent resource exhaustion.",
+  "case_id": "C164899"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27163,
+  "completion_tokens": 4558,
+  "seconds": 76.21,
+  "tool_seconds": 0.405
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

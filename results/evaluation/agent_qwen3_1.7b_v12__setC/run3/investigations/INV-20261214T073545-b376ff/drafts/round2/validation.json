@@ -1,0 +1,163 @@
+{
+ "investigation_id": "INV-20261214T073545-b376ff",
+ "case_id": "C085388",
+ "status": "complete",
+ "checks": {
+  "trace_integrity": {
+   "pass": false,
+   "tool_calls_logged": 6,
+   "missing_result_files": [
+    "INV-20261214T073545-b376ff-T01",
+    "INV-20261214T073545-b376ff-T02",
+    "INV-20261214T073545-b376ff-T03",
+    "INV-20261214T073545-b376ff-T04",
+    "INV-20261214T073545-b376ff-T05",
+    "INV-20261214T073545-b376ff-T06"
+   ],
+   "evidence_not_in_trace": []
+  },
+  "required_tools": {
+   "pass": true,
+   "completed": {
+    "inspect_traffic": true,
+    "run_intrusion_detector": true,
+    "explain_prediction": true,
+    "retrieve_security_knowledge": true
+   },
+   "failed_calls": []
+  },
+  "evidence_references": {
+   "pass": true,
+   "cited": 11,
+   "resolved": 11,
+   "resolution_rate": 1.0
+  },
+  "claims": {
+   "pass": false,
+   "n_claims": 4,
+   "unsupported": 4,
+   "unsupported_claim_rate": 1.0
+  },
+  "free_text_numbers": {
+   "unmatched_in_any_evidence": []
+  },
+  "decision_consistency": {
+   "pass": true
+  }
+ },
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of packets (src_pkts=30, dst_pkts=34) and is associated with a flood attack, as indicated by the model prediction and feature contributions.",
+   "evidence_ids": [
+    "E02.prediction",
+    "E03.shap_src_pkts",
+    "E03.shap_src_pkt_rate",
+    "E03.shap_dst_port"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [
+    "34"
+   ],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": false,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state is 'OTH' (midstream traffic), which is a characteristic of a flood attack, as observed in Zeek logs.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-OTH#p1"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high percentage of packets sent by the responder (dst_pkts=34) and a high packet ratio (pkt_ratio_dst_src=1.097), which is consistent with a flood attack.",
+   "evidence_ids": [
+    "E01.pkt_ratio_dst_src",
+    "E01.dst_pkts"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [
+    "pkt_ratio_dst_src: called high/large but evidence says 'within benign 5-95% range'",
+    "dst_pkts: called high/large but evidence says 'within benign 5-95% range'"
+   ],
+   "class_mismatch": [],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": false,
+    "C_class_match": true
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with a flood attack, as indicated by the model prediction, feature contributions, and Zeek logs. The high packet ratio and responder packet count suggest a large volume of traffic directed at a target.",
+   "evidence_ids": [
+    "E04.ZEEK-CONN-STATE-OTH#p1",
+    "E04.ZEEK-CONN-STATE-S1#p1",
+    "E02.prediction",
+    "E03.shap_pkt_ratio_dst_src"
+   ],
+   "unresolved_ids": [],
+   "unmatched_numbers": [],
+   "shap_sign_errors": [],
+   "unsupported_technique_ids": [],
+   "missing_passage_citation": false,
+   "magnitude_errors": [],
+   "class_mismatch": [
+    "statement is about flood but cited passages relate to ['all']"
+   ],
+   "checks": {
+    "R_resolves": true,
+    "N_numbers": true,
+    "S_shap_sign": true,
+    "K_knowledge": true,
+    "M_magnitude": true,
+    "C_class_match": false
+   },
+   "supported": false
+  }
+ ],
+ "valid": false
+}

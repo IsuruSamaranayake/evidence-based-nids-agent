@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T102248-991fce",
+ "case_id": "C196773",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state **S1** indicates an established but incomplete TCP/SSL connection, with no recorded termination, suggesting potential data transfer or an ongoing interaction rather than a benign handshake alone.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-S1#p1"
+    ]
+   },
+   {
+    "statement": "The high payload byte counts (18154 src_ip_bytes, 12296 dst_ip_bytes) and low packet rate (0.4299 src_pkt_rate) are atypical for a typical benign SSL handshake, which generally exhibits higher packet activity and lower byte counts per packet.",
+    "evidence_ids": [
+     "E01.src_ip_bytes",
+     "E01.dst_ip_bytes",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The low packet rate and high byte counts are inconsistent with typical probe activity (e.g., CAPEC-300, T1046), which would exhibit rapid, repetitive packet exchanges.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "While the connection state **S1** could theoretically be part of a probe or flood attempt (e.g., T1499), the absence of typical flood patterns (e.g., sustained traffic bursts) and the lack of ICMP responses (e.g., CAPEC-308) make this unlikely.",
+    "evidence_ids": [
+     "E03.ATTACK-T1499.001#p1",
+     "E03.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could represent a benign large payload transfer (e.g., file upload/download) or a partial SSL handshake, but the metrics are ambiguous and do not definitively rule out an incomplete attack.",
+   "The high byte counts may indicate an unusual payload size, but without further context (e.g., application-layer inspection), it is unclear whether this is benign or malicious."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting metrics: the low packet rate suggests benign activity, while the high byte counts and incomplete connection state raise suspicion of an incomplete attack. Additional evidence (e.g., application-layer inspection, deeper packet analysis, or context from other flows) is required to resolve this ambiguity.",
+  "limitations": [
+   "No HTTP transaction depth or file transfer evidence (E01.http_trans_depth, E01.files_total_bytes)",
+   "Incomplete connection state (E01.record, E04.ZEEK-CONN-STATE-S1#p1)"
+  ],
+  "recommended_response": "Monitor the connection for further activity. If additional benign traffic patterns emerge (e.g., repeated SSL handshakes or typical payload exchanges), classify as benign. If the connection remains incomplete or exhibits suspicious behavior (e.g., repeated probes or DoS attempts), escalate for further investigation.",
+  "case_id": "C196773"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 14944,
+  "completion_tokens": 1663,
+  "seconds": 36.42,
+  "tool_seconds": 0.012
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "investigation_id": "INV-20261214T215236-55801e",
+ "case_id": "C004394",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=80) with a connection state of SF, which is consistent with benign web traffic behavior and documented in Zeek as normal HTTP connection handling (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The flow\u2019s duration (0.14 seconds) and packet counts (12 src_pkts, 10 dst_pkts) fall within benign 5-95% ranges, despite the high payload bytes (142 src_bytes, 686 dst_bytes), which are also within benign percentiles (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic\u2019s HTTP GET method (E01.is_GET_mthd) and single transaction depth (E01.http_trans_depth) strongly suggest a benign web request, despite minor HTTP status anomalies (E01.http_status_error) and file transfer activity (E01.files_total_bytes), which are not typical for malicious activity like",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status and file transfer activity could indicate a benign edge case (e.g., a misconfigured web service returning error codes during a file transfer), but the detector\u2019s high confidence (0.9996) in the web classification and the absence of malicious patterns (e.g., SYN floods, port-scj"
+  ],
+  "uncertainty": "Low uncertainty due to strong alignment with benign web characteristics (TCP/HTTP, SF state, low-volume traffic) and the detector\u2019s high confidence (0.9996) in the web classification. However, the presence of HTTP errors and file transfer activity is rare in benign flows, suggesting a potential benign anomaly rather than an attack.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis attributes high confidence to HTTP-specific features (e.g., `is_GET_mthd`, `http_status_error`), which may not fully reflect real-world benign use cases (e.g., legitimate error handling in web services).",
+   "No evidence contradicts the benign classification, but the detector\u2019s reliance on HTTP-specific features could lead to false positives if benign services occasionally return error codes during file transfers."
+  ],
+  "recommended_response": "Monitor the affected web service for repeated anomalous HTTP status codes or file transfer activity. If this is part of a larger traffic pattern, investigate whether the errors are part of a legitimate workflow or a misconfiguration rather than an attack.",
+  "case_id": "C004394"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19149,
+  "completion_tokens": 1864,
+  "seconds": 41.3,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

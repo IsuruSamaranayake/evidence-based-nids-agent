@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261215T230209-2f429a",
+ "case_id": "C006651",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with a score of 0.9962 (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The connection state S0 (no reply) matches the observed dst_pkts=0 and UDP protocol (E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "High source bytes (39500) and long duration (292.4s) align with flood characteristics (E01.src_bytes, E01.duration).",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits UDP flood behavior (CAPEC-486) where adversaries consume bandwidth without replies, consistent with MITRE ATT&CK T1498.001 (E04.CAPEC-486#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "None"
+  ],
+  "uncertainty": "No conflicting evidence; the observed connection state S0 and UDP protocol are consistent with flood attacks (CAPEC-486) and the detector's high confidence score (0.9962) confirms the attack mechanism. The assessment is certain (99.9% confidence).",
+  "limitations": [
+   "None"
+  ],
+  "recommended_response": "Block UDP traffic to port 22 and monitor for further flood activity.",
+  "case_id": "C006651"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 25118,
+  "completion_tokens": 3747,
+  "seconds": 82.41,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

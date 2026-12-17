@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T171630-c32143",
+ "case_id": "C043590",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of TCP connections in state S1, which is consistent with a flood attack targeting an endpoint's operating system.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.pkt_ratio_dst_src",
+     "E01.byte_ratio_dst_src",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant share of benign reference flows in the service and connection state, but the traffic is classified as flood by the prediction model.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio and byte ratio in the responder direction, which is indicative of a flood attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.byte_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic has a high number of packets sent by the responder, which is consistent with a flood attack targeting an endpoint's operating system.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a flood attack targeting an endpoint's operating system, as indicated by the prediction model and the high packet and byte ratios in the responder direction.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate benign traffic with a high share of benign reference flows, but the traffic is classified as flood by the prediction model."
+  ],
+  "uncertainty": "The traffic is classified as flood by the prediction model, but the evidence is limited to the traffic characteristics and the prediction model. The traffic could be a legitimate benign traffic with a high share of benign reference flows, but the traffic is classified as flood by the prediction model. The evidence is limited to the traffic characteristics and the prediction model, and there is no direct evidence to confirm the attack mechanism or the attack vector. The traffic could be a legitimate benign traffic with a high share of benign reference flows, but the traffic is classified as flood by the prediction model. The evidence is limited to the traffic characteristics and the prediction model, and there is no direct evidence to confirm the attack mechanism or the attack vector. The traffic could be a legitimate benign traffic with a high share of benign reference flows, but the traffic is classified as flood by the prediction model. The evidence is limited to the traffic characteristics and the prediction model, and there is no direct evidence to confirm the attack mechanism or the attack vector.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the prediction model.",
+   "The traffic could be a legitimate benign traffic with a high share of benign reference flows."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks targeting an endpoint's operating system.",
+  "case_id": "C043590"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 23307,
+  "completion_tokens": 2895,
+  "seconds": 42.0,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

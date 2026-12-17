@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261216T012653-907123",
+ "case_id": "C175975",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow C175975 shows UDP protocol with destination port 80 and connection state S0, which is consistent with flood attack patterns in MITRE ATT&CK T1498.001 and CAPEC-486.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with 99.88% confidence (score: 0.9988), but the absence of responder packets (dst_pkts = 0) is not sufficient to confirm flood behavior without additional context.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high-confidence prediction for flood (0.9988) aligns with MITRE ATT&CK T1498.001 and CAPEC-486, but the lack of responder packets and UDP port 80 (non-standard for HTTP) require further validation.",
+    "evidence_ids": [
+     "E03.CAPEC-486#p1",
+     "E03.ATTACK-T1498.001#p1",
+     "E02.prediction",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The destination port 80 may be misconfigured in O-RAN testbeds, or the flow could represent benign UDP traffic with no responder packets."
+  ],
+  "uncertainty": "The detector's prediction is highly confident (0.9988), but the absence of responder packets and non-standard port 80 for UDP require additional evidence to confirm flood behavior. The tool failed to provide an explanation for the prediction (explain_prediction: not called), so the decision is insufficient_evidence.",
+  "limitations": [
+   "The explain_prediction tool was not called, so the detector's reasoning cannot be validated."
+  ],
+  "recommended_response": "Investigate the flow's context (e.g., source IP, full packet capture) to determine if UDP port 80 is misconfigured or part of a legitimate service.",
+  "case_id": "C175975"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 37754,
+  "completion_tokens": 6226,
+  "seconds": 99.48,
+  "tool_seconds": 0.035
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

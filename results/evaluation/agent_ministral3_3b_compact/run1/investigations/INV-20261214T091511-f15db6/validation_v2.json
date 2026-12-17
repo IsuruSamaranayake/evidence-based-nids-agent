@@ -1,0 +1,70 @@
+{
+ "investigation_id": "INV-20261214T091511-f15db6",
+ "case_id": "C213731",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state `conn_state=\"RSTR\"` (E05.ZEEK-CONN-STATE-RSTR#p1) indicates the responder sent a RST packet, which is atypical for benign flows but aligns with rapid connection resets in flooding attacks (E04.CAPEC-469#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTR'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The high packet rate of 150.6 packets per second (E01.src_pkt_rate) exceeds benign thresholds (median 11.45 pkts/sec) and is consistent with service exhaustion flooding (E04.ATTACK-T1499.002#p2).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The SHAP analysis highlights `is_GET_mthd=1` (E03.shap_is_GET_mthd) and `src_ip_bytes=806` (E03.shap_src_ip_bytes) as strong contributors to the flood classification, reflecting repetitive, high-volume HTTP requests.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The detector\u2019s SHAP model (E03.explanation) assigns a base value of 0.2 and a model score of 0.9998 for the flood class, driven by features like `hist_resp_d=0` (E03.shap_hist_resp_d) and `bytes_per_dst_pkt=51.0` (E03.shap_bytes_per_dst_pkt).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic pattern\u2014rapid, repetitive HTTP GET requests with minimal responder payloads (E01.dst_bytes=0)\u2014suggests a **Service Exhaustion Flood** (E04.ATTACK-T1499.002#p2), where an adversary overwhelms a target with high-volume requests to disrupt service.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The `conn_state=\"RSTR\"` (E05.ZEEK-CONN-STATE-RSTR#p1) may indicate failed connection attempts or aggressive termination, further supporting a flooding mechanism rather than benign or web traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTR'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

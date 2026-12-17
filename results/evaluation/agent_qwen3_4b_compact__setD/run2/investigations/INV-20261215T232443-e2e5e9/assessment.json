@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T232443-e2e5e9",
+ "case_id": "C175975",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow C175975 shows UDP protocol with destination port 80 and connection state S0, matching MITRE ATT&CK T1498.001's description of direct network floods.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.ATTACK-T1498.001#p1"
+    ]
+   },
+   {
+    "statement": "The flow has zero responder packets (dst_pkts = 0) and no HTTP transaction depth, which is typical for UDP floods but could also indicate misconfiguration.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The detector predicts flood with high confidence (0.9988), but the absence of explain_prediction evidence prevents definitive classification.",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate UDP service misconfiguration (e.g., DNS over UDP on port 80) or a benign traffic pattern with no responder packets."
+  ],
+  "uncertainty": "The detector's prediction lacks explanation for why it classified this as flood, so the behavior cannot be confirmed as an attack. Confidence: 70%.",
+  "limitations": [
+   "Required evidence 'explain_prediction' is unavailable, per the EVIDENCE INDEX."
+  ],
+  "recommended_response": "Re-run the detector with explain_prediction enabled to validate the classification.",
+  "case_id": "C175975"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 3,
+  "prompt_tokens": 37871,
+  "completion_tokens": 6200,
+  "seconds": 131.53,
+  "tool_seconds": 0.028
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

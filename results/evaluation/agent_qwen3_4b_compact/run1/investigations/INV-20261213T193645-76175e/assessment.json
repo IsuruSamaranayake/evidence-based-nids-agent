@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T193645-76175e",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTR (responder sent a RST) is observed in flow C213731, as documented in E05.ZEEK-CONN-STATE-RSTR#p1",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "HTTP GET requests (is_GET_mthd=1) and single transaction depth (http_trans_depth=1) are observed in flow C213731, as documented in E01.is_GET_mthd and E01.http_trans_depth",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a targeted HTTP flood attack (MITRE ATT&CK T1499.002) where the attacker overwhelms the server with HTTP requests, as supported by E04.ATTACK-T1499.002#p2 and E03.shap_is_GET_mthd",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (8 each) could indicate a benign HTTP interaction, but the RSTR state and SHAP contributions rule out normal use"
+  ],
+  "uncertainty": "The low packet count (8) is inconsistent with typical flood attack volumes, but the RSTR state and SHAP features confirm resource exhaustion\u2014this is highly certain (99.98% confidence from detector).",
+  "limitations": [
+   "No direct evidence of malicious intent beyond traffic patterns"
+  ],
+  "recommended_response": "Block HTTP traffic to port 8080 (E01.dst_port) to prevent further resource exhaustion",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28169,
+  "completion_tokens": 5115,
+  "seconds": 141.61,
+  "tool_seconds": 0.533
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

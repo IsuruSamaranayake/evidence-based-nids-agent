@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261216T065330-7b06ff",
+ "case_id": "C199654",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek Conn::Info records showing a connection state of REJ and the model prediction score of 0.9974 for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, with the src_pkt_rate being above the 95th percentile of benign traffic, and the dst_pkts and dst_bytes being below the 5th percentile of benign traffic.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high packet ratio (0.6667) from the responder to the originator, which is a typical pattern observed in probe attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags indicate that the traffic is a one-time event with no captured gaps, which is consistent with a probe attack that is not persistent.",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly suspicious and likely represents a probe attack, as indicated by the model prediction and Zeek connection state records.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E05.CAPEC-66#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic deviates significantly from benign patterns, with the src_pkt_rate being above the 95th percentile of benign traffic, and the dst_pkts and dst_bytes being below the 5th percentile of benign traffic.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high model prediction score for the probe class and the Zeek connection state records strongly support the attack hypothesis.",
+   "The traffic could be a legitimate probe for network discovery, but the deviation from benign patterns and the high packet ratio suggest it is not a normal network discovery activity."
+  ],
+  "uncertainty": "The traffic is highly suspicious and likely represents a probe attack, but the evidence is limited to the Zeek connection state records and the model prediction. The traffic is not persistent, and there is no evidence of further activity, which makes it difficult to confirm the attack's impact. The evidence is sufficient to conclude the traffic is an attack, but the attack's impact is unknown due to the lack of further evidence.",
+  "limitations": [
+   "The evidence is limited to the Zeek connection state records and the model prediction, which may not capture all aspects of the attack.",
+   "The traffic is not persistent, and there is no evidence of further activity, which makes it difficult to confirm the attack's impact."
+  ],
+  "recommended_response": "Monitor the traffic for any further activity and consider implementing network discovery controls to prevent unauthorized network discovery.",
+  "case_id": "C199654"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24089,
+  "completion_tokens": 1039,
+  "seconds": 31.07,
+  "tool_seconds": 0.636
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

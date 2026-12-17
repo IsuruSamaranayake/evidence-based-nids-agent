@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T093142-14cfb5",
+ "case_id": "C198818",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in only 0.0404 of benign reference flows (E01.benign_share_conn_state) but is more common in flood attacks (0.1493 share, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The duration of 23.28 seconds exceeds the benign median of 0.2791 seconds (E01.duration) and falls within the benign 5-95% range, but the high packet volume and SHAP contributions strongly suggest abnormal activity.",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The packet rate of 0.6873 packets per second (E01.src_pkt_rate) and high packet volume (`src_pkts=16`, `dst_pkts=12`) are consistent with flood traffic patterns, despite being within benign percentile ranges.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood) and T1498.001 (Direct Network Flood), where adversaries overwhelm network services with high-volume traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.src_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The `RSTO` connection state (E05.ZEEK-CONN-STATE-RSTO#p1) suggests the originator aborted the connection after sending excessive packets, consistent with a DoS attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No benign features contradict the flood classification, but the detector\u2019s SHAP analysis (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt) highlights that low payload bytes and high IP traffic volume are atypical for benign flows."
+  ],
+  "uncertainty": "The assessment is highly confident (98.24% probability) due to strong SHAP contributions and MITRE ATT&CK alignment, but the absence of payload data (E01.src_bytes = 0, E01.dst_bytes = 0) could theoretically be explained by benign edge cases (e.g., small, fast transactions). However, the combination of `RSTO`, high packet volume, and long duration strongly favors a flood attack over benign use.",
+  "limitations": [
+   "No HTTP activity detected (E01.http_trans_depth = 0), but this does not invalidate the flood classification as non-HTTP protocols (e.g., raw TCP floods) are common in DoS attacks."
+  ],
+  "recommended_response": "Investigate the target system for resource exhaustion (e.g., OS-level or service-level DoS) and correlate with network traffic patterns. Monitor for repeated `RSTO` states and high packet volumes on port 443.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15222,
+  "completion_tokens": 1431,
+  "seconds": 35.47,
+  "tool_seconds": 0.659
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

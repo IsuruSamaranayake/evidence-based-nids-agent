@@ -1,0 +1,53 @@
+{
+ "investigation_id": "INV-20261214T234834-303a49",
+ "case_id": "C031142",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=80) with a connection state of SF (established and terminated), matching 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The HTTP transaction depth is 1, with a GET method and an HTTP error status returned, both above the 95th percentile for benign flows (E01.is_GET_mthd, E01.http_status_error).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The total bytes transferred (459) and packet ratio (0.7692) are within benign 5-95% ranges, despite the high file transfer bytes (E01.files_total_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed HTTP traffic aligns with benign web activity, such as file downloads or standard web requests, supported by the high probability of a web class prediction (0.9996) and SHAP contributions for HTTP-specific features (E02.score_web, E03.shap_http_status_error, E03.shap_is_GET_mthd).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the traffic could theoretically represent a web-based attack (e.g., XSS or a single HTTP DoS attempt), CAPEC-469 (HTTP DoS) requires sustained flooding, which is not observed (E04.CAPEC-469#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

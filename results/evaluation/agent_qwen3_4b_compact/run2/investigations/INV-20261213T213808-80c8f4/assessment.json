@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T213808-80c8f4",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C163795 shows a UDP DNS query (service=\"dns\", dst_port=53) with conn_state=\"SF\" (normal establishment and termination).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with score 0.7214, citing high src_pkt_rate (303.0) and other features as contributors.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS service (port 53) does not align with MITRE ATT&CK T1110 (brute force) which targets password guessing, making the detector's prediction inconsistent with the attack mechanism.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector may have misclassified DNS queries as brute force due to model training on datasets where DNS is associated with attack patterns (e.g., DNS amplification), but the flow's characteristics (short duration, low packet count) are typical of benign DNS traffic."
+  ],
+  "uncertainty": "The detector's prediction conflicts with the observed service (DNS) and attack mechanism (password guessing). The flow's characteristics are within benign ranges for most features, but the model's high confidence (0.7214) suggests a false positive due to misalignment between the service and attack context. Confidence: low (80% certainty that the prediction is incorrect).",
+  "limitations": [
+   "The model may have learned DNS queries as indicators of brute force in training data, but DNS itself is not a target for password guessing attacks."
+  ],
+  "recommended_response": "Monitor for additional DNS traffic patterns and validate the detector's behavior with more diverse traffic samples to reduce false positives.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13961,
+  "completion_tokens": 2906,
+  "seconds": 62.47,
+  "tool_seconds": 0.451
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T055202-d36dd2",
+ "case_id": "C153890",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed UDP traffic to port 53 shows a high frequency of packets with a 71.75% share of benign reference flows, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics of a UDP flood attack, as the port 53 is commonly used for DNS services and the packet ratio (dst_pkts/(src_pkts+1)) is significantly skewed towards the responder.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic duration and packet rates are within benign ranges, but the high frequency of packets and the skewed packet ratio suggest a potential flood attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as the high packet rate and skewed packet ratio indicate an attempt to overwhelm the target system with UDP packets.",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic pattern aligns with the behavior of a flood attack, as the port 53 is commonly used for DNS services and the traffic is directed towards a single responder.",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the high packet rate and skewed packet ratio are inconsistent with normal DNS traffic.",
+   "The traffic could be a legitimate flood attack, but the packet ratio and duration are within benign ranges, suggesting a potential false positive."
+  ],
+  "uncertainty": "The traffic pattern is consistent with a UDP flood attack, but the exact nature of the attack is unclear due to the lack of additional evidence. The packet ratio and duration are within benign ranges, but the high packet rate and skewed ratio suggest a potential flood attack. The evidence is insufficient to confirm the attack's intent or method.",
+  "limitations": [
+   "The evidence is limited to the observed traffic and does not include additional data such as network topology or system logs.",
+   "The traffic pattern is consistent with a UDP flood attack, but the exact nature of the attack is unclear due to the lack of additional evidence."
+  ],
+  "recommended_response": "Monitor the traffic for any changes in pattern or volume. If the traffic continues to increase, consider implementing rate limiting or network segmentation to prevent potential denial-of-service attacks.",
+  "case_id": "C153890"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13338,
+  "completion_tokens": 847,
+  "seconds": 25.36,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

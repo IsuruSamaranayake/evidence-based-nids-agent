@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T012926-6d0dbb",
+ "case_id": "C093091",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the Zeek detection model predicting bruteforce with a score of 0.9663 and the SHAP attribution highlighting multiple features supporting this class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which aligns with the Zeek documentation indicating normal establishment and termination, but the traffic patterns and feature distributions strongly suggest a brute force attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkts = 24) and a high number of bytes sent by the responder (dst_bytes = 3891), which are typical characteristics of brute force attacks.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as indicated by the Zeek detection model and the SHAP attribution, which highlight the presence of features typical of brute force attacks such as high packet rates and specific connection states.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_r"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and feature distributions, including the high packet ratio and the presence of a high number of bytes sent by the responder, support the interpretation that the traffic is a brute force attack, as these are common characteristics of such attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web traffic, as it involves a common port (443) and a benign class profile, but the high packet ratio and specific feature distributions strongly suggest a brute force attack."
+  ],
+  "uncertainty": "The traffic patterns and feature distributions are highly indicative of a brute force attack, but the Zeek detection model's confidence is high, and the SHAP attribution provides strong support for the classification. However, there is no direct evidence of the exact nature of the attack, such as the specific credentials or the target system, which could make the classification slightly uncertain.",
+  "limitations": [
+   "The traffic is from a single connection, and there is no direct evidence of the specific credentials or the target system, which could make the classification slightly uncertain.",
+   "The Zeek detection model's confidence is high, but the model's predictions are based on the features observed, and there is no direct evidence of the attack's exact nature."
+  ],
+  "recommended_response": "Monitor the traffic for any further signs of the attack and consider implementing additional security measures such as rate limiting, account lockout policies, and monitoring for unusual patterns.",
+  "case_id": "C093091"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16358,
+  "completion_tokens": 1053,
+  "seconds": 27.29,
+  "tool_seconds": 0.654
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

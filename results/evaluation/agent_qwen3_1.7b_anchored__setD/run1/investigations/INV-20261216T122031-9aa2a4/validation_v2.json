@@ -1,0 +1,64 @@
+{
+ "investigation_id": "INV-20261216T122031-9aa2a4",
+ "case_id": "C093900",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits normal behavior for benign flows, with the detector classifying it as flood with a score of 0.5289, which is above the margin threshold of 0.1606.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high packet rate from the originator, with a packet ratio of 0.5, and the detector assigns it to the flood class, indicating potential for a denial-of-service attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector's top class is flood, supported by multiple SHAP features that contribute to the model's prediction, including src_pkt_rate, duration, and bytes_per_dst_pkt.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic is classified as a flood attack, which is a common method of denial-of-service (DoS) attack. The detector's top class prediction aligns with the observed behavior, indicating potential for an OS exhaustion or network bandwidth consumption attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic shows characteristics consistent with a flood attack, including high packet rates, responder packet ratios, and the use of UDP protocol, which are typical indicators of such attacks.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'",
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  }
+ ]
+}

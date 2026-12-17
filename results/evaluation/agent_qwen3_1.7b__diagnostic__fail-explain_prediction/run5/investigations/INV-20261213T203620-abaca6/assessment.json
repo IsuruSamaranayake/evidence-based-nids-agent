@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261213T203620-abaca6",
+ "case_id": "C198818",
+ "label": "diagnostic",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow is predicted as a flood attack with a high confidence score (0.9824) by the detector.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is 'RSTO', which is consistent with a flood attack as observed by Zeek.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The observed service is unknown ('-'), which is consistent with a flood attack that does not specify a particular service.",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The packet and byte counts are within the benign reference range, but the high frequency of packets and the lack of a proper response (RSTO) indicate a potential flood attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with MITRE ATT&CK T1499.001: OS Exhaustion Flood, which involves launching a denial of service attack targeting an endpoint's operating system.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The high packet rate and RSTO connection state indicate a potential flood attack, which is a common method for exhausting system resources and causing denial of service.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate",
+     "E01.hist_len"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a false positive if the context or environment is not fully understood.",
+   "The lack of a proper response (RSTO) could be due to network conditions or misconfiguration rather than an actual attack."
+  ],
+  "uncertainty": "The evidence is insufficient to confirm the attack's intent or scope due to missing context (e.g., network topology, system configuration). The high confidence score from the detector supports the conclusion, but further analysis would be needed to rule out false positives or other potential explanations.",
+  "limitations": [
+   "The flow does not show any signs of a web attack (score 0.0), which is consistent with the prediction.",
+   "The flow does not show any signs of a brute force attack (score 0.0002), which is consistent with the prediction."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential flood attacks. Monitor for unusual packet rates and RSTO connection states.",
+  "case_id": "C198818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 27436,
+  "completion_tokens": 2170,
+  "seconds": 41.1,
+  "tool_seconds": 0.024
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

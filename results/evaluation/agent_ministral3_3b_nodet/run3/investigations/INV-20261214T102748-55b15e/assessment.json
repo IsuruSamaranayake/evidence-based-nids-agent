@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T102748-55b15e",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which occurs in 0.4369 of benign reference flows but also in 0.2824 of bruteforce and 0.4324 of flood flows (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is commonly used in benign flows (53, 443, 3478, 80, 8080) but also appears in probe and flood classes (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (half-open) is present in 0.7175 of benign flows but also in 0.8829 of bruteforce flows, indicating it may be benign or part of a probe attempt (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.1232 seconds) and packet counts (2 packets each way) fall within benign 5-95% ranges, but the low activity suggests it could be a brief probe rather than a sustained flood (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The use of UDP with port 3478 aligns with CAPEC-308 (UDP Scanning), which involves sending datagrams to determine port status, potentially indicating a probe attempt (E02.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (half-open) is typically benign but could indicate a probe attempt if followed by an ICMP response or further activity; however, no such evidence is present (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection could be a benign UDP exchange (e.g., a quick test or partial service query) given the low packet volume and benign percentile values (E01.src_pkts, E01.dst_pkts, E01.duration).",
+   "The lack of ICMP responses or high-volume traffic rules out a flood attack (E01.missed_bytes, E01.src_pkts, E01.dst_pkts)."
+  ],
+  "uncertainty": "The evidence conflicts between benign and probe/flood interpretations due to port 3478\u2019s association with both classes and the absence of definitive attack indicators (e.g., ICMP responses, sustained traffic). The connection state 'SF' alone is insufficient to confirm benignity without further context (e.g., follow-up packets or responses).",
+  "limitations": [
+   "No ICMP responses or follow-up packets to confirm port status or attack intent (E01.missed_bytes).",
+   "History flags (`hist_orig_D`, `hist_resp_d`) suggest packet exchange but lack context for benign or malicious intent."
+  ],
+  "recommended_response": "Monitor for follow-up traffic or ICMP responses to confirm intent. If no further activity occurs, classify as benign; otherwise, reassess for probe or flood activity.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 14195,
+  "completion_tokens": 1657,
+  "seconds": 35.92,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

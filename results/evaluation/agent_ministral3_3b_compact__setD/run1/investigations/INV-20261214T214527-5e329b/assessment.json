@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T214527-5e329b",
+ "case_id": "C220096",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which is highly indicative of a probe attack, as benign TCP flows rarely result in rejected connections.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1750 packets per second exceeds the benign 95th percentile (1182.0 pps) and aligns with the rapid, targeted scanning behavior of probes.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_probe"
+    ]
+   },
+   {
+    "statement": "The port 1685 is uncommon in benign traffic (0% share in benign reference flows) and aligns with probe scanning techniques targeting non-standard ports.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic behavior\u2014rapid packet bursts, connection rejection, and use of an uncommon port\u2014matches MITRE CAPEC-300 (Port Scanning) and ATT&CK T1046 (Network Service Discovery).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state=REJ`, `src_pkt_rate`, and `dst_port` as critical features supporting the probe classification, despite the port being non-standard.",
+    "evidence_ids": [
+     "E04.CAPEC-308#p2",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Unusual port usage (1685) could theoretically be benign if the target explicitly rejects all traffic to that port, but this contradicts the high packet rate and short duration, which are more consistent with active probing."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector confidence (0.9932) and conflicting evidence between probe and benign classes. The combination of `REJ` state, extreme packet rate, and uncommon port strongly outweighs any potential benign explanations. However, the port\u2019s rarity alone does not definitively rule out benign activity if the target\u2019s firewall explicitly rejects all traffic to it.",
+  "limitations": [
+   "No evidence of UDP scanning (CAPEC-308) or ICMP responses, which could further validate probe behavior."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for additional probing attempts or lateral movement. Investigate whether the target\u2019s firewall rules or security policies could explain the `REJ` state without malicious intent.",
+  "case_id": "C220096"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14764,
+  "completion_tokens": 1133,
+  "seconds": 31.87,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

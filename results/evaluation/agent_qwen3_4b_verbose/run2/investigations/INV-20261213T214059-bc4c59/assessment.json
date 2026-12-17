@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261213T214059-bc4c59",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow shows UDP service with connection state SF, which is common in benign traffic (E01.record, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with low confidence (score 0.4845) and a small margin to benign (0.0308) (E02.prediction).",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "SHAP analysis indicates features like dst_bytes and packet ratios support bruteforce, but the flow lacks HTTP indicators (E03.shap_dst_bytes, E03.shap_bytes_per_dst_pkt).",
+    "evidence_ids": [
+     "E03.shap_dst_bytes",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic with connection state SF does not align with typical MITRE T1110 brute force attacks, which usually involve interactive services (E04.ATTACK-T1110).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate UDP service (e.g., STUN) with normal connection state SF (E05.ZEEK-CONN-STATE-SF#p1)."
+  ],
+  "uncertainty": "The model's prediction is weak (margin 0.0308), and the flow lacks HTTP indicators, making it unlikely to be a brute force attack. However, UDP-based password guessing is possible but uncommon; the evidence does not confirm the attack mechanism (E04.ATTACK-T1110.001#p1). Confidence: low (70%).",
+  "limitations": [
+   "The flow is UDP, which is not typical for password guessing attacks (E04.ATTACK-T1110.001#p1).",
+   "The detector's low confidence score (0.4845) suggests the prediction is not reliable (E02.prediction)."
+  ],
+  "recommended_response": "Monitor for additional traffic patterns and verify if the flow is part of a known service (e.g., STUN) before classifying as benign.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 28729,
+  "completion_tokens": 4702,
+  "seconds": 102.23,
+  "tool_seconds": 0.452
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

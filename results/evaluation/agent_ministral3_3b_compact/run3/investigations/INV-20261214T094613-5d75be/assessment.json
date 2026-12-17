@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T094613-5d75be",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses SSL/TLS (port 443) with a state of SF, which is consistent with a normal TLS handshake rather than an attack attempt.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet and byte ratios (e.g., `pkt_ratio_dst_src = 1.462`, `dst_bytes = 3891`) align with benign TLS traffic within the 5-95% percentile ranges for benign flows.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "While the detector predicts bruteforce with a high score (0.9387), SSL/TLS traffic is an uncommon feature in brute-force classes (only 0.22% of bruteforce flows use SSL).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The high SHAP contributions for `bytes_per_dst_pkt`, `pkt_ratio_dst_src`, and `hist_len` (12) suggest the model interprets this as bruteforce-like activity, but these metrics could also reflect legitimate TLS encryption or data transfer.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_pkt_ratio_dst_src",
+     "E03.shap_hist_len"
+    ]
+   },
+   {
+    "statement": "MITRE ATT&CK T1110 (Brute Force) typically involves repeated authentication probes or TCP SYN floods, not SSL/TLS handshakes, which are more common in benign encrypted communication.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Legitimate TLS encryption/decryption activity (e.g., secure file transfer, authentication) could produce similar packet/byte ratios and connection history.",
+   "The detector\u2019s classification may be influenced by the high number of connection flags (`hist_len = 12`), which could reflect normal TLS negotiation rather than an attack."
+  ],
+  "uncertainty": "Conflicting evidence exists: the detector\u2019s prediction aligns with bruteforce features (e.g., packet ratios, responder activity), but the SSL/TLS protocol and connection state (SF) are atypical for brute-force attacks. Missing evidence includes explicit HTTP/SSL request patterns (e.g., `http_trans_depth`, `is_GET_mthd`) and no observed authentication failures or connection rejections. The assessment is uncertain due to reliance on features that could apply to benign TLS traffic.",
+  "limitations": [
+   "No explicit HTTP/SSL request methods (e.g., GET, POST) or authentication failures detected (E01.http_trans_depth = 0, E01.is_GET_mthd = 0).",
+   "The detector\u2019s SHAP explanation does not clarify whether the high `dst_bytes` (3891) reflects attack payloads or legitimate data transfer."
+  ],
+  "recommended_response": "Further investigation is required to confirm if this is a legitimate TLS connection or an atypical brute-force attempt. Consider reviewing raw packet captures for explicit authentication probes or replaying the connection to detect failed attempts or rejections.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15271,
+  "completion_tokens": 1266,
+  "seconds": 33.06,
+  "tool_seconds": 0.648
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

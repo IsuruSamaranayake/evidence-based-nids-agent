@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T123502-c01030",
+ "case_id": "C216642",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 43.69% of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection is a DNS query (service=",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection duration of 16.01 seconds falls within the benign 5-95% range [0.000422, 225.4] (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The high packet count (7 packets) and payload bytes (3912) align with benign DNS query characteristics (E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic resembles a legitimate DNS query, given the high packet/byte counts and UDP protocol usage, which are common in benign DNS communications (E01.class_profile_proto, E01.class_profile_service).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-S1#p1",
+     "E01.src_bytes",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state S0 (no reply) is more common in flood/probe attacks (40.19% in class profiles) but the detector\u2019s SHAP analysis and high benign score (0.9549) suggest benign intent (E01.class_profile_conn_state, E02.prediction, E03.shap_src_bytes).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_conn_state",
+     "E02.prediction",
+     "E03.shap_src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The non-standard port (5353) could theoretically indicate a DNS brute-forcing attempt, but the detector\u2019s benign prediction (0.9549) and high benign SHAP contributions outweigh this anomaly (E01.class_profile_dst_port, E02.score_bruteforce)."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong benign prediction (0.9549) and consistent SHAP contributions for benign features. However, the non-standard port (5353) is a minor inconsistency with benign DNS traffic, but the model\u2019s confidence is robust enough to mitigate this (E01.class_profile_dst_port, E02.score_benign).",
+  "limitations": [
+   "The port (5353) is non-standard for DNS, which could theoretically indicate an attack, but the model\u2019s high benign score and SHAP analysis dominate this observation (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "No immediate action required. Monitor for follow-up traffic or additional benign DNS queries. If this is part of a larger DNS service, ensure DNS servers are configured to handle non-standard ports appropriately.",
+  "case_id": "C216642"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 18178,
+  "completion_tokens": 1559,
+  "seconds": 38.79,
+  "tool_seconds": 1.436
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

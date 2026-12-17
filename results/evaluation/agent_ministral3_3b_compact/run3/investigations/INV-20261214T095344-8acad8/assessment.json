@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T095344-8acad8",
+ "case_id": "C170499",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "none",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state \"SF\", which is consistent with benign web traffic.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic duration, packet counts, and payload sizes fall within benign 5-95% ranges, despite elevated HTTP GET method and error status usage.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights HTTP GET method, error status, and file transfer as strong indicators of benign web activity, despite their benign percentile outliers.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic exhibits characteristics of benign web interactions, including HTTP GET requests, file transfers, and normal connection termination (conn_state=\"SF\").",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "While HTTP GET and error status usage are above benign percentiles, the overall traffic volume, duration, and packet behavior align with normal web browsing or file transfer activity.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The elevated HTTP GET method and error status usage could theoretically indicate benign testing (e.g., automated validation scripts), but the detector\u2019s high web score and normal connection state strongly favor benign web activity."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong detector prediction (0.9996) and consistent traffic metrics. However, the benign percentile outliers for HTTP GET/error status could theoretically suggest benign testing, but no evidence of malicious intent is present.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation does not confirm the *real-world* cause of the traffic (only model attribution). The benign percentile outliers for HTTP GET/error status may reflect benign edge cases, but no conflicting evidence of attack behavior exists."
+  ],
+  "recommended_response": "No immediate action required. Monitor for repeated or anomalous patterns. If this is part of a larger dataset, consider validating with additional benign reference flows to refine the detector\u2019s edge-case handling.",
+  "case_id": "C170499"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15036,
+  "completion_tokens": 1086,
+  "seconds": 31.15,
+  "tool_seconds": 0.629
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

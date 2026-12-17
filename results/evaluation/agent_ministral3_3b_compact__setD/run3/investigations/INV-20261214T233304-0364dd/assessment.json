@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T233304-0364dd",
+ "case_id": "C096189",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1), which is exceedingly rare in benign flows (E01.benign_share_conn_state = 0.0004).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (`src_pkt_rate = 46230.0 pps`, E01.src_pkt_rate) exceeds the benign 95th percentile range (0.1212\u20131182.0 pps, E01.src_pkt_rate), indicating a high-volume traffic event.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The absence of payload bytes (`src_bytes = 0`, `dst_bytes = 0`, E01.src_bytes, E01.dst_bytes) despite the high packet volume suggests a flood attack lacking meaningful data exchange.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The port `123` (UDP) is commonly targeted in DNS-related flood attacks (E01.class_profile_dst_port), and the detector\u2019s SHAP analysis highlights `dst_port=123` as a key contributor (E03.shap_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic behavior\u2014extreme packet rate, rejection response, and lack of payload\u2014indicates a **Service Exhaustion Flood** (MITRE ATT&CK T1499.002#p1) or **Direct Network Flood** (MITRE ATT&CK T1498.001#p1), targeting network services for DoS.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector also scores **probe (0.0187, E02.score_probe)**, but the absence of typical probe indicators (e.g., TCP ACK probes, multi-port scanning) and the extreme packet rate make a probe less likely."
+  ],
+  "uncertainty": "Low uncertainty due to strong alignment with flood attack patterns, though benign flows with `REJ` state are rare (E01.benign_share_conn_state). The detector\u2019s high confidence (0.981, E02.prediction) and SHAP analysis (E03.explanation) strongly support the classification.",
+  "limitations": [
+   "The lack of HTTP/Web activity (service `\u201c-\u201d`, E01.benign_share_service) and the absence of a benign response to rejection (E01.history_flags) may obscure benign-like characteristics, but these are outweighed by the extreme packet volume and rejection."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping to mitigate potential future flood attacks, and monitor port 123 for sustained high-volume traffic.",
+  "case_id": "C096189"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19933,
+  "completion_tokens": 2562,
+  "seconds": 48.24,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

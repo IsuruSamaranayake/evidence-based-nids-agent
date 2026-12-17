@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T215514-36603a",
+ "case_id": "C048022",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=80) with a single HTTP transaction depth of 1, matching common web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The flow exhibits HTTP GET method usage (above benign 95th percentile) and file transfer activity (459 bytes), indicative of web-based data retrieval or payload delivery.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with web-based exploitation patterns, such as Cross-Site Scripting (XSS) attacks, where payloads are transmitted via HTTP requests and responses.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9996) in classifying this flow as 'web' is supported by the presence of HTTP-specific features (GET, error status, file transfer) that are rare in benign traffic.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference shares for protocol (TCP) and connection state (SF) overlap with this flow, but the HTTP-specific features (GET, status error, file transfer) strongly deviate from benign expectations."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s classification relies on HTTP-specific features that may not fully capture all benign HTTP interactions (e.g., non-interactive scans or legitimate error responses). The margin of confidence is extremely high, but real-world context (e.g., user behavior, application logic) could refine the assessment further.",
+  "limitations": [
+   "The detector\u2019s explanation is based on SHAP values and model attribution, not real-world causality. Additional context (e.g., application logs, user activity) would strengthen the interpretation."
+  ],
+  "recommended_response": "Monitor for further web-based interactions (e.g., additional GET requests, file transfers) and investigate if this flow is part of a larger attack campaign. Consider applying rate-limiting or WAF rules to mitigate potential XSS or similar web exploits.",
+  "case_id": "C048022"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15104,
+  "completion_tokens": 1104,
+  "seconds": 31.7,
+  "tool_seconds": 0.457
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261213T165612-7c5dbe",
+ "case_id": "C090209",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high volume of packets sent by the originator (src_pkts=33) and a significant share of benign reference flows (benign_share_proto=0.5506, benign_share_conn_state=0.7175).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration is below the benign 5th percentile, indicating potential malicious activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows a high packet rate (src_pkt_rate=24300.0) and a high responder-to-originator packet ratio (pkt_ratio_dst_src=0.7059), which is unusual for benign traffic.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic is classified as benign by the prediction model, but the SHAP explanation indicates that the model is uncertain due to conflicting features (e.g., http_status_error=0, hist_resp_d=1, http_trans_depth=1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is suspicious due to the high packet rate and unusual responder-to-originator packet ratio, which are indicative of an OS exhaustion flood attack.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic is classified as benign by the prediction model, but the SHAP explanation shows that the model is uncertain due to conflicting features, suggesting potential misclassification.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

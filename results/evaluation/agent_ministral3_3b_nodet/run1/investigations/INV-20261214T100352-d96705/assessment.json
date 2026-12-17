@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T100352-d96705",
+ "case_id": "C213396",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which occurs in 0.4369 of benign reference flows but also aligns with common flood and probe behaviors (0.4324 and 0.1257, respectively).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (half-open) occurs in 0.7175 of benign flows but is also common in both flood (0.8829) and probe (0.9862) classes, indicating potential ambiguity.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed single-packet exchange (src_pkts=1, dst_pkts=1) is consistent with benign UDP traffic (e.g., STUN/TURN) but insufficient to rule out a low-volume flood or probe attempt.",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E03.CAPEC-308#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The port 3478 is commonly used for benign services (e.g., STUN/TURN) but also a potential target for UDP floods or probes, though the lack of additional packets or replies weakens the attack hypothesis.",
+    "evidence_ids": [
+     "E02.ATTACK-T1498.001#p1",
+     "E03.CAPEC-308#p2",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign use (e.g., STUN/TURN or Icedia streaming) is plausible given UDP, SF, and port 3478.",
+   "Low-volume UDP flood or probe attempt is possible but lacks sufficient evidence (e.g., ICMP replies, higher packet volume)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: benign use cases (e.g., STUN/TURN) and attack hypotheses (e.g., low-volume flood/probe) share overlapping characteristics (UDP, SF, single-packet exchange). Missing evidence (e.g., ICMP responses, additional packets) prevents definitive classification. The observed packet volume (1 packet per side) is insufficient to confirm a flood or probe, but also insufficient to rule out benign activity definitively.",
+  "limitations": [
+   "Missing ICMP responses or additional packets in the capture.",
+   "No HTTP activity or authentication context provided."
+  ],
+  "recommended_response": "Monitor for additional packets or ICMP replies. If further traffic (e.g., repeated UDP packets or replies) is observed, reassess the classification. For benign use cases (e.g., STUN/TURN), no immediate action is required. For potential low-volume attacks, consider logging or alerting if suspicious patterns emerge.",
+  "case_id": "C213396"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 10655,
+  "completion_tokens": 1876,
+  "seconds": 35.42,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

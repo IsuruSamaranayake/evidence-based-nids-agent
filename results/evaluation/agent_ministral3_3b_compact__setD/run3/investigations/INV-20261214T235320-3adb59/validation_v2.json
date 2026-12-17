@@ -1,0 +1,48 @@
+{
+ "investigation_id": "INV-20261214T235320-3adb59",
+ "case_id": "C031272",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service=80) with a normal state (conn_state=SF), which aligns with benign web traffic patterns.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection exhibits HTTP-specific metrics (e.g., `is_GET_mthd=1`, `http_status_error=1`, `files_total_bytes=459`) that are statistically above benign thresholds but are common in legitimate web interactions, such as file transfers or error responses.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic is consistent with benign web activity, such as a failed request or a file download, rather than an attack mechanism like XSS or HTTP DoS.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "While the detector\u2019s high confidence in the `web` class (score=0.9996) is driven by HTTP-specific features, the absence of suspicious patterns (e.g., repeated connection attempts, excessive bandwidth) supports a benign interpretation.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

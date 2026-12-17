@@ -1,0 +1,56 @@
+{
+ "investigation_id": "INV-20261214T220703-b1fff3",
+ "case_id": "C075847",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection duration of 328.7 seconds exceeds the benign 95th percentile (225.4 seconds) and aligns with sustained flood traffic patterns (E01.duration, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The presence of `is_GET_mthd=1` (HTTP GET request) and sustained packet activity (`src_pkts=64`, `src_pkt_rate=0.1947`) strongly supports a flood mechanism targeting HTTP services (E01.is_GET_mthd, E01.src_pkts, E01.src_pkt_rate).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state `S1` (established, not terminated) and the `ShDTaAT` history string indicate a long-lived connection consistent with flood attacks (E05.ZEEK-CONN-STATE-S1#p1, E01.history_flags).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S1'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1499.002 (Service Exhaustion Flood), where adversaries send persistent HTTP requests to overwhelm a target (E04.ATTACK-T1499.002#p2).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high `src_pkts` and `dst_pkts` ratio (0.7077) combined with `dst_bytes=0` suggests a flood mechanism like CAPEC-469 (HTTP DoS), where minimal packets can exhaust resources (E04.CAPEC-469#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

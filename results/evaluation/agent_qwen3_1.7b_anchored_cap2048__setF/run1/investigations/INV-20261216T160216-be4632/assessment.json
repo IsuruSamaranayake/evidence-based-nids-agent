@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261216T160216-be4632",
+ "case_id": "C123045",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior in terms of connection duration, packet counts, and IP byte statistics, with all metrics falling within the benign 5-95% range. The detector predicts the traffic as 'web' with a score of 0.9996, which is significantly above the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E02.score_benign",
+     "E02.score_bruteforce",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high HTTP GET method usage, an HTTP error status, and a large number of transferred files, which are all indicators of a potential attack mechanism. The SHAP analysis highlights the importance of these features in predicting the traffic as 'web'.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as 'web' by the detector, which is supported by the class profile evidence showing that the traffic occurs in a high share of 'web' training flows. The detector's confidence in this classification is extremely high, with a margin of 0.9993.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is indicative of a service exhaustion attack, where an attacker sends a large number of HTTP requests to overwhelm a web server. The high score for the 'web' class and the presence of HTTP GET and error status features support this interpretation.",
+    "evidence_ids": [
+     "E07.ATTACK-T1499.002#p2",
+     "E05.CAPEC-469#p1",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is consistent with a service exhaustion attack, as the detector's top class prediction is highly confident. The SHAP analysis further supports this by highlighting the critical features that contribute to the classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high score for the 'web' class and the presence of HTTP GET and error status features strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic is highly confident in being classified as 'web' by the detector, with a margin of 0.9993. However, the evidence is limited to the detector's classification, and there is no direct evidence from the network or other sources to confirm whether the traffic is an attack or a legitimate request. The SHAP analysis provides strong support for the 'web' classification, but the exact nature of the attack is not fully determined.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and does not include direct network traffic analysis or other forms of evidence.",
+   "The SHAP analysis is based on the detector's model and does not account for real-world attack patterns or network conditions."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a service exhaustion flood attack. The detector's top class prediction is highly confident, and the SHAP analysis supports this classification. Further analysis may be required to confirm the exact nature of the attack, but the current evidence strongly suggests an attack. The traffic is not benign and should be considered a potential threat to the network and its resources.",
+  "detector_check": "conflicting",
+  "case_id": "C123045"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26034,
+  "completion_tokens": 1174,
+  "seconds": 33.64,
+  "tool_seconds": 1.036
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T060020-96b845",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed UDP traffic to port 53 exhibits suspicious characteristics consistent with a flood attack, as evidenced by the high share of UDP traffic in the benign reference flows and the anomalous packet rates and bytes per packet ratios.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of UDP packets with a responder/originator packet ratio of 0.5, which is significantly lower than the benign median of 0.7059, indicating potential flooding behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as indicated by the class-profile evidence and the anomalous packet ratios, which are outside the normal ranges observed in benign traffic.",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E02.CAPEC-308#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic pattern and packet characteristics suggest that the attacker is attempting to overwhelm the target system's network resources, which is a common tactic in UDP flood attacks.",
+    "evidence_ids": [
+     "E02.CAPEC-486#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate DNS query, but the high packet rates and anomalous ratios are inconsistent with normal DNS traffic.",
+   "The traffic could be a legitimate flood of DNS queries, but the class-profile evidence shows that it is not part of the benign reference flows."
+  ],
+  "uncertainty": "The traffic pattern and packet characteristics are consistent with a UDP flood attack, but the exact nature of the attack is unclear due to the lack of additional evidence such as timestamps, packet headers, or network topology details. The classification is based on the class-profile evidence and the anomalous packet ratios, but further analysis would be needed to confirm the attack's intent and method.",
+  "limitations": [
+   "The evidence is limited to the recorded traffic and does not include timestamps or packet headers, which could provide more insight into the attack's nature.",
+   "The class-profile evidence is based on a reference dataset and may not fully capture the attack's characteristics."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential UDP flood attacks. Monitor the traffic patterns and packet ratios for any anomalies that may indicate an ongoing attack.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10106,
+  "completion_tokens": 877,
+  "seconds": 23.3,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

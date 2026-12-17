@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T092133-5ac0c5",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol to port 53 (DNS), which is commonly exploited in DNS-based brute-force attacks (E01.record, E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The packet rate of 303 packets per second far exceeds the benign median of 11.45 packets per second, strongly suggesting rapid, automated probing activity (E01.src_pkt_rate, E02.prediction).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' (established and terminated) aligns with repeated short-lived interactions typical of credential guessing or brute-force attempts (E01.record, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high UDP packet rate to port 53 with a connection state consistent with repeated short-lived interactions\u2014matches MITRE ATT&CK T1110 (Brute Force) and T1110.001 (Password Guessing) mechanisms, particularly DNS-based brute-forcing (E04.ATTACK-T1110#p1, E04.ATTACK-T1110.00",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign DNS query with a high packet rate (e.g., a DNS cache flush or a legitimate bulk query) could theoretically produce similar metrics, but such flows are rare and typically exhibit different packet patterns (e.g., TCP-based or longer-lived connections)."
+  ],
+  "uncertainty": "Low uncertainty due to strong model prediction (0.7214) and clear alignment with known brute-force patterns. However, the absence of authentication attempts or error responses (e.g., HTTP 403 or DNS NXDOMAIN) could theoretically be misinterpreted if the traffic were part of a non-credential-based DNS brute-force (e.g., subdomain enumeration).",
+  "limitations": [
+   "The model\u2019s SHAP analysis attributes the prediction to statistical patterns rather than the real-world cause of the traffic. No additional context (e.g., IP reputation, user activity, or application-layer details) was available to confirm the intent behind the DNS queries."
+  ],
+  "recommended_response": "Monitor the source IP for additional brute-force attempts or implement rate-limiting on DNS queries to mitigate potential DNS-based credential guessing. Consider correlating with other security tools (e.g., SIEM, IDS/IPS) to validate the attack hypothesis.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15091,
+  "completion_tokens": 1201,
+  "seconds": 32.2,
+  "tool_seconds": 0.675
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

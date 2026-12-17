@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261215T201313-4224db",
+ "case_id": "C152478",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected connection attempt, consistent with probe behavior as per Zeek documentation.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 0.9504 confidence (E02.prediction), supported by SHAP contributions from conn_state_REJ (E03.shap_conn_state_REJ), short duration (E03.shap_duration), and high packet rate (E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "Port 2432 (E01.class_profile_dst_port) is non-standard and occurs in 0% of benign flows but 0.8345% of probe flows, aligning with port scanning tactics.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow represents a port scan attack (MITRE CAPEC-300 and T1046), where the adversary probes open ports on a target system without establishing a valid connection.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations exist; all evidence points to probe behavior without conflicting benign indicators."
+  ],
+  "uncertainty": "No conflicting evidence; all metrics align with probe characteristics (e.g., rare in benign flows, high probe-specific shares). Confidence is high (95.04% detector score).",
+  "limitations": [
+   "No server responses observed (expected in probes), but this is consistent with the attack mechanism."
+  ],
+  "recommended_response": "Block port 2432 and implement port scanning detection rules to prevent further probes.",
+  "case_id": "C152478"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19613,
+  "completion_tokens": 3510,
+  "seconds": 71.66,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T220556-8d6a4a",
+ "case_id": "C135062",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is common in UDP flood attacks (E01.class_profile_dst_port, E04.CAPEC-486#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-486#p1"
+    ]
+   },
+   {
+    "statement": "The connection state is `S0`, indicating a connection attempt without a response, typical of a flood attack where packets are sent without expecting replies (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The number of source packets (282) exceeds the 95th percentile for benign flows (E01.src_pkts), and the low bytes-per-source-packet ratio (28.0) is below the 5th percentile, suggesting fragmented or small packets typical in flooding (E01.src_pkts, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis strongly associates this traffic with the flood class, with key contributions from `src_pkts`, `duration`, and `bytes_per_src_pkt` (E03.shap_src_pkts, E03.shap_duration, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E03.shap_src_pkts",
+     "E03.shap_duration",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to consume bandwidth and cause a denial-of-service (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The lack of HTTP transaction depth (`http_trans_depth=0`) and absence of responder packets (`dst_pkts=0`) suggests the attack targets bandwidth exhaustion rather than legitimate service interaction (E01.http_trans_depth, E01.dst_pkts).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E01.http_trans_depth",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe activity could theoretically use UDP and port 80, but probes typically involve more interactive steps (e.g., SYN packets, replies) or shorter connection durations, which are not observed here (E01.duration, E02.score_probe)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the absence of responder packets (`dst_pkts=0`) and the benign metrics for HTTP-related fields (`http_trans_depth=0`, `is_GET_mthd=0`) slightly reduce confidence in a probe-like behavior. The model\u2019s high confidence (0.9988) in flood classification is robust, but real-world validation would require additional context (e.g., network topology, attacker intent).",
+  "limitations": [
+   "No responder packets (`dst_pkts=0`) may obscure potential interaction patterns in other contexts."
+  ],
+  "recommended_response": "Isolate the source IP to prevent further flooding, monitor for sustained high-volume UDP traffic, and investigate if this aligns with known attack patterns (e.g., DDoS campaigns).",
+  "case_id": "C135062"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14985,
+  "completion_tokens": 1443,
+  "seconds": 34.55,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

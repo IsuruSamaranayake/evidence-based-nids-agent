@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261213T173647-d49600",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of brute force attack, as predicted by the model with a score of 0.9387, and matches the characteristics of brute force attacks, including high packet ratio and byte ratio, and frequent history flags.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, with a high share of benign reference flows in the service and connection state, but also shows characteristics of brute force attacks, such as high packet ratio and byte ratio, and frequent history flags.",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state",
+     "E01.pkt_ratio_dst_src",
+     "E01.byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as evidenced by the high model score and the presence of attack-specific features such as high packet ratio, byte ratio, and frequent history flags.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a brute force attack, as the model predicts it with a score of 0.9387, and the features align with the characteristics of brute force attacks, including high packet ratio and byte ratio, and frequent history flags.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E04.OWASP_XSS-1#p2",
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it matches benign traffic patterns in terms of service, connection state, and packet ratio, but the high byte ratio and frequent history flags are more indicative of a brute force attack.",
+   "The traffic could be a legitimate traffic, such as a legitimate web request, but the high byte ratio and frequent history flags are more indicative of a brute force attack."
+  ],
+  "uncertainty": "The traffic is highly likely to be a brute force attack, as the model predicts it with a high score and the features align with the characteristics of brute force attacks. However, the presence of benign traffic patterns in some aspects makes it difficult to confirm with 100% certainty. The evidence is sufficient to conclude it is an attack, but the model's prediction is not 100% certain.",
+  "limitations": [
+   "The model's prediction is not 100% certain, and there is a possibility of false positives.",
+   "The evidence is sufficient to conclude it is an attack, but the model's prediction is not 100% certain."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the nature of the traffic, and consider deploying additional security measures to mitigate potential threats.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 10,
+  "tool_calls": 6,
+  "prompt_tokens": 58398,
+  "completion_tokens": 2181,
+  "seconds": 51.08,
+  "tool_seconds": 0.838
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

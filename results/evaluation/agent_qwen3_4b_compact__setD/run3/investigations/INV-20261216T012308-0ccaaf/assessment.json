@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261216T012308-0ccaaf",
+ "case_id": "C103791",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C103791 has a short duration (0.1051s), low packet count (8 each way), HTTP GET method, and no data transfer (dst_bytes=0).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The connection state is RSTR (responder sent a reset), indicating normal termination rather than an attack.",
+    "evidence_ids": [
+     "E01.hist_len",
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow is benign as it matches typical HTTP GET behavior with minimal traffic, and RSTR is a standard connection termination (not an attack indicator).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.http_trans_depth",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The detector's high flood score (0.9998) is a false positive due to model training on high-volume traffic patterns, but the actual flow is benign."
+  ],
+  "uncertainty": "The detector's flood prediction is inconsistent with the low traffic volume and RSTR termination. The model likely misclassified benign traffic due to feature correlations in training data. Confidence: high (95% certainty).",
+  "limitations": [
+   "The SHAP analysis shows features supporting flood, but these are not indicative of real flooding in this context."
+  ],
+  "recommended_response": "No action required; the flow is benign.",
+  "case_id": "C103791"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27281,
+  "completion_tokens": 4541,
+  "seconds": 76.15,
+  "tool_seconds": 0.398
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

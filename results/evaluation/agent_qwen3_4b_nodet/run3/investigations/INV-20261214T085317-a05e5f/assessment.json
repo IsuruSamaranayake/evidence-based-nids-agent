@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261214T085317-a05e5f",
+ "case_id": "C166450",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state REJ (E03.ZEEK-CONN-STATE-REJ#p1) and destination port 1783 (E01.class_profile_dst_port) are highly characteristic of probe attacks as REJ occurs in 83.45% of probe flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The port 1783 is non-standard for benign flows (E01.class_profile_dst_port) and aligns with probe behavior where ports like 1783 are scanned (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The REJ connection state indicates a port scan attempt (E02.CAPEC-300#p1) where the attacker probes for open ports, consistent with probe attack behavior (E02.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ (0.04% share) and port 1783 is uncommon (E01.class_profile_dst_port). Bruteforce uses typical ports like 22 (E01.class_profile_dst_port) and flood shows higher packet counts (E01.src_pkts)."
+  ],
+  "uncertainty": "No conflicting evidence; port 1783 is non-standard but probe attacks commonly scan non-standard ports (E01.class_profile_dst_port). Confidence: high (95%).",
+  "limitations": [
+   "Port 1783 is not a standard port for common services (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block port 1783 and monitor for further probe activity (E02.CAPEC-300#p1).",
+  "case_id": "C166450"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16662,
+  "completion_tokens": 3381,
+  "seconds": 58.19,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

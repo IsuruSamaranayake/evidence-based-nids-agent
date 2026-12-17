@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T220920-fb0e3f",
+ "case_id": "C100183",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state is SF (normal establishment and termination) as per Zeek documentation E05.ZEEK-CONN-STATE-SF#p1, with low traffic metrics including 64 bytes sent by responder and 0.1232 seconds duration E01.dst_bytes and E01.duration, which align with benign reference flows E01.benign_share_*.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.dst_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.5056 (E02.score_bruteforce) but the margin between top classes (bruteforce 0.5056 vs benign 0.4466) is 0.059, below the 0.6 threshold for confidence E02.score_benign and E02.score_bruteforce.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and low traffic metrics (E01.dst_bytes, E01.duration) are consistent with benign flows rather than bruteforce attacks, which typically involve multiple failed attempts with higher traffic E04.ATTACK-T1110#p1.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.dst_bytes",
+     "E01.duration",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low traffic metrics and single connection state (SF) suggest a legitimate UDP connection (e.g., STUN) rather than a brute force attack, which would show higher traffic and connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1)."
+  ],
+  "uncertainty": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) and low traffic metrics (E01.dst_bytes, E01.duration) are consistent with benign flows, but the detector's low confidence (margin 0.059) indicates insufficient evidence to confirm benign or attack. The SHAP features (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d) show contributions from features typical of benign flows, but the margin between classes is too low for a definitive decision. Confidence: 70% (based on evidence alignment with benign flows).",
+  "limitations": [
+   "The detector's margin between top classes (0.059) is below the 0.6 threshold for confidence E02.score_benign and E02.score_bruteforce.",
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal, but the SHAP features (E03.shap_bytes_per_dst_pkt, E03.shap_hist_resp_d) show contributions from features that could be benign or attack-related."
+  ],
+  "recommended_response": "Further investigation into the connection's purpose (e.g., STUN protocol) is recommended to confirm if the low traffic metrics are legitimate or part of an attack.",
+  "case_id": "C100183"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22229,
+  "completion_tokens": 4672,
+  "seconds": 97.42,
+  "tool_seconds": 0.45
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

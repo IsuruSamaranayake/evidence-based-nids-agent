@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T185039-fc76ad",
+ "case_id": "C220096",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of REJ, which is consistent with probe attacks as described in MITRE ATT&CK T1046.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic involves a probe to port 1685, with a high packet rate and a low packet ratio, which aligns with the characteristics of a probe attack as observed in the evidence.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a probe attack with a high model confidence score (0.9932) by the prediction model, supporting the classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic is within the benign 5-95% range for most metrics, but the high packet rate and specific connection state suggest a potential anomaly.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the behavior of a probe attack as described in MITRE ATT&CK T1046, with the connection state REJ and high packet rate indicating a potential network service discovery attempt.",
+    "evidence_ids": [
+     "E05.ATTACK-T1046#p1",
+     "E05.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic characteristics, while within the benign range, show signs of a probe attack with a high model confidence score, suggesting a potential threat despite the benign classification.",
+    "evidence_ids": [
+     "E05.ATTACK-T1046#p1",
+     "E03.shap_conn_state_REJ",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive within the benign range, but the high model confidence score and specific connection state suggest a potential threat.",
+   "The traffic could be a legitimate probe to a service, but the high packet rate and specific connection state indicate an anomaly."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm an attack due to the potential for false positives in the probe class. The traffic characteristics are within the benign 5-95% range, but the high packet rate and specific connection state suggest a potential anomaly. The classification is based on model confidence and specific connection state, but the evidence is not conclusive.",
+  "limitations": [
+   "The evidence is insufficient to definitively confirm an attack due to the potential for false positives in the probe class.",
+   "The traffic characteristics are within the benign 5-95% range, but the high packet rate and specific connection state suggest a potential anomaly."
+  ],
+  "recommended_response": "Monitor the traffic for any changes in pattern or behavior. If the traffic continues to exhibit the same characteristics, further analysis may be required to confirm the threat.",
+  "case_id": "C220096"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16085,
+  "completion_tokens": 1240,
+  "seconds": 28.5,
+  "tool_seconds": 0.513
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

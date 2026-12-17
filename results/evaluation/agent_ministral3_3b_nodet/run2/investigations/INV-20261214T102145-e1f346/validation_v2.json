@@ -1,0 +1,66 @@
+{
+ "investigation_id": "INV-20261214T102145-e1f346",
+ "case_id": "C114204",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 0.6667,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP with a destination port of 80, which aligns with the high share of HTTP traffic in web attack class profiles (E01.class_profile_service).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The HTTP GET method and presence of an HTTP error status (E01.is_GET_mthd, E01.http_status_error) and file transfer bytes (E01.files_total_bytes) exceed benign thresholds and are atypical for benign HTTP traffic.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state 'SF' and history flags indicate an HTTP request-response cycle, consistent with web traffic, while the class profile shows 'SF' occurs in 99.46% of web attack flows (E01.class_profile_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The duration, packet counts, and byte counts are mostly within benign ranges, but the HTTP error status and file transfer behavior suggest anomalous activity (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The HTTP GET method combined with an error status and file transfer bytes strongly suggests a potential **Cross-Site Scripting (XSS) attack** or **HTTP-based denial-of-service (DoS) attack**, as supported by OWASP XSS prevention techniques (E02.OWASP_XSS-1#p2, E02.OWASP_XSS-1#p3) and CAPEC-469 (E03.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high probability of HTTP traffic in web attacks (98.13%) and the atypical HTTP error status and file transfer behavior make this flow suspicious for a web exploit (E01.class_profile_service).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  }
+ ]
+}

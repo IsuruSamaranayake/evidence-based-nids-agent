@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T211431-6e5d43",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C093900 shows UDP traffic with connection state SF (normal establishment), low packet counts (1 each direction), and short duration (0.2076s) as documented in E01.record and E01.conn_state_SF.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector predicts flood with score 0.5289 but SHAP analysis shows opposing contributions from conn_state_SF (benign) and low packet rates, as documented in E02.score_flood and E03.shap_conn_state_SF.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow's characteristics align with benign traffic (71.75% share in benign flows) but the model's prediction for flood (0.5289) is inconsistent with flood mechanisms requiring high-volume traffic, as supported by E04.CAPEC-486#p1 and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state",
+     "E01.benign_share_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a benign UDP communication (e.g., STUN protocol) with low volume, as indicated by E01.benign_share_proto and E01.benign_share_service."
+  ],
+  "uncertainty": "The model's prediction for flood (0.5289) is inconsistent with the flow's low packet counts and short duration, which are typical of benign traffic. The margin between flood (0.5289) and benign (0.3683) is small (0.16), and no evidence confirms attack behavior. Confidence is low (70%) due to conflicting evidence from SHAP analysis and benign metrics.",
+  "limitations": [
+   "The detector's score for flood (0.5289) is not sufficiently high to confirm attack behavior, and the flow's characteristics are within benign ranges."
+  ],
+  "recommended_response": "Human review required to determine if the flow is benign or an attack (e.g., STUN protocol for UDP connections).",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19674,
+  "completion_tokens": 3806,
+  "seconds": 78.77,
+  "tool_seconds": 0.462
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

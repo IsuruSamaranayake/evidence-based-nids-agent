@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T235141-bb4eae",
+ "case_id": "C004394",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') and follows a normal state sequence (conn_state='SF'), typical of web traffic.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "HTTP transaction features such as `http_status_error=1`, `is_GET_mthd=1`, and `files_total_bytes=459` exceed benign thresholds and strongly correlate with web attack classes.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `http_status_error` and `is_GET_mthd` as dominant contributors to the web-class prediction (score=0.9996).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with web-based attacks such as Cross-Site Scripting (XSS) or file uploads, given the presence of HTTP errors and file transfer activity.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The connection\u2019s `SF` state and high payload volume (686 dst_bytes) suggest a deliberate, non-flooding HTTP interaction, consistent with targeted web exploitation.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference flow share for `service='http'` (0.0343) is low, but this does not exclude web traffic entirely; the detector\u2019s SHAP values and HTTP-specific features dominate the prediction.",
+   "Uncertainty exists if the `http_status_error` or `files_total_bytes` were artificially inflated (e.g., by a misconfigured proxy), but the detector\u2019s confidence (0.9996) and feature alignment strongly favor web exploitation."
+  ],
+  "uncertainty": "Low confidence in benign classification due to conflicting benign reference share for HTTP features, but the detector\u2019s high confidence (0.9996) and SHAP-driven explanation justify the attack classification. Missing evidence: no direct evidence of malicious payloads or attacker intent beyond HTTP anomalies.",
+  "limitations": [
+   "No evidence of non-HTTP attack vectors (e.g., SYN floods, port scans) or connection rejection (conn_state='REJ')."
+  ],
+  "recommended_response": "Isolate the endpoint or web server to prevent further exploitation, monitor for additional HTTP anomalies, and investigate if this is part of a larger web-based attack campaign.",
+  "case_id": "C004394"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15126,
+  "completion_tokens": 1228,
+  "seconds": 32.83,
+  "tool_seconds": 0.438
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

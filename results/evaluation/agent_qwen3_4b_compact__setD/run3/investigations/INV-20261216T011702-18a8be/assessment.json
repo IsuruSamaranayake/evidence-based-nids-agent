@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261216T011702-18a8be",
+ "case_id": "C218192",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator terminated the connection by sending a RST packet, which aligns with flood attack patterns where connections are abruptly closed due to resource exhaustion.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The detector's flood prediction (score 0.9605) is supported by SHAP contributions from duration (16.16s) and packet rates (0.6186), which are characteristic of network flood attacks (E03.shap_duration, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where high-volume connections overwhelm system resources, as evidenced by the RSTO state and low payload bytes (E01.src_bytes, E01.dst_bytes) indicating potential SYN flood behavior.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The service field being '-' (E01.service) is common in benign flows (30.83% share), but the RSTO state is highly unusual (0.0404% share), making this unlikely to be benign traffic."
+  ],
+  "uncertainty": "The connection state RSTO is consistent with flood attacks, but the absence of payload bytes (0) could also indicate a legitimate ephemeral connection. However, the high detector confidence (0.9605) and SHAP contributions strongly support flood as the primary interpretation with 99% certainty.",
+  "limitations": [
+   "The service field is '-' (E01.service), which may not be specific enough to rule out benign use cases."
+  ],
+  "recommended_response": "Block the source IP address to prevent further flood attacks.",
+  "case_id": "C218192"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20930,
+  "completion_tokens": 3821,
+  "seconds": 65.05,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

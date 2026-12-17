@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T054428-05d709",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a high probability of web-related activity, with the destination port 92 being common in web classes, and the connection state is rejected, indicating potential reconnaissance or scanning activity.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits characteristics of a web service, including a high frequency of packets sent by the originator, a low packet ratio, and a high rate of packets, which are typical of web traffic but with a rejection state, suggesting potential reconnaissance or scanning.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web service being scanned or reconnaissance activity, as indicated by the rejection state and the common port 92 in web classes.",
+    "evidence_ids": [
+     "E02.ATTACK-T1046#p1",
+     "E02.CAPEC-300#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator, which is typical of web services, but the rejection state and the low packet ratio suggest potential reconnaissance or scanning activity.",
+    "evidence_ids": [
+     "E02.ATTACK-T1046#p1",
+     "E02.CAPEC-300#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service with a rejection state due to temporary network issues.",
+   "The traffic could be a legitimate web service with a rejection state due to rate limiting or other network policies."
+  ],
+  "uncertainty": "The traffic shows characteristics of a web service, but the rejection state and the low packet ratio are inconsistent with legitimate web traffic. The evidence is insufficient to definitively determine if the traffic is malicious or benign. The traffic could be a legitimate web service with a rejection state due to temporary network issues or other network policies. The evidence is insufficient to definitively determine if the traffic is malicious or benign.",
+  "limitations": [
+   "The traffic shows characteristics of a web service, but the rejection state and the low packet ratio are inconsistent with legitimate web traffic.",
+   "The traffic could be a legitimate web service with a rejection state due to temporary network issues or other network policies."
+  ],
+  "recommended_response": "Monitor the traffic for any further signs of malicious activity, such as unusual packet rates or other anomalies. If the traffic is confirmed to be malicious, implement appropriate security measures to mitigate the threat.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 13129,
+  "completion_tokens": 812,
+  "seconds": 25.07,
+  "tool_seconds": 0.013
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

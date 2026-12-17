@@ -1,0 +1,264 @@
+{
+ "model": "ministral-3:3b",
+ "run": 1,
+ "sheet": "claim_audit_B_BLIND.csv",
+ "rules": "You audit claims written by a network-security agent. Decide whether ONE claim is backed by the evidence cited next to it.\nUse ONLY the cited evidence lines; ignore your own knowledge.\n\nVerdicts:\nS (supported): every factual part of the claim is backed by the cited evidence.\nP (partly supported): the main point is backed, but one smaller part is not (an extra value not in the evidence, an exaggeration, a second clause with no support).\nU (unsupported): the main point is not backed by the cited evidence, contradicts it, or relies on evidence that is not cited.\n\nRules:\n1. Numbers: every number in the claim must appear in the cited evidence (rounding is fine).\n2. High/low/large/normal: compare with the benign reference in the evidence. \"within benign 5-95% range\" means normal, so calling that value high, low or unusual is not backed. \"above benign 95th percentile\" means high.\n3. Attack interpretations (\"consistent with brute force\", \"indicates a flood\"): need a cited knowledge passage about THAT attack AND observed values of this connection that fit it.\n4. Detector or SHAP statements are backed only by detector (score, predicted class) or SHAP lines; they explain the model, not proof of an attack.\n5. Lines from Zeek documentation (ZEEK-CONN-STATE-...) are definitions of a state; they do not show which state this connection has. Observations of this connection are lines such as \"feature = value\", \"conn_state=X share of training flows\", or SHAP \"conn_state_X (value 1)\".\n6. Hedged words (\"may\", \"could\") are fine if the evidence makes the possibility reasonable.\nFirst find the claim's main point, check each part, then answer.",
+ "results": [
+  {
+   "claim_id": "B01",
+   "verdict": "U",
+   "reason": "The claim states a 'high probability of being classified as a flood attack' based on Zeek connection state and history flags, but the evidence only shows the **conn_state SF** (from E04) and **history_flags** (E01). Neither Zeek documentation nor the provided evidence links these to flood attack indicators. The claim\u2019s main point\u2014flood attack classification\u2014is not supported by the cited evidence alone.",
+   "prompt_tokens": 640,
+   "completion_tokens": 103,
+   "latency_s": 10.62
+  },
+  {
+   "claim_id": "B02",
+   "verdict": "U",
+   "reason": "The claim states 'high' for 459 bytes, but the evidence shows it is only **above the benign 95th percentile (0 bytes)**\u2014not a high value in absolute terms or relative to a meaningful benign range (e.g., bytes per connection, typical file sizes). The evidence does not support the suggestion of 'file transfer activity' (e.g., no context on file size, protocol, or expected benign activity).",
+   "prompt_tokens": 511,
+   "completion_tokens": 107,
+   "latency_s": 2.94
+  },
+  {
+   "claim_id": "B03",
+   "verdict": "P",
+   "reason": "The main point that the **packet ratio of 0.875 is within the normal range for FTP traffic** is supported (E01.pkt_ratio_dst_src shows it is within benign 5-95% range). However, the claim that **high packet rates and specific port usage suggest potential attack behavior** is not backed by the cited evidence. The evidence only provides benign statistics for `src_pkts` and `dst_pkts` but does not mention port usage or any attack-related values.",
+   "prompt_tokens": 712,
+   "completion_tokens": 123,
+   "latency_s": 3.13
+  },
+  {
+   "claim_id": "B04",
+   "verdict": "P",
+   "reason": "The main point ('detector predicts **bruteforce**') is supported by the evidence (prediction = bruteforce). However, the claim's second part ('indicating a potential attack') is not backed by the evidence\u2014only the model's confidence in the prediction is described, not whether this score corresponds to an attack likelihood. The evidence clarifies that the score is a 'mean of the trees' leaf class probabilities,' not a calibrated probability of attack.",
+   "prompt_tokens": 509,
+   "completion_tokens": 111,
+   "latency_s": 3.02
+  },
+  {
+   "claim_id": "B05",
+   "verdict": "U",
+   "reason": "The claim states 'high packet rate' and 'consistent with a flood attack,' but the evidence shows `src_pkt_rate = 150.6 pkts/s` is **within the benign 5-95% range** (not above the 95th percentile). The `dst_bytes = 0` is also within benign bounds. No evidence supports a flood attack interpretation.",
+   "prompt_tokens": 621,
+   "completion_tokens": 98,
+   "latency_s": 2.96
+  },
+  {
+   "claim_id": "B06",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that these are 'typical characteristics of brute force attacks'\u2014is **not directly supported** by the evidence. The cited data shows both `hist_len` (12) and `dst_pkts` (19) are **within benign 5\u201395% ranges**, meaning they are not unusually high/low for benign traffic. The evidence does not cite any attack-specific patterns (e.g., Zeek knowledge about brute force behavior) or observed values that fit a brute force attack model. Only the **observed values themselves** are benign, not their interpretation as attack-like.",
+   "prompt_tokens": 605,
+   "completion_tokens": 142,
+   "latency_s": 3.31
+  },
+  {
+   "claim_id": "B07",
+   "verdict": "S",
+   "reason": "The claim states the connection state is 'SF' and that it is consistent with benign reference data. The evidence shows that 'SF' has a share of **0.7175** in benign reference flows, which directly supports the claim that it is a normal/benign state. No contradictions or missing values are present.",
+   "prompt_tokens": 466,
+   "completion_tokens": 83,
+   "latency_s": 2.78
+  },
+  {
+   "claim_id": "B08",
+   "verdict": "U",
+   "reason": "The claim asserts malicious activity is absent and the detector's 'benign' prediction is supported by traffic patterns, but the evidence does not support either claim. The cited evidence only provides definitions of XSS and SQL injection (E04.XSS-1, E04.CAPEC-66) and benign vs. attack class probabilities for proto/service/conn_state (E01.class_profile_proto, E01.class_profile_service, E01.class_profile_conn_state). There is no evidence of observed traffic patterns, SHAP values, or detector predictions (e.g., scores, classes) for this connection. The 'OTH' conn_state share for benign flows is low (0.028), but this does not imply benign traffic is normal or that malicious activity is absent.",
+   "prompt_tokens": 973,
+   "completion_tokens": 178,
+   "latency_s": 3.79
+  },
+  {
+   "claim_id": "B09",
+   "verdict": "P",
+   "reason": "The main point\u2014**unusual connection state, abnormal packet rates, and deviations from expected byte rates**\u2014is **partially supported** by the evidence, but **not all parts are backed** as claimed. Only **duration** (above benign 95th percentile) and **src_pkts/dst_pkts** (both above benign 95th percentile) are cited, but **no evidence** supports 'abnormal packet rates' (e.g., no explicit rate-of-change or flood metrics) or 'deviations from expected byte rates' (no byte-rate stats provided). The claim also **assumes web-based attack activity** without citing CAPEC-66/XSS evidence for these metrics alone.",
+   "prompt_tokens": 1007,
+   "completion_tokens": 165,
+   "latency_s": 3.73
+  },
+  {
+   "claim_id": "B10",
+   "verdict": "P",
+   "reason": "The main point that the connection state is **REJ** is supported (E01), but the claim that **port 12572 is consistent with probe attacks** is not backed by the evidence. The evidence only shows the destination port is 12572 and that the SHAP value for `conn_state_REJ` supports the `probe` class, but there is no explicit evidence linking port 12572 to probe attacks.",
+   "prompt_tokens": 521,
+   "completion_tokens": 112,
+   "latency_s": 3.05
+  },
+  {
+   "claim_id": "B11",
+   "verdict": "P",
+   "reason": "The claim is **partially supported** by the evidence. The cited MITRE passages (E05.ATTACK-T1110#p1 and E05.ATTACK-T1110.001#p1) **support the description of brute-force attacks** (repetitive guessing, lack of prior credentials knowledge, and iterative mechanisms). However, the **prediction (E02.prediction)** and **SHAP explanation (E03.explanation)** are **detector/model outputs**, not direct evidence of an actual brute-force attack in the observed traffic. They do not confirm the observed values (e.g., connection patterns, failed attempts) that would align with brute-force behavior (e.g., high retry rates, repeated IPs, or specific Zeek features like `conn_state=Established` or `tls_handshake_attempts`). Thus, while the model *may* classify traffic as brute-force, the evidence does not prove the observed traffic itself matches MITRE\u2019s description.",
+   "prompt_tokens": 1010,
+   "completion_tokens": 228,
+   "latency_s": 4.09
+  },
+  {
+   "claim_id": "B12",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that the traffic is **consistent with a web application attack**\u2014is **partially supported** by the evidence. The **high probability of being classified as 'web'** (score = 0.9996) and the **file transfer pattern** (459 bytes total) align with the cited evidence, but the claim also includes **HTTP request patterns**, which are not explicitly cited in the evidence. The evidence only supports the presence of flooding (CAPEC-469, ATT&CK-T1499.002) and file transfer, not generic HTTP request patterns.",
+   "prompt_tokens": 934,
+   "completion_tokens": 146,
+   "latency_s": 3.44
+  },
+  {
+   "claim_id": "B13",
+   "verdict": "U",
+   "reason": "The claim states 'high number of packets sent by the responder,' but the evidence shows **dst_pkts = 12**, which is **within the benign 5\u201395% range (0\u2013176)**. No evidence supports that this is unusually high or indicative of a flood attack. The responder\u2019s packet count is not above the benign 95th percentile (which would require >176 packets).",
+   "prompt_tokens": 584,
+   "completion_tokens": 105,
+   "latency_s": 3.01
+  },
+  {
+   "claim_id": "B14",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that the model's prediction of bruteforce *may* indicate an attack despite benign traffic characteristics\u2014is **partly supported** by the evidence. The evidence shows a **predicted_score of 0.5056** (not explicitly high or low), which aligns with the model's confidence in the bruteforce classification (via `prediction` line). However, the claim also asserts that the traffic is **normal** (benign reference flows) and **low probability of bruteforce**, which is **not supported** by the cited evidence. The evidence does not confirm benign reference flow share or a low attack probability\u2014only the model\u2019s prediction is cited.",
+   "prompt_tokens": 802,
+   "completion_tokens": 159,
+   "latency_s": 3.47
+  },
+  {
+   "claim_id": "B15",
+   "verdict": "U",
+   "reason": "The claim states that `hist_orig_S` and `hist_resp_r` are 'typical of probing activities,' but the evidence only defines these flags as historical identifiers (E01.history_flags). There is no evidence linking these flags to probing behavior. Additionally, `src_pkt_rate` is within the benign 5-95% range (925.9 vs. benign_p95=1182.0), so it does not indicate low activity, contradicting the claim's assertion.",
+   "prompt_tokens": 811,
+   "completion_tokens": 123,
+   "latency_s": 3.19
+  },
+  {
+   "claim_id": "B16",
+   "verdict": "P",
+   "reason": "The main point ('high number of packets sent by the responder') is **partly supported**\u2014the observed value (8) is within the benign 5\u201395% range (not high), but the claim cites the benign median (5) as a reference for 'significantly higher.' The evidence shows the observed value is **not significantly higher** (it is within the benign range). The claim\u2019s use of 'high' is not backed by the evidence.",
+   "prompt_tokens": 521,
+   "completion_tokens": 112,
+   "latency_s": 3.05
+  },
+  {
+   "claim_id": "B17",
+   "verdict": "P",
+   "reason": "The main point\u2014that the prediction and explanation support benign classification\u2014is supported by the evidence (E02.prediction and E03.explanation). However, the claim's confidence score of **0.3461** is cited as a *model confidence* (not a calibrated probability of attack) in E02, while E03 reports a SHAP score of **0.46.0** (a probability from `predict_proba`). The claim conflates these two values without justification, making the confidence score claim **not fully backed by the evidence alone** (the evidence does not explicitly state the score is a calibrated probability).",
+   "prompt_tokens": 611,
+   "completion_tokens": 150,
+   "latency_s": 3.35
+  },
+  {
+   "claim_id": "B18",
+   "verdict": "U",
+   "reason": "The claim cites no evidence for the connection state 'OTH' being 'unusual' or 'not typically seen in benign traffic.' The evidence only shows that `duration`, `src_pkts`, and `dst_pkts` are above the benign 95th percentile, but does not link these to the `conn_state=OTH` observation. The main point of the claim is not supported by the provided evidence.",
+   "prompt_tokens": 775,
+   "completion_tokens": 102,
+   "latency_s": 2.97
+  },
+  {
+   "claim_id": "B19",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that **5353 is unusual for benign traffic**\u2014is supported by the evidence (0.021 share of benign flows), but the **overall benign pattern** is not explicitly backed by the cited evidence. While the detector\u2019s prediction is not cited, the claim\u2019s second part (that the pattern is benign) relies on an unstated assumption about the detector\u2019s output. The cited evidence only shows the port distribution, not the detector\u2019s classification.",
+   "prompt_tokens": 866,
+   "completion_tokens": 115,
+   "latency_s": 3.16
+  },
+  {
+   "claim_id": "B20",
+   "verdict": "U",
+   "reason": "The claim states that the traffic exhibits **normal** connection state (SF) *with no indication of malicious activity*, but the evidence only confirms that the connection state is **SF** (as defined in Zeek documentation) and that SF is associated with **normal establishment and termination**. There is no evidence provided to support the absence of malicious activity (e.g., no attack indicators, no anomalous behavior, no SHAP or detector output).",
+   "prompt_tokens": 588,
+   "completion_tokens": 104,
+   "latency_s": 3.04
+  },
+  {
+   "claim_id": "B21",
+   "verdict": "P",
+   "reason": "The main point\u2014that 'files_total_bytes' and 'is_GET_mthd' are above the benign 95th percentile\u2014is **not explicitly cited** in the evidence. The evidence only supports the observation of `src_pkts` and `dst_pkts` being within benign ranges (E01.src_pkts, E01.dst_pkts). The claim\u2019s claim about `files_total_bytes` and `is_GET_mthd` is unsupported by the provided evidence.",
+   "prompt_tokens": 761,
+   "completion_tokens": 121,
+   "latency_s": 3.15
+  },
+  {
+   "claim_id": "B22",
+   "verdict": "P",
+   "reason": "The claim aligns **partially** with the evidence due to two reasons:\n\n1. **Main point supported**: The high confidence prediction (`predicted_score=0.9824`) and the **flood classification** (`predicted_class=flood`) strongly suggest a DoS attack, including OS Exhaustion Flood (T1499.001).\n\n2. **Unsupported part**: The claim cites `conn_state=RSTO` as evidence for OS Exhaustion Flood, but **RSTO alone does not imply OS exhaustion**. Zeek\u2019s `RSTO` (aborted connection via RST) is a generic state, not specific to OS DoS attacks. The evidence does not link `RSTO` to T1499.001\u2019s mechanism (e.g., OS-imposed limits being overwhelmed).",
+   "prompt_tokens": 944,
+   "completion_tokens": 200,
+   "latency_s": 3.89
+  },
+  {
+   "claim_id": "B23",
+   "verdict": "S",
+   "reason": "The claim's main point is that UDP protocol usage with destination port **3478** matches benign web traffic patterns. The evidence shows that **3478** is listed as a common port for the 'web' class (0.0043 share of training flows) and is part of the benign top ports list (53, 443, 3478, 80, 8080). This supports the claim that it is consistent with benign web traffic.",
+   "prompt_tokens": 671,
+   "completion_tokens": 122,
+   "latency_s": 3.15
+  },
+  {
+   "claim_id": "B24",
+   "verdict": "P",
+   "reason": "The **main point**\u2014that the **packet ratio and byte ratio are significantly higher than typical values**\u2014is supported by the evidence (E01.pkt_ratio_dst_src and E01.byte_ratio_dst_src). However, the claim\u2019s **first part**\u2014that the **traffic duration is within the normal range**\u2014is **partially supported** because the observed duration (169.0s) is within the benign 5\u201395% range (position=within benign 5-95% range), but the **evidence does not explicitly state it is *not* high/low/abnormal** (e.g., no comparison to benign outliers). The claim\u2019s phrasing (",
+   "prompt_tokens": 713,
+   "completion_tokens": 165,
+   "latency_s": 3.5
+  },
+  {
+   "claim_id": "B25",
+   "verdict": "P",
+   "reason": "The main point\u2014that the traffic exhibits **normal HTTP connection state (SF)**\u2014is supported by the evidence (E01), as **SF** is the most common benign state (71.75% share). However, the claim\u2019s second part\u2014**destination port 80**\u2014is not explicitly cited in the evidence. While port 80 is a common web port, the evidence does not confirm this observation.",
+   "prompt_tokens": 519,
+   "completion_tokens": 104,
+   "latency_s": 2.97
+  },
+  {
+   "claim_id": "B26",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that the traffic is an attack, specifically a brute force attack\u2014is **partly supported** by the evidence. The model's confidence (`predicted_score=0.4845`, `model_score=0.4845`) and SHAP attribution (`explained_class=bruteforce`) strongly support the **classification of the traffic as brute force**. However, the claim\u2019s inclusion of **\u2018high packet ratio\u2019** (not cited) and **\u2018targeting a service with known vulnerabilities\u2019** (no evidence) weakens support. The cited evidence does not justify these additional claims.",
+   "prompt_tokens": 902,
+   "completion_tokens": 146,
+   "latency_s": 3.35
+  },
+  {
+   "claim_id": "B27",
+   "verdict": "P",
+   "reason": "The **high packet ratio from responder to originator** is **partly supported** (E01.pkt_ratio_dst_src shows it is within benign 5-95% range, so not high/low/abnormal). The **high number of HTTP GET requests** is supported (E01.is_GET_mthd shows it is above the benign 95th percentile). However, the **flood class score** is **not cited**, so the claim lacks evidence for the flood interpretation.",
+   "prompt_tokens": 865,
+   "completion_tokens": 121,
+   "latency_s": 3.22
+  },
+  {
+   "claim_id": "B28",
+   "verdict": "P",
+   "reason": "The main point\u2014that the detector predicts benign with high confidence (0.9549)\u2014is supported (E02). However, the claim\u2019s second part ('SHAP explanation supports this classification by highlighting features consistent with benign traffic patterns') is **partly supported** because while the SHAP contributions for `src_bytes` (3912) and `src_pkts` (7) are cited and *directionally* support benign classification, the **absolute values (e.g., 3912 bytes, 7 packets)** are not compared to a benign reference. The evidence only shows their *contribution* (not their magnitude relative to benign traffic). Thus, the claim\u2019s claim about *features being consistent with benign patterns* is not fully backed by the evidence.",
+   "prompt_tokens": 694,
+   "completion_tokens": 177,
+   "latency_s": 3.64
+  },
+  {
+   "claim_id": "B29",
+   "verdict": "P",
+   "reason": "The claim's main point\u2014that the traffic exhibits behavior consistent with a brute-force attack\u2014is **partially supported** by the evidence. The **elevated `src_pkt_rate` (98.4th percentile)** and **high `dst_pkts` (81.3th percentile)** are plausible indicators of an attack, but the **`src_pkts` and `dst_pkt_rate` values are within benign ranges**, so they do not independently confirm brute-force activity. The claim\u2019s reliance on *both* `src_pkt_rate` and `dst_pkts` for support is not fully justified by the evidence alone.",
+   "prompt_tokens": 693,
+   "completion_tokens": 150,
+   "latency_s": 3.35
+  },
+  {
+   "claim_id": "B30",
+   "verdict": "P",
+   "reason": "The claim is **partially supported** by the evidence provided. The **main point**\u2014that the traffic deviates significantly from benign patterns\u2014is supported by the presence of `unknown_transport` (E01.class_profile_proto) and the unusual `conn_state=OTH` (E01.class_profile_conn_state). However, the **specific packet rates** referenced in the claim are not explicitly cited in the evidence, nor are there any comparisons to benign ranges for packet rates (e.g., flow volume, frequency, or timing). The evidence only shows **class distribution shares** (e.g., `flood` has a much higher `service` share than benign), but not actual observed rates or deviations from expected values.",
+   "prompt_tokens": 930,
+   "completion_tokens": 165,
+   "latency_s": 3.6
+  },
+  {
+   "claim_id": "B31",
+   "verdict": "P",
+   "reason": "The main point that the traffic aligns with brute force is supported by the cited evidence (SHAP contributions for `dst_port=21`, `service_ftp=1`, and `hist_resp_d=1` all point to `bruteforce` class). However, the claim\u2019s claim that the **high packet rates** or **specific port usage** are *consistent with brute force* is not backed by the evidence\u2014only the SHAP contributions for `dst_port` and `service_ftp` are cited, not observed packet rates or brute-force-specific metrics (e.g., rate thresholds, repeated connection attempts).",
+   "prompt_tokens": 621,
+   "completion_tokens": 146,
+   "latency_s": 3.39
+  },
+  {
+   "claim_id": "B32",
+   "verdict": "U",
+   "reason": "The claim asserts a 'high probability of being classified as a flood attack' based on Zeek connection state and history flags, but the evidence only shows that the connection state is **SF** (normal establishment/termination) and that **SF** appears in the training data as **0.0745 share of flood flows** (not a high probability). The cited evidence does not support any flood attack interpretation\u2014it does not show abnormal traffic volume, rejected attempts, or any other flood indicators. History flags (`hist_orig_D`, `hist_resp_d`) are not linked to flood detection in the evidence.",
+   "prompt_tokens": 842,
+   "completion_tokens": 142,
+   "latency_s": 3.33
+  }
+ ]
+}

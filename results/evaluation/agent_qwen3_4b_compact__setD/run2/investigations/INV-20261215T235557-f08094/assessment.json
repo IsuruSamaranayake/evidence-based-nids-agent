@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T235557-f08094",
+ "case_id": "C027668",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['retrieve_security_knowledge']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (established) with a duration of 817.7 seconds is observed in E01.conn_state and E01.duration, which is significantly longer than the benign median of 0.2791 seconds and exceeds the benign 95th percentile for duration (225.4 seconds).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with a score of 0.693 (E02.prediction) but the duration is an outlier that could indicate a prolonged connection, as seen in E01.duration and E01.class_profile_duration.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The long duration may indicate a legitimate process (e.g., a slow network transfer) or an attack such as a slowloris, but the detector's low confidence (0.693) and the absence of HTTP errors (E01.http_status_error) suggest benign activity.",
+    "evidence_ids": [
+     "E03.shap_duration",
+     "E01.http_status_error",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The long duration could be due to a legitimate process (e.g., a slow network transfer) or an attack such as a slowloris."
+  ],
+  "uncertainty": "The duration is an outlier but the detector's prediction of benign with a score of 0.693 (E02.prediction) and the absence of HTTP errors (E01.http_status_error) suggest benign activity. However, the long duration (817.7 seconds) is significantly longer than the benign median (0.2791 seconds) and exceeds the benign 95th percentile (225.4 seconds), which could indicate a prolonged connection. The uncertainty is high due to the lack of additional evidence such as HTTP traffic or other attack indicators. The decision is insufficient_evidence because the tool never succeeded in retrieving security knowledge (UNAVAILABLE REQUIRED EVIDENCE).",
+  "limitations": [
+   "The tool never succeeded in retrieving security knowledge (UNAVAILABLE REQUIRED EVIDENCE)."
+  ],
+  "recommended_response": "Monitor the connection for further activity and check for HTTP traffic to confirm if the long duration is benign or part of an attack.",
+  "case_id": "C027668"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": false
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 19799,
+  "completion_tokens": 4413,
+  "seconds": 93.6,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T004735-8924f5",
+ "case_id": "C114934",
+ "label": "setB",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of SF (normal establishment) and shows high packet rates, low HTTP status errors, and specific byte counts that align with brute-force behavior.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The traffic includes a responder with a high byte count of 64 (IP bytes sent by responder) and a high packet rate of 10.4 (originator packets per second), which are consistent with brute-force attacks.",
+    "evidence_ids": [
+     "E01.dst_bytes",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and features are consistent with MITRE ATT&CK T1110, which describes brute force attacks as a method to guess passwords when knowledge is lacking, using repetitive or iterative mechanisms.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110#p1"
+    ]
+   },
+   {
+    "statement": "The model predicts a bruteforce attack with a score of 0.5945, which is consistent with the observed traffic patterns and features.",
+    "evidence_ids": [
+     "E02.score_bruteforce"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute-force attack, as indicated by the model's prediction and the alignment of traffic patterns with known brute-force behavior.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and features, including the responder's byte count and packet rate, are within benign ranges but show values that align with brute-force behavior, supporting the conclusion of an attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E01.bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The lack of a specified service is common in brute-force attacks, but the port 3478 is specific and may indicate a targeted attack.",
+   "The use of UDP is not typical for brute-force attacks, but it is possible for certain types of brute-force attempts."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is an attack, but the lack of a specified service and the use of UDP may introduce uncertainty. However, the traffic patterns and features are consistent with known brute-force behavior, and the model's prediction supports the conclusion.",
+  "limitations": [
+   "The lack of a specified service may make it difficult to determine the exact nature of the attack.",
+   "The use of UDP is not typical for brute-force attacks, but it is possible for certain types of brute-force attempts."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and prevent brute-force attacks. Monitor for unusual traffic patterns and high packet rates. Consider implementing rate limiting and account lockout policies to mitigate the impact of brute-force attacks.",
+  "case_id": "C114934"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 45790,
+  "completion_tokens": 1532,
+  "seconds": 313.25,
+  "tool_seconds": 1.454
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T005614-cb5190",
+ "case_id": "C004394",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The HTTP connection (service=\"http\") with connection state \"SF\" (normal establishment and termination) shows an HTTP error status (http_status_error=1) and file transfers (files_total_bytes=459), as evidenced by E01.http_status_error and E01.files_total_bytes.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts a web attack with 99.96% confidence (score=0.9996), supported by SHAP contributions from HTTP error status, GET method, transaction depth, and file transfers, as evidenced by E02.score_web and E03.shap_http_status_error.",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with a web-based attack mechanism such as Cross-Site Scripting (XSS) or HTTP DoS, as indicated by the OWASP XSS prevention cheat sheet and CAPEC-469 HTTP DoS attack profiles, supported by E04.OWASP_XSS-1#p2 and E04.CAPEC-469#p1.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" (normal) suggests legitimate HTTP traffic, but the HTTP error status and file transfers indicate potential malicious activity."
+  ],
+  "uncertainty": "The connection state \"SF\" is normal, but the HTTP error status and file transfers could indicate a legitimate web interaction (e.g., error handling) or a web attack. The model's high confidence (0.9996) suggests the traffic is likely malicious, but the low packet count (src_pkts=12) and normal connection state reduce certainty to 70%.",
+  "limitations": [
+   "The detector's web class may include both benign and malicious web traffic, and the HTTP error status could be a normal response."
+  ],
+  "recommended_response": "Block the HTTP connection (service=\"http\") with port 80 to prevent potential XSS or HTTP DoS attacks, as per the OWASP XSS prevention cheat sheet and CAPEC-469 HTTP DoS attack profiles.",
+  "case_id": "C004394"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18497,
+  "completion_tokens": 3359,
+  "seconds": 59.51,
+  "tool_seconds": 0.403
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

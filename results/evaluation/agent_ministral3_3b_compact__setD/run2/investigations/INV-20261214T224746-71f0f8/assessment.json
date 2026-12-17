@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T224746-71f0f8",
+ "case_id": "C137995",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ`, which is highly indicative of a probe attempt (e.g., SYN scan rejection) given its rarity in benign traffic (0.0004% share, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port (14651) is atypical for benign traffic, with probes often targeting non-standard ports for vulnerability assessment (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits asymmetric packet/byte ratios (7 src pkts, 2 dst pkts) and low payloads (0 bytes sent by originator, E01.src_bytes), typical of probes that send minimal packets and receive rejection responses.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port-scanning probes (CAPEC-300), where adversaries attempt to determine open/closed ports by sending TCP packets and receiving rejection responses (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights `conn_state_REJ` and low payload features as strong indicators of probe activity, reinforcing the likelihood of a network service discovery attempt (ATTACK-T1046).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The `REJ` state could theoretically occur in benign scenarios (e.g., firewall blocking), but the detector\u2019s SHAP and class profile strongly favor probe classification over benign use (E01.benign_share_conn_state, E03.shap_conn_state_REJ)."
+  ],
+  "uncertainty": "Low uncertainty. The detector\u2019s prediction (0.9969) is overwhelmingly confident, and the traffic metrics (asymmetric, low payloads, non-standard port) are consistent with probe mechanisms. No conflicting benign patterns are observed, though the port (14651) is rare in benign traffic (E01.class_profile_dst_port).",
+  "limitations": [
+   "The port (14651) is not a standard service, which could theoretically be benign (e.g., a custom service), but the detector\u2019s SHAP and class profile strongly associate probes with non-standard ports (E01.class_profile_dst_port, E03.shap_dst_port)."
+  ],
+  "recommended_response": "Monitor for further probe activity, especially if this port is associated with known vulnerabilities. Consider blocking or restricting access to port 14651 if it is not a legitimate service.",
+  "case_id": "C137995"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15006,
+  "completion_tokens": 1395,
+  "seconds": 34.25,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

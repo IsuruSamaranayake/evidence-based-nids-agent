@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T220146-493d4b",
+ "case_id": "C096189",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) is observed in this flow, which occurs in only 0.0004% of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The originator packet rate (46230 packets per second) exceeds the 95th percentile of benign flows (1182 packets per second) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a direct network flood attack (MITRE ATT&CK T1498.001) where high-volume traffic overwhelms the target system (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state REJ could indicate a legitimate system rejection (e.g., firewall rule), but the extremely high packet rate (46230) and low benign share for REJ state (0.0004%) make this highly unlikely for benign traffic."
+  ],
+  "uncertainty": "The connection state REJ is consistent with a flood attack, but the absence of payload bytes (src_bytes=0, dst_bytes=0) could indicate a non-interactive attack (e.g., ICMP flood). However, the high packet rate and model confidence (0.981) strongly support flood classification with 99% certainty.",
+  "limitations": [
+   "The flow lacks payload data, so the exact attack vector cannot be confirmed (e.g., whether it's a TCP flood or other protocol)."
+  ],
+  "recommended_response": "Block the source IP address and implement rate limiting for port 123 to mitigate potential NTP flood attacks.",
+  "case_id": "C096189"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14159,
+  "completion_tokens": 3179,
+  "seconds": 67.47,
+  "tool_seconds": 0.408
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

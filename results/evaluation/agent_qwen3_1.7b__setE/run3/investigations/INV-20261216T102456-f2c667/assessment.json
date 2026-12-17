@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-20261216T102456-f2c667",
+ "case_id": "C189007",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The observed traffic shows a rejected connection (REJ) with specific packet and byte counts, aligning with probe attacks that typically result in connection rejection.",
+    "evidence_ids": [
+     "E01.record",
+     "E02.prediction",
+     "E03.explanation",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state detection confirms the traffic is a probe attack, as the connection attempt is rejected (conn_state REJ), which is a common characteristic of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high packet rate (src_pkt_rate = 902.5) and a specific destination port (3859), which are typical characteristics of probe attacks aimed at discovering network services.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a low packet ratio (pkt_ratio_dst_src = 0.5) and a high byte count for the responder (dst_ip_bytes = 40), which are consistent with probe attacks that use a high ratio of responder packets and a specific destination port.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as it involves a rejected connection attempt with specific packet and byte counts, and the use of a specific destination port (3859).",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-308#p2",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The traffic aligns with the mechanism described in the retrieved knowledge, which indicates that the probe attack is a type of network service discovery attack, commonly used to determine which services are running on a target system.",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p2",
+     "E05.OWASP_XSS-1#p3",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a probe attack.",
+   "The traffic could be a legitimate network service discovery attempt, but the connection state and packet counts are inconsistent with normal use."
+  ],
+  "uncertainty": "The evidence is sufficient to conclude that the traffic is an attack, specifically a probe attack. However, the exact nature of the attack is not fully determined due to the lack of additional evidence about the target system's services or the specific attack vector used. The probe attack mechanism is well-established, but the specific type of probe attack cannot be determined from the available evidence.",
+  "limitations": [
+   "The evidence does not provide information about the target system's services or the specific attack vector used.",
+   "The traffic could be a false positive, but the evidence strongly supports a probe attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further activity and consider implementing network service discovery protection mechanisms to prevent unauthorized service discovery.",
+  "case_id": "C189007"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25051,
+  "completion_tokens": 1349,
+  "seconds": 33.78,
+  "tool_seconds": 0.642
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

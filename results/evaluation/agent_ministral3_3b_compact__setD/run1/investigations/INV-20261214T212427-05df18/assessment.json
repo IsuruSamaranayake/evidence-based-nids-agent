@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T212427-05df18",
+ "case_id": "C120509",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTR' (E05.ZEEK-CONN-STATE-RSTR#p1) indicates the responder terminated the connection abruptly, a common indicator of a flood attack.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate of 192 packets per second (E01.src_pkt_rate) exceeds the benign median of 11.45 packets per second (E01.src_pkt_rate), strongly suggesting an anomalous traffic pattern.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The use of HTTP GET requests (E01.is_GET_mthd) and the high contribution of `is_GET_mthd` in SHAP analysis (E03.shap_is_GET_mthd) aligns with common flooding techniques targeting web services.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern, characterized by rapid HTTP GET requests and abrupt connection termination via RST, is consistent with MITRE ATT&CK T1499.002 (Service Exhaustion Flood) and CAPEC-469 (HTTP DoS).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.is_GET_mthd",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign share of HTTP on port 8080 (E01.class_profile_service) is low (0.0343), but this is outweighed by the high confidence of the detector\u2019s prediction and the anomalous packet rate.",
+   "The `dst_bytes=0` (E01.dst_bytes) could be interpreted as benign, but the SHAP analysis (E03.shap_dst_bytes) still supports the flood class due to other contributing factors."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong detector confidence (0.9999) and clear alignment with flood mechanisms. However, the benign share of the service and port alone does not definitively rule out benign use, but the combination of packet rate, connection state, and HTTP method strongly supports the flood classification.",
+  "limitations": [
+   "The detector\u2019s explanation does not provide real-world causality but rather model-based attribution (SHAP values)."
+  ],
+  "recommended_response": "Investigate further to confirm if the traffic is indeed a flood attack, possibly by correlating with other network segments or monitoring server-side logs for resource exhaustion or connection drops.",
+  "case_id": "C120509"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15267,
+  "completion_tokens": 1328,
+  "seconds": 33.72,
+  "tool_seconds": 0.445
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

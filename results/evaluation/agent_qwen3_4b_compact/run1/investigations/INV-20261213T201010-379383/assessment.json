@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261213T201010-379383",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The flow C163795 exhibits UDP DNS (port 53) with connection state SF, which occurs in 39.94% of benign reference flows and 71.75% of benign connection states (E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with 0.7214 confidence, but SHAP analysis shows high packet rate (303.0 packets/sec) and low byte counts align with benign DNS traffic, not password-guessing mechanisms (E02.prediction, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed DNS traffic (port 53) does not support password-guessing attacks (T1110), as DNS is used for domain resolution, not credential authentication (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high packet rate (303.0 packets/sec) may indicate DNS query rate, which is typical for benign DNS traffic (e.g., domain resolution) rather than brute force attempts."
+  ],
+  "uncertainty": "The detector's prediction of bruteforce (0.7214) conflicts with the service (DNS) and connection state (SF), which are both common in benign flows. The mechanism of bruteforce (password guessing) does not apply to DNS, making the prediction a false positive. Confidence is high (0.7214) but the evidence contradicts the attack class. No evidence supports bruteforce in this context (E04.ATTACK-T1110#p1).",
+  "limitations": [
+   "The detector's model may misclassify DNS traffic as bruteforce due to high packet rates, but DNS is not a service used for password guessing."
+  ],
+  "recommended_response": "Monitor DNS traffic for unusual patterns; this flow is likely benign DNS activity.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19845,
+  "completion_tokens": 3512,
+  "seconds": 74.92,
+  "tool_seconds": 0.446
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261215T215033-8b4c55",
+ "case_id": "C084587",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state RSTRH (responder sent SYN ACK followed by RST) observed in E05.ZEEK-CONN-STATE-RSTRH#p1 indicates a connection reset without full handshake completion, consistent with flood attack behavior.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The destination payload bytes (dst_bytes = 1,285,789,028) exceed the benign 95th percentile (33,190) as documented in E01.dst_bytes, indicating excessive traffic volume characteristic of a flood attack.",
+    "evidence_ids": [
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with MITRE ATT&CK T1498.001 (Direct Network Flood), where adversaries overwhelm network resources through high-volume traffic, as supported by E04.ATTACK-T1498.001#p1 and E03.shap_dst_port.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state RSTRH could indicate a legitimate reset in high-traffic scenarios, but the extreme dst_bytes value (1.28 GB) rules out benign behavior as it exceeds the benign 95th percentile by 38x."
+  ],
+  "uncertainty": "The connection reset (RSTRH) is consistent with flood attacks, but the exact attack vector is not fully confirmed without additional context on the attacker's intent. Confidence is high (95%) based on the detector's score and traffic volume anomalies.",
+  "limitations": [
+   "No direct evidence of the attacker's identity or malicious intent beyond the traffic pattern."
+  ],
+  "recommended_response": "Block the source IP address and implement rate limiting for port 80 to mitigate potential DoS attacks.",
+  "case_id": "C084587"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27807,
+  "completion_tokens": 5276,
+  "seconds": 110.6,
+  "tool_seconds": 0.413
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

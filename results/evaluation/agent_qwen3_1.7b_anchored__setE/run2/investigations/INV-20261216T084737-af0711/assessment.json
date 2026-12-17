@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T084737-af0711",
+ "case_id": "C082912",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal HTTP behavior with a high probability of being classified as web (score 0.9996) by the detector, indicating a potential attack mechanism.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are typical of web-based attacks, and is supported by the detector's classification.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high payload size and a long duration, which are consistent with web traffic patterns and may indicate a persistent attack.",
+    "evidence_ids": [
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic is classified as web by the detector with a high confidence score, suggesting a potential web-based attack, such as a flood or brute-force attack, based on the features and the detector's model.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows signs of a persistent attack with high payload and error response rates, which are common in web-based attacks, and the detector's model supports this classification.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request with a high score due to the detector's model, but the high confidence score and the detector's classification suggest an attack mechanism."
+  ],
+  "uncertainty": "The traffic shows strong indicators of a web-based attack, but the evidence is not conclusive. The detector's classification is highly confident, but the exact nature of the attack is uncertain due to the lack of additional evidence. The traffic may be a legitimate web request with a high score due to the detector's model, but the high confidence score and the detector's classification suggest an attack mechanism.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and the traffic characteristics, and there is no direct evidence of an attack."
+  ],
+  "recommended_response": "Human review is recommended due to the conflicting evidence between the detector's classification and the traffic characteristics, and the lack of direct evidence of an attack.",
+  "detector_check": "conflicting",
+  "case_id": "C082912"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30337,
+  "completion_tokens": 925,
+  "seconds": 34.14,
+  "tool_seconds": 1.196
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

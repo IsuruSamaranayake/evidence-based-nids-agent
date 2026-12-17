@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261214T103302-5bfddf",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` occurs in 83.45% of probe flows in the class profile, compared to only 0.0004% in benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP methods (e.g., `GET`, file transfers) and payload bytes (E01.is_GET_mthd, E01.files_total_bytes) excludes web traffic classification.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The port 12572 is not a common benign service port (e.g., SMTP, HTTP, or DNS), and probes often target arbitrary ports (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000132s) and packet/byte metrics (E01.duration, E01.src_pkts, E01.dst_pkts) align with a brief, targeted probe rather than a sustained attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection rejection (`REJ`) aligns with TCP-based port scanning techniques (e.g., SYN scan), where the target explicitly denies the connection attempt (E02.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-REJ#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The lack of repeated connection attempts or authentication failures rules out brute-force activity, but the port scan behavior is consistent with network service discovery (MITRE T1046) (E03.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E03.ATTACK-T1046#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "If the target system legitimately rejects connections (e.g., due to firewall rules), the flow could be benign, but this is highly unlikely given the class profile distribution (E01.class_profile_conn_state)."
+  ],
+  "uncertainty": "Moderate uncertainty exists due to the lack of flood-like patterns (e.g., SYN flood) or repeated brute-force attempts. The port (12572) could be benign, but its rarity in benign flows (E01.class_profile_dst_port) suggests a targeted probe rather than a random connection attempt. The assessment is **90% confident** in classifying this as a probe, pending further context on the target system\u2019s legitimate rejection policies.",
+  "limitations": [
+   "No evidence of flood or DoS-like behavior (e.g., high packet rates, sustained connection attempts).",
+   "Single-packet exchange may be misinterpreted as benign if the target is a service that rejects connections by design."
+  ],
+  "recommended_response": "Monitor for additional probes targeting the same or similar ports. If this is part of a larger scan campaign, escalate to threat intelligence to validate if this aligns with known scanning campaigns or adversary behavior.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9534,
+  "completion_tokens": 1225,
+  "seconds": 28.99,
+  "tool_seconds": 0.008
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

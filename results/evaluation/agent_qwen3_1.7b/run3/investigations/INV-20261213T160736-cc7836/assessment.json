@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261213T160736-cc7836",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts 'bruteforce' with a score of 0.5645, indicating a potential attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state 'S0' and destination port 5351 are common in bruteforce attacks, as observed in the evidence.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The packet rate and source IP bytes are above the benign percentile, suggesting potential attack characteristics.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the profile of a bruteforce attack, as indicated by the detector's prediction and the commonality of the connection state and destination port.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p1",
+     "E05.ATTACK-T1110#p1",
+     "E02.prediction",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The evidence is insufficient to definitively confirm an attack due to the low score for the 'web' class and the potential for benign traffic in the reference data.",
+    "evidence_ids": [
+     "E05.ATTACK-T1110.001#p2",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be benign, as the packet rates and source IP bytes are within the benign percentile range.",
+   "The traffic could be a false positive, as the detector's prediction is marginally clear and the evidence is conflicting due to the low score for 'web' class."
+  ],
+  "uncertainty": "The evidence is insufficient to definitively confirm an attack due to the low score for the 'web' class and the potential for benign traffic in the reference data. The detector's prediction is marginally clear, but the evidence is conflicting due to the low score for 'web' class and the benign reference data. The connection state and destination port are common in benign traffic, but the packet rates and source IP bytes are above the benign percentile, suggesting potential attack characteristics. The evidence is insufficient to confirm the attack definitively, and further analysis is required to determine the exact nature of the traffic.",
+  "limitations": [
+   "The evidence is insufficient to confirm the attack definitively due to the low score for the 'web' class and the potential for benign traffic in the reference data.",
+   "The detector's prediction is marginally clear, but the evidence is conflicting due to the low score for 'web' class and the benign reference data."
+  ],
+  "recommended_response": "Further analysis is required to determine the exact nature of the traffic. The evidence is insufficient to confirm an attack definitively, and additional evidence is needed to support a definitive conclusion.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 16676,
+  "completion_tokens": 1261,
+  "seconds": 28.57,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

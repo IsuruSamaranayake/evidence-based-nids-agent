@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T213910-7b79c6",
+ "case_id": "C162181",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1453 packets per second exceeds the benign 95th percentile (1182.0) (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 27853 does not appear in benign traffic (0.0 share) and is not among the top ports for benign flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The mean IP bytes per originator packet (44.0) is below the benign 5th percentile (46.87) (E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with port scanning techniques (CAPEC-300, CAPEC-308) where attackers probe closed ports via rapid, non-standard packet bursts (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.dst_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The connection rejection (`REJ`) and high packet rate suggest network service discovery (ATTACK-T1046), where adversaries enumerate open/closed ports (E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkts",
+     "E01.duration",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting benign patterns were observed, but the detector\u2019s high confidence (0.9974) is based on model attribution rather than real-world causality (E03.explanation)."
+  ],
+  "uncertainty": "The assessment is highly confident due to the detector\u2019s strong prediction (0.9974 vs. benign 0.0001) and alignment of key features (high rate, `REJ`, non-standard port). However, the model\u2019s SHAP contributions (e.g., `bytes_per_src_pkt`, `src_pkt_rate`) do not directly explain *why* the port 27853 was targeted, only that the traffic resembles probe behavior. No additional evidence contradicts the probe classification.",
+  "limitations": [
+   "No contextual metadata (e.g., IP reputation, user behavior) to validate port 27853\u2019s relevance to a specific target."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for repeated scans on non-standard ports. Investigate if this aligns with known scanning campaigns or internal vulnerabilities.",
+  "case_id": "C162181"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14809,
+  "completion_tokens": 1224,
+  "seconds": 32.76,
+  "tool_seconds": 0.452
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

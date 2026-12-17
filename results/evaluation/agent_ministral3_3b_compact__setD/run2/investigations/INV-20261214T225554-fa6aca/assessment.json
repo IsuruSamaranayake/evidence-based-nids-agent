@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T225554-fa6aca",
+ "case_id": "C165171",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=80) with a normal state 'SF' (established and terminated), aligning with web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth (1) and file transfer activity (459 bytes) exceed benign thresholds, suggesting atypical payload handling.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.files_total_bytes",
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (0.9996) in classifying the traffic as 'web' is supported by SHAP contributions for HTTP status errors, GET method, and file transfer features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic resembles a web-based attack, such as a cross-site scripting (XSS) payload or a file transfer with malicious intent, given HTTP status errors and file transfer activity.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign share of HTTP in training data (0.0343) and the high SHAP contributions for HTTP-specific features could theoretically suggest benign activity, but the presence of HTTP status errors and file transfer activity contradicts this."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector prediction (0.9996) and clear SHAP contributions, but the exact malicious intent (e.g., XSS payload vs. benign file transfer) remains ambiguous without deeper inspection.",
+  "limitations": [
+   "No evidence of repeated or malicious patterns (e.g., brute-force attempts or flooding), which could indicate a targeted attack rather than a generic web interaction."
+  ],
+  "recommended_response": "Monitor for repeated or escalated web traffic and investigate further if suspicious patterns (e.g., rapid file transfers, unusual payloads) emerge.",
+  "case_id": "C165171"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15023,
+  "completion_tokens": 976,
+  "seconds": 30.51,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

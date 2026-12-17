@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261214T091511-f15db6",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `conn_state=\"RSTR\"` (E05.ZEEK-CONN-STATE-RSTR#p1) indicates the responder sent a RST packet, which is atypical for benign flows but aligns with rapid connection resets in flooding attacks (E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTR#p1",
+     "E04.CAPEC-469#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate of 150.6 packets per second (E01.src_pkt_rate) exceeds benign thresholds (median 11.45 pkts/sec) and is consistent with service exhaustion flooding (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E04.ATTACK-T1499.002#p2"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights `is_GET_mthd=1` (E03.shap_is_GET_mthd) and `src_ip_bytes=806` (E03.shap_src_ip_bytes) as strong contributors to the flood classification, reflecting repetitive, high-volume HTTP requests.",
+    "evidence_ids": [
+     "E03.shap_is_GET_mthd",
+     "E03.shap_src_ip_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP model (E03.explanation) assigns a base value of 0.2 and a model score of 0.9998 for the flood class, driven by features like `hist_resp_d=0` (E03.shap_hist_resp_d) and `bytes_per_dst_pkt=51.0` (E03.shap_bytes_per_dst_pkt).",
+    "evidence_ids": [
+     "E03.explanation",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014rapid, repetitive HTTP GET requests with minimal responder payloads (E01.dst_bytes=0)\u2014suggests a **Service Exhaustion Flood** (E04.ATTACK-T1499.002#p2), where an adversary overwhelms a target with high-volume requests to disrupt service.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p2",
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.is_GET_mthd",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The `conn_state=\"RSTR\"` (E05.ZEEK-CONN-STATE-RSTR#p1) may indicate failed connection attempts or aggressive termination, further supporting a flooding mechanism rather than benign or web traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499#p7",
+     "E01.history_flags",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign web traffic is improbable due to the low share of HTTP over TCP in benign flows (0.0343) (E01.class_profile_service) and the detector\u2019s exclusion of this class (E02.score_web=0.0).",
+   "While `conn_state=\"RSTR\"` could theoretically occur in benign flows, the combination of high packet rate, minimal responder traffic, and SHAP contributions strongly favors a malicious intent."
+  ],
+  "uncertainty": "Low",
+  "limitations": [
+   "The detector\u2019s SHAP explanation does not confirm the *real-world* cause of the traffic but only the model\u2019s decision logic. No direct evidence (e.g., attacker IP, payload inspection) confirms the adversarial intent."
+  ],
+  "recommended_response": "Monitor for sustained high-volume HTTP traffic on port 8080. Investigate if this aligns with known flooding patterns or if it is part of a broader DoS campaign. Consider blocking or rate-limiting if confirmed malicious.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15107,
+  "completion_tokens": 1494,
+  "seconds": 35.05,
+  "tool_seconds": 0.623
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

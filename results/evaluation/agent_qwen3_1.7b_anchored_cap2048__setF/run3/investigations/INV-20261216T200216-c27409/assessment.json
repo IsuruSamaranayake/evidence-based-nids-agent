@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-20261216T200216-c27409",
+ "case_id": "C142211",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior for benign flows, with the detector classifying it as 'web' with a score of 0.9996, which is significantly above the benign score of 0.0003.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution model, which highlights features like HTTP status error, GET method, and file transfer size.",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic has characteristics consistent with a web attack, including a high packet ratio (0.7692), a long connection duration (0.1444 s), and a high payload size (686 bytes), all of which are within the benign 5-95% range but significantly above the median.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.duration",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is 'SF', which is considered normal for a legitimate connection, but the traffic also shows signs of a web attack, such as the use of HTTP GET method and HTTP error status, which are typical in web attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be a web attack, as indicated by the detector's top class prediction and the SHAP attribution model, which highlights key features of web attacks such as HTTP GET method, HTTP error status, and file transfer size.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution model, which highlights features of web attacks such as HTTP GET method, HTTP error status, and file transfer size.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_is_GET_mthd",
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign web request with a high probability of being a web attack, but the detector's top class prediction and the SHAP attribution model strongly support the web attack classification.",
+   "The traffic could be a benign web request with a high probability of being a web attack, but the detector's top class prediction and the SHAP attribution model strongly support the web attack classification."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a web attack, as indicated by the detector's top class prediction and the SHAP attribution model. However, the evidence is limited to the detector's classification and the SHAP attribution model, which may not capture all possible attack vectors. The traffic also shows characteristics consistent with a web attack, but the evidence is not sufficient to definitively confirm the attack mechanism. The traffic could be a benign web request with a high probability of being a web attack, but the evidence is insufficient to confirm the attack mechanism.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and the SHAP attribution model, which may not capture all possible attack vectors.",
+   "The traffic could be a benign web request with a high probability of being a web attack, but the evidence is insufficient to confirm the attack mechanism."
+  ],
+  "recommended_response": "The traffic is highly likely to be a web attack, as indicated by the detector's top class prediction and the SHAP attribution model. The traffic shows characteristics consistent with a web attack, including a high packet ratio, a long connection duration, and a high payload size. The traffic could be a benign web request with a high probability of being a web attack, but the evidence is insufficient to confirm the attack mechanism. The traffic should be classified as an attack, and further investigation is recommended to confirm the attack mechanism and to ensure that the traffic is not a benign web request with a high probability of being a web attack.",
+  "detector_check": "conflicting",
+  "case_id": "C142211"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30278,
+  "completion_tokens": 1375,
+  "seconds": 36.92,
+  "tool_seconds": 1.2
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

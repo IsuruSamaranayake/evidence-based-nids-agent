@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T212819-cd3a7e",
+ "case_id": "C020984",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) and is rare in benign flows (0.0404 share, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 3692 packets per second exceeds the benign 95th percentile (1182 packets/sec, E01.src_pkt_rate) and aligns with flood attack characteristics.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low packet ratio (`dst_pkts/src_pkts` = 0.07843) indicates the attacker dominates traffic volume, typical of a flood attack (E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The mean IP bytes per originator packet (40.0 bytes) is below the benign 5th percentile (46.87 bytes, E01.bytes_per_src_pkt), suggesting rapid, small-packet bursts.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic resembles a **direct network flood** targeting SSH (port 22), consistent with MITRE ATT&CK T1498.001 (Direct Network Flood, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The abrupt connection termination (`RSTO`) may indicate automated flood mitigation techniques, aligning with OS Exhaustion Flood (T1499.001, E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E05.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No HTTP activity or file transfers (E01.http_trans_depth, E01.files_total_bytes) rules out web-based or brute-force attacks.",
+   "The connection was aborted early, which is common in automated flood attacks rather than legitimate use."
+  ],
+  "uncertainty": "Minimal uncertainty due to strong model confidence (0.9996) and clear flood pattern alignment. However, the absence of persistent connection attempts or error responses could indicate a transient automated flood rather than a sustained attack.",
+  "limitations": [
+   "The detector\u2019s SHAP analysis (E03.explanation) attributes flood classification primarily to packet rate and payload size, not direct evidence of malicious intent beyond traffic volume.",
+   "No additional context (e.g., attacker IP, target system logs) confirms the flood\u2019s origin or intent."
+  ],
+  "recommended_response": "Monitor for repeated or escalated flood patterns on SSH (port 22) and implement rate-limiting or intrusion prevention system (IPS) rules to mitigate potential DoS impacts.",
+  "case_id": "C020984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15081,
+  "completion_tokens": 1313,
+  "seconds": 33.9,
+  "tool_seconds": 0.423
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

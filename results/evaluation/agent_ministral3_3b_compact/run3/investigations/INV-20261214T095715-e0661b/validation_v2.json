@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261214T095715-e0661b",
+ "case_id": "C090209",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state 'SF' (established and terminated) and benign protocol share (0.5506) align with typical legitimate traffic patterns, per E01.benign_share_proto and E05.ZEEK-CONN-STATE-SF#p1.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "Despite benign packet/byte metrics (e.g., src_pkts=33, src_bytes=289) within the 5-95% benign range, the **extremely high packet rate (24300.0 packets/sec)** exceeds the benign 95th percentile (11.45 packets/sec), per E01.src_pkt_rate.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The short duration (0.000358s) and rapid burst of packets suggest a potential **Direct Network Flood (T1498.001)** or **Service Exhaustion Flood (T1499.002)**, per E01.duration and E04.ATTACK-T1499.002#p1/E04.ATTACK-T1498.001#p1.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The high packet rate and brief nature of the connection are consistent with a **DoS attack targeting network services**, though the lack of sustained traffic weakens a definitive flood classification.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The absence of HTTP methods (is_GET_mthd=0) and error statuses (http_status_error=0) reduces probe-like behavior, but the **unspecified service (",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T234034-a6f2d8",
+ "case_id": "C148689",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is 'REJ' (rejected), which is highly indicative of a port scanning attempt (E01.record, E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1672 packets per second exceeds the 95th percentile for benign TCP traffic (E01.src_pkt_rate, E02.score_benign).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_benign"
+    ]
+   },
+   {
+    "statement": "The port 1804 is non-standard and rarely used in benign traffic, aligning with scanning techniques to evade detection (E01.dst_port, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000196 seconds is below the benign 5th percentile, suggesting a brief, targeted probe rather than a sustained connection (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic behavior strongly aligns with port scanning techniques, such as those described in CAPEC-300 (Port Scanning) (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.record",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights that the `conn_state=",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E03.shap_conn_state_REJ",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative benign explanations exist due to the extreme deviation in packet rate, connection state, and port selection."
+  ],
+  "uncertainty": "None. The evidence is consistent and the detector\u2019s confidence (0.9933) is exceptionally high, with no conflicting indicators.",
+  "limitations": [
+   "The detector\u2019s classification is based on machine learning features, not real-world causality. The absence of payload data does not rule out other attack vectors (e.g., SYN floods), but the context strongly supports port scanning."
+  ],
+  "recommended_response": "Isolate the source IP and monitor for further scanning activity. Consider blocking port 1804 if it is part of a larger scanning campaign.",
+  "case_id": "C148689"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14860,
+  "completion_tokens": 1176,
+  "seconds": 32.33,
+  "tool_seconds": 0.421
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

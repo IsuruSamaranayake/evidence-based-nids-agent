@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261215T195619-56d268",
+ "case_id": "C206075",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ occurs in 0.0004 of benign reference flows and is a key indicator for probe attacks (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 16993 is a high port that aligns with probe behavior (e.g., port scanning) as seen in the probe class's most common ports (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The high packet rate (1295.0 packets/sec) exceeds the benign 95th percentile (1182.0) and is a significant contributor to the probe prediction (E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches MITRE CAPEC-300 (Port Scanning) where connection attempts are rejected (E04.CAPEC-300#p1), and the high packet rate and REJ state indicate a probe attack.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E01.class_profile_conn_state",
+     "E03.shap_src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; all indicators align with probe behavior (E04.CAPEC-300#p1, E05.ZEEK-CONN-STATE-REJ#p1). Confidence is high (99.74% prediction score).",
+  "limitations": [
+   "No evidence of actual service exploitation (e.g., open ports) in this flow"
+  ],
+  "recommended_response": "Block port 16993 and monitor for further probe activity",
+  "case_id": "C206075"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20263,
+  "completion_tokens": 3905,
+  "seconds": 77.5,
+  "tool_seconds": 0.416
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

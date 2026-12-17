@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T215857-35163a",
+ "case_id": "C121265",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP on port 80, which is highly indicative of web traffic, despite its benign share in reference flows being only 0.0343 (E01.benign_share_service).",
+    "evidence_ids": [
+     "E01.benign_share_service"
+    ]
+   },
+   {
+    "statement": "The connection exhibits a high packet count (210 src_pkts, 210 dst_pkts) and payload volume (9553 src_bytes, 43954 dst_bytes), both above the 95th percentile for benign flows (E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The Zeek history string (ShADTadtTtTtfF) includes multiple HTTP transaction flags (e.g., `hist_resp_d`, `hist_resp_f`, `hist_resp_t`), strongly suggesting HTTP-based activity (E01.history_flags).",
+    "evidence_ids": [
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic\u2019s high volume of HTTP packets and payloads, combined with the presence of HTTP GET requests and file transfers (E01.is_GET_mthd, E01.files_total_bytes), aligns with web browsing or web service interactions, but the volume exceeds typical benign thresholds.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s classification as 'web' with a score of 0.9995 (E02.prediction) is supported by SHAP analysis, which highlights HTTP-specific features (e.g., `http_status_error`, `is_GET_mthd`) contributing significantly to the prediction (E03.shap_http_status_error, E03.shap_is_GET_mthd).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) could theoretically be benign if the traffic were part of a legitimate web interaction, but the volume and HTTP-specific features strongly suggest an anomaly.",
+   "The detector\u2019s prediction is overwhelmingly 'web,' but the high packet/byte counts (above benign 95th percentiles) and HTTP status errors (E01.http_status_error) warrant further investigation for potential misclassification or malicious activity."
+  ],
+  "uncertainty": "Low uncertainty, but the decision is based on the detector\u2019s high confidence in the 'web' classification. The traffic\u2019s volume and HTTP-specific features are strong indicators, but no direct evidence rules out a legitimate web interaction. Additional context (e.g., user behavior, application logs) would improve confidence.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation describes model behavior, not real-world causality. The traffic could be benign if part of a high-volume web service (e.g., API calls)."
+  ],
+  "recommended_response": "Monitor for repeated or escalated web traffic from the same source. If this is part of a larger attack pattern (e.g., XSS, DoS), escalate to incident response. Further investigation may include analyzing application logs or user activity for context.",
+  "case_id": "C121265"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15064,
+  "completion_tokens": 1289,
+  "seconds": 33.28,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

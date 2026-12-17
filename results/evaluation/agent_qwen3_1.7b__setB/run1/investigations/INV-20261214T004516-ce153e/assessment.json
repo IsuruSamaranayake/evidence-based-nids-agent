@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T004516-ce153e",
+ "case_id": "C114934",
+ "label": "setB",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal benign characteristics, including low packet ratios and within benign 5-95% ranges, but shows a significant deviation in the connection state (SF) and a high score for the bruteforce class prediction (0.5945).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state SF is observed, which is typically associated with normal establishment and termination, but the traffic is classified as bruteforce with a high model confidence score.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of packets sent by the responder (dst_pkts) and a high packet ratio (pkt_ratio_dst_src), which is consistent with brute force attacks where attackers repeatedly attempt to guess passwords.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as evidenced by the high model confidence score for the bruteforce class and the deviation from benign traffic patterns.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The high packet ratio and responder packet count suggest that the traffic is being used for brute force password guessing, which is a common attack vector in environments where password hashes are not known.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the model is not properly calibrated, but the high score for the bruteforce class and the deviation from benign patterns strongly support an attack."
+  ],
+  "uncertainty": "The traffic is classified as bruteforce based on the model's confidence score and the deviation from benign patterns. However, without additional evidence such as network logs or user account credentials, it is difficult to confirm if the attack is active or if the model is overfitting. The evidence is sufficient to conclude an attack, but further analysis is recommended to confirm the attack's impact and duration.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns observed in the Zeek history and the model's predictions, which may not capture all aspects of the attack."
+  ],
+  "recommended_response": "Implement network monitoring to detect and prevent brute force attacks, and consider deploying additional security measures such as multi-factor authentication and account lockout policies to mitigate the risk.",
+  "case_id": "C114934"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24497,
+  "completion_tokens": 955,
+  "seconds": 138.54,
+  "tool_seconds": 0.758
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

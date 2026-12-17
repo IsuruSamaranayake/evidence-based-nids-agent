@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261215T225325-72ad34",
+ "case_id": "C100818",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP status error (E01.http_status_error=1) and is a GET request (E01.is_GET_mthd=1), which are features associated with web traffic in the detector's training data (E01.class_profile_service, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with high confidence (E02.score_web=0.9996) and the SHAP analysis shows that HTTP error status and GET method contribute significantly to this classification (E03.shap_http_status_error, E03.shap_is_GET_mthd).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP status error (E01.http_status_error=1) indicates a potential client-side error (e.g., 404 Not Found), which aligns with OWASP XSS prevention techniques (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3) as the detector classifies this as web traffic.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal establishment and termination, which is consistent with legitimate web traffic, but the HTTP error status suggests a potential misconfiguration or client-side error."
+  ],
+  "uncertainty": "The HTTP status error (E01.http_status_error=1) could be a legitimate client-side error (e.g., 404), but the detector's high confidence in web classification (E02.score_web=0.9996) and SHAP contributions (E03.shap_http_status_error) indicate this is likely a web attack. The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal, so the attack is not a connection rejection (E05.ZEEK-CONN-STATE-REJ#p1). Confidence: high (95% certainty).",
+  "limitations": [
+   "The HTTP status error (E01.http_status_error=1) might be a legitimate client-side error, but the detector's classification as web (E02.score_web=0.9996) suggests it is an attack."
+  ],
+  "recommended_response": "Monitor for further HTTP errors and investigate the client-side error (e.g., 404) to determine if it is a misconfiguration or malicious activity.",
+  "case_id": "C100818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19973,
+  "completion_tokens": 4389,
+  "seconds": 93.19,
+  "tool_seconds": 0.409
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

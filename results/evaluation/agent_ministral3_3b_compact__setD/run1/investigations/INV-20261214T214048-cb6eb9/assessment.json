@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T214048-cb6eb9",
+ "case_id": "C049393",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which is highly indicative of a probe attempt, as seen in Zeek documentation (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1711 packets per second far exceeds the benign 5-95% range (E01.src_pkt_rate), suggesting a rapid, automated probe behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The extremely short connection duration (0.000169 seconds) and zero payload bytes align with typical probe scans, which are often brief and non-interactive (E01.duration, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles port scanning techniques, as described in MITRE CAPEC-300 (E04.CAPEC-300#p1) and MITRE ATT&CK T1046 (E04.ATTACK-T1046#p1), where adversaries probe open ports to identify services.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights `conn_state=REJ`, `src_pkt_rate`, and `duration` as dominant features supporting the probe classification, reinforcing the likelihood of an automated probe attempt.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E03.shap_conn_state_REJ",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No conflicting evidence suggests benign activity, but the port 2288 is non-standard for common benign services (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "Extremely low uncertainty (99.73% confidence per E02.prediction), as the detector\u2019s classification is driven by unambiguous probe indicators (REJ state, high packet rate, and SHAP contributions). No conflicting benign features were observed (E02.score_benign).",
+  "limitations": [
+   "The detector\u2019s classification relies on probabilistic SHAP contributions, which describe model behavior rather than real-world causality (E03.explanation)."
+  ],
+  "recommended_response": "Implement firewall rules to block port 2288 or monitor for repeated probe attempts on unusual ports. Conduct further investigation if this is part of a larger scanning campaign.",
+  "case_id": "C049393"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14863,
+  "completion_tokens": 1208,
+  "seconds": 32.54,
+  "tool_seconds": 0.463
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

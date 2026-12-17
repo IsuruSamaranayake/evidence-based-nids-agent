@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-20261214T195626-760fe4",
+ "case_id": "C067049",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 1,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.4,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits a high probability of being classified as web (score 0.9996) by the prediction model, with a strong support from the explanation features (e.g., http_status_error=1, is_GET_mthd=1, files_total_bytes=459).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a significant deviation from benign traffic patterns, with a high packet ratio (pkt_ratio_dst_src=0.7692) and a high number of packets sent by the responder (dst_pkts=10), which is indicative of a targeted attack.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "pkt_ratio_dst_src: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The Zeek connection state is SF (established and terminated), which is typically associated with normal traffic, but the high frequency of HTTP GET requests and error responses suggests a potential attack mechanism.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is likely a service exhaustion flood attack, where the attacker sends a large number of HTTP requests to overwhelm the web server, leading to a denial of service.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high probability of the traffic being classified as web (score 0.9996) and the strong support from the explanation features indicate a high likelihood of an attack, specifically a service exhaustion flood.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

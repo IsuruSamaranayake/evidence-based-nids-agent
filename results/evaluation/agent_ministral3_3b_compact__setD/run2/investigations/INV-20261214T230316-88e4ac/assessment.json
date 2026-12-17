@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T230316-88e4ac",
+ "case_id": "C215441",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is commonly exploited in flood attacks due to its stateless nature (E01.record, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is 'S0' (connection attempt with no reply), indicative of an ongoing flood attempt targeting an open port (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits extreme traffic volume with a duration of 292.6 seconds, 126 packets, and 79,000 payload bytes, exceeding benign thresholds (E01.duration, E01.src_pkts, E01.src_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The destination port is 22 (SSH), a common target for UDP-based flooding attacks (E01.record, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with a UDP flood attack mechanism, where adversaries send excessive packets to consume network resources or exhaust connection state tables (E04.CAPEC-486#p1, E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.record",
+     "E01.src_bytes",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The lack of responder packets (`dst_pkts=0`, `dst_bytes=0`) suggests the target is overwhelmed or unreachable, consistent with a denial-of-service (DoS) flood (E01.dst_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A brute-force attack could theoretically use UDP packets, but it would typically involve repeated short-lived attempts rather than a sustained flood (E01.src_pkts, E01.src_pkt_rate)."
+  ],
+  "uncertainty": "Minimal, as the detector\u2019s high confidence (0.9961) and SHAP analysis strongly support the flood classification. However, the absence of a full packet capture history (`hist_len=1`) and no HTTP/TCP activity limits confirmation of the exact attack vector, but this does not undermine the flood classification.",
+  "limitations": [
+   "The Zeek history string (`hist_len=1`) is incomplete, potentially missing additional context about the attack\u2019s progression or mitigations."
+  ],
+  "recommended_response": "Implement rate-limiting or packet filtering on port 22 to mitigate UDP flood attacks. Monitor for repeated S0 states and adjust firewall rules to block excessive UDP traffic.",
+  "case_id": "C215441"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15080,
+  "completion_tokens": 1414,
+  "seconds": 34.57,
+  "tool_seconds": 0.429
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

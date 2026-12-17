@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261216T170205-182b06",
+ "case_id": "C076854",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with a score of 0.8913, which is significantly higher than the benign score of 0.0853, indicating a potential attack.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits midstream connection behavior, as indicated by Zeek's conn_state OTH, which is a characteristic of partial connections that are not fully closed.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 41.55), which is within the benign 5-95% range but is significantly higher than the benign median of 11.45, suggesting potential attack behavior.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a direct network flood attack, as indicated by the detector's top class prediction and the Zeek connection state analysis.",
+    "evidence_ids": [
+     "E06.ATTACK-T1498.001#p1",
+     "E06.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.explanation",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The high packet rate and the presence of midstream traffic align with the characteristics of a direct network flood attack, which is a common method for causing denial of service (DoS) by overwhelming a target system.",
+    "evidence_ids": [
+     "E06.ATTACK-T1498.001#p1",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's high confidence in the flood class and the Zeek connection state analysis strongly support the attack hypothesis."
+  ],
+  "uncertainty": "The traffic exhibits characteristics consistent with a direct network flood attack, but the evidence is not conclusive due to the presence of benign traffic patterns and the potential for false positives. The detector's confidence in the flood class is high, but the absence of clear indicators of a specific attack vector (e.g., specific port numbers, known malicious patterns) leaves some uncertainty about the attack's intent and scope. The evidence is sufficient to support the attack hypothesis, but further analysis is recommended to confirm the attack's nature and impact.",
+  "limitations": [
+   "The traffic shows a high rate of packets sent by the originator, but the exact purpose of the traffic is unclear.",
+   "The traffic does not exhibit typical signs of a specific attack vector, such as known malicious patterns or specific port numbers."
+  ],
+  "recommended_response": "The traffic is consistent with a direct network flood attack, as indicated by the detector's top class prediction and the Zeek connection state analysis. The traffic exhibits midstream connection behavior, which is a characteristic of partial connections that are not fully closed. The high packet rate and the presence of benign traffic patterns suggest that the traffic could be a false positive, but the detector's confidence in the flood class is high. Further analysis is recommended to confirm the attack's nature and impact. The decision is attack, and the suspected class is flood.",
+  "detector_check": "conflicting",
+  "case_id": "C076854"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20768,
+  "completion_tokens": 1015,
+  "seconds": 29.3,
+  "tool_seconds": 0.64
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

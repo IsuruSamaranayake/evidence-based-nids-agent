@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T223105-be1b69",
+ "case_id": "C185737",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection exhibits a high packet ratio of 3.333 (responder/originator packet ratio) above the benign 95th percentile, suggesting an imbalance consistent with flood-like traffic patterns.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The connection duration of 15.49 seconds exceeds the benign 5-95% range, indicating a longer-than-expected interaction that may imply sustained or excessive traffic.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern aligns with potential flood mechanisms such as **Direct Network Flood (MITRE T1498.001)** or **Service Exhaustion Flood (MITRE T1499.002)**, where adversaries exploit high-volume network traffic to exhaust resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "However, the absence of HTTP activity (`http_trans_depth=0`) and zero payload bytes (`src_bytes=0`, `dst_bytes=0`) contradict typical flood indicators, which often involve high payload volumes or malformed traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.src_bytes",
+     "E01.dst_bytes",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state `S1` (established but not terminated) is common in benign flows but could also indicate a probe or short-lived attack, though not definitively a flood.",
+   "The model\u2019s prediction of a 53% flood probability is borderline, with the benign probability at 47%, but lacks definitive evidence to confirm or refute the attack hypothesis."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: while the packet ratio and duration suggest potential flood-like behavior, the absence of HTTP activity and zero payload bytes contradict typical flood indicators. The model\u2019s margin is tight, and further investigation is required to resolve ambiguity.",
+  "limitations": [
+   "Lack of HTTP traffic data (`http_trans_depth=0`) and zero payload bytes (`src_bytes=0`, `dst_bytes=0`) reduce confidence in flood attribution.",
+   "The benign reference shows `conn_state="
+  ],
+  "recommended_response": "Further manual review is recommended to determine if this connection warrants additional investigation for potential anomalies or if it is benign. Consider correlating with other network traffic or endpoint logs to clarify the nature of the connection.",
+  "case_id": "C185737"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15237,
+  "completion_tokens": 1365,
+  "seconds": 34.34,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

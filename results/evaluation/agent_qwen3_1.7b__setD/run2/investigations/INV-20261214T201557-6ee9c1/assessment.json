@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261214T201557-6ee9c1",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of UDP packets with a specific destination port (3478) and shows a significant deviation from benign reference flows in terms of connection state and packet ratios.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as flood by the prediction model with a score of 0.5289, and SHAP analysis confirms that multiple features support this classification, including src_pkt_rate and bytes_per_dst_pkt.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, which is considered normal for establishment and termination, but the traffic shows a high packet rate and a responder-dominated packet ratio, which is characteristic of a flood attack.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as evidenced by the high packet rate, responder-dominated packet ratio, and the classification by the prediction model.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The attack is likely aimed at consuming network bandwidth to overwhelm a target system, which is a common tactic in UDP flood attacks as described in MITRE ATT&CK T1498.001 and CAPEC-486.",
+    "evidence_ids": [
+     "E07.ATTACK-T1498.001#p1",
+     "E07.CAPEC-486#p1",
+     "E02.score_flood",
+     "E03.shap_conn_state_SF",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate normal use case, but the deviation from benign reference flows and the classification by the prediction model strongly suggest an attack."
+  ],
+  "uncertainty": "The evidence is strong enough to conclude the traffic is an attack, but the exact nature of the attack (e.g., specific type or target) is not fully determined. The SHAP analysis provides confidence in the classification, but the model's attribution does not fully explain the real-world cause of the traffic, which could be due to additional factors not captured in the evidence.",
+  "limitations": [
+   "The evidence does not provide the exact target or the specific system being attacked, which is critical for a full analysis.",
+   "The SHAP analysis does not provide the exact cause of the traffic, only the model's behavior."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and mitigate potential UDP flood attacks. Monitor for unusual traffic patterns and consider deploying rate-limiting or traffic filtering mechanisms to prevent excessive UDP traffic.",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 29338,
+  "completion_tokens": 1743,
+  "seconds": 39.3,
+  "tool_seconds": 0.831
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

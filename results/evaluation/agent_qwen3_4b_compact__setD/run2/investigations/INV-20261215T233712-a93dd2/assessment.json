@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T233712-a93dd2",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C093900 exhibits UDP protocol with connection state SF, which is observed in 71.75% of benign flows but has a high probability of being flood traffic (0.5289) according to the detector E02.score_flood.",
+    "evidence_ids": [
+     "E01.record",
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The detector's SHAP analysis shows that the high src_pkt_rate (4.795) and short duration (0.2076) contribute to the flood classification, while the connection state SF slightly opposes it.",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic pattern aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood) as it uses UDP to potentially consume network bandwidth, consistent with flood attacks.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF is common in benign flows (71.75% share) but the detector's model indicates flood likelihood despite this, suggesting the traffic may be a targeted flood attack."
+  ],
+  "uncertainty": "The connection state SF slightly opposes flood classification (contribution -0.0169), but the overall model confidence (0.5289) is high enough to classify as flood. The evidence is consistent with flood attacks but not conclusive without more context on the target system's bandwidth usage.",
+  "limitations": [
+   "The connection state SF is not explicitly defined in the evidence, but Zeek's SF state for UDP connections is known to be a valid state for benign traffic."
+  ],
+  "recommended_response": "Block UDP traffic on port 3478 to mitigate potential flood attacks targeting the network infrastructure.",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 13570,
+  "completion_tokens": 3214,
+  "seconds": 69.05,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

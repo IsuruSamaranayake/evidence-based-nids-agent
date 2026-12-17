@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T100851-bfd234",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows but also aligns with the 0.4324 share of UDP-based flood training flows (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection exhibits a packet rate of 3949.0 packets per second, far exceeding the benign 5-95% range of [0.1212, 1182.0] and falling below the benign 5th percentile (benign percentile 96.8), indicating an extreme deviation (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is S0 (attempt seen, no reply), which occurs in 0.4019 of flood training flows but only 0.0862 of benign flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port (5351) is uncommon for benign traffic (occurring in only 0.0028 of benign flows) but aligns with the port distribution of flood attacks (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed high packet rate and stateless UDP connection (S0) strongly suggest a UDP flood attack, consistent with CAPEC-486 (UDP Flood) and MITRE ATT&CK T1498.001 (Direct Network Flood).",
+    "evidence_ids": [
+     "E03.CAPEC-486#p1",
+     "E03.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Bruteforce or probe attacks could theoretically use UDP, but their packet rates are typically lower and often involve authentication attempts (e.g., SYN packets), which are not observed here (E01.src_pkt_rate, E01.class_profile_proto)."
+  ],
+  "uncertainty": "Minimal, as the combination of extreme packet rate, UDP protocol, and S0 state strongly supports a flood attack. However, the port (5351) is uncommon for benign traffic, and no additional context (e.g., target service) is available to confirm the exact flood vector. The lack of responder traffic (dst_pkts = 0) further supports stateless flooding behavior, but this alone does not rule out other attack vectors like OS Exhaustion Flood (E03.ATTACK-T1499.001#p1).",
+  "limitations": [
+   "No responder traffic (dst_pkts = 0) may obscure some attack signatures, and the port (5351) is not commonly targeted in documented flood cases."
+  ],
+  "recommended_response": "Implement rate-limiting or UDP flood mitigation on the target service (port 5351) to prevent potential DoS. Monitor for additional flood patterns or escalation in attack volume.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 3,
+  "prompt_tokens": 9662,
+  "completion_tokens": 1175,
+  "seconds": 28.75,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

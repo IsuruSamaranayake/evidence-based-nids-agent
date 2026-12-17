@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261213T181107-effd53",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of UDP packets with a specific destination port (3478) and a normal connection state (SF), which is consistent with a potential flood attack.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign reference flows in terms of packet ratios and byte counts, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation for the traffic classifies it as benign, but the model's confidence is low for the bruteforce and flood classes, suggesting potential attack vectors.",
+    "evidence_ids": [
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration",
+     "E03.shap_hist_resp_d",
+     "E03.shap_conn_state_SF"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as it exhibits normal connection states and packet ratios while deviating from benign reference flows.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.CAPEC-486#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP model's low confidence for the bruteforce and flood classes, combined with the traffic's deviation from benign reference flows, indicates a potential attack mechanism.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E07.CAPEC-486#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the deviation from benign reference flows and the SHAP model's low confidence for the bruteforce and flood classes strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic deviates from benign reference flows, but the SHAP model's confidence is low for the bruteforce and flood classes. However, the traffic's normal connection state and packet ratios make it difficult to definitively classify as an attack. The evidence is insufficient to determine the exact attack mechanism, but the traffic is strongly indicative of a UDP flood attack based on the deviations from benign reference flows and the SHAP model's low confidence for the bruteforce and flood classes.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and the SHAP model's confidence scores, but not to the exact attack mechanism.",
+   "The traffic's normal connection state and packet ratios may indicate a false positive, but the deviations from benign reference flows and the SHAP model's low confidence for the bruteforce and flood classes strongly suggest an attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further deviations from benign reference flows or changes in the SHAP model's confidence scores. If the traffic continues to deviate, further analysis is required to determine the exact attack mechanism.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 29348,
+  "completion_tokens": 1809,
+  "seconds": 41.24,
+  "tool_seconds": 0.893
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

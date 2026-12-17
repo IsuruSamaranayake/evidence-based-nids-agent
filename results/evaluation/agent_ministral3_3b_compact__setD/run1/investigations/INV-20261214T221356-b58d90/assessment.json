@@ -1,0 +1,97 @@
+{
+ "investigation_id": "INV-20261214T221356-b58d90",
+ "case_id": "C093900",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP, which is commonly associated with flooding attacks but also benign protocols like VoIP (e.g., port 3478).",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state 'SF' indicates a normal, established, and terminated connection, which is typical for both benign and attack traffic depending on context.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate (4.795 packets per second) and duration (0.2076 seconds) are high relative to benign expectations but insufficient to definitively classify as a flood given the low packet counts (1 each side).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic could be indicative of a flood attack if sustained or repeated, but the single, brief burst of low-volume UDP traffic aligns more closely with benign VoIP communication.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights `src_pkt_rate` and `duration` as strong predictors of flood, but the actual traffic volume and pattern are inconsistent with typical flood characteristics.",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign VoIP communication (e.g., UDP-based signaling over port 3478) or a legitimate but low-volume network interaction.",
+   "A misclassified benign event where the detector misattributed a single, high-rate UDP connection to a flood due to feature weighting (e.g., `src_pkt_rate` dominance)."
+  ],
+  "uncertainty": "Conflicting evidence exists: while the detector predicts flood due to high packet rate and UDP, the actual traffic volume and pattern (1 packet each side, low payload bytes) are inconsistent with typical flood characteristics. Missing evidence includes repeated or sustained traffic patterns, which would strengthen the flood hypothesis. The assessment is **moderately uncertain** due to reliance on a single, brief connection and the detector\u2019s reliance on high-rate features that may not reflect real-world attack volume.",
+  "limitations": [
+   "Lack of repeated or sustained traffic patterns to confirm flood behavior.",
+   "Single connection duration and packet counts may not capture broader attack context."
+  ],
+  "recommended_response": "Monitor for repeated or prolonged UDP traffic on port 3478. If additional connections with similar patterns emerge, reassess with updated evidence. Consider manual inspection of related traffic for further context.",
+  "case_id": "C093900"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15184,
+  "completion_tokens": 1329,
+  "seconds": 33.91,
+  "tool_seconds": 0.476
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

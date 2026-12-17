@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261214T223032-fe6419",
+ "case_id": "C084587",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTRH' indicates the responder sent a SYN ACK followed by a RST, which is characteristic of rapid, high-volume traffic interactions often seen in flooding attacks.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-RSTRH#p1"
+    ]
+   },
+   {
+    "statement": "The extremely high payload bytes sent by the responder (dst_bytes = 1,285,789,028) exceeds the benign 95th percentile by a factor of over 40,000, strongly suggesting an overload condition.",
+    "evidence_ids": [
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The low mean bytes per originator packet (40.0) is below the benign 5th percentile, indicating a pattern of small, frequent packets that aligns with flooding techniques.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector's Random Forest model predicts a flood class with a score of 0.9995, supported by SHAP contributions from dst_port=80 and bytes_per_src_pkt=40.0.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_dst_port",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic patterns strongly resemble a **Service Exhaustion Flood** (MITRE ATT&CK T1499.002), where adversaries overwhelm network services (e.g., HTTP/HTTPS) with high-volume traffic to exhaust resources.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.002#p1",
+     "E01.dst_bytes",
+     "E01.src_bytes",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The combination of a TCP connection state 'RSTRH' and high packet volume suggests a **SYN flood attack**, where the server\u2019s SYN ACKs are followed by rapid resets due to resource exhaustion.",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign high-bandwidth transfer (e.g., large file upload) could theoretically produce extreme dst_bytes, but the low src_bytes (0) and rapid packet rate (0.4835 packets/sec) make this unlikely.",
+   "The connection state 'RSTRH' is not typical for benign activity, which usually follows a more stable SYN-ACK-ACK sequence."
+  ],
+  "uncertainty": "Minimal, but the absence of explicit HTTP request/response details (e.g., E01.http_trans_depth = 0) and the lack of additional context about the server\u2019s state pre/post traffic could introduce minor ambiguity. The model\u2019s deterministic prediction (0.9995) reduces uncertainty, but real-world validation (e.g., network logs, server logs) would be ideal.",
+  "limitations": [
+   "The analysis relies on Zeek\u2019s connection state and payload metrics, which may not capture all attack nuances (e.g., obfuscated traffic)."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS mitigation on the target service (e.g., HTTP/HTTPS) to prevent further exhaustion. Monitor server logs for additional signs of resource depletion or connection resets.",
+  "case_id": "C084587"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11832,
+  "completion_tokens": 1447,
+  "seconds": 32.91,
+  "tool_seconds": 0.435
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

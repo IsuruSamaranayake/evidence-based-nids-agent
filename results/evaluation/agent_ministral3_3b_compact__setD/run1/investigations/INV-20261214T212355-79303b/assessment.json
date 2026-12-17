@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T212355-79303b",
+ "case_id": "C000541",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is rejected (`REJ`), indicating the target explicitly declined the flood attempt (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 12,770 packets per second is far above the benign 95th percentile (E01.src_pkt_rate), suggesting a sustained high-volume attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low packet ratio (0.1333) aligns with a flood mechanism where the attacker overwhelms the target with rapid, one-sided traffic (E01.pkt_ratio_dst_src).",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic characteristics strongly resemble a **Direct Network Flood** (MITRE ATT&CK T1498.001), where adversaries send excessive TCP traffic to overwhelm a target and cause denial-of-service.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9672) in the flood class is supported by SHAP feature contributions, particularly the extreme packet rate and rejected connection state (E02.prediction, E03.shap_src_pkt_rate, E03.shap_conn_state_SF).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No HTTP activity (E01.http_trans_depth = 0) rules out web-specific flood mechanisms, but the attacker\u2019s side traffic alone does not fully explain the sustained rate.",
+   "The benign reference share for `REJ` connections is extremely low (E01.benign_share_conn_state: 0.0004), reinforcing the anomaly."
+  ],
+  "uncertainty": "Minimal, but the attacker\u2019s side traffic volume (14 packets) contrasts with the observed rate, suggesting a potential gap in the capture window or a transient flood attempt. No additional context (e.g., attacker-side behavior) is available to fully validate the sustained nature of the attack.",
+  "limitations": [
+   "No evidence of attacker-side traffic volume beyond the initial connection attempt (E01.src_pkts = 14)."
+  ],
+  "recommended_response": "Isolate the target system to mitigate potential DoS impact, monitor for sustained high-volume traffic, and investigate the source of the rejected connection attempt.",
+  "case_id": "C000541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15039,
+  "completion_tokens": 1214,
+  "seconds": 32.39,
+  "tool_seconds": 0.485
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "investigation_id": "INV-20261214T234325-983be1",
+ "case_id": "C055351",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected), which is extremely rare in benign flows (0.0004 share) but highly common in probe traffic (0.8345 share) according to E01.class_profile_conn_state and E05.ZEEK-CONN-STATE-REJ#p1.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits an abnormally high packet rate (956 packets/sec), falling within the top 94.6% of benign flows but contributing significantly to the detector\u2019s probe classification (SHAP contribution 0.0476) according to E01.src_pkt_rate and E03.shap_src_pkt_rate.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The duration of the connection (4.6e-05 seconds) is below the 5th percentile of benign flows, suggesting a transient, rapid activity consistent with a scanning attempt according to E01.duration and E03.shap_duration.",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (Port Scanning) and ATTACK-T1046 (Network Service Discovery), where adversaries use rapid TCP connection attempts to probe for open ports, often resulting in rejected connections.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port (5903) is non-standard and uncommon in benign flows (0.0 share), but this alone does not definitively rule out benign use; probes often target non-standard ports for reconnaissance.",
+   "The absence of HTTP activity (no `GET` methods or file transfers) is consistent with non-HTTP probes, but this does not exclude other benign non-HTTP services."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector confidence (0.9971) and alignment of key features (REJ state, high packet rate, short duration) with probe behavior. However, the exact scanning technique (e.g., SYN flood vs. TCP reset) cannot be determined without additional context or deeper packet inspection.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation describes model behavior, not the real-world cause of the traffic. No ICMP responses were captured, ruling out UDP-based scanning (CAPEC-308)."
+  ],
+  "recommended_response": "Monitor for follow-up scanning activity or escalate for further investigation if this is part of a larger reconnaissance campaign.",
+  "case_id": "C055351"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14835,
+  "completion_tokens": 1220,
+  "seconds": 32.62,
+  "tool_seconds": 0.452
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

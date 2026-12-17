@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261214T020508-8c889b",
+ "case_id": "C096979",
+ "label": "setB2",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a direct network flood, including the use of the UDP protocol, a high packet rate, and an established connection state (S0).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.bytes_per_src_pkt",
+     "E01.dst_bytes",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation highlights that the traffic is classified as a flood attack based on features such as `bytes_per_src_pkt` (28.0) and `dst_port` (80), which are typical for a flood attack.",
+    "evidence_ids": [
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port"
+    ]
+   },
+   {
+    "statement": "The traffic shows no signs of legitimate web traffic, and the connection state is S0, which is typical for a flood attack.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches the behavior of a flood attack, as confirmed by the MITRE ATT&CK T1498.001 classification, which involves sending a high volume of network packets to a target without authentication or stateful communication.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as a direct network flood, which is a common attack vector used to overwhelm a target system and deny legitimate users access to a service.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the evidence strongly supports a flood attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent, and the traffic is clearly classified as a flood attack. There is no conflicting evidence, and the classification is definitive.",
+  "limitations": [
+   "The evidence does not provide information about the source of the traffic or the specific target system, which could limit the full context of the attack."
+  ],
+  "recommended_response": "Implement network traffic monitoring and intrusion detection systems to detect and mitigate flood attacks. Consider deploying rate-limiting and firewall rules to prevent excessive UDP traffic.",
+  "case_id": "C096979"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 21161,
+  "completion_tokens": 1298,
+  "seconds": 29.41,
+  "tool_seconds": 0.624
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

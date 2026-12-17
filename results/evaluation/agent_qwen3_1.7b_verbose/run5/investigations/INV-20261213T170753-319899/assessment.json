@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T170753-319899",
+ "case_id": "C187065",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the model prediction score of 0.9387 and the SHAP attribution for the class bruteforce, which strongly supports the attack hypothesis.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_bytes_per_dst_pkt",
+     "E03.shap_hist_resp_r",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (Secure Forwarding), which is consistent with a normal establishment and termination process, but the traffic patterns and the high probability of brute force attack suggest anomalous behavior.",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high number of packets sent by the responder (19 packets) and a high byte ratio between responder and originator, which are typical characteristics of brute force attacks.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.byte_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack, as indicated by the model prediction and SHAP attribution, which strongly support the bruteforce class. The high packet ratio and byte ratio, along with the connection state SF, suggest that the traffic is not normal and is likely an attempt to\u731c\u53d6\u51ed",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E01.byte_ratio_dst_src",
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The traffic patterns and the high probability of brute force attack indicate that the behavior is not normal and is likely an attempt to gain unauthorized access to accounts through password guessing.",
+    "evidence_ids": [
+     "E07.ATTACK-T1110.001#p1",
+     "E01.class_profile_proto",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate HTTPS connection with a high share of benign reference flows, but the high probability of brute force attack and the anomalous behavior suggest that it is not normal.",
+   "The traffic could be a legitimate HTTPS connection with a high share of benign reference flows, but the high probability of brute force attack and the anomalous behavior suggest that it is not normal."
+  ],
+  "uncertainty": "The evidence is sufficient to determine that the traffic is a brute force attack. However, the model's prediction is based on the features extracted from the traffic, and there is no direct evidence of the attacker's intent or the specific method used. The traffic patterns and the high probability of brute force attack are strong indicators of an attack, but the exact nature of the attack is not fully determined.",
+  "limitations": [
+   "The evidence is limited to the traffic patterns and the model's prediction, and there is no direct evidence of the attacker's intent or the specific method used.",
+   "The traffic patterns and the model's prediction are based on the features extracted from the traffic, and there is no direct evidence of the attacker's intent or the specific method used."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential brute force attacks. Additionally, consider implementing multi-factor authentication and limiting access to sensitive accounts to reduce the risk of unauthorized access.",
+  "case_id": "C187065"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 7,
+  "prompt_tokens": 52897,
+  "completion_tokens": 2194,
+  "seconds": 47.39,
+  "tool_seconds": 0.833
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

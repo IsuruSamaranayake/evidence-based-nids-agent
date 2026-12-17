@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T212312-1b9c8d",
+ "case_id": "C000541",
+ "label": "warmup",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1), indicating the target rejected the flood attempt, consistent with rate-limiting or firewall mitigation.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 12,770 packets per second (E01.src_pkt_rate) exceeds the benign 95th percentile (E01.src_pkt_rate) by an order of magnitude, strongly suggesting a volumetric attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low packet ratio of 0.1333 (E01.pkt_ratio_dst_src) indicates an imbalance favoring originator traffic, typical of flood attacks where responder traffic is suppressed.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The port 123 (UDP DNS) is commonly targeted in flood attacks (E01.class_profile_dst_port), aligning with MITRE ATT&CK T1498.001 (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1498.001#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern strongly resembles a **Direct Network Flood** (MITRE ATT&CK T1498.001) where adversaries overwhelm a target with high-volume, low-response traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights `src_pkt_rate` (contribution 0.056) and `bytes_per_src_pkt` (contribution 0.1085) as dominant features supporting the flood classification.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.001#p1",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign TCP SYN flood (e.g., a misconfigured client) could theoretically produce a `REJ` response, but the packet rate and port selection strongly disfavor this (E01.src_pkt_rate, E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "Minimal, but the absence of HTTP activity (E01.http_trans_depth) and benign-like payload metrics (E01.src_bytes, E01.dst_bytes) could theoretically complicate attribution if the target\u2019s DNS service was misconfigured. The detector\u2019s confidence (0.9672) is exceptionally high, but real-world DoS mitigation (e.g., rate-limiting) may obscure deeper attack intent.",
+  "limitations": [
+   "The `REJ` state may reflect defensive measures (e.g., firewall blocking) rather than an active attack, though the packet rate and port alignment strongly favor a flood mechanism."
+  ],
+  "recommended_response": "Implement rate-limiting or DNS throttling to mitigate potential future DoS attacks. Monitor for repeated high-volume traffic on port 123 and correlate with other network events (e.g., DNS query spikes).",
+  "case_id": "C000541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14976,
+  "completion_tokens": 1305,
+  "seconds": 38.91,
+  "tool_seconds": 1.573
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

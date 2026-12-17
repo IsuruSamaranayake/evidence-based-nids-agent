@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261215T223137-6d9986",
+ "case_id": "C152478",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state REJ (E05.ZEEK-CONN-STATE-REJ#p1) occurs in 0.0004% of benign flows (E01.benign_share_conn_state) and is a strong indicator of probe activity (E03.shap_conn_state_REJ).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The connection duration (8e-05 seconds) is below the 5th percentile of benign flows (E01.duration) and aligns with probe behavior (E03.shap_duration).",
+    "evidence_ids": [
+     "E01.duration",
+     "E03.shap_duration"
+    ]
+   },
+   {
+    "statement": "The destination port 2432 is uncommon in benign flows (E01.class_profile_dst_port) and matches probe patterns (E04.CAPEC-300#p1).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a port scan (CAPEC-300) where connection attempts are rejected (E04.CAPEC-300#p1), consistent with probe attacks (E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations found"
+  ],
+  "uncertainty": "No conflicting evidence; the probe prediction (0.9504) is well-supported by REJ state, short duration, and high packet rate (E03.shap_conn_state_REJ, E03.shap_duration, E03.shap_src_pkt_rate). Confidence is high (99.9% certainty).",
+  "limitations": [
+   "No additional context on the source IP or attacker behavior"
+  ],
+  "recommended_response": "Block port 2432 and monitor for further probe activity",
+  "case_id": "C152478"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13950,
+  "completion_tokens": 2892,
+  "seconds": 62.19,
+  "tool_seconds": 0.407
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261215T224539-edfb30",
+ "case_id": "C067049",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C067049 exhibits HTTP service with connection state SF (normal establishment and termination) as indicated by E01.record and E05.ZEEK-CONN-STATE-SF#p1, but has http_status_error=1 (HTTP error status) above the benign 95th percentile as per E01.http_status_error and E01.duration.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The flow has is_GET_mthd=1 (HTTP GET used) and files_total_bytes=459 (transferred files) above benign thresholds as per E01.is_GET_mthd and E01.files_total_bytes.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status (E01.http_status_error) and file transfer (E01.files_total_bytes) align with web attack mechanisms such as XSS exploitation (E04.OWASP_XSS-1#p2) or HTTP DoS (E04.CAPEC-469#p1), as the detector's high confidence (E02.score_web) indicates a web attack.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The flow could be a legitimate web traffic with an error response (e.g., 404) but the high confidence in web attack classification suggests it is malicious."
+  ],
+  "uncertainty": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) is normal for benign traffic, but the HTTP error status (E01.http_status_error) and file transfer (E01.files_total_bytes) indicate potential web attack activity. The detector's high confidence (E02.score_web) supports the attack classification with no conflicting evidence.",
+  "limitations": [
+   "The flow's HTTP error status (E01.http_status_error) is not explicitly defined as malicious in the evidence."
+  ],
+  "recommended_response": "Block the flow or monitor for further web attack activity.",
+  "case_id": "C067049"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18697,
+  "completion_tokens": 3489,
+  "seconds": 75.77,
+  "tool_seconds": 0.412
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

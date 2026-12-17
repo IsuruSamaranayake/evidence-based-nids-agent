@@ -1,0 +1,46 @@
+{
+ "investigation_id": "INV-20261214T091254-b05fea",
+ "case_id": "C214350",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 2,
+ "unsupported_v2": 2,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses FTP (port 21), a common target for brute-force credential guessing attacks, per E01.class_profile_service and E04.ATTACK-T1110#p1.",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection state 'SF' (established and terminated) aligns with repeated short-lived attempts typical of brute-force attacks, per E05.ZEEK-CONN-STATE-SF#p1 and E01.history_flags.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['SF'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The detector's SHAP analysis highlights `dst_port=21`, `service_ftp`, and packet/byte ratios as strong indicators of a brute-force classification, per E03.shap_dst_port, E03.shap_service_ftp, and E03.shap_byte_ratio_dst_src.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic likely represents a short-lived brute-force attempt on an FTP service, given the port, connection state, and model attribution, per E01.class_profile_dst_port, E02.prediction, and E04.ATTACK-T1110#p1.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

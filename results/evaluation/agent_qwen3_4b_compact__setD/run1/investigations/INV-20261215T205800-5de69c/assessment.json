@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T205800-5de69c",
+ "case_id": "C075847",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C075847 exhibits a long duration (328.7 seconds) and single HTTP transaction depth (1), which aligns with the detector's flood prediction (E02.score_flood).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The HTTP GET method (1) and low packet counts (64 source packets) support a slow HTTP flood attack mechanism as described in MITRE ATT&CK T1499 (E04.ATTACK-T1499.002#p2).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches a slow HTTP flood attack (CAPEC-469) where attackers overwhelm a web server with sustained HTTP requests rather than high-volume SYN floods (E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.duration",
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The non-standard HTTP port (8000) could indicate misconfigured web services, but the detector's high confidence (0.9974) and SHAP contributions confirm flood behavior over benign traffic patterns (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The connection state S1 (established, not terminated) is consistent with flood behavior but could also represent a legitimate long-lived connection; however, the SHAP analysis and MITRE ATT&CK definitions strongly support flood classification with high confidence (99.74% model score).",
+  "limitations": [
+   "Port 8000 is non-standard but not explicitly classified as malicious in benign flows (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Block HTTP traffic on port 8000 and monitor for sustained high-volume requests to mitigate potential HTTP flood attacks.",
+  "case_id": "C075847"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20555,
+  "completion_tokens": 3965,
+  "seconds": 81.92,
+  "tool_seconds": 0.43
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "investigation_id": "INV-20261214T214705-55a24e",
+ "case_id": "C152478",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'REJ' (rejected attempt) is highly indicative of a port scanning probe, as it occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The high packet rate of 925.9 packets per second, combined with an abnormally short duration (8e-05 seconds), strongly aligns with probe traffic patterns (E01.src_pkt_rate, E01.duration).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The use of an uncommon port (2432) in a TCP connection, absent from common benign ports (e.g., 53, 443, 80), supports the likelihood of a targeted probe attempt (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic strongly resembles a TCP-based port scanning probe, consistent with MITRE CAPEC-300 (Port Scanning) and ATTACK-T1046 (Network Service Discovery), where rapid packet bursts and non-standard ports are used to enumerate open services (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The empty service field (-) and lack of HTTP activity (E01.http_trans_depth, E01.is_GET_mthd) make a benign web or service-based connection highly unlikely, though a misconfigured or non-standard service could theoretically explain the traffic (E01.class_profile_service)."
+  ],
+  "uncertainty": "Uncertainty exists due to the absence of ICMP replies (common in UDP scans) and the lack of a definitive service identification for port 2432. The decision relies on the high SHAP contributions of `REJ` state and packet rate, but further investigation into the port\u2019s purpose or whether this is a SYN scan (requiring a reply) is needed to confirm the probe mechanism. The model\u2019s confidence (0.9504) is high, but real-world validation is required.",
+  "limitations": [
+   "The evidence is limited to TCP traffic and does not account for potential UDP-based scanning (E04.CAPEC-308#p2). The port 2432\u2019s service mapping is unknown, and the absence of a reply could indicate a SYN scan or a misconfigured service."
+  ],
+  "recommended_response": "Monitor the port 2432 for further scanning activity. If this is confirmed as a probe, consider blocking the source IP or implementing rate-limiting for the target. Investigate whether the port corresponds to a known service or if it is part of a larger scanning campaign.",
+  "case_id": "C152478"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14768,
+  "completion_tokens": 1214,
+  "seconds": 32.33,
+  "tool_seconds": 0.436
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

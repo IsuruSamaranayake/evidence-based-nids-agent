@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T232759-b0384e",
+ "case_id": "C048047",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state 'RSTO' indicates a TCP connection was established and abruptly terminated by the originator, which is atypical for benign flows (E01.benign_share_conn_state, E05.ZEEK-CONN-STATE-RSTO#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-RSTO#p1"
+    ]
+   },
+   {
+    "statement": "The mean bytes-per-originator-packet (40.0) is below the 5th percentile for benign flows (E01.bytes_per_src_pkt, E01.benign_share_proto), suggesting a pattern of rapid, small packets often used in flooding attacks.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis attributes the flood prediction (score 0.9593) to features like low bytes-per-packet and connection state, aligning with MITRE ATT&CK T1499 (OS/Service Exhaustion Flood) or T1498 (Direct Network Flood).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_conn_state_SF",
+     "E04.ATTACK-T1499.001#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014low packet/byte volume with rapid, small packets and abrupt connection termination\u2014is consistent with a flooding attack targeting network resources (e.g., OS Exhaustion or Direct Network Flood).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1498.001#p1",
+     "E01.bytes_per_src_pkt",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign reference shows that benign TCP flows with `RSTO` are rare (0.0404 share) and often involve longer-lived connections (E01.benign_share_conn_state). However, the detector\u2019s strong margin (0.9593 vs. benign 0.0012) suggests it interprets this as a flooding mechanism rather than benign noise",
+   "The low packet/byte volume could theoretically fit benign activity (e.g., a single short-lived connection), but the combination of low bytes-per-packet, connection state, and detector confidence strongly favors a flooding attack."
+  ],
+  "uncertainty": "The decision is high confidence, but the rarity of benign `RSTO` connections in the reference dataset (E01.benign_share_conn_state) and the absence of additional context (e.g., attacker intent or network context) could introduce minor ambiguity. No conflicting evidence contradicts the flood classification.",
+  "limitations": [
+   "No additional metadata (e.g., attacker IP, target system details) to confirm the attack\u2019s scope or intent."
+  ],
+  "recommended_response": "Investigate the target system for resource exhaustion (e.g., OS/network service overload) and correlate with other network traffic patterns to confirm the flooding attack. Monitor for repeated similar patterns or escalation.",
+  "case_id": "C048047"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15155,
+  "completion_tokens": 1384,
+  "seconds": 34.3,
+  "tool_seconds": 0.456
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

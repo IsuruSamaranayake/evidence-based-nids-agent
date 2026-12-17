@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T103046-a7c051",
+ "case_id": "C096842",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which occurs in 0.4369 of benign reference flows (E01.benign_share_proto).",
+    "evidence_ids": [
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The connection state is SF (source-forked), occurring in 0.7175 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port 3478 is commonly used for STUN/TURN services, which are typically benign (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration, packet counts, and byte exchanges are within the benign 5-95% percentile ranges (E01.duration, E01.src_pkts, E01.dst_pkts, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP connection with SF state aligns with normal STUN/TURN traffic rather than an attack mechanism, supported by Zeek documentation (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "While UDP scanning (CAPEC-308) is possible, the lack of ICMP port unreachable responses (E02.CAPEC-308#p1, E02.CAPEC-308#p2) and benign class profile share (E01.class_profile_proto) make a probe attack unlikely.",
+    "evidence_ids": [
+     "E02.CAPEC-308#p1",
+     "E02.CAPEC-308#p2",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A low-volume UDP probe (e.g., a quick STUN/TURN query) is possible but requires further evidence (e.g., ICMP logs or additional packet inspection)."
+  ],
+  "uncertainty": "The connection could plausibly be a benign STUN/TURN exchange, but insufficient evidence excludes a high-confidence probe or flood attack. Further context (e.g., ICMP responses or deeper packet analysis) would improve certainty.",
+  "limitations": [
+   "No ICMP port unreachable responses (required for UDP probe detection), limited historical context (hist_len=2)."
+  ],
+  "recommended_response": "Monitor for additional STUN/TURN traffic; no immediate mitigation required unless further suspicious activity is detected.",
+  "case_id": "C096842"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10371,
+  "completion_tokens": 1213,
+  "seconds": 29.79,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

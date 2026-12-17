@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T072102-25dfb3",
+ "case_id": "C152774",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a flood attack, as evidenced by the Zeek detection model predicting 'flood' with a score of 0.7676 and the SHAP attribution highlighting multiple features supporting this class.",
+    "evidence_ids": [
+     "E02.score_flood",
+     "E03.shap_conn_state_SF",
+     "E03.shap_dst_bytes",
+     "E03.shap_src_pkts"
+    ]
+   },
+   {
+    "statement": "The connection state is RSTO, which is a common indicator of a flood attack, as confirmed by Zeek's Conn::Info and the presence of multiple history flags.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign patterns, with a high share of benign reference flows in the service and connection state, but the overall traffic pattern aligns with a flood attack.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a service exhaustion flood attack, as indicated by the Zeek detection model and the SHAP attribution, which highlights the role of connection state, packet rate, and byte ratios in the attack.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p1",
+     "E04.ZEEK-CONN-STATE-RSTO#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_SF",
+     "E03.shap_dst_bytes"
+    ]
+   },
+   {
+    "statement": "The attack leverages the SSL/TLS protocol's connection state and packet rate to overwhelm the target service, as evidenced by the RSTO connection state and the high packet rate observed in the traffic.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.002#p1",
+     "E01.duration",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the Zeek detection model and SHAP attribution strongly support a flood attack."
+  ],
+  "uncertainty": "The evidence is strong, but the attack is not fully confirmed due to the presence of benign reference flows and the lack of clear indicators of a specific attack variant. The decision is based on the Zeek detection model and SHAP attribution, which are both highly indicative of a flood attack, but further analysis is needed to confirm the exact attack mechanism.",
+  "limitations": [
+   "The traffic may be a false positive, as the benign reference flows show a high share in the service and connection state.",
+   "The attack is not fully confirmed due to the lack of clear indicators of a specific attack variant."
+  ],
+  "recommended_response": "Implement a mitigation strategy to limit the impact of the flood attack, such as rate limiting, connection rate limiting, or service isolation. Monitor the traffic for any signs of further escalation or changes in the attack pattern.",
+  "case_id": "C152774"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24362,
+  "completion_tokens": 1671,
+  "seconds": 35.49,
+  "tool_seconds": 0.663
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

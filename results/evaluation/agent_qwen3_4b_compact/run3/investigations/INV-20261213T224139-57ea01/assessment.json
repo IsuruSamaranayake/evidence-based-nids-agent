@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T224139-57ea01",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow exhibits HTTP errors (1), GET requests (1), and file transfers (459 bytes) as observed in E01.http_status_error, E01.is_GET_mthd, and E01.files_total_bytes respectively, with the detector predicting web with 99.96% confidence (E02.score_web).",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd",
+     "E01.files_total_bytes",
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "HTTP transaction depth (1) and connection state (SF) align with web attack indicators (E01.http_trans_depth, E05.ZEEK-CONN-STATE-SF#p1), where SF is a normal TCP handshake state (71.75% share in benign flows).",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow matches web attack indicators such as HTTP errors and file transfers, consistent with OWASP XSS prevention (E04.OWASP_XSS-1#p2) and HTTP DoS (E04.CAPEC-469#p1), though connection state SF suggests normal traffic.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Legitimate web interactions (e.g., file uploads) could explain HTTP errors and file transfers, but the detector's high confidence (99.96%) and SHAP contributions indicate attack likelihood."
+  ],
+  "uncertainty": "No conflicting evidence exists; the flow's features align with web attack indicators (E04.OWASP_XSS-1#p2, E04.CAPEC-469#p1) and the detector's confidence (99.96%) is sufficient for classification. Certainty: high (99.96% model confidence).",
+  "limitations": [
+   "The connection state SF is normal, but the model's training data associates HTTP traffic with web attacks (98.13% share)."
+  ],
+  "recommended_response": "Block the flow to prevent potential XSS exploitation (E04.OWASP_XSS-1#p2).",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 21051,
+  "completion_tokens": 4135,
+  "seconds": 84.85,
+  "tool_seconds": 0.48
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

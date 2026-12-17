@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261214T214841-19cda6",
+ "case_id": "C064660",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state \"SF\", which is consistent with a normal HTTP request/response exchange and aligns with benign traffic expectations (E01.record, E01.benign_share_proto, E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a single HTTP transaction depth (http_trans_depth=1) and uses a GET method (is_GET_mthd=1), which are common benign behaviors in HTTP communication, despite the HTTP status error and file transfer metrics being rare in benign flows (E01.http_trans_depth, E01.is_GET_mthd, E01.ben",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights HTTP-specific features (e.g., http_status_error=1, files_total_bytes=459) contributing significantly to the web-class prediction, though these features are uncommon in benign flows (E03.shap_http_status_error, E03.shap_files_total_bytes, E01.benign_share_proto",
+    "evidence_ids": [
+     "E03.shap_http_status_error",
+     "E03.shap_files_total_bytes",
+     "E01.benign_share_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern is consistent with a benign web interaction, such as a legitimate request (e.g., API call, file download) or a misconfigured server response, rather than an attack, given the single HTTP transaction and benign packet metrics (E01.src_pkts, E01.dst_pkts, E01.duration).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The absence of sustained flooding or repeated connection attempts (e.g., src_pkt_rate=53.16 packets/sec, which is within benign range) rules out attack classes like flood or probe (E01.src_pkt_rate, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E01.src_pkt_rate",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The high SHAP contributions for `http_status_error` and `files_total_bytes` could theoretically indicate a misconfigured server response or a potential XSS attempt (E04.OWASP_XSS-1#p2), but the single transaction depth and benign metrics (E01.src_pkts, E01.duration) make this unlikely in isolation."
+  ],
+  "uncertainty": "Low uncertainty. The decision is supported by the detector\u2019s high confidence (0.9996) and the absence of patterns consistent with attack classes (e.g., flood, probe). However, the rarity of HTTP error statuses in benign flows (E01.benign_share_service) and the need for additional context on server response could introduce minor ambiguity if this were part of a larger sequence.",
+  "limitations": [
+   "No evidence of malicious payloads or repeated connection attempts (E01.src_pkt_rate, E01.duration).",
+   "The SHAP explanation does not confirm the real-world cause of HTTP error statuses (E03.shap_http_status_error)."
+  ],
+  "recommended_response": "Monitor for follow-up traffic or investigate server logs for this request to confirm benign intent. If this is part of a larger campaign, further context may be required.",
+  "case_id": "C064660"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19161,
+  "completion_tokens": 2116,
+  "seconds": 43.4,
+  "tool_seconds": 0.425
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

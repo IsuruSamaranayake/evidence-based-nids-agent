@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261215T235731-e3bb70",
+ "case_id": "C087311",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (normal establishment and termination) is documented as a benign state in Zeek's Conn::Info (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The traffic uses DNS service (port 53) which occurs in 39.94% of benign flows (E01.class_profile_service).",
+    "evidence_ids": [
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "All packet and byte metrics (e.g., src_pkts=1, dst_bytes=565) fall within benign 5-95% ranges (E01.duration, E01.src_pkts, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow exhibits typical benign DNS behavior with no signs of attack (e.g., no HTTP errors, low packet rate), consistent with Zeek's 'SF' state documentation (E04.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_status_error",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence suggests attack mechanisms (e.g., brute force, flood) given low scores for attack classes (E02.score_bruteforce, E02.score_flood)."
+  ],
+  "uncertainty": "All evidence aligns with benign behavior; no conflicting or missing data. Confidence: high (95%+).",
+  "limitations": [
+   "No evidence of attack patterns (e.g., repeated DNS queries) beyond the current flow analysis."
+  ],
+  "recommended_response": "No action required; flow is benign.",
+  "case_id": "C087311"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 19427,
+  "completion_tokens": 3659,
+  "seconds": 78.6,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

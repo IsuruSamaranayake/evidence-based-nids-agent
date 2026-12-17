@@ -1,0 +1,62 @@
+{
+ "investigation_id": "INV-20261214T095133-81c146",
+ "case_id": "C064512",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state is 'REJ' (rejected attempt), which is highly indicative of a probing activity and occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The duration of 0.000132 seconds is below the benign 5th percentile, suggesting an unusually rapid connection attempt (E01.duration).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The packet rate of 883.4 packets per second is within the benign 5-95% range but aligns with the high contribution of src_pkt_rate to the probe prediction (0.0471) (E01.src_pkt_rate, E03.shap_src_pkt_rate).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The traffic behavior aligns with port-scanning techniques, as described in CAPEC-300 (port scanning) and CAPEC-308 (UDP scanning), where rapid connection attempts to unusual ports are common probing methods (E04.CAPEC-300#p1, E04.CAPEC-308#p2).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (score 0.9971) in the probe class is supported by SHAP analysis, where the connection state 'REJ' and port 12572 (uncommon in benign flows) strongly contribute to the classification (E02.prediction, E03.shap_conn_state_REJ, E03.shap_dst_port).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited",
+    "Z_state_observed": "state(s) ['REJ'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

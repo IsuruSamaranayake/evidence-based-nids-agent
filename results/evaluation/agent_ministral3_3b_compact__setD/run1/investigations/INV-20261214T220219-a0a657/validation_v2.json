@@ -1,0 +1,60 @@
+{
+ "investigation_id": "INV-20261214T220219-a0a657",
+ "case_id": "C183165",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is frequently exploited in flooding attacks (E01.class_profile_proto, E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (286.7 seconds) exceeds the benign 95th percentile (225.4 seconds) and involves an extremely high volume of packets (126) and bytes (82528) sent by the originator (E01.duration, E01.src_pkts, E01.src_ip_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkts: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state 'S0' indicates a connection attempt without a response, consistent with an attacker initiating a flood without receiving feedback (E05.ZEEK-CONN-STATE-S0#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with the MITRE ATT&CK technique T1498.001 (Direct Network Flood), where adversaries send high-volume UDP traffic to cause a denial-of-service (DoS) (E04.ATTACK-T1498.001#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high volume of UDP traffic directed at port 22 (SSH) suggests a targeted flood attack, exploiting the protocol\u2019s lack of acknowledgment mechanisms (E01.class_profile_dst_port, E04.CAPEC-486#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

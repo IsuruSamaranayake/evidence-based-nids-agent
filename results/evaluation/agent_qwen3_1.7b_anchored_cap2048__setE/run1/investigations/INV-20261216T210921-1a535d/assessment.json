@@ -1,0 +1,93 @@
+{
+ "investigation_id": "INV-20261216T210921-1a535d",
+ "case_id": "C189007",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ, indicating a probe attack, as the Zeek detector identifies the connection as rejected.",
+    "evidence_ids": [
+     "E01.record",
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The destination port 3859 is commonly associated with web services, which is a typical target for port scanning, supporting the probe class prediction.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The SHAP explanation for the probe class highlights key features like conn_state_REJ and dst_port, which align with the observed behavior.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic exhibits characteristics of a probe attack, including a rejected connection state and a destination port commonly associated with web services, which is a typical target for port scanning.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-308#p2",
+     "E01.record",
+     "E01.class_profile_dst_port",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The detector's prediction of the probe class is supported by the evidence, with a margin of at least 0.3, indicating a strong confidence in the classification.",
+    "evidence_ids": [
+     "E05.CAPEC-66#p1",
+     "E06.CAPEC-300#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The web class is not strongly supported by the evidence, and the detector's prediction is based on a margin of at least 0.3, which aligns with the detector's anchoring rule."
+  ],
+  "uncertainty": "The evidence is consistent with the probe class prediction, but the absence of clear evidence for the web class introduces some uncertainty. However, the margin of at least 0.3 supports the probe class with high confidence.",
+  "limitations": [
+   "The evidence does not provide clear evidence for the web class, which could affect the certainty of the classification."
+  ],
+  "recommended_response": "The evidence supports the detector's prediction of the probe class with a margin of at least 0.3. The class profile for the probe class aligns with the observed behavior. The flow is classified as probe, and there is no conflicting evidence. The detector's anchoring rule is satisfied, and the classification is considered valid.",
+  "detector_check": "consistent",
+  "case_id": "C189007"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 26427,
+  "completion_tokens": 1443,
+  "seconds": 34.8,
+  "tool_seconds": 0.677
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

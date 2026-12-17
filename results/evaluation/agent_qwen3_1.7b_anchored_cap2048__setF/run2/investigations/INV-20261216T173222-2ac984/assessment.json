@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T173222-2ac984",
+ "case_id": "C047737",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe attack, as detected by the classifier with a score of 0.9974, which is significantly above the threshold of 0.3 for the detector's top class.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate from the source, with 1720 packets per second, which is above the benign 95th percentile, indicating potential malicious activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high ratio of responder packets to source packets, with a ratio of 0.6667, which is within the normal range for benign traffic but may indicate a probe attack.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as indicated by the classifier's high confidence score and the presence of suspicious characteristics such as high packet rates and unusual packet ratios.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The probe attack is supported by the Zeek connection state detection, which shows a rejection state, and the classifier's high score for the probe class, indicating a high likelihood of malicious intent.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, as it falls within the normal range of benign traffic parameters, but the classifier's high score for the probe class suggests a higher likelihood of malicious intent.",
+   "The traffic could be a legitimate probe attack, as it matches the characteristics of a probe attack, including high packet rates and unusual packet ratios."
+  ],
+  "uncertainty": "The traffic is highly likely to be a probe attack, as indicated by the classifier's high score and the Zeek connection state detection. However, the traffic parameters are within the normal range of benign traffic, which introduces some uncertainty. The decision is based on the classifier's confidence and the Zeek detection, but further analysis is recommended to confirm the nature of the traffic.",
+  "limitations": [
+   "The traffic parameters are within the normal range of benign traffic, which may indicate a false positive.",
+   "The traffic is highly likely to be a probe attack, but further analysis is recommended to confirm the nature of the traffic."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic, as the traffic parameters are within the normal range of benign traffic but the classifier's high score for the probe class suggests a higher likelihood of malicious intent. Further analysis is required to confirm the nature of the traffic and to determine if it is a false positive or a legitimate probe attack.",
+  "detector_check": "conflicting",
+  "case_id": "C047737"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24999,
+  "completion_tokens": 1004,
+  "seconds": 31.75,
+  "tool_seconds": 0.662
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

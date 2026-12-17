@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T220254-4c7784",
+ "case_id": "C076452",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C076452 exhibits a high source packet rate of 22090.0 packets per second, which is above the benign 95th percentile (1182.0) and supports the bruteforce class (E02.score_bruteforce).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The flow has a short duration of 0.000494 seconds, which falls within the benign 5-95% range but is consistent with rapid brute force attempts (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed high packet rate aligns with MITRE ATT&CK T1110.001 (Password Guessing) where adversaries iteratively guess passwords, and the connection state SF (normal establishment) indicates a legitimate connection that could be part of a brute force attack (E04.ATTACK-T1110.001#p1, E05.ZEEK-CONN-",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The absence of HTTP errors (http_status_error=0) suggests the service may not be rejecting attempts, but the high packet rate still indicates potential brute force activity."
+  ],
+  "uncertainty": "The flow shows no HTTP errors (http_status_error=0), which contradicts typical brute force behavior where failed attempts cause errors. However, the high packet rate and connection state SF are consistent with a legitimate brute force attempt on a service like port 8080 (E01.class_profile_dst_port). Confidence is high due to the detector's strong prediction (0.8395) and SHAP contributions (E03.shap_src_pkt_rate).",
+  "limitations": [
+   "The flow does not show HTTP errors, which is atypical for brute force attacks."
+  ],
+  "recommended_response": "Block port 8080 for brute force attempts and implement rate limiting on the source IP.",
+  "case_id": "C076452"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 26583,
+  "completion_tokens": 4507,
+  "seconds": 96.76,
+  "tool_seconds": 0.431
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

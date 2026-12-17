@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-20261214T234909-0a6de8",
+ "case_id": "C077225",
+ "validator": "v2",
+ "n_claims": 5,
+ "unsupported_v1": 2,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.6,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP over HTTP (service='http') with a state 'SF' (established and terminated), which aligns with benign web traffic patterns observed in the reference flows.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection duration (0.2443s) and packet counts (6 src_pkts, 5 dst_pkts) fall within the benign 5-95% percentile ranges, despite the high payload bytes (142 src_bytes, 686 dst_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'within benign 5-95% range'",
+     "src_pkts: called high/unusual but 'within benign 5-95% range'",
+     "dst_pkts: called high/unusual but 'within benign 5-95% range'",
+     "src_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The HTTP transaction depth (1) and `is_GET_mthd=1` are above benign 95th percentiles, but the connection state and protocol distribution support benign web activity.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The detector\u2019s strong prediction of 'web' (score 0.9996) is supported by HTTP-specific features like `is_GET_mthd=1` and `http_status_error=1`, which are common in benign web interactions, despite the high byte counts.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The high `files_total_bytes=459` and `bytes_per_src_pkt=77.0` are rare in benign flows but are not definitive indicators of malicious activity, as benign file transfers or complex requests can produce similar values.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "bytes_per_src_pkt: called high/unusual but 'within benign 5-95% range'"
+    ],
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  }
+ ]
+}

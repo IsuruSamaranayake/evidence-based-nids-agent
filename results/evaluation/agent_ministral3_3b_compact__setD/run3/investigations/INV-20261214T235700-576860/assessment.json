@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T235700-576860",
+ "case_id": "C135543",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service='http') with a connection state 'SF' (established and terminated), aligning with typical web traffic patterns.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The HTTP transaction depth is 1 and includes non-zero bytes in file transfers (files_total_bytes=274), suggesting a file download or misconfigured response rather than benign activity.",
+    "evidence_ids": [
+     "E01.http_trans_depth",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a web-based attack, such as HTTP errors (likely misconfigured responses or malicious payloads), which may indicate an XSS or file upload vulnerability exploitation.",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The high probability score (0.9993) from the Random Forest classifier strongly supports the classification of this traffic as web-related, despite benign reference flows sharing similar attributes.",
+    "evidence_ids": [
+     "E04.CAPEC-469#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign web traffic could theoretically involve legitimate file transfers or API calls, but the presence of HTTP errors and non-standard file transfer activity (files_total_bytes=274) suggests an anomaly.",
+   "While the connection state 'SF' is common in benign web flows, the combination of HTTP errors and file transfer activity is atypical for standard benign HTTP interactions."
+  ],
+  "uncertainty": "Low uncertainty due to strong classifier confidence (0.9993) and clear evidence of HTTP-based activity with non-benign attributes (HTTP errors, file transfer bytes). However, the exact nature of the attack (e.g., XSS vs. file upload) cannot be definitively determined without deeper inspection of payloads or context.",
+  "limitations": [
+   "No packet payloads or application-layer details were captured or analyzed beyond HTTP headers and metadata."
+  ],
+  "recommended_response": "Monitor for further suspicious activity, investigate the source IP for prior malicious behavior, and consider applying mitigations for potential XSS or file upload vulnerabilities in the target system.",
+  "case_id": "C135543"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15026,
+  "completion_tokens": 1050,
+  "seconds": 31.09,
+  "tool_seconds": 0.453
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

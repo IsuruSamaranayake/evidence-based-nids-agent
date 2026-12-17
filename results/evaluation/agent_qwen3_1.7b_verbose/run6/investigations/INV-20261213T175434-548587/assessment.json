@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-20261213T175434-548587",
+ "case_id": "C163795",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of brute force attack, as indicated by the SHAP model score of 0.7214 and the presence of multiple suspicious features such as `src_bytes=53`, `bytes_per_dst_pkt=181`, and `src_pkt_rate=303.0`.",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is `SF` (Secure Fragment), which is typically associated with normal establishment and termination, but the traffic shows a high level of suspicious activity, including a high `src_bytes` and `src_pkt_rate` that deviate from benign reference flows.",
+    "evidence_ids": [
+     "E01.benign_share_proto",
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of `hist_resp_d=1` (responder history flag), which is indicative of persistent or repeated traffic patterns, further supporting the hypothesis of a brute force attack.",
+    "evidence_ids": [
+     "E01.history_flags",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic is classified as `bruteforce` by the prediction model with a score of 0.7214, and the SHAP explanation highlights the significant contributions of `src_bytes=53` and `bytes_per_dst_pkt=181` to the model's decision.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_src_bytes",
+     "E03.shap_bytes_per_dst_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the traffic exhibits suspicious characteristics such as high `src_bytes` and `src_pkt_rate`, and the SHAP model assigns a high probability to the `bruteforce` class.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce",
+     "E03.shap_duration",
+     "E03.shap_src_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is not considered benign due to the high probability of a brute force attack, and the presence of persistent traffic patterns indicated by the `hist_resp_d=1` flag further supports this conclusion.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E01.history_flags",
+     "E03.shap_hist_resp_d"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the reference flows are not representative of the actual traffic, but the high `src_bytes` and `src_pkt_rate` values, along with the `hist_resp_d=1` flag, strongly suggest a brute force attack."
+  ],
+  "uncertainty": "The assessment is based on the SHAP model and the reference flows, but the lack of additional evidence, such as a known attacker or a clear pattern of repeated attempts, makes the conclusion somewhat uncertain. However, the traffic characteristics and the model's predictions strongly support the conclusion of a brute force attack.",
+  "limitations": [
+   "The reference flows may not fully represent the actual traffic, which could lead to false positives.",
+   "The SHAP model is a predictive model and does not provide definitive proof of an attack."
+  ],
+  "recommended_response": "Implement additional monitoring and analysis to confirm the nature of the traffic, and consider deploying a more robust detection mechanism to identify potential brute force attacks.",
+  "case_id": "C163795"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 37938,
+  "completion_tokens": 3169,
+  "seconds": 51.21,
+  "tool_seconds": 0.847
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261216T003102-8a50fe",
+ "case_id": "C206075",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is REJ (rejected) as observed in E01.conn_state and explained by E05.ZEEK-CONN-STATE-S0#p1",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.74% confidence using E02.prediction and E03.explanation",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE CAPEC-300 port scanning where connections are rejected (E04.CAPEC-300#p1) and E04.CAPEC-308 UDP scans use ICMP responses for port checks",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign flows rarely show REJ state (E01.benign_share_conn_state) and high packet rates (E01.src_pkt_rate) are uncommon in normal traffic"
+  ],
+  "uncertainty": "No conflicting evidence exists; the REJ state and high packet rate are consistent with probe attacks per security knowledge. Confidence is high (99.74% model score).",
+  "limitations": [
+   "Port 16993 is non-standard but common in scans (E01.class_profile_dst_port)"
+  ],
+  "recommended_response": "Block port 16993 and monitor for additional scan attempts",
+  "case_id": "C206075"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 14452,
+  "completion_tokens": 3130,
+  "seconds": 54.56,
+  "tool_seconds": 0.393
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "investigation_id": "INV-20261214T212710-54ca15",
+ "case_id": "C141077",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state `RSTO` occurs in 0.1493 share of flood training flows (E01.class_profile_conn_state) and is rare in benign flows (0.0404 share, E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1662 packets per second exceeds the benign 95th percentile threshold of 1182 packets per second (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The mean bytes per source packet (40.0) is below the benign 5th percentile (46.87 bytes, E01.bytes_per_src_pkt), indicating rapid, small packets typical of flooding.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with **Direct Network Floods** (MITRE ATT&CK T1498.001), where adversaries send high-volume, small packets to exhaust network resources (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.bytes_per_src_pkt",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The `RSTO` connection state (aborted connection attempt) may reflect a failed attempt to maintain a connection under sustained flooding pressure, consistent with OS or service exhaustion (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E01.class_profile_conn_state",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence contradicts the flood classification, but the detector\u2019s prediction is supported by SHAP analysis (E03.explanation) and extreme packet rate metrics (E01.src_pkt_rate)."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s confidence (0.9986) is exceptionally high, and the observed traffic pattern is consistent with a deliberate DoS attack mechanism. The absence of HTTP traffic or repeated connection attempts rules out brute-force or web-based flooding.",
+  "limitations": [
+   "The model\u2019s SHAP attribution describes model behaviour, not the real-world cause of the traffic (E03.explanation)."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping to mitigate potential DoS impact, monitor for sustained flooding patterns, and investigate system resource utilization under the observed attack signature.",
+  "case_id": "C141077"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15060,
+  "completion_tokens": 1236,
+  "seconds": 33.53,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

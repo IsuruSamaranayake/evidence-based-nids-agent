@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20261214T152732-9a48dd",
+ "case_id": "C090209",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 1,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses TCP with a state 'SF' (established and terminated) and port 8080, which aligns with common benign web traffic patterns (E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state, E01.class_profile_proto, E01.class_profile_service, E01.class_profile_conn_state,",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection exhibits an abnormally high packet rate of 24300 packets per second, exceeding the 95th percentile of benign flows (E01.src_pkt_rate, E01.class_profile_proto).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection duration is extremely short (0.000358 seconds), below the 5th percentile of benign flows (E01.duration).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "duration: called high/unusual but 'below benign 5th percentile'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The Zeek history flags indicate active bidirectional communication (E01.history_flags), suggesting a rapid, non-persistent interaction typical of a flood attack rather than a benign or probing connection.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed packet rate and connection duration strongly suggest a **Service Exhaustion Flood** targeting port 8080, a common web service port, consistent with MITRE ATT&CK T1499.002 (E03.ATTACK-T1499.002).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The rapid, non-persistent nature of the connection and high packet volume align with **Direct Network Flood** techniques (E03.ATTACK-T1498.001), where adversaries overwhelm network resources.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

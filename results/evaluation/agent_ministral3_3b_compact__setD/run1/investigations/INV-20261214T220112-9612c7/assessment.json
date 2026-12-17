@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T220112-9612c7",
+ "case_id": "C037657",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is a common target for UDP flood attacks (E01.record, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is 'S0' (attempt seen, no reply), indicative of a flood attack where packets are sent without waiting for acknowledgments (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits a high packet count (20 packets) with low bytes-per-packet (28.0), suggesting rapid, small packets typical of flooding (E01.src_pkts, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The duration (53.33 seconds) is significantly longer than the benign median (0.2791 seconds) and falls within the benign 5-95% range, but the sustained activity aligns with a flood attempt (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed UDP traffic on port 80 with a sustained 'S0' connection state strongly suggests a direct network flooding attack, consistent with MITRE ATT&CK T1498.001 (Direct Network Flood) or CAPEC-486 (UDP Flood).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The SHAP analysis highlights that features like `src_pkts`, `duration`, and `bytes_per_src_pkt` strongly contribute to the model\u2019s prediction of flood, reinforcing the likelihood of a DoS attack mechanism (E03.explanation, E03.shap_bytes_per_src_pkt, E03.shap_duration).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E03.explanation",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Brute-force or probe attacks often use TCP SYN packets or shorter durations, but the UDP flood profile and sustained activity make these less likely (E01.src_pkts, E01.duration, E01.class_profile_proto).",
+   "Web traffic typically involves HTTP methods (e.g., GET) and deeper packet inspection, which are absent in this case (E01.http_trans_depth, E01.is_GET_mthd)."
+  ],
+  "uncertainty": "No conflicting evidence contradicts the flood classification, but the benign share of UDP on port 80 alone (0.4369) suggests that additional context (e.g., attacker intent or network topology) could refine the assessment further. The model\u2019s confidence (0.9989) is extremely high, but real-world causality remains unobserved.",
+  "limitations": [
+   "Lack of responder packet activity (dst_pkts = 0, dst_bytes = 0) may obscure potential DoS effects on the target system."
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on port 80 to mitigate potential UDP flood impacts, and monitor for sustained high-volume UDP traffic on critical services.",
+  "case_id": "C037657"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15063,
+  "completion_tokens": 1500,
+  "seconds": 35.3,
+  "tool_seconds": 0.433
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

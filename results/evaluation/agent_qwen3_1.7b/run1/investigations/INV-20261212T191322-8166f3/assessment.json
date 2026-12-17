@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261212T191322-8166f3",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics of a web attack, including a high HTTP GET method usage and an HTTP error status, which are commonly associated with malicious activity.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as 'web' by the prediction model, with a score of 0.9996, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, suggesting potential for a flood or other denial-of-service attack, as indicated by the Zeek connection state and historical flags.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, specifically a flood attack, as indicated by the high probability of the 'web' class and the presence of HTTP error status and GET method.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499#p7",
+     "E06.ATTACK-T1499.002#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits normal behavior in terms of connection duration and packet ratios, but the high probability of being classified as 'web' and the presence of HTTP error status and GET method suggest a potential attack.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499#p7",
+     "E06.ATTACK-T1499.002#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the high probability of being classified as 'web' and the presence of HTTP error status and GET method strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as 'web' by the prediction model, but the exact nature of the attack is uncertain due to the presence of normal traffic characteristics. The evidence is sufficient to conclude that the traffic is likely a web-based attack, but further analysis is needed to confirm the specific attack type.",
+  "limitations": [
+   "The traffic shows normal behavior in terms of connection duration and packet ratios, but the high probability of being classified as 'web' and the presence of HTTP error status and GET method suggest a potential attack.",
+   "The evidence is sufficient to conclude that the traffic is likely a web-based attack, but further analysis is needed to confirm the specific attack type."
+  ],
+  "recommended_response": "Implement monitoring and analysis to confirm the nature of the traffic, and consider deploying additional security measures to mitigate potential threats.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20260,
+  "completion_tokens": 907,
+  "seconds": 590.3,
+  "tool_seconds": 4.757
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

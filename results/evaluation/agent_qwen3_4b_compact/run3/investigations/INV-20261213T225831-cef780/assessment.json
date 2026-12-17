@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T225831-cef780",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with score 0.4845 (E02.score_bruteforce), but the traffic is UDP with 2 packets each direction (E01.src_pkts, E01.dst_pkts) and connection state SF (E01.conn_state).",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.record"
+    ]
+   },
+   {
+    "statement": "All traffic metrics (duration, bytes, packet rates) fall within benign 5-95% percentiles (E01.duration, E01.src_bytes, E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The behavior aligns with benign flows (connection state SF, UDP service) and contradicts bruteforce (requires server responses and iterative attempts), as per MITRE T1110.001 (E04.ATTACK-T1110.001#p1) and Zeek connection state SF documentation (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110.001#p1",
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low model score (0.4845) and absence of HTTP errors (E01.http_status_error) suggest the detector may be misclassifying normal UDP traffic (e.g., STUN) as bruteforce."
+  ],
+  "uncertainty": "The detector's score (0.4845) is close to benign (0.4537), and the traffic lacks server interactions typical of brute force. Evidence contradicts attack behavior, but human review is needed to confirm if this is a legitimate UDP service (e.g., STUN) or a false positive. Confidence: 80% (high certainty on traffic being benign, low on attack classification).",
+  "limitations": [
+   "The model's score is below 0.6, and SHAP contributions are small (e.g., 0.0342 for hist_resp_d).",
+   "UDP traffic without service or HTTP indicators may not be classified correctly by the detector."
+  ],
+  "recommended_response": "Human review to determine if this is a legitimate UDP service (e.g., STUN) or a false positive.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 19268,
+  "completion_tokens": 3711,
+  "seconds": 77.04,
+  "tool_seconds": 0.455
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

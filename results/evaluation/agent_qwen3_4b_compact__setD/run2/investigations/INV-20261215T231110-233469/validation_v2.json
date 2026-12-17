@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-20261215T231110-233469",
+ "case_id": "C218192",
+ "validator": "v2",
+ "n_claims": 4,
+ "unsupported_v1": 3,
+ "unsupported_v2": 4,
+ "unsupported_claim_rate_v2": 1.0,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection state RSTO (E05.ZEEK-CONN-STATE-RSTO#p1) indicates the originator aborted the connection by sending a RST packet, consistent with a SYN flood attack pattern.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The detector predicts flood with high confidence (0.9605) based on features including duration (16.16s) and packet rates (E02.score_flood), which align with flood attack characteristics (E02.prediction).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic shows zero payload bytes (src_bytes=0, dst_bytes=0) but high packet volume (src_pkts=10, dst_pkts=10), which is typical for SYN flood attacks that exhaust connection resources without data transfer (E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "M2_magnitude": [
+     "src_bytes: called high/unusual but 'within benign 5-95% range'",
+     "dst_bytes: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where the attacker overwhelms the OS with connection requests (E04.ATTACK-T1499.001#p1), as evidenced by the RSTO connection state (E05.ZEEK-CONN-STATE-RSTO#p1) and zero payload bytes (E01.src_bytes, E01.dst_bytes).",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['RSTO'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261214T085519-1fa624",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "Connection state 'REJ' occurs in 83.45% of probe class flows (E01.class_profile_conn_state).",
+    "evidence_ids": [
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "Destination port 92 is observed in 0.0001% of probe class flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "Source packet rate of 1830 pps exceeds 95th percentile of benign flows (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed behavior aligns with MITRE CAPEC-300 (port scanning) and ATT&CK T1046 (network service discovery) as the flow exhibits rapid TCP connection rejections (REJ) at non-standard ports (E02.CAPEC-300#p1, E02.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.ATTACK-T1046#p1",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Flood attacks typically show longer durations and higher cumulative packet volumes, but this flow has a duration below benign 5th percentile (930 \u03bcs) and low payload bytes (0), ruling out flood as the primary mechanism."
+  ],
+  "uncertainty": "No conflicting evidence; the flow consistently matches probe attack patterns (port scanning) without missing server responses or authentication indicators. Confidence: 95% (based on 3 key evidence points).",
+  "limitations": [
+   "No direct evidence of UDP scans (E02.CAPEC-308#p2) was observed, but TCP-based probe behavior is well-supported."
+  ],
+  "recommended_response": "Block port 92 and monitor for additional probe activity in the same network segment.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 2,
+  "prompt_tokens": 11420,
+  "completion_tokens": 2722,
+  "seconds": 48.05,
+  "tool_seconds": 0.007
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

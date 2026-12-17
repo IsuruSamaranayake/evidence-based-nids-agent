@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-20261213T211930-fa18f5",
+ "case_id": "C153141",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicts flood with 0.6542 confidence (E02.prediction) and the connection state is REJ (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The flow exhibits a high packet rate (1830 pps) significantly above benign thresholds (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) where short bursts of high packet rates overwhelm system resources (E04.ATTACK-T1499.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low packet count (2 packets each direction) could indicate a short-lived attack, but the high rate per second aligns with flood mechanisms."
+  ],
+  "uncertainty": "The low packet count (2 packets) suggests a brief burst, but the high packet rate (1830 pps) and REJ state are consistent with flood attacks. Confidence is high (margin > 0.3).",
+  "limitations": [
+   "The flow duration (9.3e-05 seconds) is extremely short, which may not fully represent sustained flood behavior."
+  ],
+  "recommended_response": "Block the source IP and monitor for further connection attempts to prevent resource exhaustion.",
+  "case_id": "C153141"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 18315,
+  "completion_tokens": 3164,
+  "seconds": 68.73,
+  "tool_seconds": 0.41
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

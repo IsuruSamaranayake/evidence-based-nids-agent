@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T232348-1971d1",
+ "case_id": "C000541",
+ "label": "warmup",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1), indicating the target rejected the flood attempt, likely due to rate-limiting or firewall policies.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 12,770 packets per second (E01.src_pkt_rate) exceeds the benign 95th percentile (E01.src_pkt_rate) by a significant margin, consistent with a network flood mechanism.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The low packet ratio of 0.1333 (E01.pkt_ratio_dst_src) suggests an imbalance favoring originator traffic, typical of a flood attack where responder traffic is minimal.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src"
+    ]
+   },
+   {
+    "statement": "The port 123 (UDP DNS) is commonly targeted in flood attacks (E01.dst_port, E01.class_profile_dst_port), aligning with MITRE ATT&CK T1498.001 (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port",
+     "E04.ATTACK-T1498.001#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern strongly suggests a **Direct Network Flood** (MITRE ATT&CK T1498.001) targeting a service (likely DNS), where adversaries overwhelm the target with high-volume, low-response traffic.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.src_pkt_rate",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9672 for flood, E02.prediction) and SHAP analysis (E03.shap_src_pkt_rate, E03.shap_bytes_per_src_pkt) reinforce the likelihood of a flood attack.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.ATTACK-T1499.001#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The brief duration (< 0.001s, E01.duration) and lack of payload bytes (E01.src_bytes, E01.dst_bytes) could imply a **one-off automated flood test** rather than a sustained attack.",
+   "If the target\u2019s logs confirm no DoS impact, the evidence may be insufficient to classify this as malicious."
+  ],
+  "uncertainty": "The assessment is **moderately uncertain** due to conflicting factors: while the traffic pattern strongly aligns with a flood attack, the transient nature of the flow (E01.duration, E01.src_bytes) suggests it may be a controlled test rather than a persistent attack. Additional context (e.g., target logs) is required for full validation.",
+  "limitations": [
+   "Lack of contextual metadata (e.g., source IP reputation, target service logs)."
+  ],
+  "recommended_response": "Monitor the target for sustained DoS events or investigate further if the flow aligns with known flood patterns in logs. Escalate if the target\u2019s infrastructure shows signs of exhaustion (e.g., rate-limiting triggers, service degradation).",
+  "case_id": "C000541"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15014,
+  "completion_tokens": 1365,
+  "seconds": 34.84,
+  "tool_seconds": 1.305
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

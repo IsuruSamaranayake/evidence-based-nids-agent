@@ -1,0 +1,85 @@
+{
+ "investigation_id": "INV-20261214T231157-f421ee",
+ "case_id": "C099424",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection duration of 286.1 seconds exceeds the benign 95th percentile (225.4 seconds), indicating sustained, abnormal activity.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "High packet volume (63 packets sent by originator) and payload bytes (39,500) are above the benign 5-95% range, suggesting excessive traffic.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes"
+    ]
+   },
+   {
+    "statement": "The UDP protocol and SSH port (22) are commonly exploited in network flooding attacks, as evidenced by CAPEC-486 and MITRE ATT&CK T1498.001.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_dst_port",
+     "E04.CAPEC-486#p1",
+     "E04.ATTACK-T1498.001#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high volume, sustained UDP packets, and connection state S0 (no reply)\u2014is consistent with a direct network flood attack targeting SSH services.",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.src_ip_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A brute-force attack could theoretically generate high traffic volume, but SSH brute-force attempts typically involve short, repeated connection attempts rather than sustained UDP floods."
+  ],
+  "uncertainty": "No conflicting evidence exists, but the detector\u2019s prediction relies on statistical attribution (SHAP values) rather than direct causal analysis of the traffic\u2019s real-world impact. The absence of a responder packet or reply further supports the flood hypothesis but does not rule out other DoS mechanisms (e.g., OS exhaustion).",
+  "limitations": [
+   "E01.http_trans_depth",
+   "E01.is_GET_mthd"
+  ],
+  "recommended_response": "Implement rate-limiting or bandwidth throttling on the SSH service (port 22) to mitigate potential DoS impacts. Monitor for repeated or escalating flood attempts and investigate if this is part of a larger attack campaign.",
+  "case_id": "C099424"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15023,
+  "completion_tokens": 1139,
+  "seconds": 32.08,
+  "tool_seconds": 0.453
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

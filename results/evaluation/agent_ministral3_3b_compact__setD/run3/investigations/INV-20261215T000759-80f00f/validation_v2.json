@@ -1,0 +1,64 @@
+{
+ "investigation_id": "INV-20261215T000759-80f00f",
+ "case_id": "C175975",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 3,
+ "unsupported_v2": 3,
+ "unsupported_claim_rate_v2": 0.5,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The connection uses UDP protocol, which is commonly exploited in flooding attacks due to its stateless nature (E01.class_profile_proto, E04.CAPEC-486#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The connection targets port 80, a common target for flooding attacks on web services, despite its benign share in reference flows (E01.class_profile_dst_port).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The connection state is 'S0', indicating a connection attempt without a response, which is typical in flooding attacks where the attacker sends packets without waiting for acknowledgments (E05.ZEEK-CONN-STATE-S0#p1).",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "O_connection_support": "attack interpretation without a cited item about this connection that points to an attack",
+    "Z_state_observed": "state(s) ['S0'] not shown by any cited observation (definitions do not count)"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The low bytes-per-source-packet (28.0) and high packet count (106) suggest a pattern of rapid, small packets, a hallmark of flooding attacks (E01.bytes_per_src_pkt, E03.shap_bytes_per_src_pkt).",
+   "v1_supported": false,
+   "v2_extra_failures": {},
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic aligns with MITRE ATT&CK T1498.001 (Direct Network Flood) and CAPEC-486 (UDP Flood), where adversaries exploit UDP\u2019s stateless nature to overwhelm network resources (E04.ATTACK-T1498.001#p1, E04.CAPEC-486#p1).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The detector\u2019s high confidence (0.9988) in classifying this traffic as a flood is supported by SHAP analysis, where features like `src_pkts`, `duration`, and `dst_port` strongly contribute to the prediction (E02.prediction, E03.explanation).",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  }
+ ]
+}

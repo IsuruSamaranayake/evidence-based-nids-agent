@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T164512-f3a2b0",
+ "case_id": "C064512",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a connection state of REJ (Rejected), which is a key indicator of a probe attack, as observed in the evidence index (E01).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as a probe, with the model prediction (E02.prediction) confirming a 99.71% confidence score for the probe class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic aligns with the MITRE ATT&CK framework's T1046 (Network Service Discovery) and CAPEC-66 (SQL Injection) patterns, indicating a reconnaissance or scanning attempt.",
+    "evidence_ids": [
+     "E03.explanation",
+     "E04.CAPEC-66#p1",
+     "E05.CAPEC-300#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a probe attack, as evidenced by the connection state of REJ and the model prediction of the probe class (E02.prediction).",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.CAPEC-308#p2",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic demonstrates characteristics of a probe attack, including network service discovery and port scanning, which are typical of reconnaissance activities.",
+    "evidence_ids": [
+     "E05.CAPEC-300#p1",
+     "E05.ATTACK-T1046#p1",
+     "E03.explanation",
+     "E03.shap_conn_state_REJ"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the connection state of REJ is not indicative of an attack, but the model prediction and evidence strongly support a probe attack."
+  ],
+  "uncertainty": "The evidence is sufficient to confirm the traffic is a probe attack, but the connection state of REJ (E01.record) is not definitive in all cases. The model prediction (E02.prediction) provides strong support, but the absence of additional evidence (e.g., malicious intent or payload) leaves some uncertainty about the attack's intent or severity. However, the traffic aligns with known probe attack patterns and the model's confidence score is very high, making the decision robust enough for an attack classification.",
+  "limitations": [
+   "The evidence does not include any payload or malicious intent, which could affect the certainty of the classification.",
+   "The connection state of REJ (E01.record) is not definitive in all cases, but it is a strong indicator of a probe attack."
+  ],
+  "recommended_response": "Monitor the traffic for any further signs of malicious activity, such as persistent probing or attempts to exploit vulnerabilities. Ensure that the network is protected against potential reconnaissance or scanning activities.",
+  "case_id": "C064512"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 22733,
+  "completion_tokens": 1229,
+  "seconds": 29.52,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

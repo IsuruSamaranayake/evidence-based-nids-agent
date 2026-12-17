@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T175741-d71cff",
+ "case_id": "C149676",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics consistent with a web attack, as evidenced by the high score from the detector (0.9996) and the presence of HTTP GET and error status responses, which are typical of malicious activity.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkts=12) and a significant share of benign reference flows in the service and connection state, which aligns with the detector's classification of this traffic as web.",
+    "evidence_ids": [
+     "E01.benign_share_service",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is SF, which is considered normal for a legitimate connection, but the traffic is classified as web by the detector, indicating potential malicious intent.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is indicative of a web-based attack, specifically a flood attack, as evidenced by the high score from the detector and the presence of multiple HTTP features that support the web class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of HTTP requests and a significant share of benign reference flows, which may indicate a false positive, but the detector's confidence in the web class is strong, suggesting a potential attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the detector's confidence in the web class is strong, and the traffic shows characteristics consistent with a web-based attack."
+  ],
+  "uncertainty": "The traffic shows characteristics consistent with a web-based attack, but the evidence is not conclusive. The detector's confidence in the web class is very high, but the presence of benign reference flows and the Zeek connection state SF may suggest a false positive. Further analysis is needed to confirm the nature of the traffic.",
+  "limitations": [
+   "The evidence is limited to the detector's classification and the Zeek connection state, which may not provide a complete picture of the traffic.",
+   "The traffic shows a high rate of HTTP requests and a significant share of benign reference flows, which may indicate a false positive, but the detector's confidence in the web class is strong."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic and to determine if it is a false positive or a legitimate web-based attack. Further analysis is needed to confirm the traffic's classification and to ensure there is no malicious intent.",
+  "detector_check": "conflicting",
+  "case_id": "C149676"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20997,
+  "completion_tokens": 948,
+  "seconds": 28.84,
+  "tool_seconds": 0.654
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

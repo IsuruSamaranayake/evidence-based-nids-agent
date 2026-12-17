@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261213T173810-a13ae5",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a brute force attack, as evidenced by the detection score of 1.0 from the Random Forest model and the SHAP attribution highlighting multiple features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Established), which is consistent with a normal establishment process, but the traffic shows characteristics that align with brute force attack patterns, such as high packet rates and specific port usage.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_dst_port",
+     "E03.shap_service_ftp",
+     "E03.shap_hist_resp_d"
+    ]
+   },
+   {
+    "statement": "The traffic involves a high number of packets sent by the responder, with a packet ratio of 0.875, which is within the normal range for FTP traffic, but the combination of high packet rates and specific port usage suggests potential attack behavior.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a brute force attack targeting the FTP service, as indicated by the detection score and SHAP attribution, which highlight specific features supporting the bruteforce class.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows normal characteristics for FTP traffic, such as the connection state 'SF' and the normal packet ratios, but the high packet rates and specific port usage suggest potential attack behavior, particularly brute force.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record",
+     "E01.pkt_ratio_dst_src"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate FTP session with normal packet ratios and connection states, but the high packet rates and specific port usage suggest potential attack behavior."
+  ],
+  "uncertainty": "The traffic shows normal characteristics for FTP traffic, but the high packet rates and specific port usage suggest potential attack behavior. The evidence is sufficient to determine that the traffic is likely a brute force attack targeting the FTP service, but further analysis is needed to confirm the exact attack mechanism and ensure no other potential threats are present.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and detection scores, and further analysis would be needed to confirm the exact attack mechanism."
+  ],
+  "recommended_response": "Implement monitoring and logging for suspicious FTP traffic, and consider additional analysis to confirm the attack mechanism and ensure no other potential threats are present.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20045,
+  "completion_tokens": 924,
+  "seconds": 28.72,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

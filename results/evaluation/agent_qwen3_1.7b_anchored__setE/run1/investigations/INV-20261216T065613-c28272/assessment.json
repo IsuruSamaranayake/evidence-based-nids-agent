@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T065613-c28272",
+ "case_id": "C204988",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as detected by the detector with a score of 0.9974, which is significantly above the benign threshold of 0.0001.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The connection state is REJ (Rejected), and the traffic shows a high packet rate and low payload bytes, which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.record",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state detection indicates a rejected connection attempt, consistent with probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack, as it matches the detector's top class with high confidence, and the evidence supports the behavior of probe attacks.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E02.prediction",
+     "E03.shap_conn_state_REJ"
+    ]
+   },
+   {
+    "statement": "The probe attack is characterized by a high packet rate and low payload bytes, which aligns with the observed traffic patterns.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high detector score and evidence support the probe attack hypothesis.",
+   "The traffic could be a legitimate network discovery attempt, but the evidence strongly suggests it is a probe attack."
+  ],
+  "uncertainty": "The evidence is strong and consistent with a probe attack, but there is no direct evidence of the specific attack mechanism. The detector's top class is highly confident, but the exact nature of the attack remains uncertain due to the lack of specific attack patterns or indicators of compromise (IoCs).",
+  "limitations": [
+   "The evidence does not provide specific attack vectors or IoCs, making it difficult to definitively classify the attack.",
+   "The traffic patterns are typical of probe attacks, but the exact nature of the probe is not clear."
+  ],
+  "recommended_response": "Human review is recommended due to the high confidence of the detector's top class, but the exact nature of the attack remains uncertain. Further analysis is needed to determine the specific attack mechanism and any potential indicators of compromise (IoCs).",
+  "detector_check": "conflicting",
+  "case_id": "C204988"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 25011,
+  "completion_tokens": 911,
+  "seconds": 31.07,
+  "tool_seconds": 0.634
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,91 @@
+{
+ "investigation_id": "INV-20261216T182502-d84a81",
+ "case_id": "C119057",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high score for the flood class (0.9961) as predicted by the detector, with the majority of the features supporting this classification.",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, with the dst_pkts and src_pkts values far above the benign 5-95% range, indicating potential flood activity.",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is S0, which is indicative of a connection attempt seen, no reply, consistent with a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack, as evidenced by the high score for the flood class and the deviation from benign traffic patterns.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499.001#p1",
+     "E06.CAPEC-486#p1",
+     "E02.score_flood",
+     "E01.duration",
+     "E01.src_pkts"
+    ]
+   },
+   {
+    "statement": "The flood attack is further supported by the Zeek connection state S0 and the high packet rate, which are typical indicators of a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E06.ATTACK-T1499.001#p1",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high score for the flood class and the deviation from benign traffic patterns strongly support a flood attack."
+  ],
+  "uncertainty": "The traffic is highly indicative of a flood attack, but the evidence is not conclusive enough to rule out other potential attacks. The Zeek connection state S0 and the high score for the flood class provide strong support, but the absence of a clear attack pattern in the Zeek history flags and the low number of events in the history string may indicate a false positive. However, the high score for the flood class and the deviation from benign traffic patterns are strong indicators of a flood attack, and the decision is based on the detector's top class prediction with a margin of 0.9943, which is above the threshold of 0.3 chosen for the decision rule.",
+  "limitations": [
+   "The Zeek history flags and the low number of events in the history string may indicate a false positive, but the high score for the flood class and the deviation from benign traffic patterns are strong indicators of a flood attack."
+  ],
+  "recommended_response": "The traffic is highly indicative of a flood attack, and the detector's top class prediction with a margin of 0.9943 supports this conclusion. However, the Zeek history flags and the low number of events in the history string may indicate a false positive. A human review is recommended to confirm the nature of the traffic and to ensure that the detection is accurate and appropriate for the context of the case.",
+  "detector_check": "conflicting",
+  "case_id": "C119057"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20694,
+  "completion_tokens": 996,
+  "seconds": 29.57,
+  "tool_seconds": 0.641
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "investigation_id": "INV-20261216T221740-effd85",
+ "case_id": "C095592",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits normal behavior for a web server, with the HTTP GET method used and an HTTP error status returned, which is above the benign 95th percentile.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The detector assigns the traffic to the 'web' class with a score of 0.9996, indicating a high confidence in the classification as a web attack.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, with the detector's top class being 'web' and the margin between classes being 0.9993.",
+    "evidence_ids": [
+     "E02.score_benign",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as evidenced by the high score assigned to the 'web' class by the detector and the presence of an HTTP error status and HTTP GET method, which are typical indicators of a web-based attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being a web attack, with the detector's top class being 'web' and the margin between classes being 0.9993, which supports the conclusion that the traffic is an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign web server with a high number of HTTP GET requests and an HTTP error status, but the detector's high score and the presence of an HTTP error status and HTTP GET method indicate a higher likelihood of an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being a web attack, but there is no direct evidence of the specific type of attack. The detector's top class is 'web', but the evidence is not sufficient to determine the exact nature of the attack. The traffic also shows normal behavior for a web server, which complicates the interpretation.",
+  "limitations": [
+   "The evidence is not sufficient to determine the exact nature of the attack.",
+   "The detector's top class is 'web', but the evidence is not sufficient to determine the exact nature of the attack."
+  ],
+  "recommended_response": "The traffic shows a high probability of being a web attack, with the detector's top class being 'web' and the margin between classes being 0.9993. The traffic also shows normal behavior for a web server, which complicates the interpretation. The evidence is not sufficient to determine the exact nature of the attack, and human review is recommended for further analysis.",
+  "detector_check": "conflicting",
+  "case_id": "C095592"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 25416,
+  "completion_tokens": 993,
+  "seconds": 32.27,
+  "tool_seconds": 1.199
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

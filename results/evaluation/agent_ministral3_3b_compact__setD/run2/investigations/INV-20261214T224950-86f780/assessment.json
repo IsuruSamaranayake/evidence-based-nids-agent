@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261214T224950-86f780",
+ "case_id": "C031142",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP (service=\"http\") with a connection state of \"SF\", which aligns with typical web traffic patterns (E01.record, E01.benign_share_proto, E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_proto",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The connection exhibits HTTP GET method usage (E01.is_GET_mthd) and HTTP status errors (E01.http_status_error), both of which are above the benign 95th percentile and strongly support a web-related attack (E01.class_profile_service, E02.score_web).",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error",
+     "E01.class_profile_service",
+     "E02.score_web"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed HTTP GET method, status errors, and file transfer activity (459 bytes, E01.files_total_bytes) are consistent with potential web-based attacks such as Cross-Site Scripting (XSS) or HTTP-based Denial of Service (DoS) (E04.OWASP_XSS-1#p2, E04.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.CAPEC-469#p1",
+     "E01.files_total_bytes",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis (E03.explanation) highlights that HTTP-specific features like `is_GET_mthd`, `http_status_error`, and `files_total_bytes` strongly contribute to classifying this traffic as web-based, despite benign traffic rarely exhibiting such activity (E01.class_profile_proto, E01.ht",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p3",
+     "E03.explanation",
+     "E01.class_profile_proto",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign 5-95% percentile ranges for `src_bytes` and `dst_bytes` (E01.src_bytes, E01.dst_bytes) are wide, allowing for benign activity with similar metrics, but the detector\u2019s high confidence (0.9996) and SHAP contributions strongly favor a web attack over benign use.",
+   "The connection\u2019s benign packet counts (E01.src_pkts, E01.dst_pkts) and duration (E01.duration) do not conflict with the web classification, but the presence of HTTP errors and file transfers remains anomalous for benign traffic."
+  ],
+  "uncertainty": "The assessment is highly confident (detector score 0.9996) but relies on SHAP-based attribution, which describes model behavior rather than real-world causality. Missing evidence includes the absence of authentication or multi-packet attack patterns, which could further validate benign intent. The detector\u2019s prediction is strong, but the observed HTTP errors and file transfers suggest an attack mechanism rather than benign activity.",
+  "limitations": [
+   "No direct evidence of authentication or multi-packet attack patterns (e.g., SYN floods, repeated probes).",
+   "SHAP explanations describe model behavior, not the actual attack mechanism."
+  ],
+  "recommended_response": "Investigate further to confirm the presence of malicious payloads or server-side errors (e.g., XSS payloads, DoS payloads). Monitor for repeated or escalated activity to rule out benign retries or legitimate file transfers.",
+  "case_id": "C031142"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15126,
+  "completion_tokens": 1322,
+  "seconds": 33.6,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

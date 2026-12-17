@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T005205-783ded",
+ "case_id": "C158480",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C158480 exhibits HTTP status error (1) and file transfers (459 bytes) above benign thresholds, as evidenced by E02.http_status_error and E02.files_total_bytes.",
+    "evidence_ids": [
+     "E02.http_status_error",
+     "E02.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector classifies this flow as web with 99.96% confidence, supported by SHAP contributions from HTTP error status, GET method, and file transfers, as evidenced by E03.score_web and E04.shap_http_status_error.",
+    "evidence_ids": [
+     "E03.score_web",
+     "E04.shap_http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with a web-based attack mechanism such as Cross-Site Scripting (XSS) exploitation, as indicated by the HTTP error status and file transfers, supported by OWASP XSS prevention knowledge (E05.OWASP_XSS-1#p2) and MITRE CAPEC-469 HTTP DoS (E05.CAPEC-469#p1).",
+    "evidence_ids": [
+     "E05.OWASP_XSS-1#p2",
+     "E05.CAPEC-469#p1",
+     "E02.http_status_error",
+     "E02.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (normal establishment) suggests legitimate web traffic, but the HTTP errors and file transfers indicate potential exploitation attempts."
+  ],
+  "uncertainty": "The connection state SF is benign, but the high HTTP error rate and file transfers suggest an attack; confidence is high due to the detector's 99.96% score and SHAP contributions from multiple features.",
+  "limitations": [
+   "The flow's connection state is normal, which may indicate a legitimate web interaction with error responses."
+  ],
+  "recommended_response": "Investigate the HTTP error responses and file transfers for potential XSS exploitation attempts.",
+  "case_id": "C158480"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 29957,
+  "completion_tokens": 5414,
+  "seconds": 88.37,
+  "tool_seconds": 0.399
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

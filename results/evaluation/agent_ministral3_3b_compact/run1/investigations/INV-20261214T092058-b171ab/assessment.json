@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T092058-b171ab",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection duration (0.000374 seconds) is significantly below the benign median (0.2791 seconds), placing it in the 4.2th percentile of benign flows (E01.duration).",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The high packet rate (24,020 packets per second) exceeds the benign 95th percentile (E01.src_pkt_rate), though this alone does not confirm malicious intent without additional context.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state 'SF' (established and terminated) is common in benign flows, including web traffic, and does not inherently indicate brute-force activity (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "While the detector\u2019s SHAP analysis highlights features like `hist_resp_d` and packet/byte ratios that may suggest iterative interactions, these patterns are not exclusive to brute-force attacks and could reflect benign web activity (E03.shap_hist_resp_d, E03.shap_bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E04.ATTACK-T1110.001#p2",
+     "E03.shap_hist_resp_d",
+     "E03.shap_bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could represent a benign high-throughput web interaction (e.g., a large file transfer or rapid API calls) rather than an attack.",
+   "The connection\u2019s short duration and unspecified service (service='-') make it difficult to rule out benign activity, especially given the port 8080\u2019s prevalence in web traffic (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The assessment is uncertain due to conflicting evidence: high packet rates suggest potential activity, but the connection\u2019s short duration, benign percentile for packet/byte counts, and lack of repeated authentication attempts (e.g., HTTP GETs with credential variations) undermine a brute-force classification. The detector\u2019s prediction relies on features that do not definitively align with MITRE ATT&CK T1110 (brute-force) mechanisms (E02.prediction, E03.explanation). Additional context or human review is recommended to resolve ambiguity.",
+  "limitations": [
+   "Lack of HTTP method details (e.g., `is_GET_mthd = 0`) prevents confirmation of repeated credential guessing attempts.",
+   "The benign percentile for `src_bytes` (65.3%) and `dst_bytes` (40.3%) suggests the connection is within expected ranges for benign flows, despite the high packet rate."
+  ],
+  "recommended_response": "Monitor the connection for repeated interactions or authentication failures. If no further activity is observed, classify as benign; otherwise, investigate further for potential credential guessing or high-throughput benign traffic.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15439,
+  "completion_tokens": 1372,
+  "seconds": 34.49,
+  "tool_seconds": 0.675
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

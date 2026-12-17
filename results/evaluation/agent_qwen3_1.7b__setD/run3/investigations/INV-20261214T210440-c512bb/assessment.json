@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-20261214T210440-c512bb",
+ "case_id": "C212813",
+ "label": "setD",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high volume of UDP packets with a specific destination port (22) and shows significant deviation from benign reference flows, indicating potential flood activity.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state is S0, indicating a connection attempt seen, no reply, which is a strong indicator of a flood attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high packet rate and a large number of bytes sent by the originator, consistent with a flood attack targeting a service on port 22.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The traffic has a high percentile for duration and bytes per source packet, further supporting the classification of this traffic as a flood attack.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a UDP flood attack targeting a service on port 22, as evidenced by the high packet rate, large number of bytes sent by the originator, and deviation from benign reference flows.",
+    "evidence_ids": [
+     "E06.ATTACK-T1498.001#p1",
+     "E06.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.src_bytes",
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state S0 indicates a connection attempt seen, no reply, which is a strong indicator of a flood attack, further supporting the classification of this traffic as an attack.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-S0#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate service using UDP for communication, but the high packet rate and deviation from benign reference flows are inconsistent with normal service behavior."
+  ],
+  "uncertainty": "The traffic shows significant deviation from benign reference flows and exhibits characteristics of a flood attack, but the exact nature of the attack is not fully determined due to the lack of additional evidence. The Zeek connection state S0 is a strong indicator of a flood attack, but further analysis is needed to confirm the specific attack vector and method used.",
+  "limitations": [
+   "The evidence is limited to the traffic characteristics and Zeek connection state, but no additional evidence such as network logs or system behavior is available.",
+   "The traffic is from a single source and responder, but no information about the target system or network is available."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to detect and respond to potential flood attacks. Monitor for unusual traffic patterns and consider implementing rate limiting or traffic filtering to mitigate the impact of such attacks.",
+  "case_id": "C212813"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 23791,
+  "completion_tokens": 1697,
+  "seconds": 35.45,
+  "tool_seconds": 0.417
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

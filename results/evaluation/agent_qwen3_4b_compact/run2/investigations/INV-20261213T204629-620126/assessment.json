@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261213T204629-620126",
+ "case_id": "C153890",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic is a UDP DNS query (service=\"dns\", conn_state=\"SF\", dst_port=53) with characteristics within benign statistical ranges for all features (e.g., src_pkts=2, dst_pkts=2, dst_bytes=570).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts benign with a score of 0.5531, which is the highest among all classes, and the SHAP values for features like http_status_error (0), hist_resp_d (1), and dst_port (53) support the benign classification.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_hist_resp_d",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF indicates normal establishment and termination of the connection, which is consistent with benign DNS traffic (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low detector score (0.5531) suggests uncertainty, but the traffic characteristics and connection state align with benign DNS activity."
+  ],
+  "uncertainty": "The detector score is below 0.6, but the connection state SF and DNS service are well-documented as benign (E05.ZEEK-CONN-STATE-SF#p1). The evidence is consistent with benign use, so the assessment is confident (90% certainty).",
+  "limitations": [
+   "The detector score is not high enough to be fully confident, but the security knowledge confirms the connection state is benign."
+  ],
+  "recommended_response": "No action required; this is a normal DNS query.",
+  "case_id": "C153890"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 18455,
+  "completion_tokens": 3389,
+  "seconds": 71.17,
+  "tool_seconds": 0.469
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

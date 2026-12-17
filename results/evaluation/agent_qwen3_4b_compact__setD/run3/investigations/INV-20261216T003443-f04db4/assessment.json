@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261216T003443-f04db4",
+ "case_id": "C148689",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C148689 exhibits a connection state REJ (connection rejected) with a high SHAP contribution (0.1025) for the probe class, indicating a rejected connection attempt consistent with port scanning.",
+    "evidence_ids": [
+     "E03.shap_conn_state_REJ",
+     "E05.ZEEK-CONN-STATE-REJ#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts probe with 99.33% confidence, supported by high packet rate (1672.0 packets/sec) and short duration (0.000196 seconds) that align with rapid port scanning behavior.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow matches MITRE CAPEC-300 (port scanning) and CAPEC-308 (UDP scan) attack patterns, where a rejected connection (REJ) is used to identify open ports on a target system.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p2",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No evidence supports benign traffic (e.g., `src_pkt_rate` is 96.1% above benign thresholds)."
+  ],
+  "uncertainty": "No conflicting evidence; the connection state REJ and high packet rate are definitive indicators of probe activity in this context.",
+  "limitations": [
+   "The port 1804 is non-standard but consistent with probe behavior (e.g., O-RAN testbed protocols)."
+  ],
+  "recommended_response": "Block port 1804 and monitor for additional probe attempts.",
+  "case_id": "C148689"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27198,
+  "completion_tokens": 4775,
+  "seconds": 79.21,
+  "tool_seconds": 0.396
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

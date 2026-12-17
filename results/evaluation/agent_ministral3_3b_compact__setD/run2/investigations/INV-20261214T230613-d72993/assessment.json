@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-20261214T230613-d72993",
+ "case_id": "C033967",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol, which is a common choice for flooding attacks due to its stateless nature (E01.record, E01.class_profile_proto).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The destination port is 80, a common target for denial-of-service (DoS) attacks, particularly HTTP-based floods (E01.record, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection state is S0, indicating an attempted connection with no reply, which is characteristic of a flood attack where packets are sent without waiting for acknowledgments (E01.record, E05.ZEEK-CONN-STATE-S0#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The traffic exhibits high packet volume (40 packets) and sustained duration (53.36 seconds) with low bytes-per-packet (28.0), below the 5th percentile for benign flows (E01.src_pkts, E01.duration, E01.bytes_per_src_pkt).",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.duration",
+     "E01.bytes_per_src_pkt"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with the MITRE ATT&CK technique T1498.001 (Direct Network Flood), where adversaries send high-volume UDP packets to overwhelm a target\u2019s resources (E04.ATTACK-T1498.001#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E01.record",
+     "E01.src_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s SHAP analysis highlights that features like `bytes_per_src_pkt`, `dst_port`, and `duration` strongly support the flood classification, indicating a high-volume, sustained attack (E03.shap_bytes_per_src_pkt, E03.shap_dst_port, E03.shap_duration).",
+    "evidence_ids": [
+     "E04.CAPEC-486#p1",
+     "E03.shap_bytes_per_src_pkt",
+     "E03.shap_dst_port",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state S0 alone could theoretically be benign if the target is a UDP-only service (e.g., DNS) that does not expect replies, but the high packet volume and sustained duration make this unlikely (E01.src_pkts, E01.duration)."
+  ],
+  "uncertainty": "Low uncertainty due to strong evidence from both traffic characteristics (e.g., UDP, port 80, S0 state) and the detector\u2019s high confidence (0.9989). However, the absence of responder packets (`dst_pkts = 0`) and low bytes-per-packet (`bytes_per_src_pkt = 28.0`) could be misinterpreted if the target is a stateless service, but this is not supported by the high packet volume or the detector\u2019s SHAP attribution.",
+  "limitations": [
+   "The detector\u2019s SHAP explanation does not confirm the real-world cause of the traffic, only the model\u2019s attribution. No additional context (e.g., network topology, target service behavior) is available to fully validate the flood classification."
+  ],
+  "recommended_response": "Implement rate-limiting or traffic shaping on port 80 to mitigate potential DoS impact. Monitor for repeated or escalated flooding attempts and investigate the source IP for further analysis.",
+  "case_id": "C033967"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 15005,
+  "completion_tokens": 1451,
+  "seconds": 34.91,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

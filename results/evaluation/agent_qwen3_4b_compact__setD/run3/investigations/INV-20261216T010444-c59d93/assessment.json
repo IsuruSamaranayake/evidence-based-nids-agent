@@ -1,0 +1,75 @@
+{
+ "investigation_id": "INV-20261216T010444-c59d93",
+ "case_id": "C051193",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C051193 is HTTP traffic with connection state SF (normal establishment and termination) as indicated by E01.record and E05.ZEEK-CONN-STATE-SF#p1.",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 0.9996 confidence, supported by HTTP GET method, HTTP error status, and file transfers as shown in E02.prediction and E03.shap_http_status_error.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The web class in the detector corresponds to HTTP-based attacks such as XSS, as per OWASP XSS prevention knowledge (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status and file transfers could indicate a legitimate web interaction (e.g., 404 error) but the detector's high confidence suggests an attack context."
+  ],
+  "uncertainty": "The HTTP error status and file transfers are typical of web traffic, but the detector's classification as web (an attack class) indicates potential XSS vulnerability. The connection state SF is normal, so this is not a connection rejection attack (E05.ZEEK-CONN-STATE-REJ#p1). The uncertainty is low due to strong detector confidence and feature alignment with web attack profiles (E01.class_profile_service, E01.class_profile_conn_state).",
+  "limitations": [
+   "The flow's HTTP error status could be a normal web interaction, but the detector's classification as web (an attack class) suggests an attack context."
+  ],
+  "recommended_response": "Investigate the HTTP error status and file transfers for potential XSS vulnerabilities using the OWASP XSS prevention cheat sheet (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+  "case_id": "C051193"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20878,
+  "completion_tokens": 4412,
+  "seconds": 72.25,
+  "tool_seconds": 0.397
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

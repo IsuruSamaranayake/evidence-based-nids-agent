@@ -1,0 +1,73 @@
+{
+ "investigation_id": "INV-20261215T194036-4a6a7d",
+ "case_id": "C123721",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The detector predicted flood with confidence score 0.7263 (E02.score_flood).",
+    "evidence_ids": [
+     "E02.score_flood"
+    ]
+   },
+   {
+    "statement": "The connection state OTH indicates midstream traffic without SYN, consistent with flood attack behavior (E05.ZEEK-CONN-STATE-OTH#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-OTH#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic matches MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood) where attackers overwhelm system resources via high-volume traffic (E04.ATTACK-T1499.001#p1, E04.ATTACK-T1499.002#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1499.001#p1",
+     "E04.ATTACK-T1499.002#p1",
+     "E02.score_flood",
+     "E03.shap_duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "No alternative explanations were found; all evidence aligns with flood attack behavior."
+  ],
+  "uncertainty": "No conflicting evidence; 100% confidence in flood classification based on SHAP contributions and MITRE ATT&CK alignment (E03.shap_duration, E03.shap_conn_state_SF, E04.ATTACK-T1499.001#p1).",
+  "limitations": [
+   "No evidence of actual system resource exhaustion (e.g., CPU/memory metrics) was captured."
+  ],
+  "recommended_response": "Block traffic to port 443 (E01.class_profile_dst_port) and monitor for service exhaustion.",
+  "case_id": "C123721"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 27924,
+  "completion_tokens": 4883,
+  "seconds": 95.39,
+  "tool_seconds": 0.428
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-20261214T214629-ab75e0",
+ "case_id": "C105683",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol (E01.record) and is in state S0 (E01.record), which is common in UDP-based port scanning activities (E04.CAPEC-308#p1).",
+    "evidence_ids": [
+     "E01.record",
+     "E04.CAPEC-308#p1"
+    ]
+   },
+   {
+    "statement": "The packet rate of 2000 packets per second (E01.src_pkt_rate) far exceeds the benign 95th percentile (1182.0 pps), strongly suggesting a probing mechanism (E02.prediction, E03.shap_src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port (57676) is non-standard and unlikely to be benign traffic, as most common ports (e.g., 53, 443) are excluded in the benign class profile (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The absence of any responder packets (dst_pkts = 0, E01.dst_pkts) aligns with UDP scanning behavior, where probes do not expect replies (E04.CAPEC-308#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E01.dst_pkts",
+     "E04.CAPEC-308#p1",
+     "E04.CAPEC-308#p2"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern strongly resembles a **UDP-based port scanning attack** (CAPEC-308), where an adversary sends rapid UDP packets to random ports to determine open services (E04.CAPEC-308#p1, E04.CAPEC-308#p2).",
+    "evidence_ids": [
+     "E04.CAPEC-308#p1",
+     "E04.CAPEC-308#p2",
+     "E01.src_pkt_rate",
+     "E01.dst_pkts",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector\u2019s high confidence (score 0.9974 for probe, E02.prediction) and SHAP analysis (E03.shap_src_pkt_rate, E03.shap_dst_port) reinforce the likelihood of probing activity, despite benign protocol usage (E01.class_profile_proto).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.CAPEC-308#p1",
+     "E02.prediction",
+     "E03.shap_src_pkt_rate",
+     "E03.shap_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could theoretically be a benign UDP service (e.g., a non-standard IoT device), but the high packet rate and non-standard port make this unlikely (E01.src_pkt_rate, E01.class_profile_proto)."
+  ],
+  "uncertainty": "Low uncertainty due to strong detector prediction (0.9974) and clear evidence of probing behavior (high packet rate, non-standard port, UDP stateless nature). However, the absence of HTTP activity or other attack signatures (e.g., flood patterns) could be interpreted as a potential misclassification if the probe was non-HTTP-based. No conflicting evidence contradicts the probe classification.",
+  "limitations": [
+   "No historical context for the source or destination IP addresses.",
+   "No additional attack artifacts (e.g., lateral movement, exfiltration) to confirm full scope of the probe."
+  ],
+  "recommended_response": "Isolate the source IP to prevent further probing attempts. Monitor for follow-up activity (e.g., service exploitation or data exfiltration).",
+  "case_id": "C105683"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 14509,
+  "completion_tokens": 1675,
+  "seconds": 36.61,
+  "tool_seconds": 0.457
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

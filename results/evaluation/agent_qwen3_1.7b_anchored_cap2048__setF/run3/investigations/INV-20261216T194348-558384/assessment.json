@@ -1,0 +1,95 @@
+{
+ "investigation_id": "INV-20261216T194348-558384",
+ "case_id": "C119774",
+ "label": "setF",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits highly anomalous characteristics, including a 99.96% probability of being classified as 'web' by the detector, with no other class having a significant score.",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high rate of packets sent by the responder (10 packets) and a low rate of packets sent by the originator (12 packets), which is significantly outside the normal range for benign traffic.",
+    "evidence_ids": [
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic has a high probability of being associated with a web application, as indicated by the detector's top class prediction and the presence of HTTP GET and error status features.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is highly likely to be an attack targeting a web application, as indicated by the detector's top class prediction and the presence of anomalous characteristics such as high responder packet rates and HTTP error status.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_GET_mthd"
+    ]
+   },
+   {
+    "statement": "The traffic is consistent with a web-based attack, as evidenced by the detector's top class prediction and the presence of features that are commonly associated with web attacks, such as HTTP error status and file transfer.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error",
+     "E03.shap_is_file_transfered"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web request, but the detector's top class prediction and the presence of anomalous characteristics strongly suggest it is an attack."
+  ],
+  "uncertainty": "The traffic is highly anomalous and the detector's top class prediction is very strong. However, the evidence is limited to the detector's internal features and the traffic characteristics, which may not fully capture the real-world context. The traffic could be a legitimate web request, but the detector's top class prediction and the presence of anomalous characteristics strongly suggest it is an attack.",
+  "limitations": [
+   "The evidence is limited to the detector's internal features and the traffic characteristics, which may not fully capture the real-world context.",
+   "The traffic could be a legitimate web request, but the detector's top class prediction and the presence of anomalous characteristics strongly suggest it is an attack."
+  ],
+  "recommended_response": "The traffic is highly likely to be an attack targeting a web application. The detector's top class prediction is very strong, and the traffic exhibits highly anomalous characteristics. The traffic could be a legitimate web request, but the detector's top class prediction and the presence of anomalous characteristics strongly suggest it is an attack. Further investigation is recommended to confirm the nature of the attack and to ensure that the traffic is not a false positive.",
+  "detector_check": "conflicting",
+  "case_id": "C119774"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 7,
+  "prompt_tokens": 26183,
+  "completion_tokens": 1046,
+  "seconds": 32.64,
+  "tool_seconds": 1.201
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

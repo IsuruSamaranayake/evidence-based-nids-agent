@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-20261213T172124-dd1088",
+ "case_id": "C114204",
+ "label": "standard",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits characteristics of a web attack, including a high HTTP GET method usage and an HTTP error status, which are commonly associated with malicious activity.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high probability of being classified as 'web' by the prediction model, with a score of 0.9996, indicating a strong likelihood of an attack.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic has a high packet ratio from the responder to the originator, suggesting potential for a denial-of-service attack, as seen in the Zeek connection state and the HTTP transaction depth.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.http_trans_depth"
+    ]
+   },
+   {
+    "statement": "The traffic has a high frequency of HTTP GET requests and an HTTP error status, which are typical indicators of a web-based attack, such as a simple HTTP flood.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web-based attack, specifically a simple HTTP flood, as indicated by the high probability of the 'web' class and the presence of an HTTP error status.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499#p7",
+     "E06.ATTACK-T1499.002#p2",
+     "E02.prediction",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of similarity to benign traffic in terms of connection state and packet ratios, but the high probability of being classified as 'web' and the presence of an HTTP error status indicate a potential attack.",
+    "evidence_ids": [
+     "E06.ATTACK-T1499#p7",
+     "E06.ATTACK-T1499.002#p2",
+     "E01.class_profile_conn_state",
+     "E01.class_profile_proto"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high probability of the 'web' class and the presence of an HTTP error status strongly suggest an attack."
+  ],
+  "uncertainty": "The traffic shows a high probability of being classified as 'web' by the prediction model, but the exact nature of the attack is not fully determined due to the lack of additional evidence. The traffic exhibits characteristics of a web-based attack, but the exact method is unclear without further analysis.",
+  "limitations": [
+   "The traffic does not show any signs of a specific attack pattern, such as a persistent connection or a specific HTTP method, which would help in identifying the exact attack type.",
+   "The Zeek connection state and the HTTP transaction depth do not provide enough information to determine the exact nature of the attack."
+  ],
+  "recommended_response": "Further analysis is required to determine the exact nature of the attack. This includes examining the traffic for any signs of a specific attack pattern, such as a persistent connection or a specific HTTP method, and analyzing the traffic for any signs of a specific attack type.",
+  "case_id": "C114204"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 6,
+  "prompt_tokens": 20224,
+  "completion_tokens": 987,
+  "seconds": 29.22,
+  "tool_seconds": 0.441
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

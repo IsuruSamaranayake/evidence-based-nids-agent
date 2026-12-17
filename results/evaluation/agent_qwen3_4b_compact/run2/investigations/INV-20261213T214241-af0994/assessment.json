@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-20261213T214241-af0994",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The detector predicts bruteforce with score 0.4845 (E02.score_bruteforce), but the observed traffic shows only 2 packets each way (E01.src_pkts, E01.dst_pkts) and a very short duration (0.03535s) (E01.duration).",
+    "evidence_ids": [
+     "E02.score_bruteforce",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "Connection state SF (E01.conn_state) is common in benign flows (71.75% share) (E01.benign_share_conn_state) and indicates normal establishment/termination (E05.ZEEK-CONN-STATE-SF#p1).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state",
+     "E05.ZEEK-CONN-STATE-SF#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic (low packet counts, short duration) contradicts typical brute force behavior (repeated attempts over time), so the detector's prediction is inconsistent with attack mechanisms (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkts",
+     "E01.dst_pkts",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E01.conn_state) is normal for established connections (E05.ZEEK-CONN-STATE-SF#p1), and port 3478 is legitimate (SIP protocol) (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The detector's prediction (0.4845) is close to benign (0.4537), and the traffic metrics (low packet counts, short duration) do not align with brute force attack patterns (E04.ATTACK-T1110#p1). The evidence is insufficient to confirm an attack, but the flow appears benign based on traffic characteristics (E01.benign_share_proto, E01.benign_share_service, E01.benign_share_conn_state). Confidence: low (80% certainty that this is benign).",
+  "limitations": [
+   "The detector's score (0.4845) is below 0.6, indicating low confidence (E02.score_bruteforce).",
+   "The SHAP contributions (0.01-0.03) are minimal and do not strongly support bruteforce (E03.shap_hist_resp_d, E03.shap_bytes_per_dst_pkt)."
+  ],
+  "recommended_response": "Human review required to confirm if the flow is benign or if the detector's prediction is influenced by false positives.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 13737,
+  "completion_tokens": 2803,
+  "seconds": 60.45,
+  "tool_seconds": 0.452
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

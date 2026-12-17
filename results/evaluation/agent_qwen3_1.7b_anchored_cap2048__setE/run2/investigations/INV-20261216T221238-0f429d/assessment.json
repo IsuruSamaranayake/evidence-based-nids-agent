@@ -1,0 +1,94 @@
+{
+ "investigation_id": "INV-20261216T221238-0f429d",
+ "case_id": "C081479",
+ "label": "setE",
+ "config": "agent_qwen3_1.7b_anchored_cap2048",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a web attack, as evidenced by the detector's top class prediction with a score of 0.9996 and a significant margin of 0.9993.",
+    "evidence_ids": [
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high frequency of HTTP GET requests and error responses, which are typical characteristics of web-based attacks.",
+    "evidence_ids": [
+     "E01.is_GET_mthd",
+     "E01.http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic has a high share of benign reference flows in terms of protocol, service, and connection state, but the detection model strongly identifies it as a web attack.",
+    "evidence_ids": [
+     "E01.class_profile_proto",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a web attack, as indicated by the detector's strong prediction and the presence of typical attack characteristics such as HTTP GET requests and error responses.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "The traffic's high score for the web class and the significant margin of detection support the conclusion that this is an attack, rather than normal web traffic.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive if the detector's confidence is not sufficiently high, but the evidence strongly supports the web attack classification."
+  ],
+  "uncertainty": "The evidence is strong and consistent, but the detector's confidence is extremely high, leaving little room for doubt. The traffic is clearly classified as a web attack, with no conflicting evidence found.",
+  "limitations": [
+   "The evidence is strong, but the detector's confidence is extremely high, which may indicate a potential false positive.",
+   "The traffic's characteristics are typical of a web attack, but there is no direct evidence of the specific attack type."
+  ],
+  "recommended_response": "The traffic is classified as an attack, specifically a web attack. The detector's confidence is extremely high, and there is no conflicting evidence. The traffic is not benign and should be considered an attack. Further analysis may be required to determine the exact nature of the attack, but the current evidence strongly supports the web attack classification.",
+  "detector_check": "conflicting",
+  "case_id": "C081479"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 7,
+  "prompt_tokens": 30370,
+  "completion_tokens": 956,
+  "seconds": 34.33,
+  "tool_seconds": 1.187
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

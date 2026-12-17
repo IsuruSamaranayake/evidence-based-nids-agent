@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-20261215T203501-cb6129",
+ "case_id": "C100818",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits HTTP error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) as observed in the Zeek flow data.",
+    "evidence_ids": [
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   },
+   {
+    "statement": "The detector predicts web with 99.96% confidence (E02.score_web=0.9996) based on HTTP transaction depth (E01.http_trans_depth=1) and GET method usage (E01.is_GET_mthd=1).",
+    "evidence_ids": [
+     "E02.score_web",
+     "E01.http_trans_depth",
+     "E01.is_GET_mthd"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This matches the OWASP Cross-Site Scripting (XSS) attack pattern where HTTP errors and file transfers are common indicators (E04.OWASP_XSS-1#p2, E04.OWASP_XSS-1#p3).",
+    "evidence_ids": [
+     "E04.OWASP_XSS-1#p2",
+     "E04.OWASP_XSS-1#p3",
+     "E01.http_status_error",
+     "E01.files_total_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) indicates normal HTTP traffic, but the presence of HTTP errors and file transfers suggests a potential XSS attack rather than benign web activity."
+  ],
+  "uncertainty": "The connection state SF is normal, but the HTTP error status and file transfers are unusual for benign traffic (E01.http_status_error=1, E01.files_total_bytes=459), indicating a high likelihood of XSS. However, the absence of explicit attack indicators like connection rejection (E05.ZEEK-CONN-STATE-REJ#p1) reduces the certainty to 90%.",
+  "limitations": [
+   "The detector's web class may include both benign and malicious web traffic, but the SHAP analysis shows features typical of XSS attacks (E03.shap_http_status_error, E03.shap_files_total_bytes)."
+  ],
+  "recommended_response": "Block the HTTP traffic with error status (E01.http_status_error=1) and file transfers (E01.files_total_bytes=459) to prevent potential XSS attacks.",
+  "case_id": "C100818"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20016,
+  "completion_tokens": 4355,
+  "seconds": 87.61,
+  "tool_seconds": 0.414
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

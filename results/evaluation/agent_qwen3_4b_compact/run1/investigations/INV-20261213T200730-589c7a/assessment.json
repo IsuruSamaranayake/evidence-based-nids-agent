@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T200730-589c7a",
+ "case_id": "C040035",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) with a very short duration (0.000374s) below benign 5th percentile (E01.duration) indicates rapid traffic flow consistent with brute force attempts (E02.prediction).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.duration",
+     "E02.prediction"
+    ]
+   },
+   {
+    "statement": "The source packet rate (24020 packets per second) is significantly above benign 95th percentile (E01.src_pkt_rate) and aligns with brute force attack patterns (E02.prediction).",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic matches MITRE ATT&CK T1110 (brute force) where adversaries guess passwords iteratively (E04.ATTACK-T1110#p1), supported by high source packet rate and short duration (E02.prediction).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state SF (E05.ZEEK-CONN-STATE-SF#p1) could indicate a legitimate web service interaction, but the extremely high packet rate (E01.src_pkt_rate) and short duration (E01.duration) are atypical for normal web traffic."
+  ],
+  "uncertainty": "The detector's score (0.5782) is below 0.6, but the high source packet rate and short duration are strong indicators of brute force (E02.prediction). The evidence is consistent with attack behavior, so uncertainty is low (90% confidence).",
+  "limitations": [
+   "The SHAP analysis (E03.shap_src_bytes) shows contributions from features typical of brute force, but the exact attack vector is not confirmed."
+  ],
+  "recommended_response": "Block the source IP and monitor for further brute force attempts on port 8080.",
+  "case_id": "C040035"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 6,
+  "prompt_tokens": 18799,
+  "completion_tokens": 3486,
+  "seconds": 75.65,
+  "tool_seconds": 0.456
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

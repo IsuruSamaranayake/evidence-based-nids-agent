@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-20261214T101721-17a0da",
+ "case_id": "C213731",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection uses TCP over HTTP with destination port 8080, which occurs in 98.1% of web-class training flows (E01.class_profile_service, E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.05213 seconds) and packet counts (8 src_pkts, 8 dst_pkts) fall within the benign 5-95% percentile ranges for web traffic (E01.duration, E01.src_pkts, E01.dst_pkts).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The single HTTP transaction depth (1) and benign percentile for packet and byte metrics strongly suggest this is a benign web request rather than an attack mechanism like XSS or DoS (E01.http_trans_depth, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E02.OWASP_XSS-1#p2",
+     "E02.OWASP_XSS-1#p3",
+     "E01.http_trans_depth",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state 'RSTR' and port 8080 could theoretically indicate a probe attempt, but the short-lived nature and benign percentile metrics (E01.duration, E01.src_pkt_rate) make this unlikely.",
+   "The lack of HTTP error status (E01.http_status_error) and benign percentile for packet ratios (E01.pkt_ratio_dst_src) suggest no malicious activity consistent with a DoS flood (E01.class_profile_proto, E01.src_pkt_rate)"
+  ],
+  "uncertainty": "While the connection strongly aligns with web traffic characteristics (E01.class_profile_proto, E01.class_profile_service), the absence of a response payload (dst_bytes = 0) and the connection state 'RSTR' could indicate a benign server-side redirect or a misconfigured server response. The short connection duration and benign percentile metrics for packet counts and payloads reduce uncertainty but do not fully eliminate the possibility of a benign but atypical interaction.",
+  "limitations": [
+   "No HTTP payload inspection available to confirm the exact request method or response content (E01.http_trans_depth).",
+   "The connection history flags (E01.history_flags) do not provide definitive evidence of malicious intent, but lack of additional context (e.g., application-layer inspection) prevents full certainty."
+  ],
+  "recommended_response": "Monitor for repeated or anomalous traffic patterns on port 8080. If this is part of a larger web application, implement basic rate-limiting or WAF rules to mitigate potential probe or misconfiguration risks.",
+  "case_id": "C213731"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 14027,
+  "completion_tokens": 2077,
+  "seconds": 39.26,
+  "tool_seconds": 0.005
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

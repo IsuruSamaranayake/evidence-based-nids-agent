@@ -1,0 +1,83 @@
+{
+ "investigation_id": "INV-20261214T233641-dce7c7",
+ "case_id": "C025984",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state `REJ` (E01.record, E05.ZEEK-CONN-STATE-REJ#p1) indicates a rejected TCP probe attempt, which is atypical for benign traffic (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.record",
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The originator sent 1723 packets per second (E01.src_pkt_rate), far exceeding the benign 95th percentile (E01.src_pkt_rate), suggesting a rapid scanning activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection duration (0.000161 seconds, E01.duration) is below the benign 5th percentile, indicating a very brief, likely automated probe attempt.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE CAPEC-300 (E04.CAPEC-300#p1) and ATT&CK T1046 (E04.ATTACK-T1046#p1), which describe port scanning techniques where rapid, rejected connection attempts are common.",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.record",
+     "E01.duration"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A potential but less likely explanation is a benign misconfiguration or a very short-lived, non-malicious test connection, but this is inconsistent with the extreme packet rate and rejection state (E01.src_pkt_rate, E01.benign_share_proto, E01.benign_share_conn_state)."
+  ],
+  "uncertainty": "The port number (1654, E01.dst_port) is uncommon in training data for probe detection, and no UDP activity or ICMP errors were observed (E01.history_flags). However, the strong detector prediction (0.9932, E02.prediction) and SHAP contributions (E03.explanation) strongly support a probe classification. The assessment is **highly confident** in the probe classification but acknowledges the need to verify if the port is actively scanned in a broader network context.",
+  "limitations": [
+   "No UDP activity or ICMP errors (E01.history_flags), which are often associated with UDP scans (E04.CAPEC-308#p2).",
+   "Port 1654 is not commonly scanned in training data (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Monitor the port 1654 for further suspicious activity, especially if it is part of a larger scanning campaign. Consider blocking or rate-limiting traffic to this port if it is identified as part of an automated probe attempt.",
+  "case_id": "C025984"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14811,
+  "completion_tokens": 1218,
+  "seconds": 32.51,
+  "tool_seconds": 0.44
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

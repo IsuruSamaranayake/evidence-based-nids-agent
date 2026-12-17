@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T201439-1ad4b8",
+ "case_id": "C041792",
+ "label": "standard",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The traffic flow C041792 shows UDP protocol with service '-', connection state SF, and port 3478 (SIP for VoIP) with a duration of 0.03535 seconds and 2 packets each way, as documented in E01.record and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with a score of 0.4845, which is only slightly higher than benign (0.4537), as indicated by E02.prediction and E02.score_benign.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E02.score_benign"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The connection state SF is normal for benign flows (71.75% share) and indicates a legitimate VoIP connection, supporting the interpretation that this is not an attack as per E05.ZEEK-CONN-STATE-SF#p1 and E01.class_profile_conn_state.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-SF#p1",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The low margin between bruteforce and benign scores (0.0308) and the short duration with minimal packets (2 each way) suggest this is not a typical brute force attack, which usually involves multiple attempts."
+  ],
+  "uncertainty": "The detector's prediction is close to benign, but the connection state SF is common in both benign and bruteforce flows (71.75% vs 88.29% share), creating ambiguity. The evidence is insufficient to confirm an attack mechanism due to the short duration and low packet count, which do not align with typical brute force behavior. Confidence level: low (70% certainty).",
+  "limitations": [
+   "The SHAP contributions for bruteforce features are small (e.g., 0.0342 for hist_resp_d), indicating model behavior rather than real-world attack indicators.",
+   "Port 3478 is a legitimate SIP service for VoIP, which is common in benign flows (0.1256 share), reducing the likelihood of an attack."
+  ],
+  "recommended_response": "Further investigation into the specific VoIP service usage is recommended to confirm whether this is a legitimate connection or an anomalous activity.",
+  "case_id": "C041792"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20252,
+  "completion_tokens": 3988,
+  "seconds": 82.22,
+  "tool_seconds": 0.479
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

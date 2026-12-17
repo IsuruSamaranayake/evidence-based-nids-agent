@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T152934-921aa3",
+ "case_id": "C090209",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' indicates a fully established and terminated TCP connection, which is consistent with flood traffic that may not immediately terminate connections but continues at high volume.",
+    "evidence_ids": [
+     "E01.record",
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 24300.0 packets per second exceeds the 95th percentile of benign flows (11.45 pps), strongly suggesting abnormal, high-volume traffic indicative of a flood attack.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.benign_share_proto"
+    ]
+   },
+   {
+    "statement": "The destination port 8080, while rare in probe/attack flows (0.0046), is more commonly associated with benign and flood traffic (0.0312 and 0.0685, respectively), aligning with potential service exhaustion.",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The duration of 0.000358 seconds is below the 5th percentile of benign flows (0.000422), indicating rapid, transient activity typical of a DoS flood rather than a sustained benign connection.",
+    "evidence_ids": [
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic aligns with MITRE ATT&CK T1499.001 (OS Exhaustion Flood) and T1499.002 (Service Exhaustion Flood), where adversaries overwhelm network services with rapid, high-volume TCP traffic.",
+    "evidence_ids": [
+     "E03.ATTACK-T1499.001#p1",
+     "E03.ATTACK-T1499.002#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The absence of HTTP methods (e.g., `is_GET_mthd = 0`) and the high packet rate suggest the flood bypasses typical application-layer checks, consistent with a direct network-level DoS attack.",
+    "evidence_ids": [
+     "E03.ATTACK-T1498.001#p1",
+     "E01.http_trans_depth",
+     "E01.src_pkt_rate"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The benign port usage (8080) and connection state 'SF' could theoretically suggest a benign flow, but the extreme packet rate and duration strongly contradict this, as benign flows rarely exhibit such metrics.",
+   "If the server actively terminated the connection (e.g., via REJ state), this would rule out a flood; however, the observed 'SF' state indicates a completed connection, which may not align with a pure flood attack that often terminates early."
+  ],
+  "uncertainty": "Moderate uncertainty exists due to conflicting benign/flood port usage (8080) and the lack of explicit server rejection (REJ) or early termination (S1). The high packet rate is definitive, but the benign connection state 'SF' could imply a misclassified benign flow or a flood that completes connections without immediate termination. Further investigation of server-side responses or additional flows would improve confidence.",
+  "limitations": [
+   "E01.http_status_error",
+   "E01.files_total_bytes"
+  ],
+  "recommended_response": "Monitor for sustained high-volume traffic on port 8080 and investigate server-side logs for connection termination patterns. Consider implementing rate-limiting or traffic shaping to mitigate potential service exhaustion.",
+  "case_id": "C090209"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 4,
+  "prompt_tokens": 10678,
+  "completion_tokens": 1474,
+  "seconds": 32.91,
+  "tool_seconds": 0.009
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

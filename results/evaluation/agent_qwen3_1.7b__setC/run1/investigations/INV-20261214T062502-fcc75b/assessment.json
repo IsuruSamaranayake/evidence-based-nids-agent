@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-20261214T062502-fcc75b",
+ "case_id": "C192653",
+ "label": "setC",
+ "config": "agent_qwen3_1.7b",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The traffic exhibits a high probability of being a probe, as evidenced by the Zeek detection model predicting a probe with a score of 0.9891 and the presence of an HTTP status error (value 1).",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a significant deviation from benign traffic patterns, including a high packet ratio (0.9231) and a high number of bytes sent by the responder, which are typical characteristics of probe attacks.",
+    "evidence_ids": [
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes"
+    ]
+   },
+   {
+    "statement": "The traffic is characterized by a high frequency of HTTP transactions with a depth of 1, which is a common feature of probe attacks targeting web services.",
+    "evidence_ids": [
+     "E01.http_trans_depth"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is likely a probe attack targeting web services, as indicated by the Zeek detection model and the presence of an HTTP status error. This behavior is consistent with probe attacks that attempt to enumerate services on remote hosts.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E04.ZEEK-CONN-STATE-REJ#p1",
+     "E02.prediction",
+     "E03.shap_http_status_error"
+    ]
+   },
+   {
+    "statement": "The traffic shows a high level of deviation from benign traffic patterns, including a high packet ratio and a high number of bytes sent by the responder, which are typical characteristics of probe attacks targeting web services.",
+    "evidence_ids": [
+     "E04.ZEEK-CONN-STATE-SF#p1",
+     "E01.pkt_ratio_dst_src",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a legitimate web service request, but the high packet ratio and bytes sent by the responder, along with the HTTP status error, strongly suggest it is a probe attack."
+  ],
+  "uncertainty": "The traffic is highly suspicious and exhibits clear indicators of a probe attack. However, the evidence is limited to the Zeek detection model and the HTTP status error, which may not be sufficient to definitively confirm the attack. The traffic could be a legitimate web service request, but the behavior is highly atypical of benign traffic and strongly supports the conclusion of an attack.",
+  "limitations": [
+   "The evidence is limited to the Zeek detection model and the HTTP status error, which may not be sufficient to definitively confirm the attack.",
+   "The traffic could be a legitimate web service request, but the behavior is highly atypical of benign traffic and strongly supports the conclusion of an attack."
+  ],
+  "recommended_response": "Implement network monitoring and intrusion detection systems to further analyze the traffic and confirm the nature of the attack. Consider deploying additional security measures to mitigate potential risks.",
+  "case_id": "C192653"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 24536,
+  "completion_tokens": 948,
+  "seconds": 30.99,
+  "tool_seconds": 0.672
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

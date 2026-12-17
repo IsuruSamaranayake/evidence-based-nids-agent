@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-20261214T074657-cb6f3a",
+ "case_id": "C012641",
+ "label": "standard",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state OTH (Zeek Conn::Info: No SYN seen, just midstream traffic) occurs in 0.14% of training flows for probe class, indicating a partial connection during scanning activity.",
+    "evidence_ids": [
+     "E03.ZEEK-CONN-STATE-OTH#p1",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The service field '-' occurs in 98.62% of training flows for probe class, matching the pattern of port scanning without specific service identification.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_proto"
+    ]
+   },
+   {
+    "statement": "The connection duration of 721.9 seconds exceeds the benign 95th percentile (225.4 seconds) and aligns with prolonged port scanning activities in probe attacks.",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow exhibits characteristics of a port scanning attack (CAPEC-300) where the adversary is determining open ports on a target, as evidenced by the OTH connection state and service '-' field.",
+    "evidence_ids": [
+     "E02.CAPEC-300#p1",
+     "E02.CAPEC-300#p3",
+     "E01.class_profile_service",
+     "E01.class_profile_conn_state"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The long duration could indicate a legitimate network service that is slowly processing requests, but the combination of OTH state and service '-' field is highly specific to probe attacks."
+  ],
+  "uncertainty": "The duration is unusually long for typical probe attacks, but the OTH state and service '-' field strongly indicate port scanning. The evidence is consistent with probe, but the duration suggests possible extended scanning activity rather than a standard probe.",
+  "limitations": [
+   "The flow has no payload bytes (src_bytes=0, dst_bytes=0), which may indicate a non-interactive scan but could also be a benign configuration."
+  ],
+  "recommended_response": "Block port scanning traffic at the network perimeter and monitor for additional probe activity.",
+  "case_id": "C012641"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 3,
+  "prompt_tokens": 16957,
+  "completion_tokens": 3926,
+  "seconds": 64.89,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

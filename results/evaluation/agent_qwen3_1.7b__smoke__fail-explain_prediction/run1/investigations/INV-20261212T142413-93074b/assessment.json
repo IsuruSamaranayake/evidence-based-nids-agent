@@ -1,0 +1,89 @@
+{
+ "investigation_id": "INV-20261212T142413-93074b",
+ "case_id": "C123460",
+ "label": "smoke",
+ "config": "agent_qwen3_1.7b",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The traffic shows a high rate of packets sent by the originator (src_pkt_rate = 22270.0), which is above the benign 95th percentile, indicating potential brute force activity.",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The connection state is 'SF' (Normal establishment and termination), which aligns with the benign reference, but the traffic shows characteristics consistent with brute force attacks.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.duration"
+    ]
+   },
+   {
+    "statement": "The traffic is within the benign 5-95% range for most numeric features, but the high src_pkt_rate and specific destination port (8080) suggest a deviation from normal benign behavior.",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt",
+     "E01.dst_pkts",
+     "E01.src_pkts"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic is consistent with a brute force attack, as the high src_pkt_rate and specific destination port (8080) align with the characteristics of brute force attacks targeting web services.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.score_bruteforce"
+    ]
+   },
+   {
+    "statement": "The intrusion detector predicts 'bruteforce' with a score of 0.6048, which is significantly above the benign threshold, supporting the conclusion of an attack.",
+    "evidence_ids": [
+     "E04.CAPEC-66#p1",
+     "E07.ATTACK-T1110.001#p1",
+     "E02.prediction"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive, but the high src_pkt_rate and specific destination port (8080) strongly suggest a brute force attack."
+  ],
+  "uncertainty": "The evidence is insufficient to determine the exact nature of the attack. The high score from the intrusion detector and the deviation from benign traffic patterns provide strong support for a brute force attack, but the exact method or credentials are not fully known. The missing evidence related to the prediction mechanism (explain_prediction) prevents a definitive conclusion.",
+  "limitations": [
+   "The evidence is insufficient to determine the exact nature of the attack, and the missing prediction evidence prevents a definitive conclusion."
+  ],
+  "recommended_response": "Implement additional monitoring and authentication mechanisms to mitigate the risk of brute force attacks, especially on the destination port 8080.",
+  "case_id": "C123460"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 10,
+  "tool_calls": 7,
+  "prompt_tokens": 37348,
+  "completion_tokens": 1861,
+  "seconds": 486.4,
+  "tool_seconds": 0.322
+ },
+ "llm": {
+  "model": "qwen3:1.7b",
+  "family": "qwen3",
+  "parameter_size": "2.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+  "model_id_short": "8f68893c685c",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

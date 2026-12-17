@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261216T105336-babcd9",
+ "case_id": "C131683",
+ "validator": "v2",
+ "n_claims": 6,
+ "unsupported_v1": 2,
+ "unsupported_v2": 5,
+ "unsupported_claim_rate_v2": 0.8333,
+ "claims": [
+  {
+   "section": "key_findings",
+   "index": 0,
+   "statement": "The traffic exhibits highly anomalous characteristics, including a significant deviation from benign reference flows in terms of packet rates, bytes, and connection states, with the detector assigning it to the 'web' class with a 99.95% confidence score.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "B_profile_direction": "says benign/no attack, but an attack class has a higher share in most cited class profiles"
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 1,
+   "statement": "The traffic shows a high rate of packets sent by the responder (dst_pkts) and a large number of bytes sent by the responder (dst_ip_bytes), which are significantly above the benign 95th percentile, indicating potential malicious intent.",
+   "v1_supported": true,
+   "v2_extra_failures": {},
+   "supported": true
+  },
+  {
+   "section": "key_findings",
+   "index": 2,
+   "statement": "The traffic is characterized by a high packet rate (src_pkt_rate) and a large number of packets sent by the originator (src_pkts), which are above the benign 95th percentile, suggesting a possible attack mechanism.",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "M2_magnitude": [
+     "src_pkt_rate: called high/unusual but 'within benign 5-95% range'"
+    ]
+   },
+   "supported": false
+  },
+  {
+   "section": "key_findings",
+   "index": 3,
+   "statement": "The traffic includes a high HTTP status error (http_status_error = 1) and a specific HTTP GET method (is_GET_mthd = 1), which are strongly associated with the 'web' class in the detector's analysis.",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 0,
+   "statement": "The observed traffic is consistent with an HTTP flood attack, where an attacker sends a large number of HTTP requests to overwhelm a web server, leading to a denial of service. The detector's top class prediction (web) is supported by multiple evidence points, including high packet rates, bytes, and",
+   "v1_supported": false,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  },
+  {
+   "section": "security_interpretation",
+   "index": 1,
+   "statement": "The traffic also shows signs of potential exploitation, such as the use of a high HTTP status error and a specific HTTP GET method, which are commonly associated with web-based attacks. The detector's confidence in the 'web' class is strong, but further analysis is needed to confirm the exact nature",
+   "v1_supported": true,
+   "v2_extra_failures": {
+    "D_model_evidence": "statement about the model/detector/SHAP but no prediction or explanation item cited"
+   },
+   "supported": false
+  }
+ ]
+}

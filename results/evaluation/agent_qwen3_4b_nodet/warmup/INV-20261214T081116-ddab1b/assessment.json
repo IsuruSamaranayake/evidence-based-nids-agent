@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261214T081116-ddab1b",
+ "case_id": "C032996",
+ "label": "warmup",
+ "config": "agent_qwen3_4b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "none",
+  "severity": "low",
+  "key_findings": [
+   {
+    "statement": "The connection state 'SF' (normal establishment and termination) is observed in flow C032996 with service SSL (port 443) and metrics within benign percentiles (duration 93.9th percentile, packet/byte counts within 5-95% ranges).",
+    "evidence_ids": [
+     "E01.record",
+     "E01.duration",
+     "E01.src_pkts",
+     "E01.dst_pkts"
+    ]
+   },
+   {
+    "statement": "Class profiles indicate connection state 'SF' occurs in 99.46% of web flows, though SSL service is rare in web (0.0024 share) and aligns with standard HTTPS traffic.",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E01.class_profile_service"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The flow represents a benign HTTPS handshake without HTTP transactions (http_trans_depth=0), consistent with normal web traffic as per Zeek's 'SF' state definition.",
+    "evidence_ids": [
+     "E02.ZEEK-CONN-STATE-SF#p1",
+     "E01.http_trans_depth",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Long duration (169s) but within benign 5-95% range (E01.duration)"
+  ],
+  "uncertainty": "Long duration (169s) is within benign range but may indicate prolonged HTTPS handshake; no conflicting evidence exists for attack indicators (e.g., HTTP errors, file transfers). Confidence: high (95%+).",
+  "limitations": [
+   "No HTTP transaction data (http_trans_depth=0) confirms absence of web application activity"
+  ],
+  "recommended_response": "No action required; flow is benign HTTPS traffic",
+  "case_id": "C032996"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 3,
+  "prompt_tokens": 22528,
+  "completion_tokens": 4190,
+  "seconds": 74.09,
+  "tool_seconds": 0.05
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

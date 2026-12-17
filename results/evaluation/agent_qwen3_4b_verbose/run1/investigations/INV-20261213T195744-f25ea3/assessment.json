@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261213T195744-f25ea3",
+ "case_id": "C161876",
+ "label": "standard",
+ "config": "agent_qwen3_4b_verbose",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection state S0 (no reply) observed in Zeek flow C161876 matches MITRE ATT&CK T1110's description of password-guessing attempts where the attacker sends packets without receiving a response.",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   },
+   {
+    "statement": "The high packet rate (3949.0 packets per second) and short duration (1.3e-05 seconds) align with rapid, iterative brute-force guessing patterns described in MITRE ATT&CK T1110.",
+    "evidence_ids": [
+     "E01.src_pkt_rate",
+     "E01.duration"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This flow represents a password-guessing attack (MITRE ATT&CK T1110) where the attacker is attempting to brute-force credentials via rapid UDP connections without receiving responses.",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.src_pkt_rate",
+     "E01.duration",
+     "E01.src_bytes"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign UDP traffic with high packet rates (e.g., DNS queries) is unlikely due to the non-standard port (5351) and lack of response (S0)."
+  ],
+  "uncertainty": "The flow\u2019s connection state (S0) and high packet rate are consistent with brute-force attacks, but the absence of a specific target service (service='-') and low model confidence (0.5645) suggest moderate certainty. No conflicting evidence exists to override the attack classification.",
+  "limitations": [
+   "The model\u2019s prediction score (0.5645) is below 0.6, but the SHAP analysis and Zeek state confirm attack behavior."
+  ],
+  "recommended_response": "Block UDP traffic to port 5351 and implement rate limiting for credential-guessing attempts.",
+  "case_id": "C161876"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 24446,
+  "completion_tokens": 3587,
+  "seconds": 82.47,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

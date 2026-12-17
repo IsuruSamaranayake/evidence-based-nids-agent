@@ -1,0 +1,96 @@
+{
+ "investigation_id": "INV-20261214T100253-719c89",
+ "case_id": "C214350",
+ "label": "standard",
+ "config": "agent_ministral3_3b_nodet",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection uses FTP (service=",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_service"
+    ]
+   },
+   {
+    "statement": "The connection is a half-open state (conn_state=",
+    "evidence_ids": [
+     "E01.record",
+     "E01.class_profile_conn_state"
+    ]
+   },
+   {
+    "statement": "The destination port (21) is highly indicative of brute-force FTP credential guessing, as it is rare in benign flows but common in bruteforce flows (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection duration (3.47s) and low payload bytes (23 src_bytes, 76 dst_bytes) align with rapid, short-lived credential guessing attempts typical of brute-force attacks (E01.duration, E01.src_bytes, E01.dst_bytes).",
+    "evidence_ids": [
+     "E01.duration",
+     "E01.src_bytes",
+     "E01.dst_bytes"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed TCP connection behavior (half-open state, FTP service, and port 21) strongly suggests credential guessing via brute-force attacks, as documented in MITRE ATT&CK T1110 (E02.ATTACK-T1110#p1, E02.ATTACK-T1110.001#p1).",
+    "evidence_ids": [
+     "E02.ATTACK-T1110#p1",
+     "E02.ATTACK-T1110.001#p1",
+     "E01.record",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The Zeek history flags (E01.history_flags) indicate a mix of originator and responder interactions, consistent with repeated authentication attempts rather than a single benign file transfer.",
+    "evidence_ids": [
+     "E02.ATTACK-T1110#p1",
+     "E01.history_flags"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Web traffic (E01.class_profile_service) is ruled out due to the FTP service and port being uncommon in benign web flows.",
+   "Flood attacks (E01.class_profile_service) are unlikely because flood attacks typically involve many short-lived connections or high traffic volume, not a single FTP attempt."
+  ],
+  "uncertainty": "Low uncertainty due to strong alignment with brute-force characteristics (E01.class_profile_service, E01.class_profile_dst_port, E01.duration). However, the absence of repeated short-lived connections (e.g., multiple SF states) could theoretically rule out a single brute-force attempt if the system logs only one connection record. The lack of HTTP indicators (E01.http_trans_depth) also supports the exclusion of web-based brute-forcing.",
+  "limitations": [
+   "Single connection record may not capture repeated attempts if the system logs only one SF state per session."
+  ],
+  "recommended_response": "Monitor for repeated half-open FTP connections on port 21 and implement rate-limiting or account lockout policies for suspicious credential guessing attempts.",
+  "case_id": "C214350"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 2,
+  "prompt_tokens": 9229,
+  "completion_tokens": 1182,
+  "seconds": 28.69,
+  "tool_seconds": 0.006
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

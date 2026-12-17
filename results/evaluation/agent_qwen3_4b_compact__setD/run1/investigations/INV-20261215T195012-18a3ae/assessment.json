@@ -1,0 +1,74 @@
+{
+ "investigation_id": "INV-20261215T195012-18a3ae",
+ "case_id": "C158097",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The flow C158097 shows service=\"ftp\" (port 21) with a connection state of \"SF\" (established and terminated), which is a common target for brute force attacks as indicated by E01.class_profile_service and E01.class_profile_dst_port.",
+    "evidence_ids": [
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The detector predicts bruteforce with 100% confidence based on features including FTP service (E03.shap_service_ftp), port 21 (E03.shap_dst_port), and specific packet patterns (E03.shap_hist_resp_d), as detailed in E02.prediction and E03.explanation.",
+    "evidence_ids": [
+     "E02.prediction",
+     "E03.explanation"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "This traffic aligns with MITRE ATT&CK T1110 (Brute Force) where adversaries guess passwords for FTP accounts, as the flow's service and connection state match the attack profile (E04.ATTACK-T1110#p1).",
+    "evidence_ids": [
+     "E04.ATTACK-T1110#p1",
+     "E01.class_profile_service",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The connection state \"SF\" is typically normal for FTP (E05.ZEEK-CONN-STATE-SF#p1), but the low packet count (14 each) and absence of data transfers (E01.files_total_bytes) suggest a single failed authentication attempt rather than a full brute force campaign."
+  ],
+  "uncertainty": "The connection state SF is normal for FTP, but the detector's high confidence in bruteforce indicates a single failed login attempt (E05.ZEEK-CONN-STATE-SF#p1) rather than an active attack. The evidence is consistent with a targeted brute force attempt, but the flow's short duration and low packet count reduce the likelihood of a sustained attack. Confidence: high (90%).",
+  "limitations": [
+   "The flow shows no transferred files (E01.files_total_bytes), which may indicate a single failed attempt rather than a full brute force campaign."
+  ],
+  "recommended_response": "Block FTP port 21 (21) and implement rate limiting for authentication attempts to prevent password guessing attacks.",
+  "case_id": "C158097"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 20705,
+  "completion_tokens": 4044,
+  "seconds": 79.81,
+  "tool_seconds": 0.447
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "investigation_id": "INV-20261214T224355-d7072e",
+ "case_id": "C135286",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The connection state is `REJ` (rejected attempt), which occurs in only 0.0004 of benign reference flows (E01.benign_share_conn_state).",
+    "evidence_ids": [
+     "E01.benign_share_conn_state"
+    ]
+   },
+   {
+    "statement": "The packet rate of 1738 packets per second exceeds the benign 95th percentile (11.45 packets/sec) by a significant margin (E01.src_pkt_rate).",
+    "evidence_ids": [
+     "E01.src_pkt_rate"
+    ]
+   },
+   {
+    "statement": "The destination port 27458 does not appear in any benign training flows, and its rarity aligns with probe activity (E01.class_profile_dst_port).",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The traffic pattern strongly resembles port scanning, as described in CAPEC-300 (Port Scanning) and ATTACK-T1046 (Network Service Discovery) (E04.CAPEC-300#p1, E04.ATTACK-T1046#p1).",
+    "evidence_ids": [
+     "E04.CAPEC-300#p1",
+     "E04.ATTACK-T1046#p1",
+     "E01.src_pkt_rate",
+     "E01.history_flags"
+    ]
+   },
+   {
+    "statement": "The Zeek connection state `REJ` indicates a deliberate connection attempt that was rejected, a common behavior in probe scans (E05.ZEEK-CONN-STATE-REJ#p1).",
+    "evidence_ids": [
+     "E05.ZEEK-CONN-STATE-REJ#p1",
+     "E01.record"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The port 27458 is unusually rare in benign traffic, which could indicate either a legitimate but uncommon service or a probe targeting a non-standard port (E01.class_profile_dst_port)."
+  ],
+  "uncertainty": "The port 27458\u2019s rarity introduces minor uncertainty, as no benign reference flows use this port. However, the detector\u2019s high confidence (0.9974) in the probe class, combined with the extreme packet rate and rejected connection state, outweighs this inconsistency. The evidence strongly supports a probe classification, but further investigation into the port\u2019s legitimacy would be prudent if this were a production environment.",
+  "limitations": [
+   "No historical benign data exists for port 27458, limiting the ability to confirm its legitimacy (E01.class_profile_dst_port)."
+  ],
+  "recommended_response": "Monitor the port 27458 for further suspicious activity, as it may indicate ongoing probing. If this is part of a larger scan campaign, escalate to incident response for further investigation.",
+  "case_id": "C135286"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 5,
+  "prompt_tokens": 14900,
+  "completion_tokens": 1224,
+  "seconds": 32.54,
+  "tool_seconds": 0.42
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

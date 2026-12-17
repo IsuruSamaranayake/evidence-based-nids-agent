@@ -1,0 +1,82 @@
+{
+ "investigation_id": "INV-20261214T220147-3eb06b",
+ "case_id": "C164899",
+ "label": "setD",
+ "config": "agent_ministral3_3b_compact",
+ "status": "complete",
+ "incomplete_reason": null,
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "flood",
+  "severity": "high",
+  "key_findings": [
+   {
+    "statement": "The connection uses UDP protocol on port 80, which is most common in flood traffic (47.38% share in training data) per E01.class_profile_dst_port",
+    "evidence_ids": [
+     "E01.class_profile_dst_port"
+    ]
+   },
+   {
+    "statement": "The connection exhibits an extremely low mean of 28.0 bytes per originator packet, falling below the 5th percentile of benign flows (46.87) per E01.bytes_per_src_pkt",
+    "evidence_ids": [
+     "E01.bytes_per_src_pkt"
+    ]
+   },
+   {
+    "statement": "The connection state is S0 (no reply received), which is more prevalent in flood and probe traffic (0.4019 and 0.1308 shares) compared to benign (0.0862) per E01.class_profile_conn_state",
+    "evidence_ids": [
+     "E01.class_profile_conn_state",
+     "E05.ZEEK-CONN-STATE-S0#p1"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The observed traffic pattern\u2014high UDP volume on port 80 with no replies\u2014aligns with direct network flooding (MITRE ATT&CK T1498.001) per E04.ATTACK-T1498.001#p1",
+    "evidence_ids": [
+     "E04.ATTACK-T1498.001#p1",
+     "E04.CAPEC-486#p1",
+     "E01.src_pkts",
+     "E01.bytes_per_src_pkt",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "UDP traffic on port 80 could theoretically occur in benign scenarios (e.g., rare legitimate UDP queries), though this is statistically rare (0.4369 share in benign flows) per E01.class_profile_proto",
+   "The connection state S0 alone does not definitively exclude benign use, as it also appears in probe traffic (0.1308 share) per E01.class_profile_conn_state"
+  ],
+  "uncertainty": "The benign share for UDP/port 80 (0.4369) and the absence of HTTP transaction depth (0) introduce minor uncertainty, but the detector\u2019s high confidence (0.9988) and SHAP analysis strongly favor flood classification. The lack of responder packets (dst_pkts = 0) and minimal interaction further supports an attack mechanism over benign use.",
+  "limitations": [
+   "No HTTP interaction (http_trans_depth = 0) may obscure benign use in HTTP-related UDP contexts, though this is unlikely given the high packet volume."
+  ],
+  "recommended_response": "Implement rate-limiting or DDoS protection for UDP traffic on port 80, monitor for repeated S0 states, and investigate potential DoS mitigation measures.",
+  "case_id": "C164899"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": true,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 4,
+  "tool_calls": 5,
+  "prompt_tokens": 11709,
+  "completion_tokens": 1281,
+  "seconds": 31.18,
+  "tool_seconds": 0.432
+ },
+ "llm": {
+  "model": "ministral-3:3b",
+  "family": "mistral3",
+  "parameter_size": "3.8B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "f04aa1c738f64e13c625b82ae92504fc0260fa6723b509ed1ece0fa188179b1d",
+  "model_id_short": "f04aa1c738f6",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}

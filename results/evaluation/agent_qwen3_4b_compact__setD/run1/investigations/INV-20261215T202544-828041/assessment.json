@@ -1,0 +1,71 @@
+{
+ "investigation_id": "INV-20261215T202544-828041",
+ "case_id": "C004394",
+ "label": "setD",
+ "config": "agent_qwen3_4b_compact",
+ "status": "incomplete",
+ "incomplete_reason": "required evidence unavailable: ['explain_prediction']",
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "none",
+  "severity": "medium",
+  "key_findings": [
+   {
+    "statement": "The flow C004394 is classified as web by the detector with a confidence score of 0.9996 (E02.score_web).",
+    "evidence_ids": [
+     "E02.score_web"
+    ]
+   },
+   {
+    "statement": "The flow exhibits an HTTP error status (http_status_error=1) which is uncommon in benign traffic (E01.http_status_error).",
+    "evidence_ids": [
+     "E01.http_status_error"
+    ]
+   }
+  ],
+  "security_interpretation": [
+   {
+    "statement": "The HTTP error status (E01.http_status_error) and HTTP GET request (E01.is_GET_mthd) are consistent with web traffic, but the absence of explain_prediction evidence prevents definitive classification.",
+    "evidence_ids": [
+     "E03.CAPEC-469#p1",
+     "E01.class_profile_dst_port"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The HTTP error status could be a client-side error (e.g., 404) in benign traffic, as the flow has a single HTTP transaction (depth=1) which is common in normal web interactions."
+  ],
+  "uncertainty": "The detector's high confidence score (0.9996) for web class suggests an attack, but the required explain_prediction evidence is unavailable. Without this, we cannot confirm if the behavior is malicious or benign. Confidence: low (40%).",
+  "limitations": [
+   "The tool did not call explain_prediction, so we cannot verify the exact reasoning behind the web classification."
+  ],
+  "recommended_response": "Monitor the traffic for further HTTP errors and collect explain_prediction evidence before taking action.",
+  "case_id": "C004394"
+ },
+ "required_tools": {
+  "inspect_traffic": true,
+  "run_intrusion_detector": true,
+  "explain_prediction": false,
+  "retrieve_security_knowledge": true
+ },
+ "usage": {
+  "llm_calls": 9,
+  "tool_calls": 3,
+  "prompt_tokens": 40032,
+  "completion_tokens": 6494,
+  "seconds": 129.94,
+  "tool_seconds": 0.026
+ },
+ "llm": {
+  "model": "qwen3:4b",
+  "family": "qwen3",
+  "parameter_size": "4.0B",
+  "quantization": "Q4_K_M",
+  "format": "gguf",
+  "model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "model_id_short": "359d7dd4bcda",
+  "gguf_file_type": 15,
+  "ollama_version": "0.40.22",
+  "license_head": "                                 Apache License\n                           Versi"
+ }
+}
